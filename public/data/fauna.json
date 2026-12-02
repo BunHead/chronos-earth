@@ -4484,6 +4484,32 @@
         }
       ],
       "sourceUrl": "https://www.sci.news/paleontology/pleistocene-killer-whale-15202.html"
+    },
+    {
+      "id": "malagasy-dwarf-hippos",
+      "name": "Malagasy dwarf hippos",
+      "emoji": "🦛",
+      "lat": -18.8,
+      "lon": 46.9,
+      "fromMa": 4.2,
+      "toMa": 0.001,
+      "region": "Madagascar",
+      "blurb": "Dwarf hippos, about 400 kg and under 1 m at the shoulder, that lived on Madagascar until roughly the last 1,000 years. Ancient DNA from 16 specimens fell in one group closest to the common hippo, which suggests a single colonisation from Africa 1-4.2 million years ago. The genetic groups do not match the two named fossil species, so how many species there were is unsettled (a 2026 iScience study).",
+      "wiki": "Malagasy hippopotamus",
+      "track": [
+        {
+          "ma": 0.001,
+          "lon": 46.9,
+          "lat": -18.8
+        },
+        {
+          "ma": 4.2,
+          "lon": 46.9,
+          "lat": -18.8
+        }
+      ],
+      "sourceUrl": "https://phys.org/news/2026-12-madagascar-extinct-dwarf-hippos-evolutionary.html",
+      "paperUrl": "https://doi.org/10.1016/j.isci.2026.118394"
     }
   ]
 }

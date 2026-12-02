@@ -353,6 +353,29 @@ export const HAND_PLACED = [
     sourceUrl: 'https://www.sci.news/paleontology/duck-billed-dinosaurs-beak-15206.html',
     paperUrl: 'https://doi.org/10.1098/rsos.260392',
   },
+  // Batch 7, 2 December 2026 (scripts/add-discoveries-dec-2026.mjs has the pin
+  // and notes). Potsdam-led study, iScience 2026, doi 10.1016/j.isci.2026.118394
+  // (the paper could not be opened from the job's sandbox; the facts are those
+  // in the checked discoveries list). The point is the middle of Madagascar
+  // (about 18.8 S 46.9 E), set by hand: the reports name the island only, so
+  // the pin is APPROXIMATE. 4.2-0.001 Ma is NOT a published range: 4.2 Ma is the
+  // upper end of the study's 1-4.2 Ma estimate for the colonisation from Africa
+  // (so the dwarf hippos can be no older), and 0.001 Ma is "roughly the last
+  // 1,000 years" for their extinction. The track just repeats the pin: plate
+  // motion over a few million years is negligible at this scale. No Wikidata
+  // Q-id was checked, so none is set.
+  {
+    id: 'malagasy-dwarf-hippos', name: 'Malagasy dwarf hippos', emoji: '🦛',
+    lat: -18.8, lon: 46.9, fromMa: 4.2, toMa: 0.001, region: 'Madagascar',
+    blurb: 'Dwarf hippos, about 400 kg and under 1 m at the shoulder, that lived on Madagascar until roughly ' +
+      'the last 1,000 years. Ancient DNA from 16 specimens fell in one group closest to the common hippo, ' +
+      'which suggests a single colonisation from Africa 1-4.2 million years ago. The genetic groups do not ' +
+      'match the two named fossil species, so how many species there were is unsettled (a 2026 iScience study).',
+    wiki: 'Malagasy hippopotamus',
+    track: [{ ma: 0.001, lon: 46.9, lat: -18.8 }, { ma: 4.2, lon: 46.9, lat: -18.8 }],
+    sourceUrl: 'https://phys.org/news/2026-12-madagascar-extinct-dwarf-hippos-evolutionary.html',
+    paperUrl: 'https://doi.org/10.1016/j.isci.2026.118394',
+  },
 ];
 
 const countryName = (() => {
