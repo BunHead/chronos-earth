@@ -397,6 +397,15 @@ describe('fossil sites', () => {
       'cur-fossil-kebara': 5, 'cur-fossil-mammoth-cave-wa': 5,
       'cur-fossil-vindija': 15, 'cur-fossil-nor-geghi': 15, 'cur-fossil-kulna': 15, 'cur-fossil-kapthurin': 15,
     };
+    // Named pairs that are two different finds but sit closer than the gap above. Each gets its own,
+    // smaller floor so it still fails if one pin is ever moved onto the other. Do not add a pair
+    // without checking both places on Wikidata.
+    //   Nor Geghi / Karashamb goblet (q29982195, added by the nightly harvest's fetch-discoveries.mjs
+    //   on 25 Nov 2026): a Bronze Age silver goblet found in 1987 in a kurgan at Karashamb, pinned on
+    //   Karashamb village (Wikidata Q29982195 "discovered at" P189 -> Q3192955, 40.405 N 44.576 E).
+    //   Nor Geghi 1 is a Palaeolithic tool site pinned on Nor Geghi village (Q934995,
+    //   40.321 N 44.580 E). Two villages in Kotayk Province, about 9.3 km apart; both pins are right.
+    const pairGaps: Record<string, number> = { 'cur-fossil-nor-geghi|q29982195': 8 };
     const rad = Math.PI / 180;
     const km = (a: Row, b: Row) =>
       2 * 6371 * Math.asin(Math.sqrt(
@@ -406,6 +415,7 @@ describe('fossil sites', () => {
     const discoveries = events.filter((e) => e.category === 'discovery');
     for (const id of batch10) {
       const s = (FOSSIL_SITES as Row[]).find((r) => r.id === id)!;
+      const gapTo = (e: Row) => pairGaps[`${id}|${e.id}`] ?? gaps[id] ?? 25;
       expect(s, id).toBeDefined();
       expect(s.wikidataId, id).toMatch(/^Q\d+$/);
       expect(s.summary, id).toBeTruthy();
@@ -421,9 +431,8 @@ describe('fossil sites', () => {
       expect(s.startYear, id).toBeLessThanOrEqual(2026);
       expect(events.filter((e) => e.wikidataId === s.wikidataId), id).toHaveLength(1);
       expect(events.find((e) => e.id === id), id).toMatchObject({ lat: s.lat, lon: s.lon, startYear: s.startYear });
-      const gap = gaps[id] ?? 25;
       for (const e of discoveries)
-        if (e.id !== id) expect(km(s, e), `${id} / ${e.id}`).toBeGreaterThan(gap);
+        if (e.id !== id) expect(km(s, e), `${id} / ${e.id}`).toBeGreaterThan(gapTo(e));
     }
   });
 
