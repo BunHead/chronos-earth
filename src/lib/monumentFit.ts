@@ -220,7 +220,7 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'great-wall-han': { widthM: 900, facingDeg: 0 },
   'great-wall-yumenguan': { widthM: 240, facingDeg: 0 },
   'great-wall': { widthM: 671.926, facingDeg: 0 }, // the ridge strip, authored north-up (the wall runs SW-NE)
-  'forbidden-city': { widthM: 606.55, facingDeg: 0 }, // the terrace's north stairs to the Meridian Gate's wing tips, north-up
+  'forbidden-city': { widthM: 1150.45, facingDeg: 0 }, // the whole palace: the north moat's far bank to the Meridian Gate's wing pavilions, north-up
   'opera-house': { widthM: 185, facingDeg: 205 }, // sails open to the harbour NNE; steps/front face the land SSW
   // Whole-site temples (src/data/meso-temples.json): authored in true metres
   // with the stair at +Z, so width = their own footprint and θ = 180 − bearing.

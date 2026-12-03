@@ -169,8 +169,8 @@ export function monumentModelForName(name: string): string | null {
   if (/\bsimatai\b/.test(n)) return 'great-wall-simatai';
   if (/\bgubeikou great wall\b/.test(n)) return 'great-wall-gubeikou';
   if (/huangya (pass|guan)|\bhuangyaguan\b/.test(n)) return 'great-wall-huangyaguan';
-  // The Great Wall's Badaling section, and the Forbidden City's Meridian Gate
-  // with the Hall of Supreme Harmony (lib/landmarkMesh.ts). Not the other
+  // The Great Wall's Badaling section, and the whole Forbidden City
+  // (lib/landmarkMesh.ts, lib/forbiddenCity.ts). Not the other
   // "great walls" (Gorgan, Hadrian's) — only China's, by name.
   if (/^(the )?great wall of china\b|\bbadaling\b/.test(n)) return 'great-wall';
   if (/^(the )?forbidden city$|hall of supreme harmony/.test(n)) return 'forbidden-city';

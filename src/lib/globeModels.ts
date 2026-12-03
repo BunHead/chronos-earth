@@ -418,8 +418,8 @@ const PLACEMENTS: Placement[] = [
   { model: 'great-wall-simatai', title: 'Simatai Great Wall', lat: 40.6582, lon: 117.295, builtYear: 1569, sinkM: 402.9 },
   { model: 'great-wall-huangyaguan', title: 'Huangya Pass Great Wall', lat: 40.232265, lon: 117.406082, builtYear: 1567, sinkM: 139.6 },
   { model: 'great-wall-laolongtou', title: "Old Dragon's Head (Laolongtou)", lat: 39.96653, lon: 119.79549, builtYear: 1579, sinkM: 5.3 },
-  // The Forbidden City, built 1406-1420 for the Yongle Emperor: the Hall of
-  // Supreme Harmony at the pin, the Meridian Gate 330 m south on the axis.
+  // The Forbidden City, built 1406-1420 for the Yongle Emperor: the whole
+  // palace (lib/forbiddenCity.ts), the Hall of Supreme Harmony at the pin.
   { model: 'forbidden-city', title: 'Forbidden City', lat: 39.916, lon: 116.397, builtYear: 1420, buildYears: 14 },
   // PLATO'S ATLANTIS, IMAGINED — a flagged artistic reconstruction. It never
   // stands by default: the real Richat landform is the view. It shows only
