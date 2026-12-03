@@ -179,6 +179,9 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // The Crooked Spire's seven stages (crookedSpire.ts); the globe swaps the
   // same ones by date (STAGE_TABLE).
   'crooked-spire': { label: 'Through time — building site · rebuilding · straight spire · lead · twisted · 1961 fire · today', max: 1, kind: 'build' },
+  // The Colossus of Rhodes (colossus.ts), a representation; the globe swaps the
+  // same stages by date. (Its fallen remains are the Ruin phase.)
+  colossus: { label: 'Through time — being built · thrown down · standing', max: 1, kind: 'build' },
   // Chatsworth's seven stages (chatsworth.ts); the globe swaps the same ones by date.
   chatsworth: { label: 'Through time — building · Elizabethan · half rebuilt · Baroque · Brown’s lawns · north wing · today', max: 1, kind: 'build' },
 };

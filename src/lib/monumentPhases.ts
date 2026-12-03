@@ -187,12 +187,19 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Colossus of Rhodes (components/colossus.ts), a REPRESENTATION: no
+    // source gives its pose or exact place. The build fractions pick its
+    // stages; the globe swaps the same ones by date (lib/stageTable.ts).
     match: 'colossus',
     phases: [
-      { fromYear: -280, yearLabel: 'c. 280 BCE', label: 'The Colossus raised', model: 'colossus',
-        note: 'A ~33 m bronze Helios set beside the harbour of Rhodes to mark the island’s survival of a great siege — one of the tallest statues of the ancient world.' },
-      { fromYear: -226, yearLabel: 'c. 226 BCE', label: 'The earthquake', model: 'colossus', state: 'ruin',
-        note: 'An earthquake snapped the Colossus at the knees after just 54 years. The great bronze pieces lay where they fell, marvelled at by travellers for centuries.' },
+      { fromYear: -292, yearLabel: 'c. 292 BCE', label: 'Being built', model: 'colossus', build: 0.3,
+        note: 'Chares of Lindos took about 12 years to make it (Pliny). The bronze went up from the feet, round a frame of iron and stone, with a mound of earth heaped round it to work from (Philo). A picture of that account, not a record.' },
+      { fromYear: -280, yearLabel: 'c. 280 BCE', label: 'The Colossus raised', model: 'colossus', build: 1,
+        note: 'A bronze Helios about 33 m tall (70 cubits) on a white marble base. Bronze plates over a frame of iron and stone (Philo). Where it stood is disputed: shown here in the harbour area of Rhodes town. The pose is a guess. He did NOT stand across the harbour mouth: that is a later legend.' },
+      { fromYear: -226, yearLabel: 'c. 226 BCE', label: 'The earthquake', model: 'colossus', build: 0.6,
+        note: 'An earthquake threw it down, about 226 BCE (some say 227 or 224). It broke at the knees (Strabo). Which way it fell is not known; here it lies face up.' },
+      { fromYear: -200, yearLabel: 'c. 200 BCE', label: 'The fallen remains', model: 'colossus', state: 'ruin',
+        note: 'An oracle said not to raise it again, so it lay on the ground for about 800 years. Pliny saw huge hollows in the broken limbs, with rocks inside. It was sold for scrap in about 654 CE (a later, traditional account).' },
     ],
   },
   {
