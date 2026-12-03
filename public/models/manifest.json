@@ -729,20 +729,20 @@
     "kb": 52
   },
   "great-wall": {
-    "footprint": 630.502,
-    "kb": 30
+    "footprint": 671.926,
+    "kb": 36
   },
   "great-wall-b30": {
-    "footprint": 629.586,
-    "kb": 5
+    "footprint": 671.926,
+    "kb": 9
   },
   "great-wall-b60": {
-    "footprint": 629.586,
-    "kb": 11
+    "footprint": 671.926,
+    "kb": 16
   },
   "great-wall-ruin": {
-    "footprint": 630.502,
-    "kb": 21
+    "footprint": 671.926,
+    "kb": 27
   },
   "forbidden-city": {
     "footprint": 606.55,

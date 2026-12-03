@@ -126,6 +126,17 @@ letter — every rule here was paid for with a real failure.
   paths. Use PowerShell: `New-Item -ItemType Junction -Path node_modules
   -Target "D:\...\ChronosEarth\node_modules"`. If Vite's dep optimizer throws
   ENOENT, recreate the junction and ensure its cache dir exists.
+- When Overpass, OSM and Esri are blocked (cloud sessions, Dec 2026), three
+  open sources still reach: Overture Maps on S3 (OSM's walls and towers, as
+  GeoParquet), AWS Terrarium tiles for the ground, and Sentinel-2 COGs (10 m
+  true colour) to check a plan against the real site. See
+  scripts/fetch-great-wall-sections.py.
+- `GROUND_IMG=/review-ground/x.png` drapes a north-up picture on a model's
+  own ground (the mesh with `userData.gwHalf`): the real-site check. Keep the
+  pictures out of git. `AT=x,z,y` also sets the height the camera looks at.
+- Cesium unpacks one piece per colour, and the whole fleet has a budget
+  (modelFiles.test.ts). Many-section models should merge near colours (see
+  `Bins.flush` in components/greatWallSections.ts).
 
 ## Scene truths
 

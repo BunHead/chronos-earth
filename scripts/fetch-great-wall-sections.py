@@ -325,7 +325,10 @@ def main():
           json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
     with open(os.path.join(ROOT, 'src', 'data', 'greatWallSections.ts'), 'w') as f:
         f.write(ts)
-    if '--no-badaling' not in sys.argv:
+    # Badaling stays representative: its nearest mapped wall is 294 m from the
+    # pin and only 652 m long, too near the profile script's own 300 m guard to
+    # trust. --badaling writes it anyway, for a person to check.
+    if '--badaling' in sys.argv:
         badaling()
 
 
