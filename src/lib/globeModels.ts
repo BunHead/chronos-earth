@@ -377,6 +377,12 @@ const PLACEMENTS: Placement[] = [
   // until well-diggers found them in 1974 — from then on, the excavation as it
   // is today. Its pit floor is 5 m below its own rim, so it sinks 5 m.
   { model: 'terracotta-army', title: 'Terracotta Army', lat: 34.3847, lon: 109.2731, builtYear: -210, ruinYear: 1974, buried: [-206, 1974], sinkM: 5 },
+  // The Colossus of Rhodes (components/colossus.ts): a representation on its
+  // pin, standing upright on its own pedestal (NOT astride the harbour, a
+  // later legend). The pin's own dates: built c. 280 BCE, gone with the scrap
+  // sale of c. 654 CE (traditional, Theophanes). Its building (from c. 292
+  // BCE), its fall (c. 226 BCE) and its remains are dated in STAGE_TABLE.
+  { model: 'colossus', title: 'Colossus of Rhodes', lat: 36.451, lon: 28.2278, builtYear: -280, endYear: 654 },
   { model: 'liberty', title: 'Statue of Liberty', lat: 40.6892, lon: -74.0445, builtYear: 1886 },
   { model: 'leaning-tower', title: 'Leaning Tower of Pisa', lat: 43.723, lon: 10.3966, builtYear: 1372 },
   { model: 'aqueduct', title: 'Pont du Gard', lat: 43.9475, lon: 4.535, builtYear: 60 },

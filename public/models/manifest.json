@@ -116,8 +116,8 @@
     "kb": 30
   },
   "colossus": {
-    "footprint": 6.2,
-    "kb": 55
+    "footprint": 12.5,
+    "kb": 49
   },
   "pharos": {
     "footprint": 9.2,
@@ -943,5 +943,17 @@
   "royal-mile-b85": {
     "footprint": 83.5,
     "kb": 185
+  },
+  "colossus-ruin": {
+    "footprint": 12.5,
+    "kb": 58
+  },
+  "colossus-b30": {
+    "footprint": 12.5,
+    "kb": 27
+  },
+  "colossus-b60": {
+    "footprint": 12.5,
+    "kb": 55
   }
 }

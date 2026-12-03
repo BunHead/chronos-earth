@@ -115,6 +115,9 @@ const RUINS = [
   ['stonehenge', 'Stonehenge'],
   ['stonehenge-site', 'Stonehenge'],
   ['machu-picchu', 'Machu Picchu'],
+  // The Colossus of Rhodes' fallen remains, weathered and in pieces
+  // (components/colossus.ts builds them itself), c. 200 BCE to c. 654 CE.
+  ['colossus', 'Colossus of Rhodes'],
   // Not a ruin but an EXCAVATION: the open pit as shown since 1974.
   ['terracotta-army', 'Terracotta Army'],
 ];
@@ -186,6 +189,10 @@ const BUILD_STAGES = [
   // lawns and a service wing (1760s) · b80 the north wing 1840 · '' today.
   // Dates in STAGE_TABLE (lib/stageTable.ts).
   ['chatsworth', 'Chatsworth House', [10, 20, 35, 50, 65, 80]],
+  // The Colossus of Rhodes (a representation): b30 being built c. 292 BCE ·
+  // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
+  // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['colossus', 'Colossus of Rhodes', [30, 60]],
 ];
 
 await mkdir(OUT, { recursive: true });
