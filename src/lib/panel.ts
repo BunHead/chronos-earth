@@ -127,6 +127,9 @@ export function monumentModelForName(name: string): string | null {
   // The Royal Mile, Castlehill to the Netherbow, through its history
   // (royalMile.ts). Only the street's own name: St Giles' and the rest keep theirs.
   if (/^(the )?royal mile(,? edinburgh)?$/.test(n)) return 'royal-mile';
+  // The Canongate, the lower Royal Mile from the Netherbow to Holyrood
+  // (canongate.ts). Only the street's own name.
+  if (/^(the )?canongate(,? edinburgh)?$/.test(n)) return 'canongate';
   // Nottingham Castle on Castle Rock, through its history (nottinghamCastle.ts) —
   // what stands there today is a ducal mansion turned museum, not a castle box.
   if (/nottingham castle/.test(n)) return 'nottingham-castle';

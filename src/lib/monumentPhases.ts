@@ -87,6 +87,28 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Canongate, the lower Royal Mile, Netherbow to Holyrood
+    // (components/canongate.ts). A representation: the plots and storeys are
+    // a pattern, not a record.
+    match: 'canongate',
+    phases: [
+      { fromYear: 1128, yearLabel: '1128', label: 'The abbey is founded', model: 'canongate', build: 0.1,
+        note: 'King David I founded Holyrood Abbey in 1128. About 1143 he let the canons start a burgh on the road up to Edinburgh: the "canons\u2019 gait". A few low houses of timber and thatch. The first church is known only from digging, so it is drawn small and plain.' },
+      { fromYear: 1513, yearLabel: '1513', label: 'Abbey and palace', model: 'canongate', build: 0.25,
+        note: 'The great Gothic abbey (rebuilt 1195-1230) had twin west towers, a central tower and a long choir. James IV built a palace beside it (1501-05), with a gatehouse on Abbey Strand. Its exact shape is not known. Houses had timber fronts.' },
+      { fromYear: 1647, yearLabel: '1647', label: 'Tower, Tolbooth and nave', model: 'canongate', build: 0.4,
+        note: 'James V\u2019s tower (1528-36) is the oldest part of the palace. The choir and transepts were pulled down in 1570; the nave was kept as a church. New: the Tolbooth (1591), Huntly House (1570), Moray House (after 1618).' },
+      { fromYear: 1691, yearLabel: '1691', label: 'Bruce\u2019s palace', model: 'canongate', build: 0.55,
+        note: 'After a fire in 1650, Sir William Bruce rebuilt the palace (1671-79) round a square court, with a second tower to match James V\u2019s. The Canongate Kirk (1688-91) and Queensberry House (1667-70) are new.' },
+      { fromYear: 1834, yearLabel: '1834', label: 'The abbey in ruins', model: 'canongate', build: 0.7,
+        note: 'The abbey\u2019s new stone roof fell in on 2 December 1768. It has been a roofless ruin since. Whitefoord House (1769) is new. The palace\u2019s outbuildings were cleared (1824-34). North Bridge (1772) took the traffic away, and the street declined.' },
+      { fromYear: 1880, yearLabel: '1880', label: 'Victorian Canongate', model: 'canongate', build: 0.85,
+        note: 'The Canongate joined Edinburgh in 1856. Breweries filled ground at the foot of the street (their buildings here are a pattern, not a record). The Tolbooth was restored in 1875. Smoke blackened the stone.' },
+      { fromYear: 2004, yearLabel: 'today', label: 'Today', model: 'canongate', build: 1,
+        note: 'Many houses were rebuilt in the 1950s and 60s. Dynamic Earth opened in 1999 and the Scottish Parliament in 2004, on old brewery ground. Queensberry House is part of the Parliament. The Tolbooth\u2019s clock (1884) hangs over the street.' },
+    ],
+  },
+  {
     // Neuschwanstein on its ridge (components/neuschwanstein.ts); the globe
     // swaps the same stages by date (lib/stageTable.ts).
     match: 'neuschwanstein',

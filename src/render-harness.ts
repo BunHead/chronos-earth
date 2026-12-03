@@ -85,6 +85,13 @@ const { group, ground } = buildModel(
   wantRuin,
 );
 if (wantRuin && !group.userData.selfRuined) ruinify(group); // generic collapse for models without their own ruin form
+// NOVIEWER=1: hide viewer-only meshes (a model's own ground, which the globe
+// leaves out), so a geo render shows the buildings over the real photo.
+if (params.get('noviewer') === '1') {
+  const hide: THREE.Object3D[] = [];
+  group.traverse((o) => { if (o.userData.viewerOnly) hide.push(o); });
+  for (const o of hide) o.parent?.remove(o);
+}
 group.updateMatrixWorld(true);
 group.position.y -= boxOf(group).min.y;
 group.traverse((o) => {
