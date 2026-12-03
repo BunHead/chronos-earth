@@ -28,6 +28,7 @@ import { buildNeuschwanstein } from './neuschwanstein';
 import { buildNottinghamCastle } from './nottinghamCastle';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
+import { buildWollatonHall } from './wollatonHall';
 import { esriMissingTileUrl, esriTileUrl, isMissingTile, sampleTile } from '../lib/esriImagery';
 
 /** Sun state driven by the SkyDial: which day, what local solar time, whether
@@ -6645,6 +6646,10 @@ export function buildModel(
     // Chatsworth House and the garden beside it, through its history (chatsworth.ts).
     ground = '#74914b';
     buildChatsworth(group, buildFrac, stoneMat);
+  } else if (model === 'wollaton-hall') {
+    // Wollaton Hall, Nottingham, through its history (wollatonHall.ts).
+    ground = '#6f8f45';
+    buildWollatonHall(group, buildFrac, stoneMat);
   } else if (model.startsWith('meso-')) {
     // A whole-site temple measured off OpenStreetMap (scripts/build-meso-site.mjs).
     const spec = (MESO_TEMPLES as MesoTemple[]).find((t) => t.model === model);
