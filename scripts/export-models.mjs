@@ -94,6 +94,7 @@ const FLEET = [
   ['machu-picchu', 'Machu Picchu'],
   ['terracotta-army', 'Terracotta Army'],
   ['edinburgh-castle', 'Edinburgh Castle'],
+  ['royal-mile', 'Royal Mile'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['nottingham-castle', 'Nottingham Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
@@ -164,6 +165,10 @@ const BUILD_STAGES = [
   // Battery 1574 · b85 the Georgian garrison 1800 · '' today (gatehouse 1888,
   // War Memorial 1927). Dates live in STAGE_TABLE (lib/stageTable.ts).
   ['edinburgh-castle', 'Edinburgh Castle', [10, 25, 40, 55, 70, 85]],
+  // The Royal Mile, Castlehill to the Netherbow: b10 David I's burgh 1130 ·
+  // b25 the walled burgh 1513 · b45 1647 · b65 1765 · b85 the bridges 1834 ·
+  // '' today (1893). Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['royal-mile', 'Royal Mile', [10, 25, 45, 65, 85]],
   // Neuschwanstein: b15 the medieval twin castles c. 1100 · b30 their ruins by
   // 1800 · b50 the Gatehouse and the Palas in scaffolding 1873 · b75 the Palas
   // 1884 · '' complete 1892, today. Dates in STAGE_TABLE (lib/stageTable.ts).

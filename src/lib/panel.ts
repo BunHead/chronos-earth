@@ -124,6 +124,9 @@ export function monumentModelForName(name: string): string | null {
   // Edinburgh Castle on Castle Rock, through its history (edinburghCastle.ts) —
   // before the generic castle bucket, which gave it a square fort on flat grass.
   if (/edinburgh castle/.test(n)) return 'edinburgh-castle';
+  // The Royal Mile, Castlehill to the Netherbow, through its history
+  // (royalMile.ts). Only the street's own name: St Giles' and the rest keep theirs.
+  if (/^(the )?royal mile(,? edinburgh)?$/.test(n)) return 'royal-mile';
   // Nottingham Castle on Castle Rock, through its history (nottinghamCastle.ts) —
   // what stands there today is a ducal mansion turned museum, not a castle box.
   if (/nottingham castle/.test(n)) return 'nottingham-castle';

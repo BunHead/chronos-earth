@@ -183,7 +183,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // ~135°, toward ships entering the harbour) → θ = 180 − 135 = 45.
   liberty: { widthM: 100, facingDeg: 45 },
   'machu-picchu': { widthM: 560, facingDeg: 0 }, // authored north-up in true metres
-  'edinburgh-castle': { widthM: 580, facingDeg: 0 }, // Castle Rock and its tail, authored north-up in true metres
+  'edinburgh-castle': { widthM: 580, facingDeg: 0 },
+  // Castlehill to the Netherbow and the ridge under it, authored north-up in
+  // true metres (components/royalMile.ts): 835 m west to east.
+  'royal-mile': { widthM: 835, facingDeg: 0 }, // Castle Rock and its tail, authored north-up in true metres
   'neuschwanstein': { widthM: 320, facingDeg: 0 }, // its ridge, authored north-up in true metres
   // Castle Rock and its skirt, authored north-up in true metres. (The old title
   // rule, 85 m facing 200, was for the generic boxes; the mansion's east front

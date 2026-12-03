@@ -341,6 +341,13 @@ const PLACEMENTS: Placement[] = [
   // the model's crag run down into the real slopes. Stages by date in
   // STAGE_TABLE, from the hillfort to today.
   { model: 'edinburgh-castle', title: 'Edinburgh Castle', lat: 55.9486, lon: -3.2008, builtYear: -900, sinkM: 55 },
+  // The Royal Mile, Castlehill to the Netherbow (components/royalMile.ts). Its
+  // lowest point is 55 m above the sea (the foot of its viewer-only ridge,
+  // left out of the .glb); the street at the pin, beside St Giles', is about
+  // 89 m. Sinking it 34 m puts the street on the real ground at the pin; the
+  // lands' feet run down into the real slopes. Stages by date in STAGE_TABLE,
+  // from David I's burgh (c. 1130) to today.
+  { model: 'royal-mile', title: 'Royal Mile', lat: 55.9495, lon: -3.191, builtYear: 1130, sinkM: 34 },
   // Neuschwanstein carries its OWN ridge (components/neuschwanstein.ts): its
   // courtyard at the pin stands 80 m over the model's lowest point, so sinking
   // it 80 m puts the courtyard on the real ground at the pin and lets the
