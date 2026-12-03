@@ -955,5 +955,33 @@
   "colossus-b60": {
     "footprint": 12.5,
     "kb": 55
+  },
+  "canongate": {
+    "footprint": 83,
+    "kb": 74
+  },
+  "canongate-b10": {
+    "footprint": 83,
+    "kb": 12
+  },
+  "canongate-b25": {
+    "footprint": 83,
+    "kb": 39
+  },
+  "canongate-b40": {
+    "footprint": 83,
+    "kb": 75
+  },
+  "canongate-b55": {
+    "footprint": 83,
+    "kb": 75
+  },
+  "canongate-b70": {
+    "footprint": 83,
+    "kb": 80
+  },
+  "canongate-b85": {
+    "footprint": 83,
+    "kb": 87
   }
 }
