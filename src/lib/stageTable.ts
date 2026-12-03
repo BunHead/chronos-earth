@@ -60,6 +60,15 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1800, suffix: '-ruin' }, // Qing: the wall no longer manned or kept up (approximate)
     { from: 1957, suffix: '' },     // restored, and opened to visitors
   ],
+  // The Colossus of Rhodes (components/colossus.ts), a representation. Dates
+  // are the traditional ones and hedged: Pliny NH 34.41 (12 years' work, fell
+  // 56 years after it was set up), Strabo 14.2.5 (lying broken at the knees).
+  colossus: [
+    { from: -292, suffix: '-b30' },  // c. 292 BCE: building (Pliny's 12 years before c. 280)
+    { from: -280, suffix: '' },      // c. 280 BCE: standing
+    { from: -226, suffix: '-b60' },  // c. 226 BCE (some say 227 or 224): thrown down by the earthquake
+    { from: -200, suffix: '-ruin' }, // c. 200 BCE (a nominal date): the weathered remains, until c. 654 CE
+  ],
   // Tower Bridge (towerBridgeSite.ts): only the paint changed. Opened 30 June 1894.
   'tower-bridge-site': [
     { from: 1894, suffix: '-b30' }, // chocolate-brown ironwork
@@ -113,6 +122,16 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1574, suffix: '-b70' }, // after the Lang Siege: the Half Moon Battery, the Portcullis Gate
     { from: 1800, suffix: '-b85' }, // the Georgian garrison: barracks, Governor's House, Esplanade
     { from: 1927, suffix: '' },     // today: the Gatehouse (1888) and the War Memorial (1927)
+  ],
+  // The Royal Mile, Castlehill to the Netherbow (components/royalMile.ts).
+  // Dates: Wikidata, Historic Environment Scotland, Canmore (see the file).
+  'royal-mile': [
+    { from: 1130, suffix: '-b10' }, // David I's burgh: low thatched houses on long plots
+    { from: 1513, suffix: '-b25' }, // the walled burgh: Flodden Wall and Netherbow Port, St Giles' crown
+    { from: 1647, suffix: '-b45' }, // Gordon of Rothiemay's year: tall stone lands, the Tron, Parliament House
+    { from: 1765, suffix: '-b65' }, // Edgar's plan: the Royal Exchange; Netherbow Port gone 1764
+    { from: 1834, suffix: '-b85' }, // the cuts: Bank Street 1798, Tolbooth gone 1817, George IV Bridge 1829-34
+    { from: 1893, suffix: '' },     // today: The Hub, Ramsay Garden (1893)
   ],
   // Nottingham Castle on Castle Rock (components/nottinghamCastle.ts). Dates:
   // Wikipedia 'Nottingham Castle' and the Historic England list entries.

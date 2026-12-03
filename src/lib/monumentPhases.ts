@@ -68,6 +68,25 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Royal Mile, Castlehill to the Netherbow (components/royalMile.ts).
+    // A representation: the plots and storeys are a pattern, not a record.
+    match: 'royal mile',
+    phases: [
+      { fromYear: 1130, yearLabel: 'c. 1130', label: 'David I’s burgh', model: 'royal-mile', build: 0.1,
+        note: 'King David I made Edinburgh a burgh. Houses of one or two storeys, of timber and thatch, stood on long thin plots running down the ridge from the street. A small stone kirk, St Giles’, stood on the south side. A picture, not a record.' },
+      { fromYear: 1513, yearLabel: '1513', label: 'The walled burgh', model: 'royal-mile', build: 0.25,
+        note: 'After Flodden (1513) the town was walled, with the Netherbow Port as its east gate. St Giles’ had its crown steeple (about 1495). The Tolbooth and the Luckenbooths stood in the street. Houses had stone ground floors and timber galleries above.' },
+      { fromYear: 1647, yearLabel: '1647', label: 'Tall stone lands', model: 'royal-mile', build: 0.45,
+        note: 'The year Gordon of Rothiemay drew the town. With no room to spread, it grew up: stone lands of six storeys and more, like Gladstone’s Land (1617-20). Parliament House (1639) and the Tron Kirk (1636-47) are new. The council had banned thatch and timber fronts after fires.' },
+      { fromYear: 1765, yearLabel: '1765', label: 'The highest town', model: 'royal-mile', build: 0.65,
+        note: 'The year of Edgar’s plan. Some lands reach ten storeys or more. The Royal Exchange (1753-61, now the City Chambers) is new. The Netherbow Port came down in 1764 and the Mercat Cross in 1756.' },
+      { fromYear: 1834, yearLabel: '1834', label: 'The new roads cut through', model: 'royal-mile', build: 0.85,
+        note: 'North Bridge (1772), Bank Street (1798) and George IV Bridge (1829-34) cut across the ridge. The Tolbooth and the Luckenbooths were pulled down by 1817. St Giles’ was re-cased in the 1830s, and the Tron got a stone spire (1828) after the fire of 1824.' },
+      { fromYear: 1893, yearLabel: 'today', label: 'Today', model: 'royal-mile', build: 1,
+        note: 'The Hub’s spire (1842-45) is the highest point of the Old Town. Ramsay Garden (1893) stands by the castle. The Mercat Cross was put back in 1885. Many old lands still stand, with closes running down between them.' },
+    ],
+  },
+  {
     // Neuschwanstein on its ridge (components/neuschwanstein.ts); the globe
     // swaps the same stages by date (lib/stageTable.ts).
     match: 'neuschwanstein',
@@ -206,12 +225,19 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Colossus of Rhodes (components/colossus.ts), a REPRESENTATION: no
+    // source gives its pose or exact place. The build fractions pick its
+    // stages; the globe swaps the same ones by date (lib/stageTable.ts).
     match: 'colossus',
     phases: [
-      { fromYear: -280, yearLabel: 'c. 280 BCE', label: 'The Colossus raised', model: 'colossus',
-        note: 'A ~33 m bronze Helios set beside the harbour of Rhodes to mark the island’s survival of a great siege — one of the tallest statues of the ancient world.' },
-      { fromYear: -226, yearLabel: 'c. 226 BCE', label: 'The earthquake', model: 'colossus', state: 'ruin',
-        note: 'An earthquake snapped the Colossus at the knees after just 54 years. The great bronze pieces lay where they fell, marvelled at by travellers for centuries.' },
+      { fromYear: -292, yearLabel: 'c. 292 BCE', label: 'Being built', model: 'colossus', build: 0.3,
+        note: 'Chares of Lindos took about 12 years to make it (Pliny). The bronze went up from the feet, round a frame of iron and stone, with a mound of earth heaped round it to work from (Philo). A picture of that account, not a record.' },
+      { fromYear: -280, yearLabel: 'c. 280 BCE', label: 'The Colossus raised', model: 'colossus', build: 1,
+        note: 'A bronze Helios about 33 m tall (70 cubits) on a white marble base. Bronze plates over a frame of iron and stone (Philo). Where it stood is disputed: shown here in the harbour area of Rhodes town. The pose is a guess. He did NOT stand across the harbour mouth: that is a later legend.' },
+      { fromYear: -226, yearLabel: 'c. 226 BCE', label: 'The earthquake', model: 'colossus', build: 0.6,
+        note: 'An earthquake threw it down, about 226 BCE (some say 227 or 224). It broke at the knees (Strabo). Which way it fell is not known; here it lies face up.' },
+      { fromYear: -200, yearLabel: 'c. 200 BCE', label: 'The fallen remains', model: 'colossus', state: 'ruin',
+        note: 'An oracle said not to raise it again, so it lay on the ground for about 800 years. Pliny saw huge hollows in the broken limbs, with rocks inside. It was sold for scrap in about 654 CE (a later, traditional account).' },
     ],
   },
   {

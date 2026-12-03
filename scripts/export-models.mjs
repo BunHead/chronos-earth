@@ -94,6 +94,7 @@ const FLEET = [
   ['machu-picchu', 'Machu Picchu'],
   ['terracotta-army', 'Terracotta Army'],
   ['edinburgh-castle', 'Edinburgh Castle'],
+  ['royal-mile', 'Royal Mile'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['nottingham-castle', 'Nottingham Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
@@ -115,6 +116,9 @@ const RUINS = [
   ['stonehenge', 'Stonehenge'],
   ['stonehenge-site', 'Stonehenge'],
   ['machu-picchu', 'Machu Picchu'],
+  // The Colossus of Rhodes' fallen remains, weathered and in pieces
+  // (components/colossus.ts builds them itself), c. 200 BCE to c. 654 CE.
+  ['colossus', 'Colossus of Rhodes'],
   // Not a ruin but an EXCAVATION: the open pit as shown since 1974.
   ['terracotta-army', 'Terracotta Army'],
 ];
@@ -162,6 +166,10 @@ const BUILD_STAGES = [
   // Battery 1574 · b85 the Georgian garrison 1800 · '' today (gatehouse 1888,
   // War Memorial 1927). Dates live in STAGE_TABLE (lib/stageTable.ts).
   ['edinburgh-castle', 'Edinburgh Castle', [10, 25, 40, 55, 70, 85]],
+  // The Royal Mile, Castlehill to the Netherbow: b10 David I's burgh 1130 ·
+  // b25 the walled burgh 1513 · b45 1647 · b65 1765 · b85 the bridges 1834 ·
+  // '' today (1893). Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['royal-mile', 'Royal Mile', [10, 25, 45, 65, 85]],
   // Neuschwanstein: b15 the medieval twin castles c. 1100 · b30 their ruins by
   // 1800 · b50 the Gatehouse and the Palas in scaffolding 1873 · b75 the Palas
   // 1884 · '' complete 1892, today. Dates in STAGE_TABLE (lib/stageTable.ts).
@@ -186,6 +194,10 @@ const BUILD_STAGES = [
   // again from 1687) · b40 empty after the 1642 fire · '' Wyatville's wing
   // 1823, the museum 1926, today. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['wollaton-hall', 'Wollaton Hall', [10, 25, 40]],
+  // The Colossus of Rhodes (a representation): b30 being built c. 292 BCE ·
+  // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
+  // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['colossus', 'Colossus of Rhodes', [30, 60]],
 ];
 
 await mkdir(OUT, { recursive: true });

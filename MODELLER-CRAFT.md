@@ -181,6 +181,27 @@ letter — every rule here was paid for with a real failure.
   (`en.wikipedia.org/api/rest_v1/page/pdf/<Title>`) carries its photographs;
   `pdfimages -png` pulls them out. That is how the sense of the Crooked
   Spire's twist was read when no page would say clockwise or anticlockwise.
+- When Wikipedia, OpenStreetMap AND Esri are all blocked (Royal Mile, Dec
+  2026), the Wikidata query service (`query.wikidata.org/sparql`) may still
+  answer. A `wikibase:around` query returns every listed building near a
+  point with its coordinates and Historic Environment Scotland number (P709).
+  On a street of numbered buildings, odd numbers on one side and even on the
+  other give the street's line: it runs between the two rows. Most are given
+  to 4 decimals (about 11 m north-south), so say "within about 10 m". Draw the
+  plan with the points on it (an SVG is enough) as the placement check.
+- An arch hole in a `THREE.Shape` must lie wholly INSIDE the outline: a hole
+  that touches or crosses the edge is quietly dropped and the wall comes out
+  solid. Start a doorway hole a whisker above the wall's foot.
+- A street-scale model is hundreds of boxes: keep each plot's random numbers
+  keyed to the plot, so the same house grows taller stage by stage instead of
+  jumping about.
+- In China, coordinates come in two frames (Forbidden City, Dec 2026). Chinese
+  maps use GCJ-02, shifted about 0.006° east and 0.0013° north of the WGS84
+  the satellite photo uses (~530 m at Beijing). Wikidata mixes both, even for
+  halls of one palace. Sort the points into the two sets before using them;
+  the set that agrees with a reviewed `place:` move in
+  `public/data/model-review.json` is the WGS84 one. Calibrate the other set
+  from pairs that must line up (two gates that face each other).
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
 
