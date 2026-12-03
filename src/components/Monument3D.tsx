@@ -30,6 +30,7 @@ import { buildColossus } from './colossus';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
 import { buildRoyalMile } from './royalMile';
+import { buildGreatWallSection, isGwSectionModel, SPECS as GW_SPECS, GW_SECTION_MODELS } from './greatWallSections';
 import { esriMissingTileUrl, esriTileUrl, isMissingTile, sampleTile } from '../lib/esriImagery';
 
 /** Sun state driven by the SkyDial: which day, what local solar time, whether
@@ -6510,6 +6511,11 @@ export function buildModel(
     // history (royalMile.ts). A representation, not a survey.
     ground = '#5f7a3d';
     buildRoyalMile(group, buildFrac, stoneMat);
+  } else if (isGwSectionModel(model)) {
+    // A Great Wall section on its surveyed ridge, through its history
+    // (greatWallSections.ts): the OSM line, towers and gates, true metres.
+    ground = GW_SPECS[GW_SECTION_MODELS[model]].land === 'gobi' ? '#9a8560' : '#55603a';
+    buildGreatWallSection(group, model, buildFrac, ruined);
   } else if (model === 'chatsworth') {
     // Chatsworth House and the garden beside it, through its history (chatsworth.ts).
     ground = '#74914b';

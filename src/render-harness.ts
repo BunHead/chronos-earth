@@ -190,7 +190,10 @@ const r = hasGeo ? 44 : modelR;
 // scene instead of the model's middle, for a part that is not in the middle
 // (the Crooked Spire seen from straight above its own tower).
 const atParam = params.get('at')?.split(',').map(Number);
-const at = atParam && atParam.length === 2 && atParam.every(Number.isFinite) ? atParam : null;
+// A third number (AT=x,z,y) also sets the height looked at: a tower on a high
+// ridge, not the middle of the model's box (the Great Wall sections).
+const at = atParam && (atParam.length === 2 || atParam.length === 3) && atParam.every(Number.isFinite) ? atParam : null;
+const atY = at && at.length === 3 ? at[2] : null;
 const cx = at ? at[0] : hasGeo ? 0 : c.x;
 const cz = at ? at[1] : hasGeo ? 0 : c.z;
 
@@ -203,8 +206,9 @@ const camParam = params.get('cam');
 if (camParam) {
   const [az, el, k] = camParam.split(',').map(Number);
   const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180, d = (k || 1) * r;
-  cam.position.set(cx + Math.sin(a) * Math.cos(e) * d, c.y + Math.sin(e) * d, cz - Math.cos(a) * Math.cos(e) * d);
-  cam.lookAt(cx, c.y * 0.8, cz);
+  const ly = atY ?? c.y * 0.8;
+  cam.position.set(cx + Math.sin(a) * Math.cos(e) * d, (atY ?? c.y) + Math.sin(e) * d, cz - Math.cos(a) * Math.cos(e) * d);
+  cam.lookAt(cx, ly, cz);
 } else if (angle === 'top' || angle === 'plan') {
   // TRUE north-up map: real north (−Z) up-screen, real east (+X) right-screen.
   cam.up.set(0, 0, -1);
