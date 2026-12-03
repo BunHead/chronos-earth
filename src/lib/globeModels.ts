@@ -403,8 +403,8 @@ const PLACEMENTS: Placement[] = [
   // its own ridge: it is sunk so its footing meets the real hills.
   { model: 'great-wall', title: 'Great Wall of China (Badaling)', lat: 40.36, lon: 116.02, builtYear: 1505,
     ...(GREAT_WALL_SINK_M != null ? { sinkM: GREAT_WALL_SINK_M } : {}) },
-  // The Forbidden City, built 1406-1420 for the Yongle Emperor: the Hall of
-  // Supreme Harmony at the pin, the Meridian Gate 330 m south on the axis.
+  // The Forbidden City, built 1406-1420 for the Yongle Emperor: the whole
+  // palace (lib/forbiddenCity.ts), the Hall of Supreme Harmony at the pin.
   { model: 'forbidden-city', title: 'Forbidden City', lat: 39.916, lon: 116.397, builtYear: 1420, buildYears: 14 },
   // PLATO'S ATLANTIS, IMAGINED — a flagged artistic reconstruction. It never
   // stands by default: the real Richat landform is the view. It shows only

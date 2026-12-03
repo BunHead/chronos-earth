@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { startWindowDrag } from '../lib/windowDrag';
 import { isPrecursorModel, precursorMesh, PRECURSOR_SETTING } from '../lib/precursorMesh';
-import { isLandmarkModel, landmarkMesh } from '../lib/landmarkMesh';
+import { isLandmarkModel, landmarkMesh, LANDMARK_STAGES } from '../lib/landmarkMesh';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import SkyDial from './SkyDial';
@@ -6542,8 +6542,13 @@ export function buildModel(
     group.userData.belowSurface = PRECURSOR_SETTING[model];
   } else if (isLandmarkModel(model)) {
     // 3D monuments batch 2, in true metres (lib/landmarkMesh.ts — the same
-    // mesh scripts/build-landmark-models.mjs writes for the globe).
-    const m = landmarkMesh(model);
+    // mesh scripts/build-landmark-models.mjs writes for the globe). A build
+    // fraction picks the matching dated stage (-b30 at 0.3 and so on), so the
+    // render harness can show them (BUILD_FRAC=0.3).
+    const bStage = buildFrac != null && buildFrac < 1
+      ? (LANDMARK_STAGES[model] ?? []).filter((s) => /^-b\d+$/.test(s) && +s.slice(2) <= buildFrac * 100 + 1e-6).pop() ?? ''
+      : '';
+    const m = landmarkMesh(model, bStage);
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(m.positions, 3));
     g.setAttribute('normal', new THREE.BufferAttribute(m.normals, 3));

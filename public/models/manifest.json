@@ -745,20 +745,20 @@
     "kb": 27
   },
   "forbidden-city": {
-    "footprint": 606.55,
-    "kb": 17
+    "footprint": 1150.45,
+    "kb": 203
   },
   "forbidden-city-b30": {
-    "footprint": 604.21,
-    "kb": 3
+    "footprint": 1148.11,
+    "kb": 13
   },
   "forbidden-city-b60": {
-    "footprint": 604.51,
-    "kb": 8
+    "footprint": 1148.41,
+    "kb": 55
   },
   "forbidden-city-b90": {
-    "footprint": 606.55,
-    "kb": 16
+    "footprint": 1150.45,
+    "kb": 184
   },
   "colosseum": {
     "footprint": 15.214,
