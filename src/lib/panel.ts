@@ -136,6 +136,9 @@ export function monumentModelForName(name: string): string | null {
   // Chatsworth House, through its history (chatsworth.ts): a courtyard house
   // rebuilt one side at a time, then a long north wing. It had no 3D before.
   if (/chatsworth house/.test(n)) return 'chatsworth';
+  // Hardwick Hall, Derbyshire, and the Old Hall beside it, through their
+  // history (hardwickHall.ts). Not County Durham's country park.
+  if (/hardwick (old |new )?hall(?! country park)/.test(n)) return 'hardwick-hall';
   // Wollaton Hall, through its history (wollatonHall.ts): Smythson's square
   // prospect house with its corner towers. It had no 3D before.
   if (/wollaton hall/.test(n)) return 'wollaton-hall';

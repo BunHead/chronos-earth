@@ -27,6 +27,22 @@ export interface MonumentPhase {
 
 /** Chesterfield's parish church and its spire. Sources and hedges in
  * components/crookedSpire.ts. */
+// Hardwick Hall, Derbyshire (components/hardwickHall.ts). Short notes, plain words.
+const HARDWICK: MonumentPhase[] = [
+  { fromYear: 1587, yearLabel: 'c. 1587', label: 'Bess rebuilds the Old Hall', model: 'hardwick-hall', build: 0.1,
+    note: 'Bess of Hardwick was born here. From about 1587 she rebuilt her father’s house, the Old Hall, with big windows and fine plasterwork. Which parts were old and which new is not shown: this stage is a picture of the work.' },
+  { fromYear: 1590, yearLabel: '1590', label: 'The New Hall rising', model: 'hardwick-hall', build: 0.2,
+    note: 'Her husband the Earl of Shrewsbury died in 1590. Bess, now very rich, began a new house 130 m from the old one, designed by Robert Smythson. The height of the walls here is a picture, not a record.' },
+  { fromYear: 1597, yearLabel: '1597', label: 'Both halls', model: 'hardwick-hall', build: 0.35,
+    note: 'Finished in 1597: “more glass than wall”. Six towers carry Bess’s initials ES (Elizabeth Shrewsbury). Each floor is taller than the one below. The Old Hall was kept for guests and servants. Bess died in 1608; Thomas Hobbes died here in 1679.' },
+  { fromYear: 1750, yearLabel: '1700s', label: 'The Old Hall falls to ruin', model: 'hardwick-hall', build: 0.5,
+    note: 'The family lived mostly at Chatsworth, so Hardwick was hardly changed. The Old Hall lost its roof and became a ruin. The sources we could reach do not give the year, so “the 1700s” is a guess. The New Hall was altered a little in 1788.' },
+  { fromYear: 1860, yearLabel: '1860', label: 'The service wing', model: 'hardwick-hall', build: 0.7,
+    note: 'A low service wing was added at the back (north-east) in 1860. By then the family kept the old house as it was, on purpose.' },
+  { fromYear: 1959, yearLabel: 'today', label: 'Today', model: 'hardwick-hall', build: 1,
+    note: 'Given to the nation in lieu of tax (1956) and passed to the National Trust in 1959, near to ruin, and restored. The Old Hall is a roofless ruin cared for by English Heritage; shields keep the rain off its plasterwork.' },
+];
+
 const CROOKED_SPIRE: MonumentPhase[] = [
   { fromYear: 1234, yearLabel: '1234', label: 'Building begins', model: 'crooked-spire', build: 0.1,
     note: 'Work on a new church began in 1234, on a site that already had an older church. Nobody recorded what it looked like then, so this is shown as a building site.' },
@@ -171,6 +187,14 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
         note: 'Home of the Duke of Devonshire and open to visitors. Ten years of repairs finished in 2018; the west front’s window frames shine with gold leaf. The river, the bridge, the stables and the Cascade are in the real photo round the model.' },
     ],
   },
+  {
+    // Hardwick Hall and the Old Hall beside it (components/hardwickHall.ts); the
+    // globe swaps the same stages by date (lib/stageTable.ts). Two entries
+    // share the phases: the house and the Old Hall's own name.
+    match: 'hardwick hall',
+    phases: HARDWICK,
+  },
+  { match: 'hardwick old hall', phases: HARDWICK },
   {
     // Wollaton Hall (components/wollatonHall.ts); the globe swaps the same
     // stages by date (lib/stageTable.ts).

@@ -115,6 +115,10 @@ if (hasGeo) {
   group.rotation.y = (facingDeg * Math.PI) / 180;
   group.updateMatrixWorld(true);
   group.position.y -= boxOf(group).min.y;
+  // On the globe a viewer-only mesh (a model's grass slab or bank) is left out
+  // of the .glb; hide it here too (after the fit, which counts it, as the
+  // export does), so the real photo shows round the model (Hardwick Hall).
+  group.traverse((o) => { if (o.userData.viewerOnly) o.visible = false; });
   const sat = new THREE.Mesh(
     new THREE.CircleGeometry(40, 64),
     new THREE.MeshStandardMaterial({ color: '#5b6470', roughness: 1 }),
@@ -190,7 +194,10 @@ const r = hasGeo ? 44 : modelR;
 // scene instead of the model's middle, for a part that is not in the middle
 // (the Crooked Spire seen from straight above its own tower).
 const atParam = params.get('at')?.split(',').map(Number);
-const at = atParam && atParam.length === 2 && atParam.every(Number.isFinite) ? atParam : null;
+const at = atParam && (atParam.length === 2 || atParam.length === 3) && atParam.every(Number.isFinite) ? atParam : null;
+// An optional third figure (AT=x,z,y) is the height to look at: a tower's top
+// (Hardwick Hall's ES crests), not the model's middle height.
+const lookY = at && at.length === 3 ? at[2] : null;
 const cx = at ? at[0] : hasGeo ? 0 : c.x;
 const cz = at ? at[1] : hasGeo ? 0 : c.z;
 
@@ -203,8 +210,8 @@ const camParam = params.get('cam');
 if (camParam) {
   const [az, el, k] = camParam.split(',').map(Number);
   const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180, d = (k || 1) * r;
-  cam.position.set(cx + Math.sin(a) * Math.cos(e) * d, c.y + Math.sin(e) * d, cz - Math.cos(a) * Math.cos(e) * d);
-  cam.lookAt(cx, c.y * 0.8, cz);
+  cam.position.set(cx + Math.sin(a) * Math.cos(e) * d, (lookY ?? c.y) + Math.sin(e) * d, cz - Math.cos(a) * Math.cos(e) * d);
+  cam.lookAt(cx, lookY ?? c.y * 0.8, cz);
 } else if (angle === 'top' || angle === 'plan') {
   // TRUE north-up map: real north (−Z) up-screen, real east (+X) right-screen.
   cam.up.set(0, 0, -1);
