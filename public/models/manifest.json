@@ -955,5 +955,117 @@
   "colossus-b60": {
     "footprint": 12.5,
     "kb": 55
+  },
+  "great-wall-han": {
+    "footprint": 900,
+    "kb": 36
+  },
+  "great-wall-yumenguan": {
+    "footprint": 240,
+    "kb": 4
+  },
+  "great-wall-jiayuguan": {
+    "footprint": 1200,
+    "kb": 62
+  },
+  "great-wall-juyongguan": {
+    "footprint": 1400,
+    "kb": 107
+  },
+  "great-wall-mutianyu": {
+    "footprint": 2000,
+    "kb": 136
+  },
+  "great-wall-gubeikou": {
+    "footprint": 2000,
+    "kb": 139
+  },
+  "great-wall-jinshanling": {
+    "footprint": 2000.804,
+    "kb": 82
+  },
+  "great-wall-simatai": {
+    "footprint": 1800,
+    "kb": 59
+  },
+  "great-wall-huangyaguan": {
+    "footprint": 1800,
+    "kb": 49
+  },
+  "great-wall-laolongtou": {
+    "footprint": 900,
+    "kb": 33
+  },
+  "great-wall-han-ruin": {
+    "footprint": 900,
+    "kb": 28
+  },
+  "great-wall-yumenguan-ruin": {
+    "footprint": 240,
+    "kb": 4
+  },
+  "great-wall-juyongguan-ruin": {
+    "footprint": 1400,
+    "kb": 57
+  },
+  "great-wall-mutianyu-ruin": {
+    "footprint": 2000,
+    "kb": 59
+  },
+  "great-wall-gubeikou-ruin": {
+    "footprint": 2000,
+    "kb": 72
+  },
+  "great-wall-jinshanling-ruin": {
+    "footprint": 2000.804,
+    "kb": 41
+  },
+  "great-wall-simatai-ruin": {
+    "footprint": 1800,
+    "kb": 31
+  },
+  "great-wall-huangyaguan-ruin": {
+    "footprint": 1800,
+    "kb": 30
+  },
+  "great-wall-laolongtou-ruin": {
+    "footprint": 900,
+    "kb": 20
+  },
+  "great-wall-jiayuguan-b30": {
+    "footprint": 1200,
+    "kb": 3
+  },
+  "great-wall-juyongguan-b40": {
+    "footprint": 1400,
+    "kb": 6
+  },
+  "great-wall-mutianyu-b20": {
+    "footprint": 2000,
+    "kb": 17
+  },
+  "great-wall-mutianyu-b50": {
+    "footprint": 2000,
+    "kb": 38
+  },
+  "great-wall-gubeikou-b30": {
+    "footprint": 2000,
+    "kb": 23
+  },
+  "great-wall-jinshanling-b40": {
+    "footprint": 2000,
+    "kb": 30
+  },
+  "great-wall-simatai-b20": {
+    "footprint": 1800,
+    "kb": 11
+  },
+  "great-wall-simatai-b50": {
+    "footprint": 1800,
+    "kb": 24
+  },
+  "great-wall-huangyaguan-b30": {
+    "footprint": 1800,
+    "kb": 11
   }
 }

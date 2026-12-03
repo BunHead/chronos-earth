@@ -641,6 +641,110 @@
      "text": "A stone tower over 100 m tall on the island of Pharos, with a fire at the top whose light guided ships into Egypt's greatest port. It was the last of the ancient Wonders to fall — earthquakes finally toppled it after more than 1,500 years. Its blocks still lie on the seabed."
     }
    ]
+  },
+  {
+   "id": "great-wall",
+   "emoji": "🧱",
+   "title": "The Great Wall of China",
+   "description": "Fly along the Great Wall from the Gobi Desert to the sea, west to east, stopping at its famous sections in 3D.",
+   "steps": [
+    {
+     "year": 1600,
+     "lon": 105.0,
+     "lat": 39.0,
+     "altitude": 4500000,
+     "title": "The Great Wall, end to end",
+     "text": "Not one wall but many, built over 2,000 years. This tour flies along it from the deserts of the west to the sea in the east. Each stop is a real section in 3D."
+    },
+    {
+     "year": -50,
+     "lon": 93.81483,
+     "lat": 40.35631,
+     "altitude": 2500,
+     "title": "The Han wall in the desert",
+     "text": "About 100 BC the Han emperors pushed the wall far into the west. Here it is layers of gravel and reeds, packed hard. Some of it still stands, worn by the wind."
+    },
+    {
+     "year": -50,
+     "lon": 93.8641,
+     "lat": 40.35356,
+     "altitude": 900,
+     "title": "The Jade Gate",
+     "text": "A small square earth fort on the Silk Road. Jade came into China through here. Its walls still stand almost 10 m high."
+    },
+    {
+     "year": 1600,
+     "lon": 98.21618,
+     "lat": 39.80146,
+     "altitude": 3000,
+     "title": "Jiayu Pass: the western end",
+     "text": "The Ming wall begins here. An earth fort of 1372 grew into a great pass with three tall gate towers. Travellers leaving China went out through its west gate."
+    },
+    {
+     "year": 1600,
+     "lon": 116.0,
+     "lat": 40.355,
+     "altitude": 3000,
+     "title": "Badaling",
+     "text": "The most visited part of the wall, near Beijing. Built in brick and stone in 1505, with watchtowers on the ridges."
+    },
+    {
+     "year": 1600,
+     "lon": 116.068611,
+     "lat": 40.287778,
+     "altitude": 3500,
+     "title": "Juyong Pass",
+     "text": "A fort right round a valley, guarding the road to Beijing. In the middle stands the Cloud Platform, a marble arch from 1345."
+    },
+    {
+     "year": 1600,
+     "lon": 116.5635,
+     "lat": 40.4335,
+     "altitude": 4000,
+     "title": "Mutianyu",
+     "text": "Rebuilt in 1569. It has battlements on both sides, and three watchtowers standing side by side on one platform."
+    },
+    {
+     "year": 1600,
+     "lon": 117.15718,
+     "lat": 40.6901,
+     "altitude": 4000,
+     "title": "Gubeikou",
+     "text": "The wall climbs the hills either side of a river gap. Never restored, so today much of it is a ruin."
+    },
+    {
+     "year": 1600,
+     "lon": 117.25084,
+     "lat": 40.678766,
+     "altitude": 4000,
+     "title": "Jinshanling",
+     "text": "Built 1567 to 1570, with watchtowers very close together along the ridge."
+    },
+    {
+     "year": 1600,
+     "lon": 117.295,
+     "lat": 40.6582,
+     "altitude": 3500,
+     "title": "Simatai",
+     "text": "The wall climbs a knife-edge ridge to a tower near 1,000 m up. Much of it was never rebuilt."
+    },
+    {
+     "year": 1600,
+     "lon": 117.406082,
+     "lat": 40.232265,
+     "altitude": 3500,
+     "title": "Huangya Pass",
+     "text": "First built in 557, rebuilt in brick from 1567, restored in the 1980s."
+    },
+    {
+     "year": 1600,
+     "lon": 119.79549,
+     "lat": 39.96653,
+     "altitude": 2000,
+     "title": "Old Dragon's Head: the sea",
+     "text": "The eastern end. Here the wall runs out into the Bohai Sea. It was wrecked in 1900 and rebuilt in the 1980s."
+    }
+   ]
   }
  ]
 }
