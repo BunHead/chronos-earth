@@ -98,6 +98,7 @@ const FLEET = [
   ['nottingham-castle', 'Nottingham Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
   ['chatsworth', 'Chatsworth House'],
+  ['hardwick-hall', 'Hardwick Hall'],
 ];
 
 // Ruin variants — only for monuments that genuinely stand as ruins today,
@@ -181,6 +182,11 @@ const BUILD_STAGES = [
   // lawns and a service wing (1760s) · b80 the north wing 1840 · '' today.
   // Dates in STAGE_TABLE (lib/stageTable.ts).
   ['chatsworth', 'Chatsworth House', [10, 20, 35, 50, 65, 80]],
+  // Hardwick Hall: b10 Bess rebuilds the Old Hall c. 1587 · b20 the New Hall
+  // rising 1590 · b35 both halls 1597 · b50 the Old Hall in ruin (1700s, hedged)
+  // · b70 the service wing 1860 · '' today (National Trust, 1959). Dates in
+  // STAGE_TABLE (lib/stageTable.ts).
+  ['hardwick-hall', 'Hardwick Hall', [10, 20, 35, 50, 70]],
 ];
 
 await mkdir(OUT, { recursive: true });

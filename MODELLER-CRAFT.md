@@ -126,6 +126,14 @@ letter — every rule here was paid for with a real failure.
   paths. Use PowerShell: `New-Item -ItemType Junction -Path node_modules
   -Target "D:\...\ChronosEarth\node_modules"`. If Vite's dep optimizer throws
   ENOENT, recreate the junction and ensure its cache dir exists.
+- render-model on the real site (LAT/LON) now hides viewerOnly meshes, as the
+  globe does; before, a model's own ground slab covered the photo. AT takes
+  an optional third figure, the look height (`AT=x,z,y`, scene units), to aim
+  a close camera at tower tops. In geo mode the model is fit-scaled, so AT is
+  not in metres there (Hardwick Hall).
+- A test that probes the highest point in a rectangle only sees VERTICES: a
+  rectangle inside a tall box's face finds nothing tall. Make the probe take
+  in the whole part, corners and all (Hardwick Hall towers).
 
 ## Scene truths
 

@@ -364,6 +364,12 @@ const PLACEMENTS: Placement[] = [
   // block). The west garden is lower, as it really is. Stages by date in
   // STAGE_TABLE, from Bess of Hardwick's house going up in 1553 to today.
   { model: 'chatsworth', title: 'Chatsworth House', lat: 53.2272, lon: -1.6117, builtYear: 1553, sinkM: 5 },
+  // Hardwick Hall and the Old Hall beside it (components/hardwickHall.ts): the
+  // pin is the middle of the New Hall's main block. The Old Hall's basement is
+  // carried 4 m below the New Hall's level (the ground falls west of it), so the
+  // model's underside is 4 m down and it is sunk 4 m. Stages by date in
+  // STAGE_TABLE, from Bess rebuilding the Old Hall (c. 1587) to today.
+  { model: 'hardwick-hall', title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874, builtYear: 1587, sinkM: 4 },
   // THE TERRACOTTA ARMY, Pit 1 (the Captain, 8 Oct 2026). Shown painted and
   // complete, roof cut away, from c. 210 BCE; the pits were burned and caved
   // in by 206 BCE (traditionally blamed on Xiang Yu's rebels) and lay buried
