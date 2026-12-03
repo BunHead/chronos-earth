@@ -200,6 +200,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // metres: the walls run north–south and east–west to within 1°, read off
   // Esri's map and photo (components/chatsworth.ts).
   'chatsworth': { widthM: 316, facingDeg: 0 },
+  // The house, its 1823 wing and a pad of ground, in true metres. It turns
+  // itself to face as it really does (components/wollatonHall.ts: the
+  // entrance front to bearing 319, read off Esri's photo), so the facing is 0.
+  'wollaton-hall': { widthM: 88.6, facingDeg: 0 },
   'terracotta-army': { widthM: 266, facingDeg: 0 }, // Pit 1 (230 m) + its rim, authored north-up in true metres
   // 3D monuments batch 2, built in TRUE METRES (lib/landmarkMesh.ts): the
   // width is each model's own span (manifest footprint), so scale ×1.

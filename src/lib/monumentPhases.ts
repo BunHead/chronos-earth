@@ -172,6 +172,25 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // Wollaton Hall (components/wollatonHall.ts); the globe swaps the same
+    // stages by date (lib/stageTable.ts).
+    match: 'wollaton hall',
+    phases: [
+      { fromYear: 1580, yearLabel: '1580', label: 'Building begins', model: 'wollaton-hall', build: 0.1,
+        note: 'Sir Francis Willoughby began a new house on the hill in 1580. Robert Smythson is believed to be the designer. The stone came from Ancaster in Lincolnshire. This stage is a picture of the work, not a record.' },
+      { fromYear: 1588, yearLabel: '1588', label: 'Smythson’s house', model: 'wollaton-hall', build: 0.25,
+        note: 'Finished in 1588: a square house with a tall Prospect Room rising from the middle and a three-storey tower at each corner. The size and shape come from the satellite photo; the heights and carving here are a best guess.' },
+      { fromYear: 1642, yearLabel: '1642', label: 'Fire, then empty', model: 'wollaton-hall', build: 0.4,
+        note: 'A fire in 1642, and the house stood unused for about forty years. The outside survived. Shown weathered and dark, not wrecked: how it really looked then is not recorded here.' },
+      { fromYear: 1687, yearLabel: '1687', label: 'Lived in again', model: 'wollaton-hall', build: 0.25,
+        note: 'The family moved back in 1687 and began re-doing the rooms inside. The ceilings of the two main stairs were painted around 1700. The outside stayed much as built.' },
+      { fromYear: 1823, yearLabel: '1823', label: 'Wyatville’s changes', model: 'wollaton-hall', build: 1,
+        note: 'Jeffry Wyatville re-modelled the house from 1801 into the 1830s. He gave the north front its straight flight of steps (about 1804) and, in 1823, built the low nine-bay service wing on the west side, with a yard at each end.' },
+      { fromYear: 1926, yearLabel: '1926', label: 'Natural History Museum', model: 'wollaton-hall', build: 1,
+        note: 'Nottingham bought the hall in 1925 and opened it as a museum in 1926. It reopened in 2007 after repairs. In 2011 it was filmed as Wayne Manor for The Dark Knight Rises. The park, lake and stables are in the real photo round the model.' },
+    ],
+  },
+  {
     match: 'parthenon',
     phases: [
       { fromYear: -447, yearLabel: '447 BCE', label: 'Temple of Athena', model: 'greek-temple',

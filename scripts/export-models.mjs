@@ -99,6 +99,7 @@ const FLEET = [
   ['nottingham-castle', 'Nottingham Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
   ['chatsworth', 'Chatsworth House'],
+  ['wollaton-hall', 'Wollaton Hall'],
 ];
 
 // Ruin variants — only for monuments that genuinely stand as ruins today,
@@ -189,6 +190,10 @@ const BUILD_STAGES = [
   // lawns and a service wing (1760s) · b80 the north wing 1840 · '' today.
   // Dates in STAGE_TABLE (lib/stageTable.ts).
   ['chatsworth', 'Chatsworth House', [10, 20, 35, 50, 65, 80]],
+  // Wollaton Hall: b10 building begins 1580 · b25 Smythson's house 1588 (and
+  // again from 1687) · b40 empty after the 1642 fire · '' Wyatville's wing
+  // 1823, the museum 1926, today. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['wollaton-hall', 'Wollaton Hall', [10, 25, 40]],
   // The Colossus of Rhodes (a representation): b30 being built c. 292 BCE ·
   // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
   // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).

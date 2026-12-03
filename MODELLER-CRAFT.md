@@ -94,6 +94,18 @@ letter — every rule here was paid for with a real failure.
   than the basement band in front of it is simply hidden (Chatsworth's
   basement windows vanished until the panes were made deeper than the band).
 
+- **A house that is not on the grid** (Wollaton Hall, Dec 2026): build it in
+  its OWN frame (+z out of the entrance front) and turn that inner group to
+  face the real bearing (rotation.y = 180 − B); the fit stays facingDeg 0. A
+  test turns points back into the house's frame to check heights and the wing.
+- **Fix the fit box without an apron**: an INVISIBLE `viewerOnly` slab still
+  counts in the export's footprint (it is measured before viewer-only meshes
+  are dropped), so every stage keeps one scale and no grass lies over the
+  real park.
+- **A building site reads from shells, not solid blocks**: raise the outer
+  walls, the main inner walls and the towers as hollow rings, and lay a
+  cellar floor. A solid block at half height reads as a finished low house.
+
 ## Ruin philosophy (the Captain's law: aged, not blown up)
 
 - Ruins are CENTURIES OF QUARRYING: most upper structure is simply gone;

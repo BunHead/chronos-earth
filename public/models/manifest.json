@@ -955,5 +955,21 @@
   "colossus-b60": {
     "footprint": 12.5,
     "kb": 55
+  },
+  "wollaton-hall": {
+    "footprint": 8.862,
+    "kb": 44
+  },
+  "wollaton-hall-b10": {
+    "footprint": 8.862,
+    "kb": 12
+  },
+  "wollaton-hall-b25": {
+    "footprint": 8.862,
+    "kb": 39
+  },
+  "wollaton-hall-b40": {
+    "footprint": 8.862,
+    "kb": 39
   }
 }
