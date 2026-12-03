@@ -73,6 +73,7 @@ const MODELS: Array<[string, string]> = [
   ['opera-house', 'Sydney Opera House'],
   ['machu-picchu', 'Machu Picchu (Inca citadel)'],
   ['edinburgh-castle', 'Edinburgh Castle (Castle Rock)'],
+  ['royal-mile', 'The Royal Mile (Castlehill to the Netherbow)'],
   ['nottingham-castle', 'Nottingham Castle (Castle Rock)'],
   ['crooked-spire', 'Chesterfield Crooked Spire (parish church)'],
   ['chatsworth', 'Chatsworth House'],
@@ -138,6 +139,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   'opera-house': { title: 'Sydney Opera House', lat: -33.8568, lon: 151.2153 },
   'machu-picchu': { title: 'Machu Picchu', lat: -13.163, lon: -72.545 },
   'edinburgh-castle': { title: 'Edinburgh Castle', lat: 55.9486, lon: -3.2008 },
+  'royal-mile': { title: 'Royal Mile', lat: 55.9495, lon: -3.191 },
   'nottingham-castle': { title: 'Nottingham Castle', lat: 52.9495, lon: -1.1545 },
   'crooked-spire': { title: 'Chesterfield Crooked Spire', lat: 53.23623, lon: -1.42431 }, // the crossing tower
   chatsworth: { title: 'Chatsworth House', lat: 53.2272, lon: -1.6117 },
@@ -180,6 +182,8 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // same ones by date (STAGE_TABLE).
   'crooked-spire': { label: 'Through time — building site · rebuilding · straight spire · lead · twisted · 1961 fire · today', max: 1, kind: 'build' },
   // Chatsworth's seven stages (chatsworth.ts); the globe swaps the same ones by date.
+  // The Royal Mile's six stages (royalMile.ts); the globe swaps the same ones by date.
+  'royal-mile': { label: 'Through time — new burgh · walled burgh · 1647 · 1765 · bridges · today', max: 1, kind: 'build' },
   chatsworth: { label: 'Through time — building · Elizabethan · half rebuilt · Baroque · Brown’s lawns · north wing · today', max: 1, kind: 'build' },
 };
 

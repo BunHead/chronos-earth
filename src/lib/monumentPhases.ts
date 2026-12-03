@@ -68,6 +68,25 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Royal Mile, Castlehill to the Netherbow (components/royalMile.ts).
+    // A representation: the plots and storeys are a pattern, not a record.
+    match: 'royal mile',
+    phases: [
+      { fromYear: 1130, yearLabel: 'c. 1130', label: 'David I’s burgh', model: 'royal-mile', build: 0.1,
+        note: 'King David I made Edinburgh a burgh. Houses of one or two storeys, of timber and thatch, stood on long thin plots running down the ridge from the street. A small stone kirk, St Giles’, stood on the south side. A picture, not a record.' },
+      { fromYear: 1513, yearLabel: '1513', label: 'The walled burgh', model: 'royal-mile', build: 0.25,
+        note: 'After Flodden (1513) the town was walled, with the Netherbow Port as its east gate. St Giles’ had its crown steeple (about 1495). The Tolbooth and the Luckenbooths stood in the street. Houses had stone ground floors and timber galleries above.' },
+      { fromYear: 1647, yearLabel: '1647', label: 'Tall stone lands', model: 'royal-mile', build: 0.45,
+        note: 'The year Gordon of Rothiemay drew the town. With no room to spread, it grew up: stone lands of six storeys and more, like Gladstone’s Land (1617-20). Parliament House (1639) and the Tron Kirk (1636-47) are new. The council had banned thatch and timber fronts after fires.' },
+      { fromYear: 1765, yearLabel: '1765', label: 'The highest town', model: 'royal-mile', build: 0.65,
+        note: 'The year of Edgar’s plan. Some lands reach ten storeys or more. The Royal Exchange (1753-61, now the City Chambers) is new. The Netherbow Port came down in 1764 and the Mercat Cross in 1756.' },
+      { fromYear: 1834, yearLabel: '1834', label: 'The new roads cut through', model: 'royal-mile', build: 0.85,
+        note: 'North Bridge (1772), Bank Street (1798) and George IV Bridge (1829-34) cut across the ridge. The Tolbooth and the Luckenbooths were pulled down by 1817. St Giles’ was re-cased in the 1830s, and the Tron got a stone spire (1828) after the fire of 1824.' },
+      { fromYear: 1893, yearLabel: 'today', label: 'Today', model: 'royal-mile', build: 1,
+        note: 'The Hub’s spire (1842-45) is the highest point of the Old Town. Ramsay Garden (1893) stands by the castle. The Mercat Cross was put back in 1885. Many old lands still stand, with closes running down between them.' },
+    ],
+  },
+  {
     // Neuschwanstein on its ridge (components/neuschwanstein.ts); the globe
     // swaps the same stages by date (lib/stageTable.ts).
     match: 'neuschwanstein',

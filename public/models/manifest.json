@@ -919,5 +919,29 @@
   "chatsworth-b80": {
     "footprint": 31.6,
     "kb": 63
+  },
+  "royal-mile": {
+    "footprint": 83.5,
+    "kb": 134
+  },
+  "royal-mile-b10": {
+    "footprint": 83.5,
+    "kb": 23
+  },
+  "royal-mile-b25": {
+    "footprint": 83.5,
+    "kb": 60
+  },
+  "royal-mile-b45": {
+    "footprint": 83.5,
+    "kb": 149
+  },
+  "royal-mile-b65": {
+    "footprint": 83.5,
+    "kb": 188
+  },
+  "royal-mile-b85": {
+    "footprint": 83.5,
+    "kb": 185
   }
 }

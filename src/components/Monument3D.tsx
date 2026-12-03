@@ -28,6 +28,7 @@ import { buildNeuschwanstein } from './neuschwanstein';
 import { buildNottinghamCastle } from './nottinghamCastle';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
+import { buildRoyalMile } from './royalMile';
 import { esriMissingTileUrl, esriTileUrl, isMissingTile, sampleTile } from '../lib/esriImagery';
 
 /** Sun state driven by the SkyDial: which day, what local solar time, whether
@@ -6641,6 +6642,11 @@ export function buildModel(
     // Chesterfield's parish church and its twisted spire, through its history (crookedSpire.ts).
     ground = '#55693c';
     buildCrookedSpire(group, buildFrac);
+  } else if (model === 'royal-mile') {
+    // The Royal Mile from the Castle Esplanade to the Netherbow, through its
+    // history (royalMile.ts). A representation, not a survey.
+    ground = '#5f7a3d';
+    buildRoyalMile(group, buildFrac, stoneMat);
   } else if (model === 'chatsworth') {
     // Chatsworth House and the garden beside it, through its history (chatsworth.ts).
     ground = '#74914b';

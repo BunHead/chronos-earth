@@ -114,6 +114,16 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1800, suffix: '-b85' }, // the Georgian garrison: barracks, Governor's House, Esplanade
     { from: 1927, suffix: '' },     // today: the Gatehouse (1888) and the War Memorial (1927)
   ],
+  // The Royal Mile, Castlehill to the Netherbow (components/royalMile.ts).
+  // Dates: Wikidata, Historic Environment Scotland, Canmore (see the file).
+  'royal-mile': [
+    { from: 1130, suffix: '-b10' }, // David I's burgh: low thatched houses on long plots
+    { from: 1513, suffix: '-b25' }, // the walled burgh: Flodden Wall and Netherbow Port, St Giles' crown
+    { from: 1647, suffix: '-b45' }, // Gordon of Rothiemay's year: tall stone lands, the Tron, Parliament House
+    { from: 1765, suffix: '-b65' }, // Edgar's plan: the Royal Exchange; Netherbow Port gone 1764
+    { from: 1834, suffix: '-b85' }, // the cuts: Bank Street 1798, Tolbooth gone 1817, George IV Bridge 1829-34
+    { from: 1893, suffix: '' },     // today: The Hub, Ramsay Garden (1893)
+  ],
   // Nottingham Castle on Castle Rock (components/nottinghamCastle.ts). Dates:
   // Wikipedia 'Nottingham Castle' and the Historic England list entries.
   'nottingham-castle': [
