@@ -403,6 +403,21 @@ const PLACEMENTS: Placement[] = [
   // its own ridge: it is sunk so its footing meets the real hills.
   { model: 'great-wall', title: 'Great Wall of China (Badaling)', lat: 40.36, lon: 116.02, builtYear: 1505,
     ...(GREAT_WALL_SINK_M != null ? { sinkM: GREAT_WALL_SINK_M } : {}) },
+  // More Great Wall sections, west to east (components/greatWallSections.ts),
+  // each in true metres on its surveyed ridge, the pin at the model's origin.
+  // sinkM puts the model's ground at the pin on the real ground there (the
+  // ground is viewer-only; the real hills carry the wall). Stages by date in
+  // STAGE_TABLE. builtYear is the wall the section is known for.
+  { model: 'great-wall-han', title: 'Han Great Wall near Yumen Pass', lat: 40.35631, lon: 93.81483, builtYear: -101, sinkM: 7.5 },
+  { model: 'great-wall-yumenguan', title: 'Yumen Pass (Jade Gate)', lat: 40.35356, lon: 93.8641, builtYear: -111, sinkM: 6.5 },
+  { model: 'great-wall-jiayuguan', title: 'Jiayu Pass', lat: 39.80146, lon: 98.21618, builtYear: 1372, sinkM: 37 },
+  { model: 'great-wall-juyongguan', title: 'Juyong Pass', lat: 40.287778, lon: 116.068611, builtYear: 1368, sinkM: 54.2 },
+  { model: 'great-wall-mutianyu', title: 'Mutianyu Great Wall', lat: 40.4335, lon: 116.5635, builtYear: 1569, sinkM: 232.6 },
+  { model: 'great-wall-gubeikou', title: 'Gubeikou Great Wall', lat: 40.6901, lon: 117.15718, builtYear: 1567, sinkM: 10 },
+  { model: 'great-wall-jinshanling', title: 'Jinshanling Great Wall', lat: 40.678766, lon: 117.25084, builtYear: 1570, sinkM: 196.9 },
+  { model: 'great-wall-simatai', title: 'Simatai Great Wall', lat: 40.6582, lon: 117.295, builtYear: 1569, sinkM: 402.9 },
+  { model: 'great-wall-huangyaguan', title: 'Huangya Pass Great Wall', lat: 40.232265, lon: 117.406082, builtYear: 1567, sinkM: 139.6 },
+  { model: 'great-wall-laolongtou', title: "Old Dragon's Head (Laolongtou)", lat: 39.96653, lon: 119.79549, builtYear: 1579, sinkM: 5.3 },
   // The Forbidden City, built 1406-1420 for the Yongle Emperor: the Hall of
   // Supreme Harmony at the pin, the Meridian Gate 330 m south on the axis.
   { model: 'forbidden-city', title: 'Forbidden City', lat: 39.916, lon: 116.397, builtYear: 1420, buildYears: 14 },

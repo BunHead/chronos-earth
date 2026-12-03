@@ -95,6 +95,17 @@ const FLEET = [
   ['terracotta-army', 'Terracotta Army'],
   ['edinburgh-castle', 'Edinburgh Castle'],
   ['royal-mile', 'Royal Mile'],
+  // Great Wall sections, west to east (components/greatWallSections.ts).
+  ['great-wall-han', 'Han Great Wall near Yumen Pass'],
+  ['great-wall-yumenguan', 'Yumen Pass (Jade Gate)'],
+  ['great-wall-jiayuguan', 'Jiayu Pass'],
+  ['great-wall-juyongguan', 'Juyong Pass'],
+  ['great-wall-mutianyu', 'Mutianyu Great Wall'],
+  ['great-wall-gubeikou', 'Gubeikou Great Wall'],
+  ['great-wall-jinshanling', 'Jinshanling Great Wall'],
+  ['great-wall-simatai', 'Simatai Great Wall'],
+  ['great-wall-huangyaguan', 'Huangya Pass Great Wall'],
+  ['great-wall-laolongtou', "Old Dragon's Head (Laolongtou)"],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['nottingham-castle', 'Nottingham Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
@@ -118,6 +129,16 @@ const RUINS = [
   // The Colossus of Rhodes' fallen remains, weathered and in pieces
   // (components/colossus.ts builds them itself), c. 200 BCE to c. 654 CE.
   ['colossus', 'Colossus of Rhodes'],
+  // The Great Wall sections' unkept walls (each builds its own aged form).
+  ['great-wall-han', 'Han Great Wall near Yumen Pass'],
+  ['great-wall-yumenguan', 'Yumen Pass (Jade Gate)'],
+  ['great-wall-juyongguan', 'Juyong Pass'],
+  ['great-wall-mutianyu', 'Mutianyu Great Wall'],
+  ['great-wall-gubeikou', 'Gubeikou Great Wall'],
+  ['great-wall-jinshanling', 'Jinshanling Great Wall'],
+  ['great-wall-simatai', 'Simatai Great Wall'],
+  ['great-wall-huangyaguan', 'Huangya Pass Great Wall'],
+  ['great-wall-laolongtou', "Old Dragon's Head (Laolongtou)"],
   // Not a ruin but an EXCAVATION: the open pit as shown since 1974.
   ['terracotta-army', 'Terracotta Army'],
 ];
@@ -193,6 +214,14 @@ const BUILD_STAGES = [
   // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
   // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['colossus', 'Colossus of Rhodes', [30, 60]],
+  // Great Wall sections' earlier walls. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['great-wall-jiayuguan', 'Jiayu Pass', [30]],
+  ['great-wall-juyongguan', 'Juyong Pass', [40]],
+  ['great-wall-mutianyu', 'Mutianyu Great Wall', [20, 50]],
+  ['great-wall-gubeikou', 'Gubeikou Great Wall', [30]],
+  ['great-wall-jinshanling', 'Jinshanling Great Wall', [40]],
+  ['great-wall-simatai', 'Simatai Great Wall', [20, 50]],
+  ['great-wall-huangyaguan', 'Huangya Pass Great Wall', [30]],
 ];
 
 await mkdir(OUT, { recursive: true });

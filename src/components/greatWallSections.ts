@@ -277,9 +277,25 @@ class Bins {
     const c = (s: number, t: number, y: number): V3 => [cx + ux * s * a + vx * t * w, y, cz + uz * s * a + vz * t * w];
     this.prism(col, [c(-1, -1, y0), c(1, -1, y0), c(1, 1, y0), c(-1, 1, y0)], [c(-1, -1, y1), c(1, -1, y1), c(1, 1, y1), c(-1, 1, y1)], topCol);
   }
+  /** One mesh per colour; colours within MERGE (0-255, per channel) of a
+   * bigger one join it. The light still parts a merlon from its wall, and every
+   * colour is one piece Cesium unpacks on its own (models stay well under
+   * modelFiles.test.ts's fleet budget). */
   flush(root: THREE.Group): void {
-    for (const [col, b] of this.bins) {
-      if (!b.idx.length) continue;
+    const MERGE = 16;
+    const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const order = [...this.bins.entries()].filter(([, b]) => b.idx.length).sort((a, c) => c[1].idx.length - a[1].idx.length);
+    const kept: Array<[string, { pos: number[]; nor: number[]; idx: number[] }]> = [];
+    for (const [col, b] of order) {
+      const c = rgb(col);
+      const into = kept.find(([k]) => rgb(k).every((v, i) => Math.abs(v - c[i]) <= MERGE));
+      if (!into) { kept.push([col, b]); continue; }
+      const t = into[1], o = t.pos.length / 3;
+      for (const v of b.pos) t.pos.push(v);
+      for (const v of b.nor) t.nor.push(v);
+      for (const i of b.idx) t.idx.push(i + o);
+    }
+    for (const [col, b] of kept) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
       g.setAttribute('normal', new THREE.Float32BufferAttribute(b.nor, 3));
@@ -521,10 +537,12 @@ function buildGround(root: THREE.Group, site: Site, sp: Spec): void {
   const lowGrass = new THREE.Color(sp.land === 'gobi' ? '#a48d66' : sp.land === 'coast' ? '#6f7c4c' : '#45532c');
   const hiGrass = new THREE.Color(sp.land === 'gobi' ? '#9a8560' : sp.land === 'coast' ? '#7c8552' : '#536035');
   const rock = new THREE.Color(sp.land === 'gobi' ? '#8f7e5e' : '#6f6a58');
-  const sand = new THREE.Color('#c3b285');
+  const sand = new THREE.Color('#c3b285'), sea = new THREE.Color('#3f6f86');
   const h = (i: number, j: number) => {
     const x = -half + (2 * half * i) / n, z = -half + (2 * half * j) / n;
     let y = dem(x, z);
+    // The Bohai Sea: the DEM reads 0-2 m over the water; lay it flat (the globe has its own sea).
+    if (sp.land === 'coast' && y < 2) y = 0.6;
     // Meet the wall's footing: lift the ground a little where a station's ground is higher.
     const st = site.station(x, z, (2 * half) / n);
     if (st) y = Math.max(y, st.g - 0.6 - 0.3 * st.d);
@@ -536,7 +554,7 @@ function buildGround(root: THREE.Group, site: Site, sp: Spec): void {
       pos.push(x, y, z);
       const slope = Math.abs(h(Math.min(n, i + 1), j) - h(Math.max(0, i - 1), j)) + Math.abs(h(i, Math.min(n, j + 1)) - h(i, Math.max(0, j - 1)));
       const steep = slope / ((4 * half) / n);
-      const c = sp.land === 'coast' && y + base < 3.5 ? sand : steep > 0.9 ? rock : vnoise(x, z, 60, 11) > 0.5 ? hiGrass : lowGrass;
+      const c = sp.land === 'coast' && y + base < 0.7 ? sea : sp.land === 'coast' && y + base < 3.5 ? sand : steep > 0.9 ? rock : vnoise(x, z, 60, 11) > 0.5 ? hiGrass : lowGrass;
       col.push(c.r, c.g, c.b);
     }
   }
@@ -568,16 +586,8 @@ function buildGround(root: THREE.Group, site: Site, sp: Spec): void {
   g.computeVertexNormals();
   const ground = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true, side: THREE.DoubleSide }));
   ground.userData.viewerOnly = true;
+  ground.userData.gwHalf = half; // the render harness can drape a picture on it (?groundimg=)
   root.add(ground);
-  if (sp.land === 'coast') {
-    // The Bohai Sea at sea level (the globe has its own sea).
-    const sea = new THREE.Mesh(new THREE.PlaneGeometry(2 * half, 2 * half), new THREE.MeshStandardMaterial({ color: '#3f6f86', roughness: 0.35, metalness: 0.1 }));
-    sea.rotation.x = -Math.PI / 2;
-    sea.position.y = 0.4 - base;
-    sea.userData.viewerOnly = true;
-    sea.userData.noShadow = true;
-    root.add(sea);
-  }
 }
 
 // ── section by section ─────────────────────────────────────────────────────

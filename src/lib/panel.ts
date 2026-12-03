@@ -157,6 +157,18 @@ export function monumentModelForName(name: string): string | null {
   if (/temple of heaven|hall of prayer for good harvests|^tiantan$/.test(n)) return 'temple-of-heaven';
   if (/trajan'?s column|column of trajan/.test(n)) return 'trajans-column';
   if (/pompey'?s pillar/.test(n)) return 'pompeys-pillar';
+  // More Great Wall sections (components/greatWallSections.ts), matched
+  // BEFORE Badaling's rule so "... Great Wall" names get their own section.
+  if (/old dragon'?s head|laolongtou/.test(n)) return 'great-wall-laolongtou';
+  if (/^(the )?jiayu (pass|guan)$|^jiayuguan( pass| fort)?$/.test(n)) return 'great-wall-jiayuguan';
+  if (/^(the )?juyong (pass|guan)$|^juyongguan( pass)?$/.test(n)) return 'great-wall-juyongguan';
+  if (/^(the )?yumen pass|^yumenguan$|jade gate|xiaofangpan/.test(n)) return 'great-wall-yumenguan';
+  if (/^han (dynasty )?great wall/.test(n)) return 'great-wall-han';
+  if (/\bmutianyu\b/.test(n)) return 'great-wall-mutianyu';
+  if (/\bjinshanling\b/.test(n)) return 'great-wall-jinshanling';
+  if (/\bsimatai\b/.test(n)) return 'great-wall-simatai';
+  if (/\bgubeikou great wall\b/.test(n)) return 'great-wall-gubeikou';
+  if (/huangya (pass|guan)|\bhuangyaguan\b/.test(n)) return 'great-wall-huangyaguan';
   // The Great Wall's Badaling section, and the Forbidden City's Meridian Gate
   // with the Hall of Supreme Harmony (lib/landmarkMesh.ts). Not the other
   // "great walls" (Gorgan, Hadrian's) — only China's, by name.

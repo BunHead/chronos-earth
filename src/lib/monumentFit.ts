@@ -206,7 +206,20 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'temple-of-heaven': { widthM: 91, facingDeg: 0 }, // the altar's lowest tier, 91 m across
   'trajans-column': { widthM: 6.2, facingDeg: 0 }, // pedestal plinth
   'pompeys-pillar': { widthM: 5.4, facingDeg: 0 }, // pedestal footing
-  'great-wall': { widthM: 671.926, facingDeg: 0 }, // the ridge strip, authored north-up (the wall runs SW-NE)
+  // More Great Wall sections (components/greatWallSections.ts): each is its
+  // ground square in true metres, north-up (the ground is viewer-only; the
+  // width is still what the .glb footprint is measured over).
+  'great-wall-mutianyu': { widthM: 2000, facingDeg: 0 },
+  'great-wall-jinshanling': { widthM: 2000.804, facingDeg: 0 },
+  'great-wall-simatai': { widthM: 1800, facingDeg: 0 },
+  'great-wall-juyongguan': { widthM: 1400, facingDeg: 0 },
+  'great-wall-jiayuguan': { widthM: 1200, facingDeg: 0 },
+  'great-wall-laolongtou': { widthM: 900, facingDeg: 0 },
+  'great-wall-gubeikou': { widthM: 2000, facingDeg: 0 },
+  'great-wall-huangyaguan': { widthM: 1800, facingDeg: 0 },
+  'great-wall-han': { widthM: 900, facingDeg: 0 },
+  'great-wall-yumenguan': { widthM: 240, facingDeg: 0 },
+  'great-wall': { widthM: 630.502, facingDeg: 0 }, // the surveyed wall (greatWallProfile.ts), true metres, north-up
   'forbidden-city': { widthM: 606.55, facingDeg: 0 }, // the terrace's north stairs to the Meridian Gate's wing tips, north-up
   'opera-house': { widthM: 185, facingDeg: 205 }, // sails open to the harbour NNE; steps/front face the land SSW
   // Whole-site temples (src/data/meso-temples.json): authored in true metres

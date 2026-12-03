@@ -99,6 +99,10 @@ export const VALID_MODELS = [
   'ravne-tunnels', 'bimini-beachrock', 'yonaguni-rock',
   // 3D monuments batch 2, true metres (lib/landmarkMesh.ts).
   'temple-of-heaven', 'trajans-column', 'pompeys-pillar', 'great-wall', 'forbidden-city',
+  // More Great Wall sections (src/components/greatWallSections.ts).
+  'great-wall-han', 'great-wall-yumenguan', 'great-wall-jiayuguan', 'great-wall-juyongguan',
+  'great-wall-mutianyu', 'great-wall-gubeikou', 'great-wall-jinshanling', 'great-wall-simatai',
+  'great-wall-huangyaguan', 'great-wall-laolongtou',
 ];
 
 /** Ancient-stone archetypes — believable only for genuinely ancient things.
@@ -174,6 +178,17 @@ const KEYWORD_RULES = [
   { rule: 'Temple of Heaven keyword (its Hall of Prayer for Good Harvests)', model: 'temple-of-heaven', re: /temple of heaven|hall of prayer for good harvests|^tiantan$/ },
   { rule: "Trajan's Column keyword", model: 'trajans-column', re: /trajan'?s column|column of trajan/ },
   { rule: "Pompey's Pillar keyword", model: 'pompeys-pillar', re: /pompey'?s pillar/ },
+  // More Great Wall sections (src/components/greatWallSections.ts) — mirrors panel.ts.
+  { rule: 'Old Dragon\'s Head / Laolongtou keyword (the Great Wall\'s sea end; not Shanhai Pass 4 km inland)', model: 'great-wall-laolongtou', re: /old dragon'?s head|laolongtou/ },
+  { rule: 'Jiayu Pass keyword (the fort; not Jiayuguan City)', model: 'great-wall-jiayuguan', re: /^(the )?jiayu (pass|guan)$|^jiayuguan( pass| fort)?$/ },
+  { rule: 'Juyong Pass keyword', model: 'great-wall-juyongguan', re: /^(the )?juyong (pass|guan)$|^juyongguan( pass)?$/ },
+  { rule: 'Yumen Pass / Jade Gate keyword', model: 'great-wall-yumenguan', re: /^(the )?yumen pass|^yumenguan$|jade gate|xiaofangpan/ },
+  { rule: 'Han Great Wall keyword', model: 'great-wall-han', re: /^han (dynasty )?great wall/ },
+  { rule: 'Mutianyu keyword', model: 'great-wall-mutianyu', re: /\bmutianyu\b/ },
+  { rule: 'Jinshanling keyword', model: 'great-wall-jinshanling', re: /\bjinshanling\b/ },
+  { rule: 'Simatai keyword', model: 'great-wall-simatai', re: /\bsimatai\b/ },
+  { rule: 'Gubeikou Great Wall keyword (the wall, not the town)', model: 'great-wall-gubeikou', re: /\bgubeikou great wall\b/ },
+  { rule: 'Huangya Pass keyword', model: 'great-wall-huangyaguan', re: /huangya (pass|guan)|\bhuangyaguan\b/ },
   { rule: 'Great Wall of China / Badaling keyword (not Gorgan or Hadrian\'s)', model: 'great-wall', re: /^(the )?great wall of china\b|\bbadaling\b/ },
   { rule: 'Forbidden City keyword (its Meridian Gate and Hall of Supreme Harmony)', model: 'forbidden-city', re: /^(the )?forbidden city$|hall of supreme harmony/ },
   { rule: 'Sydney Opera House keyword (Sydney-specific — not a generic opera house)', model: 'opera-house', re: /sydney opera/ },

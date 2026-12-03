@@ -456,6 +456,9 @@ function greatWall(stage: string, profile: GreatWallProfile = GREAT_WALL_PROFILE
   const b = new Builder();
   const { L, plan, crest, surveyed } = wallLine(profile);
   const dir = (s: number): [number, number] => {
+    // held 1 m inside the ends: past them plan() clamps, and a zero-length
+    // step would give no direction
+    s = Math.min(L - 1, Math.max(1, s));
     const [x0, z0] = plan(s - 1), [x1, z1] = plan(s + 1);
     const l = Math.hypot(x1 - x0, z1 - z0);
     return [(x1 - x0) / l, (z1 - z0) / l];
