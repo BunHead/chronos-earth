@@ -124,6 +124,9 @@ export function monumentModelForName(name: string): string | null {
   // Edinburgh Castle on Castle Rock, through its history (edinburghCastle.ts) —
   // before the generic castle bucket, which gave it a square fort on flat grass.
   if (/edinburgh castle/.test(n)) return 'edinburgh-castle';
+  // The Royal Mile, Castlehill to the Netherbow, through its history
+  // (royalMile.ts). Only the street's own name: St Giles' and the rest keep theirs.
+  if (/^(the )?royal mile(,? edinburgh)?$/.test(n)) return 'royal-mile';
   // Nottingham Castle on Castle Rock, through its history (nottinghamCastle.ts) —
   // what stands there today is a ducal mansion turned museum, not a castle box.
   if (/nottingham castle/.test(n)) return 'nottingham-castle';
@@ -136,6 +139,9 @@ export function monumentModelForName(name: string): string | null {
   // Hardwick Hall, Derbyshire, and the Old Hall beside it, through their
   // history (hardwickHall.ts). Not County Durham's country park.
   if (/hardwick (old |new )?hall(?! country park)/.test(n)) return 'hardwick-hall';
+  // Wollaton Hall, through its history (wollatonHall.ts): Smythson's square
+  // prospect house with its corner towers. It had no 3D before.
+  if (/wollaton hall/.test(n)) return 'wollaton-hall';
   // Neuschwanstein on its ridge, through its history (neuschwanstein.ts) —
   // before the generic castle bucket, which could only give it a square fort.
   if (/neuschwanstein/.test(n)) return 'neuschwanstein';
@@ -157,8 +163,8 @@ export function monumentModelForName(name: string): string | null {
   if (/temple of heaven|hall of prayer for good harvests|^tiantan$/.test(n)) return 'temple-of-heaven';
   if (/trajan'?s column|column of trajan/.test(n)) return 'trajans-column';
   if (/pompey'?s pillar/.test(n)) return 'pompeys-pillar';
-  // The Great Wall's Badaling section, and the Forbidden City's Meridian Gate
-  // with the Hall of Supreme Harmony (lib/landmarkMesh.ts). Not the other
+  // The Great Wall's Badaling section, and the whole Forbidden City
+  // (lib/landmarkMesh.ts, lib/forbiddenCity.ts). Not the other
   // "great walls" (Gorgan, Hadrian's) — only China's, by name.
   if (/^(the )?great wall of china\b|\bbadaling\b/.test(n)) return 'great-wall';
   if (/^(the )?forbidden city$|hall of supreme harmony/.test(n)) return 'forbidden-city';

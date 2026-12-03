@@ -148,7 +148,9 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'zeus-statue': { widthM: 40, facingDeg: 0 },
   'artemis-temple': { widthM: 115, facingDeg: 0 },
   mausoleum: { widthM: 40, facingDeg: 0 },
-  colossus: { widthM: 18, facingDeg: 0 },
+  // The Colossus (components/colossus.ts) in true metres on its 50 m apron, so
+  // widthM is its own span (scale ×1). No source gives its facing: left at 0.
+  colossus: { widthM: 50, facingDeg: 0 },
   pharos: { widthM: 50, facingDeg: 0 },
   giza: { widthM: 1000, facingDeg: 0 }, // the whole plateau scene
   'giza-khufu': { widthM: 230.33, facingDeg: 0 },
@@ -181,7 +183,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // ~135°, toward ships entering the harbour) → θ = 180 − 135 = 45.
   liberty: { widthM: 100, facingDeg: 45 },
   'machu-picchu': { widthM: 560, facingDeg: 0 }, // authored north-up in true metres
-  'edinburgh-castle': { widthM: 580, facingDeg: 0 }, // Castle Rock and its tail, authored north-up in true metres
+  'edinburgh-castle': { widthM: 580, facingDeg: 0 },
+  // Castlehill to the Netherbow and the ridge under it, authored north-up in
+  // true metres (components/royalMile.ts): 835 m west to east.
+  'royal-mile': { widthM: 835, facingDeg: 0 }, // Castle Rock and its tail, authored north-up in true metres
   'neuschwanstein': { widthM: 320, facingDeg: 0 }, // its ridge, authored north-up in true metres
   // Castle Rock and its skirt, authored north-up in true metres. (The old title
   // rule, 85 m facing 200, was for the generic boxes; the mansion's east front
@@ -200,6 +205,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // (the Old Hall stands 130 m west of the New Hall). The houses' own 6.5°
   // turn is built in, read off Esri's map and photo.
   'hardwick-hall': { widthM: 236, facingDeg: 0 },
+  // The house, its 1823 wing and a pad of ground, in true metres. It turns
+  // itself to face as it really does (components/wollatonHall.ts: the
+  // entrance front to bearing 319, read off Esri's photo), so the facing is 0.
+  'wollaton-hall': { widthM: 88.6, facingDeg: 0 },
   'terracotta-army': { widthM: 266, facingDeg: 0 }, // Pit 1 (230 m) + its rim, authored north-up in true metres
   // 3D monuments batch 2, built in TRUE METRES (lib/landmarkMesh.ts): the
   // width is each model's own span (manifest footprint), so scale ×1.
@@ -207,7 +216,7 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'trajans-column': { widthM: 6.2, facingDeg: 0 }, // pedestal plinth
   'pompeys-pillar': { widthM: 5.4, facingDeg: 0 }, // pedestal footing
   'great-wall': { widthM: 671.926, facingDeg: 0 }, // the ridge strip, authored north-up (the wall runs SW-NE)
-  'forbidden-city': { widthM: 606.55, facingDeg: 0 }, // the terrace's north stairs to the Meridian Gate's wing tips, north-up
+  'forbidden-city': { widthM: 1150.45, facingDeg: 0 }, // the whole palace: the north moat's far bank to the Meridian Gate's wing pavilions, north-up
   'opera-house': { widthM: 185, facingDeg: 205 }, // sails open to the harbour NNE; steps/front face the land SSW
   // Whole-site temples (src/data/meso-temples.json): authored in true metres
   // with the stair at +Z, so width = their own footprint and θ = 180 − bearing.

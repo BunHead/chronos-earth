@@ -341,6 +341,13 @@ const PLACEMENTS: Placement[] = [
   // the model's crag run down into the real slopes. Stages by date in
   // STAGE_TABLE, from the hillfort to today.
   { model: 'edinburgh-castle', title: 'Edinburgh Castle', lat: 55.9486, lon: -3.2008, builtYear: -900, sinkM: 55 },
+  // The Royal Mile, Castlehill to the Netherbow (components/royalMile.ts). Its
+  // lowest point is 55 m above the sea (the foot of its viewer-only ridge,
+  // left out of the .glb); the street at the pin, beside St Giles', is about
+  // 89 m. Sinking it 34 m puts the street on the real ground at the pin; the
+  // lands' feet run down into the real slopes. Stages by date in STAGE_TABLE,
+  // from David I's burgh (c. 1130) to today.
+  { model: 'royal-mile', title: 'Royal Mile', lat: 55.9495, lon: -3.191, builtYear: 1130, sinkM: 34 },
   // Neuschwanstein carries its OWN ridge (components/neuschwanstein.ts): its
   // courtyard at the pin stands 80 m over the model's lowest point, so sinking
   // it 80 m puts the courtyard on the real ground at the pin and lets the
@@ -370,12 +377,24 @@ const PLACEMENTS: Placement[] = [
   // model's underside is 4 m down and it is sunk 4 m. Stages by date in
   // STAGE_TABLE, from Bess rebuilding the Old Hall (c. 1587) to today.
   { model: 'hardwick-hall', title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874, builtYear: 1587, sinkM: 4 },
+  // Wollaton Hall (components/wollatonHall.ts), turned in its own code to face
+  // as it really does (entrance front to bearing 319). The pin is the middle
+  // of the house's feet, read off Esri's photo and topo map (Wikipedia gives
+  // 52.9480, −1.2096). Its lowest point is the basement, 2 m below the
+  // ground at the walls' feet, so it sinks 2 m. Stages by date in STAGE_TABLE.
+  { model: 'wollaton-hall', title: 'Wollaton Hall', lat: 52.948, lon: -1.2096, builtYear: 1580, sinkM: 2 },
   // THE TERRACOTTA ARMY, Pit 1 (the Captain, 8 Oct 2026). Shown painted and
   // complete, roof cut away, from c. 210 BCE; the pits were burned and caved
   // in by 206 BCE (traditionally blamed on Xiang Yu's rebels) and lay buried
   // until well-diggers found them in 1974 — from then on, the excavation as it
   // is today. Its pit floor is 5 m below its own rim, so it sinks 5 m.
   { model: 'terracotta-army', title: 'Terracotta Army', lat: 34.3847, lon: 109.2731, builtYear: -210, ruinYear: 1974, buried: [-206, 1974], sinkM: 5 },
+  // The Colossus of Rhodes (components/colossus.ts): a representation on its
+  // pin, standing upright on its own pedestal (NOT astride the harbour, a
+  // later legend). The pin's own dates: built c. 280 BCE, gone with the scrap
+  // sale of c. 654 CE (traditional, Theophanes). Its building (from c. 292
+  // BCE), its fall (c. 226 BCE) and its remains are dated in STAGE_TABLE.
+  { model: 'colossus', title: 'Colossus of Rhodes', lat: 36.451, lon: 28.2278, builtYear: -280, endYear: 654 },
   { model: 'liberty', title: 'Statue of Liberty', lat: 40.6892, lon: -74.0445, builtYear: 1886 },
   { model: 'leaning-tower', title: 'Leaning Tower of Pisa', lat: 43.723, lon: 10.3966, builtYear: 1372 },
   { model: 'aqueduct', title: 'Pont du Gard', lat: 43.9475, lon: 4.535, builtYear: 60 },
@@ -396,8 +415,8 @@ const PLACEMENTS: Placement[] = [
   // its own ridge: it is sunk so its footing meets the real hills.
   { model: 'great-wall', title: 'Great Wall of China (Badaling)', lat: 40.36, lon: 116.02, builtYear: 1505,
     ...(GREAT_WALL_SINK_M != null ? { sinkM: GREAT_WALL_SINK_M } : {}) },
-  // The Forbidden City, built 1406-1420 for the Yongle Emperor: the Hall of
-  // Supreme Harmony at the pin, the Meridian Gate 330 m south on the axis.
+  // The Forbidden City, built 1406-1420 for the Yongle Emperor: the whole
+  // palace (lib/forbiddenCity.ts), the Hall of Supreme Harmony at the pin.
   { model: 'forbidden-city', title: 'Forbidden City', lat: 39.916, lon: 116.397, builtYear: 1420, buildYears: 14 },
   // PLATO'S ATLANTIS, IMAGINED — a flagged artistic reconstruction. It never
   // stands by default: the real Richat landform is the view. It shows only
