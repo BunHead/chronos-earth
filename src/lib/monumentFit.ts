@@ -200,6 +200,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // metres: the walls run north–south and east–west to within 1°, read off
   // Esri's map and photo (components/chatsworth.ts).
   'chatsworth': { widthM: 316, facingDeg: 0 },
+  // Bolsover Castle (components/bolsoverCastle.ts), authored north-up in true
+  // metres round the Wikidata point; the width is its own longest span, north
+  // to south: the Fountain Garden's wall to the terrace walk's south end.
+  'bolsover-castle': { widthM: 148.48, facingDeg: 0 },
   'terracotta-army': { widthM: 266, facingDeg: 0 }, // Pit 1 (230 m) + its rim, authored north-up in true metres
   // 3D monuments batch 2, built in TRUE METRES (lib/landmarkMesh.ts): the
   // width is each model's own span (manifest footprint), so scale ×1.

@@ -955,5 +955,49 @@
   "colossus-b60": {
     "footprint": 12.5,
     "kb": 55
+  },
+  "bolsover-castle": {
+    "footprint": 14.848,
+    "kb": 35
+  },
+  "bolsover-castle-b10": {
+    "footprint": 14.057,
+    "kb": 7
+  },
+  "bolsover-castle-b20": {
+    "footprint": 13.88,
+    "kb": 9
+  },
+  "bolsover-castle-b30": {
+    "footprint": 13.88,
+    "kb": 12
+  },
+  "bolsover-castle-b40": {
+    "footprint": 13.87,
+    "kb": 6
+  },
+  "bolsover-castle-b50": {
+    "footprint": 13.206,
+    "kb": 10
+  },
+  "bolsover-castle-b60": {
+    "footprint": 13.234,
+    "kb": 20
+  },
+  "bolsover-castle-b70": {
+    "footprint": 14.848,
+    "kb": 32
+  },
+  "bolsover-castle-b75": {
+    "footprint": 14.848,
+    "kb": 29
+  },
+  "bolsover-castle-b85": {
+    "footprint": 14.848,
+    "kb": 35
+  },
+  "bolsover-castle-b92": {
+    "footprint": 14.848,
+    "kb": 35
   }
 }
