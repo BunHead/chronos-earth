@@ -78,6 +78,7 @@ const MODELS: Array<[string, string]> = [
   ['crooked-spire', 'Chesterfield Crooked Spire (parish church)'],
   ['chatsworth', 'Chatsworth House'],
   ['bolsover-castle', 'Bolsover Castle (Little Castle, Terrace Range, Riding House)'],
+  ['wollaton-hall', 'Wollaton Hall'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['terracotta-army', 'Terracotta Army (Pit 1, Qin)'],
   ['circle', 'Stone circle'],
@@ -145,6 +146,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   'crooked-spire': { title: 'Chesterfield Crooked Spire', lat: 53.23623, lon: -1.42431 }, // the crossing tower
   chatsworth: { title: 'Chatsworth House', lat: 53.2272, lon: -1.6117 },
   'bolsover-castle': { title: 'Bolsover Castle', lat: 53.2307, lon: -1.29611 }, // the Wikidata point, in the Great Court
+  'wollaton-hall': { title: 'Wollaton Hall', lat: 52.948, lon: -1.2096 },
   'neuschwanstein': { title: 'Neuschwanstein Castle', lat: 47.5576, lon: 10.7498 },
   'terracotta-army': { title: 'Terracotta Army', lat: 34.3847, lon: 109.2731 }, // Pit 1's hall (Wikipedia 34°23′5″N 109°16′23″E)
   circle: { title: 'Avebury Stone Circle', lat: 51.4286, lon: -1.854 },
@@ -187,6 +189,8 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // same stages by date. (Its fallen remains are the Ruin phase.)
   colossus: { label: 'Through time — being built · thrown down · standing', max: 1, kind: 'build' },
   // Chatsworth's seven stages (chatsworth.ts); the globe swaps the same ones by date.
+  // Wollaton Hall's stages (wollatonHall.ts); the globe swaps the same ones by date.
+  'wollaton-hall': { label: 'Through time — building · as built · after the fire · Wyatville and museum', max: 1, kind: 'build' },
   // The Royal Mile's six stages (royalMile.ts); the globe swaps the same ones by date.
   'royal-mile': { label: 'Through time — new burgh · walled burgh · 1647 · 1765 · bridges · today', max: 1, kind: 'build' },
   chatsworth: { label: 'Through time — building · Elizabethan · half rebuilt · Baroque · Brown’s lawns · north wing · today', max: 1, kind: 'build' },

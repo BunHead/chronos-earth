@@ -82,7 +82,7 @@ export const VALID_MODELS = [
   // Scotland.
   'edinburgh-castle', 'royal-mile',
   // England.
-  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle',
+  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'wollaton-hall',
   // Bavaria.
   'neuschwanstein',
   // Sydney.
@@ -166,6 +166,7 @@ const KEYWORD_RULES = [
   { rule: 'Bolsover Castle keyword (the Little Castle, Terrace Range and Riding House, before the castle bucket)', model: 'bolsover-castle', re: /bolsover castle/ },
   { rule: "Chesterfield's Crooked Spire keyword (the parish church and its twisted spire)", model: 'crooked-spire', re: /crooked spire|chesterfield parish church|st mary and all saints,? chesterfield/ },
   { rule: 'Chatsworth House keyword (the courtyard house and its north wing)', model: 'chatsworth', re: /chatsworth house/ },
+  { rule: 'Wollaton Hall keyword (Smythson\'s prospect house and its corner towers)', model: 'wollaton-hall', re: /wollaton hall/ },
   { rule: 'Neuschwanstein keyword (its ridge and the Palas, before the castle bucket)', model: 'neuschwanstein', re: /neuschwanstein/ },
   { rule: 'The Shard keyword', model: 'shard', re: /the shard|shard london/ },
   { rule: 'Gherkin / 30 St Mary Axe keyword', model: 'gherkin', re: /gherkin|30 st mary axe/ },

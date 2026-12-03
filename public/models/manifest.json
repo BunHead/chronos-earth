@@ -956,48 +956,64 @@
     "footprint": 12.5,
     "kb": 55
   },
+  "wollaton-hall": {
+    "footprint": 8.862,
+    "kb": 44
+  },
+  "wollaton-hall-b10": {
+    "footprint": 8.862,
+    "kb": 12
+  },
+  "wollaton-hall-b25": {
+    "footprint": 8.862,
+    "kb": 39
+  },
+  "wollaton-hall-b40": {
+    "footprint": 8.862,
+    "kb": 39
+  },
   "bolsover-castle": {
-    "footprint": 14.848,
-    "kb": 35
+    "footprint": 15.1,
+    "kb": 29
   },
   "bolsover-castle-b10": {
-    "footprint": 14.057,
-    "kb": 7
+    "footprint": 15.1,
+    "kb": 6
   },
   "bolsover-castle-b20": {
-    "footprint": 13.88,
+    "footprint": 15.1,
     "kb": 9
   },
   "bolsover-castle-b30": {
-    "footprint": 13.88,
+    "footprint": 15.1,
     "kb": 12
   },
   "bolsover-castle-b40": {
-    "footprint": 13.87,
+    "footprint": 15.1,
     "kb": 6
   },
   "bolsover-castle-b50": {
-    "footprint": 13.206,
+    "footprint": 15.1,
     "kb": 10
   },
   "bolsover-castle-b60": {
-    "footprint": 13.234,
-    "kb": 20
+    "footprint": 15.1,
+    "kb": 19
   },
   "bolsover-castle-b70": {
-    "footprint": 14.848,
-    "kb": 32
-  },
-  "bolsover-castle-b75": {
-    "footprint": 14.848,
+    "footprint": 15.1,
     "kb": 29
   },
+  "bolsover-castle-b75": {
+    "footprint": 15.1,
+    "kb": 26
+  },
   "bolsover-castle-b85": {
-    "footprint": 14.848,
-    "kb": 35
+    "footprint": 15.1,
+    "kb": 32
   },
   "bolsover-castle-b92": {
-    "footprint": 14.848,
-    "kb": 35
+    "footprint": 15.1,
+    "kb": 29
   }
 }

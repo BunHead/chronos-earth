@@ -4,11 +4,13 @@ import { monumentModelForName } from './panel';
 import { phasesFor, phaseIndexAt } from './monumentPhases';
 import { STAGE_TABLE } from './stageTable';
 import { fitFor } from './monumentFit';
-import { buildBolsoverCastle, bolsoverStage, BOLSOVER_PLAN } from '../components/bolsoverCastle';
+import { readFileSync } from 'node:fs';
+import { buildBolsoverCastle, bolsoverStage, BOLSOVER_PLAN, SITE_SPAN_M } from '../components/bolsoverCastle';
 // @ts-expect-error — plain .mjs script, no types
 import { monumentModelForName as auditModelForName, VALID_MODELS } from '../../scripts/monument-archetype.mjs';
 
 // Bolsover Castle got its own model (Dec 2026): there was no pin and no 3D.
+const manifest = JSON.parse(readFileSync('public/models/manifest.json', 'utf8')) as Record<string, { footprint: number }>;
 const FRACS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.85, 0.92, 1];
 const stone = () => new THREE.MeshStandardMaterial();
 const build = (f: number) => {
@@ -44,13 +46,18 @@ describe('Bolsover Castle', () => {
     expect(monumentModelForName('Peveril Castle')).not.toBe('bolsover-castle');
   });
 
-  it('the fit width is the model’s own span in true metres, north-up', () => {
-    const { box } = build(1);
-    const size = box.getSize(new THREE.Vector3());
-    const spanM = Math.max(size.x, size.z) * 10;
+  it('keeps one footprint through every stage, true-sized, north-up', () => {
     const fit = fitFor('Bolsover Castle', 'bolsover-castle');
-    expect(fit.facingDeg).toBe(0);
-    expect(fit.widthM).toBeCloseTo(spanM, 0);
+    expect(fit).toEqual({ widthM: SITE_SPAN_M, facingDeg: 0 });
+    for (const f of FRACS) {
+      const { box } = build(f);
+      // Model units are 0.1 m.
+      expect(Math.max(box.max.x - box.min.x, box.max.z - box.min.z) * 10).toBeCloseTo(SITE_SPAN_M, 2);
+    }
+    // And the exported files agree, so no stage is drawn too big or too small.
+    for (const s of ['', '-b10', '-b20', '-b30', '-b40', '-b50', '-b60', '-b70', '-b75', '-b85', '-b92']) {
+      expect(manifest[`bolsover-castle${s}`]?.footprint, s).toBeCloseTo(SITE_SPAN_M / 10, 3);
+    }
   });
 
   it('every stage builds, as a handful of meshes (one per material)', () => {

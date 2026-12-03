@@ -185,6 +185,17 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1770, suffix: '-b92' }, // the Terrace Range a roofless ruin (by the 1770s)
     { from: 1945, suffix: '' },     // given to the nation; English Heritage today
   ],
+  // Wollaton Hall (components/wollatonHall.ts). Dates: Wikipedia 'Wollaton
+  // Hall' and Historic England list entry 1255269. The house's outside hardly
+  // changed after 1588, so 1687 reuses the as-built file and 1926 the 1823 one.
+  'wollaton-hall': [
+    { from: 1580, suffix: '-b10' }, // building begins
+    { from: 1588, suffix: '-b25' }, // Smythson's house finished
+    { from: 1642, suffix: '-b40' }, // a fire; the house stood empty
+    { from: 1687, suffix: '-b25' }, // lived in again
+    { from: 1823, suffix: '' },     // Wyatville's steps (c. 1804) and service wing (1823)
+    { from: 1926, suffix: '' },     // the Natural History Museum
+  ],
   neuschwanstein: [
     { from: 1100, suffix: '-b15' }, // the twin castles of Vorder- and Hinterhohenschwangau
     { from: 1800, suffix: '-b30' }, // their ruins

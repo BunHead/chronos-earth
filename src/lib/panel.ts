@@ -139,6 +139,9 @@ export function monumentModelForName(name: string): string | null {
   // Chatsworth House, through its history (chatsworth.ts): a courtyard house
   // rebuilt one side at a time, then a long north wing. It had no 3D before.
   if (/chatsworth house/.test(n)) return 'chatsworth';
+  // Wollaton Hall, through its history (wollatonHall.ts): Smythson's square
+  // prospect house with its corner towers. It had no 3D before.
+  if (/wollaton hall/.test(n)) return 'wollaton-hall';
   // Neuschwanstein on its ridge, through its history (neuschwanstein.ts) —
   // before the generic castle bucket, which could only give it a square fort.
   if (/neuschwanstein/.test(n)) return 'neuschwanstein';

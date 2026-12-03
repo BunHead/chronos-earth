@@ -106,6 +106,11 @@ export const BOLSOVER_PLAN = {
   fountain: { e: -23.5, n: 67.7 },
 };
 
+/** The site's north and south ends (metres north of the pin): every stage reaches both. */
+export const SITE_N = 97, SITE_S = -54;
+/** So every stage spans this many metres north to south (its longest side). */
+export const SITE_SPAN_M = SITE_N - SITE_S;
+
 /** Which of the eleven stages a build fraction shows. */
 export function bolsoverStage(buildFrac: number | undefined): number {
   const f = buildFrac ?? 1;
@@ -140,16 +145,24 @@ export function buildBolsoverCastle(
     if (!m) { m = new THREE.MeshStandardMaterial({ color, roughness, metalness }); cache.set(key, m); }
     return m;
   };
-  const lime = plain('#d4bf8e'), limeDk = plain('#bba878'), limeLt = plain('#e2d1a6');
-  /** Weathered: the roofless shells and the slighted parts. */
-  const limeOld = plain('#ad9a70'), limeOldDk = plain('#968459');
+  // FEW PIECES: each material is one piece of the .glb, and the whole fleet
+  // has a budget (modelFiles.test.ts), so near-identical colours share one
+  // material: doors take the roof colour, the statue the lead, the fountain's
+  // water the dark glass, the scaffold the timber; gravel and the light stone
+  // are one shade; each stage has one grass; once the Terrace Range is a ruin
+  // (P >= 10) the mid stone is the weathered stone.
+  const lime = plain('#d4bf8e'), limeLt = plain('#d9cba4');
+  const limeOld = plain('#ad9a70');
+  const limeDk = P >= 10 ? limeOld : plain('#bba878');
+  const limeOldDk = limeOld;
   const rubble = plain('#bfae86', 0.97);
   const lead = plain('#80878c'), tile = plain('#5b5350');
-  const glass = plain('#2a3038', 0.35, 0.1), door = plain('#5a3424');
-  const timber = plain('#7a5a38'), timberDk = plain('#5d452c'), thatch = plain('#8f7b4a');
-  const earth = plain('#8b7a55'), bank = plain('#6f7d45'), rough = plain('#7a874e');
-  const lawn = plain('#7a9450'), lawnDk = plain('#6a8546'), gravel = plain('#cfc3a2');
-  const water = plain('#5a7c90', 0.3, 0.1), bronze = plain('#9aa39a', 0.5, 0.2), scaffold = plain('#8a6a42');
+  const glass = plain('#2a3038', 0.35, 0.1), door = tile;
+  const timber = plain('#7a5a38'), timberDk = timber, thatch = plain('#8f7b4a');
+  const turf = P <= 4 ? plain('#7a874e') : P >= 10 ? plain('#7a9450') : plain('#6a8546');
+  const rough = turf, bank = turf, lawn = turf, lawnDk = turf;
+  const gravel = limeLt, earth = gravel;
+  const water = glass, bronze = lead, scaffold = timber;
 
   // ====================== ONE MESH PER MATERIAL ======================
   type Bin = { pos: number[]; nor: number[]; idx: number[] };
@@ -281,6 +294,13 @@ export function buildBolsoverCastle(
   const COURT: Array<[number, number]> = [
     [-46, 49.5], [-24, 46.6], [-6, 51], [8, 50], [40, 32], [46, 25], [-12, -27], [-15, -36], [-29.5, -36.5], [-44, 38],
   ];
+  // ONE FOOTPRINT THROUGH EVERY STAGE (MODELLER-CRAFT): the globe scales every
+  // stage by one fit width, so every stage must reach the same ends. Two small
+  // pads of grass on the hilltop, beyond the stair tower in the north and the
+  // end of the terrace walk in the south, fix the span at SITE_SPAN_M north to
+  // south in every stage. Nothing built reaches past them.
+  paint([[-58, SITE_N - 3], [-50, SITE_N - 3], [-50, SITE_N], [-58, SITE_N]], 0, P <= 4 ? rough : lawnDk, 0.1);
+  paint([[-42, SITE_S], [-34, SITE_S], [-34, SITE_S + 4], [-42, SITE_S + 4]], 0, P <= 4 ? rough : lawnDk, 0.1);
   if (P <= 4) {
     paint(gardenFloor, 0, rough, 0.1);
     paint(COURT, 0, rough, 0.1);
