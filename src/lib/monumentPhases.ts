@@ -195,7 +195,7 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
       { fromYear: -292, yearLabel: 'c. 292 BCE', label: 'Being built', model: 'colossus', build: 0.3,
         note: 'Chares of Lindos took about 12 years to make it (Pliny). The bronze went up from the feet, round a frame of iron and stone, with a mound of earth heaped round it to work from (Philo). A picture of that account, not a record.' },
       { fromYear: -280, yearLabel: 'c. 280 BCE', label: 'The Colossus raised', model: 'colossus', build: 1,
-        note: 'A bronze Helios about 33 m tall (70 cubits) on a white marble base, by the harbour of Rhodes. Nobody knows his exact pose or place. He did NOT stand across the harbour mouth: that picture is a later legend.' },
+        note: 'A bronze Helios about 33 m tall (70 cubits) on a white marble base. Bronze plates over a frame of iron and stone (Philo). Where it stood is disputed: shown here in the harbour area of Rhodes town. The pose is a guess. He did NOT stand across the harbour mouth: that is a later legend.' },
       { fromYear: -226, yearLabel: 'c. 226 BCE', label: 'The earthquake', model: 'colossus', build: 0.6,
         note: 'An earthquake threw it down, about 226 BCE (some say 227 or 224). It broke at the knees (Strabo). Which way it fell is not known; here it lies face up.' },
       { fromYear: -200, yearLabel: 'c. 200 BCE', label: 'The fallen remains', model: 'colossus', state: 'ruin',

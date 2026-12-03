@@ -117,7 +117,7 @@
   },
   "colossus": {
     "footprint": 12.5,
-    "kb": 43
+    "kb": 49
   },
   "pharos": {
     "footprint": 9.2,
@@ -922,14 +922,14 @@
   },
   "colossus-ruin": {
     "footprint": 12.5,
-    "kb": 64
+    "kb": 58
   },
   "colossus-b30": {
     "footprint": 12.5,
-    "kb": 29
+    "kb": 27
   },
   "colossus-b60": {
     "footprint": 12.5,
-    "kb": 52
+    "kb": 55
   }
 }

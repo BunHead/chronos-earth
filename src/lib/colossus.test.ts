@@ -54,6 +54,8 @@ describe('the Colossus of Rhodes', () => {
       const { box } = build(f, r);
       expect((box.max.x - box.min.x) / COLOSSUS.U).toBeCloseTo(COLOSSUS.apronM, 3);
       expect((box.max.z - box.min.z) / COLOSSUS.U).toBeCloseTo(COLOSSUS.apronM, 3);
+      // Nothing below the apron's underside, or the export would lift the stage.
+      expect(box.min.y).toBeGreaterThanOrEqual(-1e-6);
     }
     expect(fitFor('Colossus of Rhodes', 'colossus')).toEqual({ widthM: COLOSSUS.apronM, facingDeg: 0 });
   });
@@ -64,6 +66,31 @@ describe('the Colossus of Rhodes', () => {
     expect(new Set(counts).size).toBe(counts.length);
     for (const c of counts) expect(c).toBeLessThan(400);
     expect(build(undefined, true).g.userData.selfRuined).toBe(true);
+  });
+
+  it('shares one set of figure geometries between every stage (small files)', () => {
+    const geos = (g: THREE.Group) => {
+      const set = new Set<THREE.BufferGeometry>();
+      g.traverse((o) => { if (o instanceof THREE.Mesh && o.parent?.name.startsWith('colossus-')) set.add(o.geometry); });
+      return set;
+    };
+    const standing = geos(build(1).g);
+    for (const [f, r] of [[0.3, false], [0.6, false], [undefined, true]] as const) {
+      const other = geos(build(f, r).g);
+      expect([...other].filter((x) => standing.has(x)).length).toBeGreaterThan(0);
+    }
+    // The standing figure is a handful of merged pieces, not hundreds of parts.
+    expect(standing.size).toBeLessThanOrEqual(7);
+  });
+
+  it('draws the bronze plate seams as vertex colours (Philo: put on course by course)', () => {
+    let dark = 0;
+    build(1).g.traverse((o) => {
+      if (!(o instanceof THREE.Mesh) || !o.geometry.attributes.color) return;
+      const c = o.geometry.attributes.color;
+      for (let i = 0; i < c.count; i++) if (c.getX(i) < 0.7) dark++;
+    });
+    expect(dark).toBeGreaterThan(500);
   });
 
   it('lies on the ground once it has fallen: only the lower legs still stand', () => {
