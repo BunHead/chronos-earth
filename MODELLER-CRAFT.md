@@ -202,6 +202,15 @@ letter — every rule here was paid for with a real failure.
   the set that agrees with a reviewed `place:` move in
   `public/data/model-review.json` is the WGS84 one. Calibrate the other set
   from pairs that must line up (two gates that face each other).
+- `stoneMat` needs UVs (Bolsover Castle, Dec 2026). A merged one-mesh-per-
+  material geometry built with `put()` carries positions and normals only, so
+  the rubble texture samples one texel everywhere and the walls come out a flat
+  chocolate brown. In a merged model, use plain colours for medieval stone too
+  (a rougher, greyer buff than the ashlar reads as "older" well enough).
+- When Historic England, English Heritage and the county HER are all blocked,
+  web-search snippets still quote their list texts (storeys, dates, which
+  corner the stair tower is in). Say in the notes that they are quotations
+  from search results, not pages read.
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
 

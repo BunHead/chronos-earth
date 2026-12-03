@@ -82,7 +82,7 @@ export const VALID_MODELS = [
   // Scotland.
   'edinburgh-castle', 'royal-mile',
   // England.
-  'nottingham-castle', 'chatsworth', 'crooked-spire', 'wollaton-hall',
+  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'wollaton-hall',
   // Bavaria.
   'neuschwanstein',
   // Sydney.
@@ -163,6 +163,7 @@ const KEYWORD_RULES = [
   { rule: 'Edinburgh Castle keyword (Castle Rock, before the castle bucket)', model: 'edinburgh-castle', re: /edinburgh castle/ },
   { rule: 'Royal Mile keyword (the street itself, Castlehill to the Netherbow)', model: 'royal-mile', re: /^(the )?royal mile(,? edinburgh)?$/ },
   { rule: 'Nottingham Castle keyword (Castle Rock and the ducal mansion, before the castle bucket)', model: 'nottingham-castle', re: /nottingham castle/ },
+  { rule: 'Bolsover Castle keyword (the Little Castle, Terrace Range and Riding House, before the castle bucket)', model: 'bolsover-castle', re: /bolsover castle/ },
   { rule: "Chesterfield's Crooked Spire keyword (the parish church and its twisted spire)", model: 'crooked-spire', re: /crooked spire|chesterfield parish church|st mary and all saints,? chesterfield/ },
   { rule: 'Chatsworth House keyword (the courtyard house and its north wing)', model: 'chatsworth', re: /chatsworth house/ },
   { rule: 'Wollaton Hall keyword (Smythson\'s prospect house and its corner towers)', model: 'wollaton-hall', re: /wollaton hall/ },

@@ -971,5 +971,49 @@
   "wollaton-hall-b40": {
     "footprint": 8.862,
     "kb": 39
+  },
+  "bolsover-castle": {
+    "footprint": 15.1,
+    "kb": 29
+  },
+  "bolsover-castle-b10": {
+    "footprint": 15.1,
+    "kb": 6
+  },
+  "bolsover-castle-b20": {
+    "footprint": 15.1,
+    "kb": 9
+  },
+  "bolsover-castle-b30": {
+    "footprint": 15.1,
+    "kb": 12
+  },
+  "bolsover-castle-b40": {
+    "footprint": 15.1,
+    "kb": 6
+  },
+  "bolsover-castle-b50": {
+    "footprint": 15.1,
+    "kb": 10
+  },
+  "bolsover-castle-b60": {
+    "footprint": 15.1,
+    "kb": 19
+  },
+  "bolsover-castle-b70": {
+    "footprint": 15.1,
+    "kb": 29
+  },
+  "bolsover-castle-b75": {
+    "footprint": 15.1,
+    "kb": 26
+  },
+  "bolsover-castle-b85": {
+    "footprint": 15.1,
+    "kb": 32
+  },
+  "bolsover-castle-b92": {
+    "footprint": 15.1,
+    "kb": 29
   }
 }

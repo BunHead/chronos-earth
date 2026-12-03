@@ -200,6 +200,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // metres: the walls run north–south and east–west to within 1°, read off
   // Esri's map and photo (components/chatsworth.ts).
   'chatsworth': { widthM: 316, facingDeg: 0 },
+  // Bolsover Castle (components/bolsoverCastle.ts), authored north-up in true
+  // metres round the Wikidata point; the width is its own longest span, north
+  // to south, the same in every stage (SITE_SPAN_M: 97 m north to 54 m south).
+  'bolsover-castle': { widthM: 151, facingDeg: 0 },
   // The house, its 1823 wing and a pad of ground, in true metres. It turns
   // itself to face as it really does (components/wollatonHall.ts: the
   // entrance front to bearing 319, read off Esri's photo), so the facing is 0.

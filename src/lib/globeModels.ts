@@ -371,6 +371,12 @@ const PLACEMENTS: Placement[] = [
   // block). The west garden is lower, as it really is. Stages by date in
   // STAGE_TABLE, from Bess of Hardwick's house going up in 1553 to today.
   { model: 'chatsworth', title: 'Chatsworth House', lat: 53.2272, lon: -1.6117, builtYear: 1553, sinkM: 5 },
+  // Bolsover Castle (components/bolsoverCastle.ts), in true metres round the
+  // Wikidata point (in the Great Court). Laid on the walls' feet as Esri's map
+  // draws them; the photo's roofs lean about 4 m west. Stages by date in
+  // STAGE_TABLE, from the Peverel earthworks (c. 1100) to today. Sunk 1 m: the
+  // walls carry footings below the court so the scarp side does not float.
+  { model: 'bolsover-castle', title: 'Bolsover Castle', lat: 53.2307, lon: -1.29611, builtYear: 1100, sinkM: 1 },
   // Wollaton Hall (components/wollatonHall.ts), turned in its own code to face
   // as it really does (entrance front to bearing 319). The pin is the middle
   // of the house's feet, read off Esri's photo and topo map (Wikipedia gives
