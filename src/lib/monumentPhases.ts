@@ -25,8 +25,6 @@ export interface MonumentPhase {
   note?: string;
 }
 
-/** Chesterfield's parish church and its spire. Sources and hedges in
- * components/crookedSpire.ts. */
 // Hardwick Hall, Derbyshire (components/hardwickHall.ts). Short notes, plain words.
 const HARDWICK: MonumentPhase[] = [
   { fromYear: 1587, yearLabel: 'c. 1587', label: 'Bess rebuilds the Old Hall', model: 'hardwick-hall', build: 0.1,
@@ -43,6 +41,8 @@ const HARDWICK: MonumentPhase[] = [
     note: 'Given to the nation in lieu of tax (1956) and passed to the National Trust in 1959, near to ruin, and restored. The Old Hall is a roofless ruin cared for by English Heritage; shields keep the rain off its plasterwork.' },
 ];
 
+/** Chesterfield's parish church and its spire. Sources and hedges in
+ * components/crookedSpire.ts. */
 const CROOKED_SPIRE: MonumentPhase[] = [
   { fromYear: 1234, yearLabel: '1234', label: 'Building begins', model: 'crooked-spire', build: 0.1,
     note: 'Work on a new church began in 1234, on a site that already had an older church. Nobody recorded what it looked like then, so this is shown as a building site.' },
