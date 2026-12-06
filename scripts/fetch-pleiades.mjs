@@ -69,6 +69,25 @@ const REFRESH_ONLY = process.argv.includes('--refresh-only');
 const NO_WIKI = process.argv.includes('--no-wiki');
 
 const MIN_YEAR = -12000;
+
+/**
+ * "MODERN-ONLY" IS NOT A DATE (fact-check 06/12/2026).
+ *
+ * Pleiades has no start year for a place whose only attested period is the
+ * modern one: the dump's minDate is then 1700 (period "modern", 1700 to 2100),
+ * 1900 or 2000 (twentieth / twenty-first century). It means "recorded in the
+ * modern period", NOT "began then". Coelbren Roman auxiliary fort, Tepe Giyan
+ * and Shanidar Cave all sat on the timeline at 1700 or 1900 because of it.
+ * The data model has no undated pin (startYear is a number the timeline sorts
+ * by), and every importer here skips an undated place instead of guessing a
+ * year, so this one does too. 506 rows were removed in the same change
+ * (docs/pleiades-modern-only-removed-2026-12-06.json lists them; three
+ * notable ones were re-dated by hand). Pleiades' own medieval buckets
+ * (1000 to 1600) are real periods and stay.
+ */
+export const MODERN_ONLY_FROM = 1700;
+export const isModernOnly = (minD) => Number.isFinite(minD) && minD >= MODERN_ONLY_FROM;
+
 const CREDIT =
   'Pleiades (pleiades.stoa.org), Institute for the Study of the Ancient World, CC-BY 3.0';
 
@@ -246,7 +265,7 @@ async function main() {
     .filter((e) => e.category === 'city' || e.category === 'monument')
     .map((e) => ({ lat: e.lat, lon: e.lon, y: e.startYear, c: e.category, n: coreName(e.name), pl: /^pl/.test(e.id) && !e.wikidataId }));
 
-  let added = 0, dupSpace = 0, dupName = 0, skipped = 0;
+  let added = 0, dupSpace = 0, dupName = 0, skipped = 0, skippedModern = 0;
   const fresh = [];
 
   for (const r of REFRESH_ONLY ? [] : data) {
@@ -270,6 +289,8 @@ async function main() {
       // Pleiades carries a handful of geological outliers (-2,600,000). This is
       // a human-history layer; anything older belongs to the palaeo data.
       if (minD < MIN_YEAR) { skipped++; continue; }
+      // Modern-only attestation is undated, not "began in 1700" (see isModernOnly).
+      if (isModernOnly(minD)) { skipped++; skippedModern++; continue; }
       const id = `pl${r[ix.id]}`;
       if (haveIds.has(id)) { skipped++; continue; }
 
@@ -329,6 +350,7 @@ async function main() {
   console.log(`  ${dupSpace} skipped: a pin of the same kind is already within 2 km and 200 years`);
   console.log(`  ${dupName} skipped: the same place is already on the globe under the same name, within 8 km`);
   console.log(`  ${skipped} skipped: imprecise, undated, or not a place you could stand in`);
+  console.log(`  ${skippedModern} of those had only a modern-period date (1700 or later), which is not a start year`);
   console.log(`  ${bce} of the new rows begin BCE`);
 
   if (CHECK_ONLY) {
