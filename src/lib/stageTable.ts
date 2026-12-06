@@ -157,6 +157,15 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: -275, suffix: '-b60' },  // c. 275 BCE: neglected as Babylon empties (a guess)
     { from: 100, suffix: '-ruin' },  // c. 100 CE: a ruined mound, until Koldewey digs (1899)
   ],
+  // The Statue of Zeus at Olympia in its temple (zeus.ts), a representation.
+  // Wikipedia ('Temple of Zeus, Olympia'; 'Statue of Zeus at Olympia').
+  'zeus-statue': [
+    { from: -472, suffix: '-b20' },  // c. 472 BCE: Libon's temple begun
+    { from: -456, suffix: '-b50' },  // 456 BCE: the temple finished, its cella empty
+    { from: -435, suffix: '' },      // c. 435 BCE: Phidias's statue (the pin's date)
+    { from: 426, suffix: '-b80' },   // 426 CE: the sanctuary burned; the statue gone
+    { from: 522, suffix: '-ruin' },  // 522 CE (and 551): earthquakes throw down the columns
+  ],
   // Tower Bridge (towerBridgeSite.ts): only the paint changed. Opened 30 June 1894.
   'tower-bridge-site': [
     { from: 1894, suffix: '-b30' }, // chocolate-brown ironwork

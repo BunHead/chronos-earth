@@ -442,6 +442,24 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Statue of Zeus at Olympia in its temple (components/zeus.ts), a
+    // REPRESENTATION after Pausanias, the excavated temple and Wikipedia. The
+    // build fractions pick its stages; the globe swaps the same ones by date.
+    match: 'statue of zeus',
+    phases: [
+      { fromYear: -472, yearLabel: 'c. 472 BCE', label: 'The temple being built', model: 'zeus-statue', build: 0.2,
+        note: 'The people of Elis began a great Doric temple to Zeus, designed by Libon of Elis: 6 by 13 columns, each about 10.5 m high, of local stone coated in white stucco. How it looked while being built is a guess.' },
+      { fromYear: -456, yearLabel: '456 BCE', label: 'The temple finished', model: 'zeus-statue', build: 0.5,
+        note: 'About 64 by 28 m and 20.7 m to the top of its gables, roofed in marble tiles, with a gilt Victory and gilt cauldrons on the roof. Its inner hall stood empty for some twenty years.' },
+      { fromYear: -435, yearLabel: 'c. 435 BCE', label: 'The Statue of Zeus (a representation)', model: 'zeus-statue', build: 1,
+        note: 'Phidias made Zeus enthroned, about 12.4 m high, of ivory and gold on a wooden frame, holding a Victory and a sceptre with an eagle. Writers said that if he stood up he would unroof the temple. Here the roof is cut away so you can see him.' },
+      { fromYear: 426, yearLabel: '426 CE', label: 'Burned', model: 'zeus-statue', build: 0.8,
+        note: 'The sanctuary burned in 426. The statue was gone: either taken to Constantinople and lost in a palace fire in 475, or burned here. The stone temple stood without its roof.' },
+      { fromYear: 522, yearLabel: '522 and 551 CE', label: 'Thrown down', model: 'zeus-statue', state: 'ruin',
+        note: 'Earthquakes in 522 and 551 threw down the columns, whose drums still lie in rows where they fell. Floods then buried the site under up to 8 m of silt until German archaeologists dug it out from 1875.' },
+    ],
+  },
+  {
     // The Lighthouse of Alexandria (components/pharos.ts), a REPRESENTATION
     // after Thiersch (1909) from al-Balawi's measurements (1166). The build
     // fractions pick its stages; the globe swaps the same ones by date.

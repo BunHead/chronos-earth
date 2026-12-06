@@ -147,7 +147,7 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // The Hanging Gardens (components/hangingGardens.ts), a representation in
   // true metres: Diodorus' 4 plethra (120 m) on a 128 m ground slab.
   'hanging-gardens': { widthM: 128, facingDeg: 0 },
-  'zeus-statue': { widthM: 40, facingDeg: 0 },
+  'zeus-statue': { widthM: 88, facingDeg: 0 }, // the temple's precinct (zeus.ts): long axis east-west
   'artemis-temple': { widthM: 115, facingDeg: 0 },
   // The Mausoleum (components/mausoleum.ts) in true metres on its 60 m court,
   // so widthM is the court's span. Its long axis runs east-west (Pliny).
