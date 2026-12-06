@@ -1156,6 +1156,9 @@ function gateDraped(entity: Cesium.Entity, p: Placement, suffix: string): boolea
     // No terrain heights: a section keeps its stock glb; Badaling's stock one
     // carries a made-up ridge, so it stays hidden rather than float on the hills.
     if (p.model === 'great-wall') entity.show = false;
+    // Hung draped before (a later stage failed to build)? Seat it as stock again.
+    const was = (entity.model.uri as Cesium.Property | undefined)?.getValue(Cesium.JulianDate.now());
+    if (typeof was === 'string' && was.startsWith('blob:')) seat(entity, p);
     return p.model === 'great-wall';
   }
   const uri = drapeUri(p.model, suffix, again);
