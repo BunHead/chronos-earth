@@ -598,7 +598,7 @@
      "lat": 32.5424,
      "altitude": 300000,
      "title": "The Hanging Gardens of Babylon",
-     "text": "Terraces of trees and flowers rising like a green hillside beside the river, watered by machines that lifted water to the top. No one has ever found them — this is the only Wonder we're not even sure was real, or whether it stood here at Babylon or far to the north at Nineveh."
+     "text": "Nobody is sure these gardens were real, or that they stood at Babylon. No trace has been found. Many scholars now think the real garden was Sennacherib's at Nineveh, shown on British Museum reliefs. This is the Greek and Roman picture: green terraces rising like a theatre, with water lifted by machines."
     },
     {
      "year": -550,
@@ -886,7 +886,7 @@
      "lat": 32.5424,
      "altitude": 520,
      "title": "The Hanging Gardens of Babylon (a representation)",
-     "text": "Said to be built c. 600 BCE by King Nebuchadnezzar II: terraces of trees rising like a theatre, watered by screws lifting water from the river. No trace has been found, so this is a picture of what Greek writers describe."
+     "text": "Said to be built c. 600 BCE by King Nebuchadnezzar II, but not proven. No trace has been found here. This is a picture of what Greek writers describe: a green hillside of terraces, a roofed colonnade with trees on top, and bronze screws lifting river water."
     },
     {
      "year": 500,
@@ -894,7 +894,15 @@
      "lat": 32.5424,
      "altitude": 520,
      "title": "The Hanging Gardens: a mound (a representation)",
-     "text": "Babylon emptied after c. 275 BCE, and one view is that the gardens were gone by about the 1st century CE. Some scholars think they were really at Nineveh; others that they never existed."
+     "text": "Babylon emptied after c. 275 BCE, and one view is that the gardens were gone by about the 1st century CE. Koldewey's vaulted building here is now read as storerooms, not gardens. Some scholars think they were at Nineveh; others that they never existed."
+    },
+    {
+     "year": -640,
+     "lon": 43.1528,
+     "lat": 36.3594,
+     "altitude": 520,
+     "title": "Sennacherib's garden at Nineveh (a representation)",
+     "text": "A well-documented palace garden, built c. 700 BCE and shown on British Museum reliefs, may be the real Hanging Gardens. Many scholars think so (Dalley, 2013). It is not proven, and it is not a second Wonder. This model is a picture of that idea; its sizes are estimates."
     },
     {
      "year": -50,

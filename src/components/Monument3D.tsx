@@ -31,6 +31,7 @@ import { buildColossus } from './colossus';
 import { buildPharos } from './pharos';
 import { buildMausoleum } from './mausoleum';
 import { buildHangingGardens } from './hangingGardens';
+import { buildNinevehGarden } from './ninevehGarden';
 import { buildZeus } from './zeus';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
@@ -3512,6 +3513,11 @@ export function buildModel(
     // and whether at Babylon, is debated.
     ground = '#b9a47f';
     buildHangingGardens(group, buildFrac, ruined);
+  } else if (model === 'nineveh-garden') {
+    // Sennacherib's palace garden at Nineveh through time (ninevehGarden.ts): the
+    // second, leading-theory variant of the Hanging Gardens, a REPRESENTATION.
+    ground = '#b9a47f';
+    buildNinevehGarden(group, buildFrac, ruined);
   } else if (model === 'zeus-statue') {
     // Phidias's Statue of Zeus in Libon's temple at Olympia, through time
     // (zeus.ts): a REPRESENTATION in true metres, the roof cut away over the

@@ -373,15 +373,80 @@
       "model": "hanging-gardens",
       "builtYear": -600,
       "builtYearLabel": "c. 600 BCE",
-      "consensusSummary": "A legendary ascending series of planted terraces said to have been raised at Babylon, greenery spilling over stone vaults and watered by machines lifting water from the Euphrates. The only one of the Seven Wonders whose site has never been located, and whose very existence is debated — no Babylonian text mentions it, and some scholars place it at Nineveh instead.",
-      "significance": "One of the Seven Wonders of the Ancient World — and the most mysterious, surviving only in later Greek and Roman descriptions.",
+      "consensusSummary": "Nobody is sure the Hanging Gardens were real, or that they stood at Babylon. No Babylonian text mentions them and no trace has been found there. Many scholars now think the real garden was Sennacherib's palace garden at Nineveh, shown on British Museum reliefs. This picture follows the Greek and Roman writers: planted terraces rising like a theatre, with a roofed colonnade, watered by machines lifting river water. It is a representation.",
+      "significance": "One of the Seven Wonders of the Ancient World, and the least certain. It survives only in later Greek and Roman writing.",
       "keyFacts": [
-        "One of the Seven Wonders of the Ancient World",
-        "Attributed to King Nebuchadnezzar II for his queen Amytis",
-        "No archaeological trace has ever been confirmed",
-        "Some scholars argue it was really at Nineveh, built by the Assyrian king Sennacherib"
+        "One of the Seven Wonders of the Ancient World, and the most uncertain",
+        "No Babylonian text mentions it, and no trace has been found at Babylon",
+        "Koldewey's vaulted building at Babylon was once read as the gardens; it is now generally read as storerooms",
+        "Only Josephus (quoting Berossus) names King Nebuchadnezzar II as the builder",
+        "Many scholars, following Stephanie Dalley (2013), think it was Sennacherib's garden at Nineveh; British Museum reliefs show a garden watered by an aqueduct",
+        "The globe has a second pin, Sennacherib's garden at Nineveh, drawn as a representation of that idea"
       ],
       "links": [
+        {
+          "label": "Wikipedia: Hanging Gardens of Babylon",
+          "url": "https://en.wikipedia.org/wiki/Hanging_Gardens_of_Babylon"
+        },
+        {
+          "label": "Stephanie Dalley, short account (Oxford University Press blog, 2013)",
+          "url": "https://blog.oup.com/2013/06/mystery-hanging-garden-babylon/"
+        },
+        {
+          "label": "Archaeology magazine, Nov/Dec 2025: Secrets of the Seven Wonders, Hanging Garden",
+          "url": "https://archaeology.org/issues/online/collection/hanging-garden/secrets-of-the-seven-wonders/"
+        },
+        {
+          "label": "Livius.org: the weak evidence at Babylon",
+          "url": "https://www.livius.org/articles/place/babylon/babylon-hanging-gardens/"
+        }
+      ]
+    },
+    {
+      "id": "sennacherib-hanging-garden-nineveh",
+      "name": "Sennacherib's garden at Nineveh",
+      "category": "monument",
+      "lat": 36.3594,
+      "lon": 43.1528,
+      "model": "nineveh-garden",
+      "builtYear": -700,
+      "builtYearLabel": "c. 700 BCE",
+      "consensusSummary": "The palace garden of King Sennacherib, on the Kuyunjik mound at Nineveh (Mosul, Iraq), built about 700 BCE. His own texts describe a garden made to look like a mountain, with fruit trees, canals and bronze machines lifting water. Many scholars, following Stephanie Dalley (2013), think this is the garden behind the Hanging Gardens of the Seven Wonders. That is the leading theory, not a proven fact, and this is not a second Wonder of the list. This is a representation: no garden has been dug up here, so every size is an estimate.",
+      "significance": "A well-documented Assyrian palace garden that may be the real source of the Hanging Gardens legend. Shown beside, not instead of, the traditional pin at Babylon.",
+      "keyFacts": [
+        "Built about 700 BCE by Sennacherib (reigned 704–681 BCE), who made Nineveh his capital",
+        "His own inscriptions boast of a garden like a mountain landscape, 'a wonder for all peoples', with bronze devices lifting water",
+        "A lost relief from his palace, known only from Layard's drawing, shows a pillared walkway with trees on its roof",
+        "British Museum relief BM 124939, from his grandson Ashurbanipal's North Palace, shows a garden watered by an aqueduct. It is a later garden, a century on",
+        "The Jerwan aqueduct, part of Sennacherib's canals, still stands",
+        "Nineveh fell in 612 BCE. No garden has been found; the size, place and shape here are estimates",
+        "Not proven, and not a second Wonder: the traditional Wonder pin stays at Babylon"
+      ],
+      "links": [
+        {
+          "label": "Stephanie Dalley, short account (Oxford University Press blog, 2013)",
+          "url": "https://blog.oup.com/2013/06/mystery-hanging-garden-babylon/"
+        },
+        {
+          "label": "British Museum blog: Paradise on earth, the gardens of Ashurbanipal",
+          "url": "https://www.britishmuseum.org/blog/paradise-earth-gardens-ashurbanipal"
+        },
+        {
+          "label": "British Museum relief BM 124939 (1856,0909.36)",
+          "url": "https://www.britishmuseum.org/collection/object/W_1856-0909-36_1"
+        },
+        {
+          "label": "Archaeology magazine, Nov/Dec 2025: Secrets of the Seven Wonders, Hanging Garden",
+          "url": "https://archaeology.org/issues/online/collection/hanging-garden/secrets-of-the-seven-wonders/"
+        },
+        {
+          "label": "Stampoultzidis et al., Water History (2024): the Nineveh canals",
+          "url": "https://doi.org/10.1007/s12685-024-00348-3"
+        },
+        {
+          "label": "Timothy Potts, review of Dalley (New York Review of Books, 2013): the debate",
+          "url": "https://www.nybooks.com/articles/2013/09/26/looking-hanging-gardens-babylon/"
+        },
         {
           "label": "Wikipedia: Hanging Gardens of Babylon",
           "url": "https://en.wikipedia.org/wiki/Hanging_Gardens_of_Babylon"

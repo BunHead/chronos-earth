@@ -482,13 +482,29 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     match: 'hanging gardens',
     phases: [
       { fromYear: -605, yearLabel: 'c. 605 BCE', label: 'Being built (a representation)', model: 'hanging-gardens', build: 0.3,
-        note: 'A picture, not a record. A later writer, Berossus, says King Nebuchadnezzar II built a garden for his queen, who missed the hills of her home. No Babylonian text mentions it, and no trace has been found. Shown here with its brick vaults going up.' },
+        note: 'A picture, not a record. Nobody is sure the gardens were real, or that they stood at Babylon. A later writer, Berossus, says King Nebuchadnezzar II built a garden for his queen, who missed the hills of her home. No Babylonian text mentions it. Shown with its brick vaults going up.' },
       { fromYear: -600, yearLabel: 'c. 600 BCE', label: 'The Hanging Gardens (a representation)', model: 'hanging-gardens', build: 1,
-        note: 'What Greek writers describe: a square about 120 m a side, terraces rising like a theatre to about 25 m, galleries on pillars, deep soil with trees, and screws lifting water from the river. Some scholars think the real gardens were at Nineveh, built by King Sennacherib; others that they never existed.' },
+        note: 'Not proven. This is what Greek writers describe: a square about 120 m a side, green terraces rising like a theatre to about 25 m, a roofed colonnade with trees on its roof, deep soil, and bronze screws and a stair by the river. Many scholars now think the real garden was Sennacherib\'s at Nineveh, shown on British Museum reliefs (see that pin). Others think it never existed.' },
       { fromYear: -275, yearLabel: 'c. 275 BCE', label: 'Neglected (a representation)', model: 'hanging-gardens', build: 0.6,
         note: 'In about 275 BCE many people of Babylon were moved to the new city of Seleucia. No writer says when the gardens were neglected: this stage is a guess.' },
       { fromYear: 100, yearLabel: 'c. 100 CE', label: 'A ruined mound (a representation)', model: 'hanging-gardens', state: 'ruin',
-        note: 'One view is that they were destroyed about the 1st century CE. Shown as a worn mound of mud brick. When Robert Koldewey dug Babylon (1899–1917), no certain trace of the gardens was found.' },
+        note: 'One view is that they were destroyed about the 1st century CE. Shown as a worn mound of mud brick. Koldewey dug Babylon (1899–1917) and found no certain trace. His vaulted building, once thought to be the gardens, is now generally read as storerooms.' },
+    ],
+  },
+  {
+    // Sennacherib's garden at Nineveh (components/ninevehGarden.ts): the second
+    // variant, a REPRESENTATION of the leading theory (Dalley, 2013). Not proven,
+    // and not a second Wonder of the list; every label says so.
+    match: 'sennacherib',
+    phases: [
+      { fromYear: -705, yearLabel: 'c. 705 BCE', label: 'Being built (a representation)', model: 'nineveh-garden', build: 0.3,
+        note: 'A picture, not a record. King Sennacherib made Nineveh his capital about 700 BCE and built a great palace on the Kuyunjik mound. His own texts boast of a garden made like a mountain, with canals, an aqueduct and bronze water-lifters. Shown with its terraces going up. The real size and place are not known.' },
+      { fromYear: -700, yearLabel: 'c. 700 BCE', label: 'Sennacherib\'s garden (a representation)', model: 'nineveh-garden', build: 1,
+        note: 'Many scholars, following Stephanie Dalley (2013), think this palace garden lies behind the Hanging Gardens of the Seven Wonders. It is the leading theory, not proven, and not a second Wonder. Drawn from his inscriptions, a lost relief drawing of a pillared walkway with trees on its roof, and a later British Museum relief (BM 124939). All sizes are estimates.' },
+      { fromYear: -645, yearLabel: 'c. 645 BCE', label: 'Grown full, in Ashurbanipal\'s time (a representation)', model: 'nineveh-garden', build: 0.7,
+        note: 'Sennacherib\'s grandson Ashurbanipal ruled from 668 BCE. A relief from his North Palace (BM 124939) shows a garden watered by an aqueduct, with a pavilion, a royal stela, pines, palms and vines. This stage shows the trees grown tall. The date is a guess.' },
+      { fromYear: -612, yearLabel: '612 BCE', label: 'A worn mound (a representation)', model: 'nineveh-garden', state: 'ruin',
+        note: 'Nineveh fell in 612 BCE and its palaces were burned. Shown as a worn mound of mud brick, left to weather for centuries. The Jerwan aqueduct, built for Sennacherib\'s canals, still stands.' },
     ],
   },
   {
