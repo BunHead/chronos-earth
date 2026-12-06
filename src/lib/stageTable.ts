@@ -146,6 +146,17 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1200, suffix: '-b60' },  // from the 1100s: broken by earthquakes (a nominal date)
     { from: 1402, suffix: '-ruin' }, // 1402: in ruins; quarried away by the Knights, 1494-1522
   ],
+  // The Hanging Gardens of Babylon (components/hangingGardens.ts): a
+  // REPRESENTATION; their existence and place are debated. Dates hedged:
+  // Wikipedia (Nebuchadnezzar II, r. 605-562 BCE; perhaps destroyed about the
+  // 1st century CE); Britannica / Univ. Münster (Babylon's people moved to
+  // Seleucia c. 275 BCE). The pin's own date (-600) is unchanged.
+  'hanging-gardens': [
+    { from: -605, suffix: '-b30' },  // 605 BCE: Nebuchadnezzar's accession; building (a guess)
+    { from: -600, suffix: '' },      // c. 600 BCE: the gardens (the pin's date)
+    { from: -275, suffix: '-b60' },  // c. 275 BCE: neglected as Babylon empties (a guess)
+    { from: 100, suffix: '-ruin' },  // c. 100 CE: a ruined mound, until Koldewey digs (1899)
+  ],
   // Tower Bridge (towerBridgeSite.ts): only the paint changed. Opened 30 June 1894.
   'tower-bridge-site': [
     { from: 1894, suffix: '-b30' }, // chocolate-brown ironwork

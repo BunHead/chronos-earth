@@ -419,6 +419,12 @@ const PLACEMENTS: Placement[] = [
   // 1522 (broken up for the Knights' castle). Its building (from c. 355 BCE),
   // its earthquakes (from the 1100s) and its ruin (1402) are in STAGE_TABLE.
   { model: 'mausoleum', title: 'Mausoleum at Halicarnassus', lat: 37.038, lon: 27.4241, builtYear: -350, endYear: 1522 },
+  // The Hanging Gardens of Babylon (components/hangingGardens.ts): a
+  // REPRESENTATION on the traditional pin; whether they existed, and whether
+  // here, is debated. Shown from c. 600 BCE (the pin's date) until 1899, when
+  // Koldewey began digging Babylon and found no certain trace: from then on
+  // the real site's photo stands alone.
+  { model: 'hanging-gardens', title: 'Hanging Gardens of Babylon', lat: 32.5424, lon: 44.4209, builtYear: -600, endYear: 1899 },
   { model: 'liberty', title: 'Statue of Liberty', lat: 40.6892, lon: -74.0445, builtYear: 1886 },
   { model: 'leaning-tower', title: 'Leaning Tower of Pisa', lat: 43.723, lon: 10.3966, builtYear: 1372 },
   { model: 'aqueduct', title: 'Pont du Gard', lat: 43.9475, lon: 4.535, builtYear: 60 },

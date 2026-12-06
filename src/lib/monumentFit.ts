@@ -144,7 +144,9 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // canal (local +Z) to bearing 270°: due west, toward the Atlantic.
   rings: { widthM: 24911, facingDeg: -90 },
   // Seven Wonders of the Ancient World — real footprints (m) of what stood.
-  'hanging-gardens': { widthM: 120, facingDeg: 0 },
+  // The Hanging Gardens (components/hangingGardens.ts), a representation in
+  // true metres: Diodorus' 4 plethra (120 m) on a 128 m ground slab.
+  'hanging-gardens': { widthM: 128, facingDeg: 0 },
   'zeus-statue': { widthM: 40, facingDeg: 0 },
   'artemis-temple': { widthM: 115, facingDeg: 0 },
   // The Mausoleum (components/mausoleum.ts) in true metres on its 60 m court,
