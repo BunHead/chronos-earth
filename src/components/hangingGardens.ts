@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Kit, apron, rnd, rubble } from './wonderKit';
-import { PLANT, bronzeScrew, dried, lowPalm, lowPine, lowTree, slopeBank } from './gardenPlants';
+import { PLANT, bronzeScrew, dried, lowPalm, lowPine, lowTree } from './gardenPlants';
 
 /**
  * The Hanging Gardens of Babylon — a REPRESENTATION, and the most uncertain
@@ -99,7 +99,7 @@ const TOPGREEN = '#6f8f3e';
 const GALLERY = '#2a231c';
 const WATER = '#4d7b84';
 const TIMBER = '#7a5a38';
-const GROUND = '#c2ab84';
+const GROUND = '#d6c9ad'; // baked-brick paving between the beds
 const SAIL = '#e8dfc8';
 
 type V3 = [number, number, number];
@@ -181,28 +181,38 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
   const half = H.sideM / 2;
   const CX = H.poolX, CZ = H.poolZ;
 
-  apron(kit, H.apronM, H.apronM, H.apronH, GROUND);
+  apron(kit, H.apronM, H.apronM, H.apronH, stage === 'remains' ? '#c2ab84' : GROUND); // paving while it stands; bare earth once ruined
   const G = H.apronH;
   const rise = H.topM / H.terraces; // 5 m
   const ai = (k: number) => H.poolA + k * H.tierA, bi = (k: number) => H.poolB + k * H.tierB;
   const yTier = (k: number) => G + (k + 1) * rise; // the top of tier k
   const yBase = (k: number) => (k === 0 ? G : yTier(k - 1));
 
-  // ---------- THE EUPHRATES, in front of (outside) the river wall, whose foot stands on its bank ----------
+  const STAIRS = [0, -1.08, 1.08]; // the stairways' bearings round the pool (radians from north)
+  const stairW = (sp: number) => (sp === 0 ? 6 : 3.4); // the middle stair is wide
+  const stairHalf = (sp: number) => (sp === 0 ? 6 : 1.9); // the width kept clear: the middle one has a cascade each side
+  const nearStair = (phi: number, a: number, b: number, extra: number) =>
+    STAIRS.some((sp) => Math.abs(phi - sp) * Math.hypot(a * Math.cos(phi), b * Math.sin(phi)) < stairHalf(sp) + extra);
+  // Is a point on the horseshoe of tiers (not the bowl inside it, nor the open south)?
+  const inHorseshoe = (x: number, z: number, margin: number) => {
+    const ra = (s: number) => H.poolA + s * (ai(5) - H.poolA), rb = (s: number) => H.poolB + s * (bi(5) - H.poolB);
+    const f = (s: number) => ((x - CX) / ra(s)) ** 2 + ((z - CZ) / rb(s)) ** 2;
+    const sMax = 1 + margin / (ai(5) - H.poolA);
+    if (f(0) <= 1 || f(sMax) > 1) return false;
+    let lo = 0, hi = sMax;
+    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (f(m) > 1) lo = m; else hi = m; }
+    return Math.abs(Math.atan2((x - CX) / ra(lo), -(z - CZ) / rb(lo))) < H.wrap + 0.02;
+  };
+
+  // ---------- THE EUPHRATES, outside the river wall: the water runs right up to the wall's foot ----------
   {
-    const pts: Array<[number, number]> = [];
-    const edge = (x: number) => H.wallZ1 + 4.9 + Math.sin(x * 0.09) * 1.0 + Math.sin(x * 0.21 + 1) * 0.6;
     const sh = new THREE.Shape();
-    sh.moveTo(-64, -64); sh.lineTo(64, -64);
-    for (let x = 64; x >= -64; x -= 4) pts.push([x, edge(x)]);
-    for (const [x, z] of pts) sh.lineTo(x, -z);
+    sh.moveTo(-64, -64); sh.lineTo(64, -64); sh.lineTo(64, -(H.wallZ1 - 0.3)); sh.lineTo(-64, -(H.wallZ1 - 0.3));
     sh.closePath();
     const g = new THREE.ShapeGeometry(sh);
     g.rotateX(-Math.PI / 2);
     g.translate(0, G + 0.15, 0);
     kit.add(g, '#4a7d88', 'marble', undefined, (t) => 0.9 + rnd(t, 9) * 0.2);
-    // The bank: a sandy slope from the wall's foot down to the water.
-    slopeBank(kit, 126, 2.6, 0.7, 0, H.wallZ1 + 2.3, G + 0.7, '#cdb88c');
   }
 
   // ---------- THE RUIN: a worn mound, aged and not blown up ----------
@@ -220,7 +230,7 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
       const ring = rho > 0.38 && rho < 1.02 ? Math.sin(Math.PI * Math.min(1, (rho - 0.38) / 0.64)) : 0; // the horseshoe, slumped
       const gully = Math.sin(x * 0.19 + z * 0.05) * 0.8 + Math.cos(z * 0.23 - x * 0.07) * 0.6;
       const fall = Math.max(0, 1 - Math.pow(edge, 3));
-      pos.setY(v, G + Math.max(0, (1 + 12 * ring * north + gully * 1.1 * (ring > 0 ? 1 : 0.3)) * fall));
+      pos.setY(v, G + 0.05 + Math.max(0, (1 + 12 * ring * north + gully * 1.1 * (ring > 0 ? 1 : 0.3)) * fall));
     }
     mound.computeVertexNormals();
     kit.add(mound, '#b09474', 'matte', undefined, (_t, c) => 0.85 + 0.2 * Math.min(1, (c.y - G) / 14));
@@ -248,7 +258,6 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
   // face an arcade of arches in sand-coloured brick, each top planted.
   // ===================================================================
   const recess = archRecess(2.2, 3.6);
-  const STAIRS = [0, -1.08, 1.08]; // the stairways' bearings round the pool (radians from north)
   for (let k = 0; k < built; k++) {
     const yb = yBase(k), yt = yTier(k);
     const { top, wall } = tierSector(CX, CZ, ai(k), bi(k), ai(k + 1), bi(k + 1), H.wrap, yb, yt - (building ? 1.2 : 0), 56, k === built - 1);
@@ -260,7 +269,7 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
     const bays = Math.round(arc / 4.4);
     for (let b = 0; b < bays; b++) {
       const phi = -H.wrap + ((b + 0.5) / bays) * 2 * H.wrap;
-      if (STAIRS.some((s) => Math.abs(phi - s) < 0.07)) continue; // the stairways cut the face
+      if (nearStair(phi, ai(k), bi(k), 0.3)) continue; // the stairways cut the face
       if (neglected && k === 1 && phi > 0.5 && phi < 1.0) continue; // a collapsed stretch
       const [x, z] = ep(CX, CZ, ai(k), bi(k), phi);
       const ry = Math.atan2(-Math.sin(phi) / ai(k), Math.cos(phi) / bi(k));
@@ -290,31 +299,51 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
     kit.masonry(8, 30, rx, rz - 12, G, G + 8, BRICK_DK, 1.1, 'matte', 95);
   }
 
-  // ---------- THE POOL, the stairways down to it, the pier and boats ----------
-  // A big, irregular lake: it fills the horseshoe's bowl and its south lobe comes
-  // close to the river wall (the Captain's reference), with a narrow quay between.
-  const poolShape = (scale: number, dyn = 0) => {
+  // ---------- THE LAKE, the stairways down to it, the cascade, the pier and boats ----------
+  // A big lake with an uneven, natural shore: it fills the horseshoe's bowl,
+  // spreads wide in front of the terraces (further to the east than the west),
+  // and runs up to the river wall, where the water gate joins it to the Euphrates.
+  const LOBE: Array<[number, number]> = [
+    [30, 25.5], [36.5, 30], [42.5, 34.5], [42, 40.5], [35, 43.6], [24, 43.9], [12, 43.9], [0, 43.6],
+    [-7, 41.6], [-12.5, 38.2], [-18.5, 39.6], [-26, 41.8], [-34, 40], [-37, 35.2], [-30.5, 30], [-23, 26],
+  ];
+  const lakePts = (scale: number): Array<[number, number]> => {
     const raw: Array<[number, number]> = [];
     for (let i = 0; i <= 14; i++) { // the bowl: the horseshoe's inner ellipse
       const ph = -H.wrap + (i / 14) * 2 * H.wrap;
       raw.push(ep(CX, CZ, H.poolA + 0.4, H.poolB + 0.4, ph));
     }
-    const lobe: Array<[number, number]> = [[31, 27], [34.5, 34], [31.5, 40], [22, 42.2], [10, 40.6], [-2, 42.4], [-14, 41], [-24, 40], [-28.5, 33], [-24.5, 27]];
-    lobe.forEach(([x, z], i) => raw.push([x + (rnd(i, 61) - 0.5) * 1.6, z + (rnd(i, 62) - 0.5) * 1.4]));
+    LOBE.forEach(([x, z], i) => raw.push([x + (rnd(i, 61) - 0.5) * 1.2, Math.min(43.9, z + (rnd(i, 62) - 0.5) * 1.0)]));
     const cxm = CX, czm = CZ + 14;
-    const v3 = raw.map(([x, z]) => new THREE.Vector3(cxm + (x - cxm) * scale, czm + (z - czm) * scale + dyn, 0));
-    const curve = new THREE.CatmullRomCurve3(v3, true, 'catmullrom', 0.5);
+    const v3 = raw.map(([x, z]) => new THREE.Vector3(cxm + (x - cxm) * scale, czm + (z - czm) * scale, 0));
+    return new THREE.CatmullRomCurve3(v3, true, 'catmullrom', 0.5).getPoints(120).map((v) => [v.x, Math.min(44.2, v.y)] as [number, number]);
+  };
+  const shoreFull = lakePts(1), shore = neglected ? lakePts(0.9) : shoreFull;
+  const lakeGeo = (pts: Array<[number, number]>) => {
     const sh = new THREE.Shape();
-    curve.getPoints(110).forEach((v, i) => (i ? sh.lineTo(v.x, -v.y) : sh.moveTo(v.x, -v.y)));
+    pts.forEach(([x, z], i) => (i ? sh.lineTo(x, -z) : sh.moveTo(x, -z)));
     const g = new THREE.ShapeGeometry(sh);
     g.rotateX(-Math.PI / 2);
     return g;
   };
+  const inLake = (x: number, z: number) => { // point in polygon
+    let inside = false;
+    for (let i = 0, j = shoreFull.length - 1; i < shoreFull.length; j = i++) {
+      const [xi, zi] = shoreFull[i], [xj, zj] = shoreFull[j];
+      if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+    }
+    return inside;
+  };
   if (!building) {
-    const g = poolShape(neglected ? 0.9 : 1);
+    const g = lakeGeo(shore);
     g.translate(0, G + 0.25, 0);
     kit.add(g, neglected ? '#5f7a6a' : WATER, 'marble', undefined, (t) => 0.92 + rnd(t, 8) * 0.14);
-    // Three stairways down the tiers; the lowest runs into the water.
+    if (neglected) { // the lake has shrunk: a margin of mud and reeds where the water was
+      const mud = lakeGeo(shoreFull);
+      mud.translate(0, G + 0.12, 0);
+      kit.add(mud, '#8a7656', 'matte');
+    }
+    // Three stairways down the tiers; the lowest runs into the water. The middle one is wide.
     for (const sp of STAIRS) {
       for (let k = 0; k < H.terraces; k++) {
         if (neglected && k >= 3 && sp !== 0) continue;
@@ -327,12 +356,31 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
           const d = ((i + 0.5) * run) / steps;
           const top = yt - ((i + 1) * rise) / steps;
           if (top <= yb) break;
-          kit.add(new THREE.BoxGeometry(3.4, top - yb, run / steps + 0.06), BRICK_LT, 'matte',
+          kit.add(new THREE.BoxGeometry(stairW(sp), top - yb, run / steps + 0.06), BRICK_LT, 'matte',
             new THREE.Matrix4().makeRotationY(ry).setPosition(fx + ux * d, (yb + top) / 2, fz + uz * d));
         }
       }
     }
-    // The landing pier, from the north shore out across the water.
+    // The cascade: two runnels either side of the middle stair, falling tier by
+    // tier from the top to the lake. Guessed, after the reference.
+    const lipZ = (k: number, off: number) => CZ - bi(k) * Math.sqrt(1 - (off / ai(k)) ** 2);
+    const fall = neglected ? '#5f7a6a' : '#6d9aa0';
+    for (const off of [-4.7, 4.7]) {
+      const x = CX + off;
+      for (let k = 0; k < H.terraces; k++) {
+        const yb = yBase(k), yt = yTier(k), z0 = lipZ(k, off), run = 4;
+        const L = Math.hypot(run, rise), a = Math.atan2(rise, run);
+        if (!neglected) kit.put(new THREE.BoxGeometry(1.5, 0.12, L), fall, 'marble', x, (yt + yb) / 2 + 0.12, z0 + run / 2, a);
+        kit.put(new THREE.BoxGeometry(2.3, 0.5, L + 0.4), BRICK_DK, 'matte', x, (yt + yb) / 2 - 0.15, z0 + run / 2, a);
+        // The flat runnel across the tier's top to the next fall.
+        const zA = k === H.terraces - 1 ? CZ - bi(k + 1) + 1.2 : lipZ(k + 1, off) + run, zB = z0;
+        if (zB > zA) {
+          kit.box(2.3, 0.3, zB - zA, x, yt + 0.1, (zA + zB) / 2, BRICK_DK);
+          if (!neglected) kit.box(1.5, 0.1, zB - zA, x, yt + 0.28, (zA + zB) / 2, fall, 'marble');
+        }
+      }
+    }
+    // The landing pier, from the foot of the middle stair out across the water.
     const pz0 = CZ - H.poolB + 3.5;
     kit.box(3.2, 0.4, 22, CX, G + 0.75, pz0 + 11, TIMBER);
     for (let i = 0; i < 9; i++) for (const sx of [-1.4, 1.4]) kit.box(0.3, 1.2, 0.3, CX + sx, G + 0.35, pz0 + 1 + i * 2.5, TIMBER);
@@ -346,44 +394,55 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
     };
     boat(CX - 12, CZ + 10, 0.3, true);
     boat(CX + 14, CZ + 8, -0.5, false);
-    boat(CX - 2, CZ + 22, 1.3, true);
-    boat(CX + 16, CZ + 22, 0.2, true);
-    boat(CX - 18, CZ + 24, -0.4, false);
+    boat(CX - 3, CZ + 21, 1.3, true);
+    boat(CX + 15, CZ + 22, 0.2, true);
+    boat(CX + 31, CZ + 20, -0.6, false);
+    boat(CX - 32, CZ + 22, 0.5, true);
+    // Reeds and a few palms along the shore, where it is not under the tiers.
+    shore.forEach(([x, z], i) => {
+      if (inHorseshoe(x, z, 0.4) || z > 42.6 || i % 3) return;
+      if (neglected && i % 2) return;
+      kit.put(new THREE.OctahedronGeometry(0.75 + rnd(i, 70) * 0.5, 0), dried(PLANT.leaf[i % 5], dry), 'matte', x, G + 0.45, z, 0, rnd(i, 71) * 3, 0, 1.3, 0.9, 1.3);
+      if (i % 12 === 0 && (x < -14 || x > 22)) lowPalm(kit, x + 1.2, G + 0.2, z - 0.6, 400 + i, 7 + rnd(i, 72) * 3, dry);
+    });
   } else {
-    // A dry pit where the pool will be: dark, trodden mud.
-    const g = poolShape(0.95);
+    // A dry pit where the lake will be: dark, trodden mud.
+    const g = lakeGeo(lakePts(0.95));
     g.translate(0, G + 0.08, 0);
     kit.add(g, '#6b5a43', 'matte');
   }
 
-  // ---------- THE COLONNADE: a roofed, pillared walkway, trees on its roof ----------
-  // Dalley matches this to the lost Layard drawing of a Nineveh relief and to
-  // the Greek writers. It stands on the top tier, at the north. Its place and
-  // height are a guess; it is kept low so the top stays near Diodorus' 25 m.
+  // ---------- THE COLONNADE: a roofed, pillared walkway along the whole top crescent ----------
+  // Dalley matches a pillared walkway to the lost Layard drawing of a Nineveh
+  // relief and to the Greek writers. Here it runs round the whole top tier, at its
+  // back, as in the reference. Its form and height are a guess; it is kept low so
+  // the top stays near Diodorus' 25 m.
   if (!building) {
     const k = H.terraces - 1, y0 = yTier(k);
-    const a1 = ai(k) + 0.15 * H.tierA, b1 = bi(k) + 0.15 * H.tierB, a2 = ai(k) + 0.8 * H.tierA, b2 = bi(k) + 0.8 * H.tierB;
-    const w = 0.62;
-    const ch = 3.2;
-    const cols = 15;
-    for (let i = 0; i < cols; i++) {
-      const phi = -w + (i / (cols - 1)) * 2 * w;
-      for (const [aa, bb] of [[a1, b1], [a2, b2]] as const) {
-        if (neglected && i > 10 && aa === a2) continue; // a corner fallen in
+    const a1 = ai(k) + 0.45 * H.tierA, b1 = bi(k) + 0.45 * H.tierB, a2 = ai(k) + 0.93 * H.tierA, b2 = bi(k) + 0.93 * H.tierB;
+    const w = H.wrap - 0.03, ch = 3.2;
+    for (const [aa, bb] of [[a1, b1], [a2, b2]] as const) {
+      let phi = -w, i = 0;
+      while (phi <= w + 1e-6) {
         const [x, z] = ep(CX, CZ, aa, bb, phi);
-        kit.put(new THREE.CylinderGeometry(0.34, 0.4, ch, 6), BRICK_LT, 'matte', x, y0 + 0.2 + ch / 2, z);
+        if (!(neglected && i % 5 === 3)) kit.put(new THREE.CylinderGeometry(0.32, 0.38, ch, 6), BRICK_LT, 'matte', x, y0 + 0.2 + ch / 2, z);
+        phi += 3.1 / Math.hypot(aa * Math.cos(phi), bb * Math.sin(phi));
+        i++;
       }
     }
-    const roof = tierSector(CX, CZ, a1 - 0.3, b1 - 0.3, a2 + 0.3, b2 + 0.3, w + 0.03, y0 + 0.2 + ch, y0 + 0.2 + ch + 0.55, 18, false);
-    kit.add(roof.top, neglected ? '#7a6346' : SOIL, 'matte');
+    const roof = tierSector(CX, CZ, a1 - 0.4, b1 - 0.4, a2 + 0.3, b2 + 0.3, w, y0 + 0.2 + ch, y0 + 0.2 + ch + 0.55, 60, true);
+    kit.add(roof.top, neglected ? '#7a6346' : dried(TOPGREEN, dry), 'matte');
     kit.add(roof.wall, BRICK_DK, 'matte');
     const ry = y0 + 0.2 + ch + 0.55;
-    for (let i = 0; i < 9; i++) {
-      if (neglected && i % 2) continue;
-      const phi = -w + 0.08 + (i / 8) * (2 * w - 0.16);
+    let phi = -w + 0.06, i = 0;
+    while (phi < w - 0.04) {
       const [x, z] = ep(CX, CZ, (a1 + a2) / 2, (b1 + b2) / 2, phi);
-      if (i % 3 === 1) lowTree(kit, x, ry, z, 300 + i, 1.4, dry);
-      else lowPine(kit, x, ry, z, 300 + i, 5, dry);
+      phi += 4.2 / Math.hypot(((a1 + a2) / 2) * Math.cos(phi), ((b1 + b2) / 2) * Math.sin(phi));
+      i++;
+      if (neglected && i % 2) continue;
+      if (i % 3 === 1) lowTree(kit, x, ry, z, 300 + i, 1.2, dry);
+      else if (i % 3 === 2) lowPine(kit, x, ry, z, 300 + i, 4.2, dry);
+      else kit.put(new THREE.OctahedronGeometry(0.8, 0), dried(PLANT.leaf[i % 5], dry), 'matte', x, ry + 0.4, z, 0, i, 0, 1.4, 0.8, 1.4);
     }
   }
 
@@ -405,8 +464,8 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
           phi += (2.3 + rnd(t, 7) * 1.1) / sp;
           t++;
           if (neglected && rnd(t, 11) < 0.55) continue;
-          if (STAIRS.some((s) => Math.abs(here - s) < 0.1)) continue; // the stairways
-          if (k === H.terraces - 1 && Math.abs(here) < 0.66 && pass === 0) continue; // the colonnade
+          if (nearStair(here, a, b, 1.2)) continue; // the stairways and the cascade
+          if (k === H.terraces - 1 && pass === 1) continue; // the colonnade
           const [x, z] = ep(CX, CZ, a, b, here);
           const pick = rnd(t, 14), big = rnd(t, 4);
           const high = k >= 2;
@@ -425,7 +484,7 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
         ph2 += (2.0 + rnd(t, 17) * 0.9) / sp;
         t++;
         if (neglected && rnd(t, 12) < 0.5) continue;
-        if (STAIRS.some((s) => Math.abs(here - s) < 0.07)) continue;
+        if (nearStair(here, ai(k), bi(k), 0.4)) continue;
         const out = rnd(t, 18) < 0.6; // over the edge, or just behind it
         const [x, z] = ep(CX, CZ, ai(k) + (out ? -0.15 : 0.9), bi(k) + (out ? -0.15 : 0.9), here);
         kit.put(new THREE.OctahedronGeometry(0.75 + rnd(t, 19) * 0.7, 0), dried(PLANT.leaf[(t + 2) % 5], dry), 'matte', x, yt + (out ? -0.1 : 0.4), z, 0, rnd(t, 20) * 3, 0, 1.5, 0.8, 1.5);
@@ -433,77 +492,128 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
     }
   }
 
-  // ---------- THE RIVER WALL: massive and tall, buttressed, with towers, standing on the Euphrates' bank ----------
+  // ---------- THE RIVER WALL: a long, tall quay wall along the Euphrates ----------
+  // The water runs right up to its foot. Dense pilasters, a few towers, and a
+  // water gate: an arch through the wall that joins the river to the lake.
   {
     const Z0 = H.wallZ0, Z1 = H.wallZ1, zc = (Z0 + Z1) / 2, wd = Z1 - Z0;
-    const wh = building ? 6 : 10, x0 = -62, len = 124 * (building ? 0.5 : 1);
-    kit.masonry(len, wd + 1.4, x0 + len / 2, zc, G, G + 2.4, BRICK_DK, 1.2, 'matte', 6, 0, 0.05); // the battered plinth
-    kit.masonry(len, wd, x0 + len / 2, zc, G + 2.4, G + wh, BRICK, 1.0, 'matte', 7, 0, 0.07);
+    const wh = building ? 6 : 12, xa = -63.5, xb = 63.5;
+    const gx = CX, gw = 10; // the water gate, on the axis of the pier and the central stair
+    const towers = [-46, gx - 9.2, gx + 9.2, 46];
+    const upTo = building ? 0 : xb; // while building, only the west half is raised
+    for (const [s0, s1] of [[xa, gx - gw / 2], [gx + gw / 2, xb]] as const) {
+      kit.masonry(s1 - s0, wd + 0.8, (s0 + s1) / 2, zc + 0.1, G, G + 2.4, BRICK_DK, 1.2, 'matte', 6, 0, 0.04); // the plinth, wet at the foot
+      const t1 = Math.min(s1, upTo);
+      if (t1 > s0) kit.masonry(t1 - s0, wd, (s0 + t1) / 2, zc, G + 2.4, G + wh, BRICK, 1.0, 'matte', 7, 0, 0.05);
+    }
+    const nearTower = (x: number, d: number) => towers.some((t) => Math.abs(x - t) < d);
+    const onWall = (x: number) => x < upTo && Math.abs(x - gx) > gw / 2 + 0.9;
+    // Pilasters close together on the river face, from the water to the cornice.
+    for (let x = xa + 1.6; x < xb - 1; x += 3.6) {
+      if (!onWall(x) || nearTower(x, 5.2)) continue;
+      kit.box(1.4, wh - 0.4, 1.1, x, G + (wh - 0.4) / 2, Z1 + 0.75, BRICK_LT);
+      if (!building) kit.box(1.0, 1.5, 0.25, x + 1.8, G + wh - 2.2, Z1 + 0.08, GALLERY); // a small window between pilasters
+    }
     if (!building) {
-      kit.box(len + 0.4, 0.8, wd + 1.2, x0 + len / 2, G + wh + 0.4, zc, BRICK_DK); // the cornice
-      for (let x = x0 + 1; x < x0 + len; x += 2.6) { // battlements on both faces
-        kit.box(1.4, 1.3, 1.0, x, G + wh + 1.45, Z1 + 0.35, BRICK_DK);
-        kit.box(1.4, 1.3, 1.0, x, G + wh + 1.45, Z0 - 0.35, BRICK_DK);
+      kit.box(xb - xa, 0.7, wd + 1.4, 0, G + wh + 0.35, zc + 0.2, BRICK_DK); // the cornice, over the gate too
+      kit.box(xb - xa - 0.4, 1.0, 0.9, 0, G + wh + 1.2, Z1 - 0.2, BRICK); // a plain low parapet, no battlements
+      kit.box(xb - xa - 0.4, 1.0, 0.9, 0, G + wh + 1.2, Z0 + 0.2, BRICK);
+      for (let x = xa + 6; x < xb - 3; x += 6) { // blind arches along the lake face
+        if (Math.abs(x - gx) < gw / 2 + 2 || nearTower(x, 5.5)) continue;
+        kit.add(archRecess(2.4, 6), GALLERY, 'matte', new THREE.Matrix4().makeRotationY(Math.PI).setPosition(x, G + 2.4, Z0 - 0.3));
       }
-      for (let x = x0 + 6; x < x0 + len - 3; x += 6) // blind arches along the pool face
-        kit.add(archRecess(2.4, 5.4), GALLERY, 'matte', new THREE.Matrix4().makeRotationY(Math.PI).setPosition(x, G + 2.4, Z0 - 0.7));
+      // The water gate: an arched opening right through the wall.
+      const ow = 6.4, spring = 4.6, r = ow / 2, pw = (gw - ow) / 2;
+      for (const sx of [-1, 1]) kit.masonry(pw, wd + 0.8, gx + sx * (r + pw / 2), zc + 0.1, G, G + wh, BRICK, 1.0, 'matte', 34, 0, 0); // the gate's piers
+      const sh = new THREE.Shape(); // the arch over the opening
+      sh.moveTo(-r, spring); sh.lineTo(-r, wh); sh.lineTo(r, wh); sh.lineTo(r, spring);
+      sh.absarc(0, spring, r, 0, Math.PI, false);
+      const gate = new THREE.ExtrudeGeometry(sh, { depth: wd + 0.8, bevelEnabled: false, curveSegments: 10 });
+      gate.translate(gx, G, Z0 - 0.3);
+      kit.add(gate, BRICK, 'matte', undefined, (_t, c) => 0.94 + rnd(Math.floor(c.y / 0.8), 33) * 0.12);
+      kit.box(ow + 2.2, 0.6, 0.5, gx, G + spring + ow / 2 + 0.9, Z1 + 0.35, BRICK_LT); // a moulding over the arch, river side
+      // The channel: river water flowing through the gate into the lake.
+      kit.box(ow - 0.2, 0.1, Z1 + 3 - 40.5, gx, G + 0.2, (40.5 + Z1 + 3) / 2, neglected ? '#5f7a6a' : WATER, 'marble');
     }
-    // Buttresses on the river side every 7 m, stepped.
-    for (let x = x0 + 3.5; x < x0 + len - 2; x += 7) {
-      kit.masonry(3, 2.8, x, Z1 + 1.4 + 0.3, G, G + wh - 2.4, BRICK, 1.0, 'matte', 60 + (Math.round(x) % 5));
-      kit.masonry(2.2, 1.6, x, Z1 + 0.8 + 0.3, G + wh - 2.4, G + wh - 0.2, BRICK_DK, 1.0, 'matte', 66);
+    // A few great towers standing in the water, two of them flanking the gate.
+    for (let i = 0; i < towers.length; i++) {
+      const x = towers[i];
+      if (x > upTo - 3) continue;
+      const th = building ? 9 : 17;
+      kit.masonry(8.4, wd + 4, x, zc + 1, G, G + th, BRICK, 1.0, 'matte', 70 + i, 0, 0.05);
+      if (building) continue;
+      kit.box(9.4, 0.9, wd + 5, x, G + th + 0.45, zc + 1, BRICK_DK);
+      for (const sx of [-3.3, -1.1, 1.1, 3.3]) kit.box(1.4, 1.2, 0.9, x + sx, G + th + 1.5, Z1 + 2.6, BRICK_DK);
+      for (const sx of [-2, 2]) kit.box(0.7, 3.4, 0.3, x + sx, G + th - 5, Z1 + 3.05, GALLERY);
+      for (const sz of [-2, 2]) kit.box(0.3, 3.4, 0.7, x + 4.25, G + th - 5, zc + 1 + sz, GALLERY);
     }
-    // Great towers, every 16.5 m, taller than the wall, with a cap and battlements.
-    for (let i = 0; i < 8; i++) {
-      const x = -58 + i * 16.6;
-      if (x > x0 + len - 3) continue;
-      const th = building ? 9 : 16;
-      kit.masonry(8.4, wd + 3.6, x, zc + 0.6, G, G + th, BRICK, 1.0, 'matte', 70 + i, 0, 0.06);
-      if (!building) {
-        kit.box(9.6, 0.9, wd + 4.8, x, G + th + 0.45, zc + 0.6, BRICK_DK);
-        for (const sx of [-3.6, -1.2, 1.2, 3.6]) {
-          kit.box(1.5, 1.4, 1.0, x + sx, G + th + 1.6, Z1 + 2.4, BRICK_DK);
-          kit.box(1.5, 1.4, 1.0, x + sx, G + th + 1.6, Z0 - 1.2, BRICK_DK);
-        }
-        for (const sz of [-1.2, 1.4]) { kit.box(0.7, 3.4, 0.3, x - 2, G + 10 + sz * 0.5, Z1 + 2.5, GALLERY); kit.box(0.7, 3.4, 0.3, x + 2, G + 10 + sz * 0.5, Z1 + 2.5, GALLERY); }
-      }
-    }
-    // The great gate, midway between two towers, on the river side.
-    if (!building) kit.add(archRecess(6.4, 9), GALLERY, 'matte', new THREE.Matrix4().setPosition(0.2, G + 0.3, Z1 + 0.35));
   }
 
-  // ---------- THE ROYAL PALACE: a richer stepped complex of flat-roofed blocks, on the left (west) ----------
-  // Several blocks at different heights, stepped up to the north, with recessed
-  // panels and a colonnaded front toward the garden. Guessed, after the reference.
+  // ---------- THE ROYAL PALACE: stepped wings of several storeys, on the left (west) ----------
+  // Each wing steps up in storeys; each storey has an arcade along its garden and
+  // river faces; each roof terrace is planted. Guessed, after the reference.
   {
-    const blocks: Array<[number, number, number, number, number]> = [ // x0, x1, z0, z1, height
-      [-62, -47, -46, -8, 11], [-61, -50, -44, -16, 16], [-59, -52, -41, -24, 20], // the north block: three steps
-      [-62, -48, -8, 14, 8], [-60, -52, -6, 10, 12], // the middle block, two steps
-      [-62, -49, 14, 34, 6], [-61, -54, 16, 28, 9], // the south block, two steps
-      [-56, -52, -50, -44, 24], // a tall tower at the north corner
+    const wings: Array<Array<[number, number, number, number, number]>> = [ // storeys: x0, x1, z0, z1, top height
+      [[-63, -46, -48, -12, 7], [-62, -50, -45, -16, 13], [-60, -53, -41, -22, 19]], // the north wing, three storeys
+      [[-63, -47, -8, 14, 6], [-61, -51, -5, 11, 11]], // the middle wing
+      [[-63, -48, 18, 38, 5], [-61, -52.5, 21, 35, 9], [-59.5, -55, 24, 32, 12.5]], // the south wing
     ];
-    const lim = building ? 1 : blocks.length;
-    for (let i = 0; i < lim; i++) {
-      const [x0, x1, z0, z1, h] = blocks[i];
-      const hh = building ? h * 0.55 : h;
-      kit.masonry(x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2, G, G + hh, i % 2 ? BRICK_LT : BRICK, 1.0, 'matte', 120 + i, 0, 0.06);
-      if (building) continue;
-      kit.box(x1 - x0 + 0.6, 0.55, z1 - z0 + 0.6, (x0 + x1) / 2, G + hh + 0.27, (z0 + z1) / 2, BRICK_DK); // a cornice
-      for (let z = z0 + 1; z < z1; z += 2.4) kit.box(1.0, 0.9, 1.0, x1 - 0.5, G + hh + 1.0, z, BRICK_DK); // parapet teeth on the garden side
-    }
-    if (!building) {
-      // Recessed panels in the east faces (the lower blocks and the steps above).
-      for (const [fx, z0, z1, hh] of [[-47, -44, -10, 11], [-50, -42, -18, 16], [-48, -6, 12, 8], [-49, 16, 32, 6]] as const)
-        for (let z = z0 + 2; z < z1 - 1; z += 4.6) {
-          kit.box(0.4, hh * 0.5, 2.2, fx + 0.1, G + hh * 0.5 + 0.6, z, GALLERY);
-          kit.box(0.5, 0.5, 2.8, fx + 0.1, G + hh * 0.5 + 0.6 + hh * 0.25 + 0.4, z, BRICK_DK); // a lintel
+    const arc = archRecess(1.6, 2.6);
+    let t = 600;
+    wings.forEach((storeys, wi) => {
+      const lim = building ? 1 : storeys.length;
+      for (let s = 0; s < lim; s++) {
+        const [x0, x1, z0, z1, h] = storeys[s];
+        const hh = building ? h * 0.55 : h, hPrev = s ? storeys[s - 1][4] : 0;
+        kit.masonry(x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2, G + (building ? 0 : hPrev), G + hh, s % 2 ? BRICK_LT : BRICK, 1.0, 'matte', 120 + wi * 5 + s, 0, 0.05);
+        if (building) continue;
+        kit.box(x1 - x0 + 0.5, 0.45, z1 - z0 + 0.5, (x0 + x1) / 2, G + h + 0.22, (z0 + z1) / 2, BRICK_DK); // a cornice
+        // The arcade: arches along the east (garden) face and the south face.
+        const ah = Math.min(3.2, h - hPrev - 1.2), ay = G + hPrev + 0.45;
+        for (let z = z0 + 1.6; z < z1 - 1; z += 2.6) kit.add(arc.clone(), GALLERY, 'matte', new THREE.Matrix4().makeRotationY(Math.PI / 2).multiply(new THREE.Matrix4().makeScale(1, ah / 2.6, 1)).setPosition(x1 + 0.02, ay, z));
+        for (let x = x0 + 1.6; x < x1 - 1; x += 2.6) kit.add(arc.clone(), GALLERY, 'matte', new THREE.Matrix4().makeScale(1, ah / 2.6, 1).setPosition(x, ay, z1 + 0.02));
+        // The roof: a planted terrace inside a low parapet.
+        const top = s === storeys.length - 1;
+        kit.box(x1 - x0 - 1, 0.2, z1 - z0 - 1, (x0 + x1) / 2, G + h + 0.5, (z0 + z1) / 2, dried(TOPGREEN, dry));
+        kit.box(x1 - x0, 0.7, 0.4, (x0 + x1) / 2, G + h + 0.8, z1 - 0.2, BRICK_DK);
+        kit.box(0.4, 0.7, z1 - z0, x1 - 0.2, G + h + 0.8, (z0 + z1) / 2, BRICK_DK);
+        const up = top ? null : storeys[s + 1];
+        // Trees along the exposed strip east of the storey above, and on the top roof.
+        const plant = (x: number, z: number) => {
+          t++;
+          if (neglected && rnd(t, 3) < 0.5) return;
+          const p = rnd(t, 4);
+          if (p < 0.35) lowTree(kit, x, G + h + 0.6, z, t, 0.9 + rnd(t, 5) * 0.6, dry);
+          else if (p < 0.6) lowPalm(kit, x, G + h + 0.6, z, t, 4 + rnd(t, 6) * 2.5, dry);
+          else kit.put(new THREE.OctahedronGeometry(0.8, 0), dried(PLANT.leaf[t % 5], dry), 'matte', x, G + h + 1, z, 0, rnd(t, 7) * 3, 0, 1.4, 0.8, 1.4);
+        };
+        if (up) {
+          for (let z = z0 + 2; z < z1 - 1.5; z += 3.4) plant((up[1] + x1) / 2, z);
+          for (let x = x0 + 2; x < up[1]; x += 3.4) plant(x, (up[3] + z1) / 2);
+        } else {
+          for (let z = z0 + 2.5; z < z1 - 2; z += 4.5) for (let x = x0 + 2; x < x1 - 1.5; x += 4) plant(x, z);
+          kit.add(new THREE.CylinderGeometry(1.4, 1.4, 0.35, 10), WATER, 'marble', new THREE.Matrix4().setPosition((x0 + x1) / 2, G + h + 0.75, (z0 + z1) / 2)); // a roof pool
         }
-      // The colonnaded front of the south block: a row of columns under a flat roof.
-      for (let i = 0; i < 8; i++) kit.put(new THREE.CylinderGeometry(0.4, 0.46, 5.2, 6), BRICK_LT, 'matte', -46.6, G + 2.6, 15.5 + i * 2.4);
-      kit.box(2.4, 0.6, 19, -46.8, G + 5.5, 24.5, BRICK_DK);
-      // A colonnaded porch on the middle block, too.
-      for (let i = 0; i < 5; i++) kit.put(new THREE.CylinderGeometry(0.36, 0.42, 4.4, 6), BRICK_LT, 'matte', -46.6, G + 2.2, -5 + i * 3.4);
-      kit.box(2.2, 0.55, 15, -46.8, G + 4.6, 2.4, BRICK_DK);
+      }
+    });
+    if (building) {
+      kit.masonry(6, 5, -55, -48, G, G + 14, BRICK, 1.0, 'matte', 129); // the tower, half raised
+    } else {
+      kit.masonry(6, 6, -55, -48, G, G + 23, BRICK, 1.0, 'matte', 129, 0, 0.05); // a tall tower at the north corner
+      kit.box(6.8, 0.6, 6.8, -55, G + 23.3, -48, BRICK_DK);
+      for (const sz of [-1.6, 1.6]) kit.box(0.3, 2.6, 0.8, -51.95, G + 19, -48 + sz, GALLERY);
+      // Colonnaded porches in front of the middle and south wings, with planted roofs.
+      for (const [z0, z1, ch] of [[-6, 12, 4.4], [19.5, 36.5, 4.8]] as const) {
+        const n = Math.round((z1 - z0) / 2.6);
+        for (let i = 0; i <= n; i++) kit.put(new THREE.CylinderGeometry(0.36, 0.42, ch, 6), BRICK_LT, 'matte', -44.9, G + ch / 2, z0 + (i * (z1 - z0)) / n);
+        kit.box(2.8, 0.5, z1 - z0 + 1.2, -45.6, G + ch + 0.25, (z0 + z1) / 2, BRICK_DK);
+        for (let z = z0 + 1; z < z1; z += 3) kit.put(new THREE.OctahedronGeometry(0.6, 0), dried(PLANT.leaf[Math.round(z) & 3], dry), 'matte', -45.4, G + ch + 0.8, z, 0, z, 0, 1.4, 0.8, 1.4);
+      }
+      // Two small courts between the wings, each a planted bed with trees.
+      for (const zc of [-10, 16]) {
+        kit.box(15, 0.2, 2.8, -55, G + 0.1, zc, dried(TOPGREEN, dry));
+        for (const x of [-60, -55, -50]) lowTree(kit, x, G + 0.2, zc, 700 + x + zc, 1.1, dry);
+      }
     }
   }
 
@@ -541,6 +651,60 @@ export function buildHangingGardens(group: THREE.Group, buildFrac: number | unde
           const hy = Math.max(1, (ph + 1) * ((xp - xE) / (ax - xE)));
           kit.masonry(1.6, 3, xp, zE + 2, G, G + hy, BRICK_DK, 0.7, 'matte', 150 + i);
         }
+      }
+    }
+  }
+
+  // ---------- THE GROUNDS: planted beds between paved paths, nothing left bare ----------
+  // Between the palace, the lake, the aqueduct and the river wall: a grid of beds
+  // (orchards of date palms and fruit trees, shrubs, low crops) with paved walks
+  // between them. Layout guessed; the palms follow Babylon's date orchards.
+  {
+    const cell = 4.6, bed = 3.6;
+    const greens = ['#6f8f3e', '#7c9a47', '#62873a', '#86a052'];
+    const zE = -42 + 11 * 6.2; // the aqueduct's south end
+    const rects: Array<[number, number, number, number]> = [ // the palace's footprints and porches, and its tower
+      [-64, -45.5, -48.5, -11.5], [-64, -46.5, -8.5, 14.5], [-64, -47.5, 17.5, 38.5],
+      [-46.5, -43.8, -6.8, 12.8], [-46.5, -43.8, 18.7, 37.3], [-58.5, -51.5, -51.5, -44.5],
+      [-63, -47, -11.6, -8.4], [-63, -47, 14.4, 17.6], // the courts, already planted
+    ];
+    const blocked = (x: number, z: number) =>
+      inHorseshoe(x, z, 0.5) || inLake(x, z) ||
+      rects.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1) ||
+      (x > 52.5 && x < 61.5 && z > -45 && z < zE + 1) || // the aqueduct's arches
+      (x > 29 && z > zE - 1 && z < zE + 5) || // its chute
+      z > 42.8; // the river wall
+    let t = 800;
+    const taken = new Set<string>();
+    const clear = (cx: number, cz: number, hb: number) => ![[0, 0], [-hb, -hb], [hb, -hb], [-hb, hb], [hb, hb]].some(([dx, dz]) => blocked(cx + dx, cz + dz));
+    for (let i = 0; cell * (i + 1) <= 126; i++) { // inside the apron's edge
+      for (let j = 0; cell * (j + 1) <= 106; j++) {
+        const cx = -63 + cell * (i + 0.5), cz = -63 + cell * (j + 0.5);
+        t++;
+        if (!clear(cx, cz, bed / 2 + 0.3)) continue;
+        taken.add(i + ',' + j);
+        kit.box(bed, 0.16, bed, cx, G + 0.08, cz, building ? '#7a6247' : dried(greens[t % 4], dry));
+        if (building) continue;
+        const p = rnd(t, 3);
+        if (neglected && rnd(t, 9) < 0.45) continue;
+        if (p < 0.3) lowPalm(kit, cx, G + 0.15, cz, t, 6.5 + rnd(t, 4) * 4, dry); // a date palm
+        else if (p < 0.58) lowTree(kit, cx, G + 0.15, cz, t, 1.0 + rnd(t, 7) * 0.7, dry); // a fruit tree
+        else if (p < 0.68) lowPine(kit, cx, G + 0.15, cz, t, 5 + rnd(t, 10) * 3, dry);
+        else if (p < 0.84) kit.put(new THREE.OctahedronGeometry(0.9, 0), dried(PLANT.leaf[t % 5], dry), 'matte', cx, G + 0.6, cz, 0, t, 0, 1.4, 0.8, 1.4);
+        else for (const dz of [-1, 1]) kit.box(bed - 0.8, 0.4, 0.7, cx, G + 0.35, cz + dz, dried(PLANT.leaf[(t + 1) % 5], dry)); // low crops in rows
+      }
+    }
+    // Smaller beds and hedges in the narrow places the big beds do not fit.
+    const half = cell / 2;
+    for (let i = 0; half * (i + 1) <= 126; i++) {
+      for (let j = 0; half * (j + 1) <= 106; j++) {
+        if (taken.has(Math.floor(i / 2) + ',' + Math.floor(j / 2))) continue;
+        const cx = -63 + half * (i + 0.5), cz = -63 + half * (j + 0.5);
+        t++;
+        if (!clear(cx, cz, half / 2 - 0.25)) continue;
+        kit.box(half - 0.6, 0.16, half - 0.6, cx, G + 0.08, cz, building ? '#7a6247' : dried(greens[t % 4], dry));
+        if (building || (neglected && t % 2)) continue;
+        if (t % 3 === 0) kit.put(new THREE.OctahedronGeometry(0.7, 0), dried(PLANT.leaf[t % 5], dry), 'matte', cx, G + 0.5, cz, 0, t, 0, 1.3, 0.8, 1.3);
       }
     }
   }
