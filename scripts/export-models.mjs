@@ -139,6 +139,8 @@ const RUINS = [
   ['mausoleum', 'Mausoleum at Halicarnassus'],
   // The Hanging Gardens as a ruined mound, c. 100 CE-1899 (a representation).
   ['hanging-gardens', 'Hanging Gardens of Babylon'],
+  // The Temple of Zeus at Olympia, its columns thrown down in 522/551 (zeus.ts).
+  ['zeus-statue', 'Statue of Zeus at Olympia'],
   // The Great Wall sections' unkept walls (each builds its own aged form).
   ['great-wall-han', 'Han Great Wall near Yumen Pass'],
   ['great-wall-yumenguan', 'Yumen Pass (Jade Gate)'],
@@ -249,6 +251,11 @@ const BUILD_STAGES = [
   // · '' the gardens c. 600 BCE · b60 neglected c. 275 BCE · -ruin (above) a
   // ruined mound from c. 100 CE. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['hanging-gardens', 'Hanging Gardens of Babylon', [30, 60]],
+  // The Statue of Zeus at Olympia and its temple (zeus.ts): b20 the temple being
+  // built c. 472 BCE · b50 the temple finished 456 BCE, still empty · '' the
+  // statue c. 435 BCE · b80 burned 426 CE · -ruin (above) the earthquakes of
+  // 522 CE. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['zeus-statue', 'Statue of Zeus at Olympia', [20, 50, 80]],
   // Bolsover Castle: b10 the Peverel castle c. 1100 · b20 stone keep 1173 ·
   // b30 four towers 1243 · b40 left to decay, granted to Shrewsbury 1553 · b50 the Little Castle rising
   // 1612 · b60 finished 1621 · b70 the Terrace Range 1634 · b75 slighted 1644 ·

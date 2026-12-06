@@ -104,8 +104,8 @@
     "kb": 95
   },
   "zeus-statue": {
-    "footprint": 11,
-    "kb": 32
+    "footprint": 8.8,
+    "kb": 141
   },
   "artemis-temple": {
     "footprint": 16,
@@ -1215,5 +1215,21 @@
   "hanging-gardens-b60": {
     "footprint": 7.68,
     "kb": 46
+  },
+  "zeus-statue-ruin": {
+    "footprint": 8.8,
+    "kb": 58
+  },
+  "zeus-statue-b20": {
+    "footprint": 8.8,
+    "kb": 32
+  },
+  "zeus-statue-b50": {
+    "footprint": 8.8,
+    "kb": 131
+  },
+  "zeus-statue-b80": {
+    "footprint": 8.8,
+    "kb": 108
   }
 }

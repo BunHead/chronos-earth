@@ -218,6 +218,9 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // The Hanging Gardens of Babylon (hangingGardens.ts), a representation; the
   // globe swaps the same stages by date. (The ruined mound is the Ruin phase.)
   'hanging-gardens': { label: 'Through time (a representation) — being built · neglected · the gardens', max: 1, kind: 'build' },
+  // The Statue of Zeus in its temple at Olympia (zeus.ts), a representation;
+  // the globe swaps the same stages by date. (The fallen columns are the Ruin phase.)
+  'zeus-statue': { label: 'Through time — temple being built · finished, empty · burned (426) · the statue', max: 1, kind: 'build' },
   mausoleum: { label: 'Through time — being built · broken by earthquakes · finished', max: 1, kind: 'build' },
   pharos: { label: 'Through time — being built · top fallen (956) · finished', max: 1, kind: 'build' },
   colossus: { label: 'Through time — being built · thrown down · standing', max: 1, kind: 'build' },

@@ -425,6 +425,13 @@ const PLACEMENTS: Placement[] = [
   // Koldewey began digging Babylon and found no certain trace: from then on
   // the real site's photo stands alone.
   { model: 'hanging-gardens', title: 'Hanging Gardens of Babylon', lat: 32.5424, lon: 44.4209, builtYear: -600, endYear: 1899 },
+  // The Statue of Zeus at Olympia in its temple (components/zeus.ts): a
+  // representation on its pin. The pin fades in 475, when the statue was
+  // lost; the TEMPLE stays on the globe: begun c. 472 BCE, burned 426 CE,
+  // thrown down by the earthquakes of 522 and 551 (all in STAGE_TABLE).
+  // Floods then buried it under up to 8 m of silt (a hedged date: the site
+  // was abandoned in the 6th century) until the German dig began in 1875.
+  { model: 'zeus-statue', title: 'Statue of Zeus at Olympia', lat: 37.6379, lon: 21.63, builtYear: -435, buried: [600, 1875] },
   { model: 'liberty', title: 'Statue of Liberty', lat: 40.6892, lon: -74.0445, builtYear: 1886 },
   { model: 'leaning-tower', title: 'Leaning Tower of Pisa', lat: 43.723, lon: 10.3966, builtYear: 1372 },
   { model: 'aqueduct', title: 'Pont du Gard', lat: 43.9475, lon: 4.535, builtYear: 60 },
