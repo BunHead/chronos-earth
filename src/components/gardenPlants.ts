@@ -197,3 +197,32 @@ export function bronzeScrew(kit: Kit, a: THREE.Vector3, b: THREE.Vector3, r = 0.
   kit.add(wheel, BRONZE, 'metal', new THREE.Matrix4().compose(b.clone().addScaledVector(dir, 0.3), wq, new THREE.Vector3(1, 1, 1)));
   kit.box(r * 3.2, 0.35, r * 3.2, a.x, a.y + 0.1, a.z, BRONZE_DK, 'metal');
 }
+
+// ---------------------------------------------------------------------------
+// LOW-POLY TREES for the big Babylon crescent (hundreds of them): few sides,
+// no detail, so a whole stage stays light for the globe.
+// ---------------------------------------------------------------------------
+
+/** A low-poly broad tree: a 4-sided trunk and one flat-shaded lump of leaf. */
+export function lowTree(kit: Kit, x: number, y: number, z: number, t: number, r: number, dry = 0): void {
+  kit.put(new THREE.CylinderGeometry(0.22, 0.32, r * 1.1, 4), PLANT.trunk, 'matte', x, y + r * 0.55, z);
+  kit.put(new THREE.IcosahedronGeometry(r, 0), dried(PLANT.leaf[t % PLANT.leaf.length], dry), 'matte',
+    x, y + r * 1.5, z, rnd(t, 5), rnd(t, 6), 0, 1, 0.85, 1);
+}
+
+/** A low-poly pine: a thin trunk and two 5-sided cones. */
+export function lowPine(kit: Kit, x: number, y: number, z: number, t: number, h: number, dry = 0): void {
+  kit.put(new THREE.CylinderGeometry(0.2, 0.3, h * 0.35, 4), PLANT.trunk, 'matte', x, y + h * 0.17, z);
+  kit.put(new THREE.ConeGeometry(h * 0.24, h * 0.55, 5), dried(PLANT.pine, dry), 'matte', x, y + h * 0.35 + h * 0.27, z, 0, rnd(t, 41) * 3);
+  kit.put(new THREE.ConeGeometry(h * 0.16, h * 0.4, 5), dried(PLANT.pine2, dry), 'matte', x, y + h * 0.7 + h * 0.15, z, 0, rnd(t, 42) * 3);
+}
+
+/** A low-poly date palm: a 5-sided trunk and six drooping fronds. */
+export function lowPalm(kit: Kit, x: number, y: number, z: number, t: number, h: number, dry = 0): void {
+  kit.put(new THREE.CylinderGeometry(0.22, 0.36, h, 5), PLANT.trunk, 'matte', x, y + h / 2, z);
+  const fr = dried(PLANT.palm, dry), len = 3.2 - dry;
+  for (let f = 0; f < 6; f++) {
+    const a = (f / 6) * Math.PI * 2 + rnd(t, 10);
+    kit.put(new THREE.BoxGeometry(len, 0.1, 0.6), fr, 'matte', x + Math.cos(a) * len * 0.42, y + h - 0.5, z + Math.sin(a) * len * 0.42, 0, -a, -0.45);
+  }
+}

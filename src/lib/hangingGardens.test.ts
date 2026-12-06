@@ -76,57 +76,58 @@ describe('the Hanging Gardens of Babylon (a representation)', () => {
     expect(ph[1].note).toMatch(/Nineveh/);
   });
 
-  it('has the second-pass details: a roofed colonnade, a stair and bronze screws', () => {
-    // Probe the finished stage by its vertices: stone above the top terrace's soil,
-    // inside the colonnade's place on the top terrace, means roof and columns.
-    const roofHigh = (g: THREE.Group) => {
-      let top = 0;
-      g.traverse((o) => {
-        if (!(o instanceof THREE.Mesh) || o.name !== 'wonder-matte') return;
+  it('is the Captain\'s layout: a horseshoe of tiers round a pool, river wall in front, palace left, aqueduct right', () => {
+    const fin = build(1).g;
+    const probe = (name: string, x0: number, x1: number, z0: number, z1: number, structuralOnly = true) => {
+      let top = -1, n = 0, low = 1e9;
+      fin.traverse((o) => {
+        if (!(o instanceof THREE.Mesh) || o.name !== name) return;
         const p = o.geometry.attributes.position, c = o.geometry.attributes.color;
         for (let i = 0; i < p.count; i++) {
-          const x = m(p.getX(i) * GARDENS.U), z = m(p.getZ(i) * GARDENS.U), y = m(p.getY(i) * GARDENS.U);
-          if (!structural(c, i)) continue; // not the planting
-          if (x > -10 && x < 30 && z > -49 && z < -44) top = Math.max(top, y);
+          const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+          if (x < x0 || x > x1 || z < z0 || z > z1) continue;
+          if (structuralOnly && !structural(c, i)) continue;
+          top = Math.max(top, y); low = Math.min(low, y); n++;
         }
       });
-      return top;
+      return { top, low, n };
     };
-    const hasMesh = (g: THREE.Group, name: string) => { let f = false; g.traverse((o) => { if (o.name === name) f = true; }); return f; };
+    // The tiers wrap the pool on the west, north and east, and open to the south.
+    expect(probe('wonder-matte', -42, -22, -10, 20).top).toBeGreaterThan(14); // the west arm
+    expect(probe('wonder-matte', 30, 50, -10, 20).top).toBeGreaterThan(14); // the east arm
+    expect(probe('wonder-matte', -10, 18, -50, -36).top).toBeGreaterThan(GARDENS.topM - 1); // the north: the top tier
+    expect(probe('wonder-matte', -12, 20, 38, 50).n).toBe(0); // the open south, between horseshoe and river wall
+    // The pool: water at the middle, no tier in it.
+    const pool = probe('wonder-marble', -6, 14, 8, 24, false);
+    expect(pool.n).toBeGreaterThan(0);
+    expect(pool.top).toBeLessThan(2);
+    expect(probe('wonder-matte', -4, 12, 12, 22).top).toBeLessThan(2); // nothing but the pier and boats (timber is not structural)
+    // The river wall along the south edge, with towers; the palace blocks on the left; the aqueduct on the right.
+    expect(probe('wonder-matte', -62, 62, 53, 62).top).toBeGreaterThan(8);
+    expect(probe('wonder-matte', -62, 62, 53, 62).top).toBeLessThan(12);
+    expect(probe('wonder-matte', -62, -46, -44, -6).top).toBeGreaterThan(10);
+    expect(probe('wonder-matte', 54, 62, -40, 20).top).toBeGreaterThan(6);
+    // Bronze screws are the only metal; the planted trees are many but light.
+    let metal = false; fin.traverse((o) => { if (o.name === 'wonder-metal') metal = true; });
+    expect(metal).toBe(true);
+    let tris = 0; fin.traverse((o) => { if (o instanceof THREE.Mesh) tris += o.geometry.attributes.position.count / 3; });
+    expect(tris).toBeLessThan(60000);
+  });
+
+  it('has the roofed colonnade with trees on top of the top tier', () => {
     const fin = build(1).g;
-    // The soil of the top terrace is at 25.8 m; columns and a roof stand about 4 m above it.
-    expect(roofHigh(fin)).toBeGreaterThan(GARDENS.topM + 0.8 + 3);
-    expect(roofHigh(fin)).toBeLessThan(GARDENS.topM + 8); // kept low, so the top stays near Diodorus' figure
-    expect(hasMesh(fin, 'wonder-metal')).toBe(true); // the bronze screws
-    expect(hasMesh(build(0.3).g, 'wonder-metal')).toBe(false); // none while it is being built
-    // The stair is on the west side, beside the screws, and climbs the whole height.
-    let stairTop = 0;
+    let roof = 0;
     fin.traverse((o) => {
       if (!(o instanceof THREE.Mesh) || o.name !== 'wonder-matte') return;
       const p = o.geometry.attributes.position, c = o.geometry.attributes.color;
       for (let i = 0; i < p.count; i++) {
-        const x = m(p.getX(i) * GARDENS.U);
-        if (x < -62 && x > -64 && structural(c, i)) stairTop = Math.max(stairTop, m(p.getY(i) * GARDENS.U));
+        if (p.getX(i) > -6 && p.getX(i) < 14 && p.getZ(i) > -48 && p.getZ(i) < -40 && structural(c, i)) roof = Math.max(roof, p.getY(i));
       }
     });
-    expect(stairTop).toBeGreaterThan(GARDENS.topM - 1);
-  });
-
-  it('is softened into a hillside: a planted bank drops from each terrace lip', () => {
-    // Between two terraces the surface is a slope, not a step: the green banks
-    // are real geometry (vertices greener than brick) at heights between terraces.
-    const { g } = build(1);
-    const mid = new Set<number>();
-    g.traverse((o) => {
-      if (!(o instanceof THREE.Mesh) || o.name !== 'wonder-matte') return;
-      const p = o.geometry.attributes.position, c = o.geometry.attributes.color;
-      for (let i = 0; i < p.count; i++) {
-        if (c.getY(i) < c.getX(i) * 1.3) continue; // green only
-        const z = m(p.getZ(i) * GARDENS.U), y = m(p.getY(i) * GARDENS.U);
-        if (z > 37 && z < 48 && y > 5 && y < 11) mid.add(Math.round(y * 2));
-      }
-    });
-    expect(mid.size).toBeGreaterThan(3); // many heights, a slope
+    expect(roof).toBeGreaterThan(GARDENS.topM + 0.8 + 3); // columns and a roof stand above the top tier
+    expect(roof).toBeLessThan(GARDENS.topM + 8);
+    let none = 0; build(0.3).g.traverse((o) => { if (o.name === 'wonder-metal') none++; });
+    expect(none).toBe(0); // no screws while it is being built
   });
 
   it('keeps Babylon\'s pin, dates and the four stages untouched', () => {
