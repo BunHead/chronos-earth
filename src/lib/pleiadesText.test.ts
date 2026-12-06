@@ -110,9 +110,9 @@ describe('the shipped Pleiades rows', () => {
   const events = (JSON.parse(readFileSync(join(process.cwd(), 'public/data/imported/events.json'), 'utf8')).events as TimelineEvent[]);
   const pl = events.filter((e) => /^pl\d+$/.test(e.id));
 
-  it('about 6,400 carry a real description; none is a citation stub; none keeps the stock note', () => {
+  it('about 6,000 carry a real description; none is a citation stub; none keeps the stock note', () => {
     const withText = pl.filter((e) => e.description);
-    expect(withText.length).toBeGreaterThan(6000);
+    expect(withText.length).toBeGreaterThan(5500); // threshold was 6,000 before the modern-only rows were removed (06/12/2026)
     expect(withText.some((e) => /cited( by [^:]*)?:\s*(BAtlas|None)/i.test(e.description!))).toBe(false);
     expect(pl.some((e) => e.placeNote && STOCK_PLACE_NOTE.test(e.placeNote))).toBe(false);
   });
