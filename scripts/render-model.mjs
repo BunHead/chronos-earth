@@ -11,6 +11,7 @@
  * look from that compass bearing, e.g. CAM=135,25,0.9 from the south-east.
  * Optional AT=x,z (scene units): centre the camera there, not on the model's
  * middle, e.g. AT=0,0 CAM=180,89,1.2 looks straight down on the pin.
+ * AT=x,z,y also sets the height looked at (a tower top, not the middle).
  *
  * Needs the Vite dev server running (npm run dev). Then:
  *   node scripts/render-model.mjs <model> [outDir] [title]

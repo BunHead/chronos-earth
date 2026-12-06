@@ -971,5 +971,29 @@
   "wollaton-hall-b40": {
     "footprint": 8.862,
     "kb": 39
+  },
+  "hardwick-hall": {
+    "footprint": 23.6,
+    "kb": 136
+  },
+  "hardwick-hall-b10": {
+    "footprint": 23.6,
+    "kb": 35
+  },
+  "hardwick-hall-b20": {
+    "footprint": 23.6,
+    "kb": 63
+  },
+  "hardwick-hall-b35": {
+    "footprint": 23.6,
+    "kb": 119
+  },
+  "hardwick-hall-b50": {
+    "footprint": 23.6,
+    "kb": 133
+  },
+  "hardwick-hall-b70": {
+    "footprint": 23.6,
+    "kb": 135
   }
 }

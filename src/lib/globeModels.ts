@@ -371,6 +371,12 @@ const PLACEMENTS: Placement[] = [
   // block). The west garden is lower, as it really is. Stages by date in
   // STAGE_TABLE, from Bess of Hardwick's house going up in 1553 to today.
   { model: 'chatsworth', title: 'Chatsworth House', lat: 53.2272, lon: -1.6117, builtYear: 1553, sinkM: 5 },
+  // Hardwick Hall and the Old Hall beside it (components/hardwickHall.ts): the
+  // pin is the middle of the New Hall's main block. The Old Hall's basement is
+  // carried 4 m below the New Hall's level (the ground falls west of it), so the
+  // model's underside is 4 m down and it is sunk 4 m. Stages by date in
+  // STAGE_TABLE, from Bess rebuilding the Old Hall (c. 1587) to today.
+  { model: 'hardwick-hall', title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874, builtYear: 1587, sinkM: 4 },
   // Wollaton Hall (components/wollatonHall.ts), turned in its own code to face
   // as it really does (entrance front to bearing 319). The pin is the middle
   // of the house's feet, read off Esri's photo and topo map (Wikipedia gives

@@ -29,6 +29,7 @@ import { buildNottinghamCastle } from './nottinghamCastle';
 import { buildColossus } from './colossus';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
+import { buildHardwickHall } from './hardwickHall';
 import { buildWollatonHall } from './wollatonHall';
 import { buildRoyalMile } from './royalMile';
 import { esriMissingTileUrl, esriTileUrl, isMissingTile, sampleTile } from '../lib/esriImagery';
@@ -6515,6 +6516,10 @@ export function buildModel(
     // Chatsworth House and the garden beside it, through its history (chatsworth.ts).
     ground = '#74914b';
     buildChatsworth(group, buildFrac, stoneMat);
+  } else if (model === 'hardwick-hall') {
+    // Hardwick Hall and the Old Hall beside it, through their history (hardwickHall.ts).
+    ground = '#6f8c48';
+    buildHardwickHall(group, buildFrac, stoneMat);
   } else if (model === 'wollaton-hall') {
     // Wollaton Hall, Nottingham, through its history (wollatonHall.ts).
     ground = '#6f8f45';
