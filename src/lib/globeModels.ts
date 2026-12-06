@@ -348,6 +348,14 @@ const PLACEMENTS: Placement[] = [
   // lands' feet run down into the real slopes. Stages by date in STAGE_TABLE,
   // from David I's burgh (c. 1130) to today.
   { model: 'royal-mile', title: 'Royal Mile', lat: 55.9495, lon: -3.191, builtYear: 1130, sinkM: 34 },
+  // The Canongate, Netherbow to Holyrood (components/canongate.ts), at
+  // Wikidata's point for the street (Q4251125). Its lowest point is 38 m above
+  // the sea (the foot of its viewer-only ground, left out of the .glb); the
+  // street at the pin is about 50 m. Sinking it 12 m puts the street on the
+  // real ground at the pin. Its west edge meets the Royal Mile model's east
+  // edge at the Netherbow. Stages by date in STAGE_TABLE, from the abbey's
+  // founding (1128) to today.
+  { model: 'canongate', title: 'Canongate', lat: 55.9518, lon: -3.1777, builtYear: 1128, sinkM: 12 },
   // Neuschwanstein carries its OWN ridge (components/neuschwanstein.ts): its
   // courtyard at the pin stands 80 m over the model's lowest point, so sinking
   // it 80 m puts the courtyard on the real ground at the pin and lets the
@@ -371,6 +379,18 @@ const PLACEMENTS: Placement[] = [
   // block). The west garden is lower, as it really is. Stages by date in
   // STAGE_TABLE, from Bess of Hardwick's house going up in 1553 to today.
   { model: 'chatsworth', title: 'Chatsworth House', lat: 53.2272, lon: -1.6117, builtYear: 1553, sinkM: 5 },
+  // Hardwick Hall and the Old Hall beside it (components/hardwickHall.ts): the
+  // pin is the middle of the New Hall's main block. The Old Hall's basement is
+  // carried 4 m below the New Hall's level (the ground falls west of it), so the
+  // model's underside is 4 m down and it is sunk 4 m. Stages by date in
+  // STAGE_TABLE, from Bess rebuilding the Old Hall (c. 1587) to today.
+  { model: 'hardwick-hall', title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874, builtYear: 1587, sinkM: 4 },
+  // Wollaton Hall (components/wollatonHall.ts), turned in its own code to face
+  // as it really does (entrance front to bearing 319). The pin is the middle
+  // of the house's feet, read off Esri's photo and topo map (Wikipedia gives
+  // 52.9480, −1.2096). Its lowest point is the basement, 2 m below the
+  // ground at the walls' feet, so it sinks 2 m. Stages by date in STAGE_TABLE.
+  { model: 'wollaton-hall', title: 'Wollaton Hall', lat: 52.948, lon: -1.2096, builtYear: 1580, sinkM: 2 },
   // THE TERRACOTTA ARMY, Pit 1 (the Captain, 8 Oct 2026). Shown painted and
   // complete, roof cut away, from c. 210 BCE; the pits were burned and caved
   // in by 206 BCE (traditionally blamed on Xiang Yu's rebels) and lay buried

@@ -80,9 +80,9 @@ export const VALID_MODELS = [
   'buckingham', 'westminster', 'london-eye',
   'tower-bridge', 'st-pauls', 'tower-of-london', 'shard', 'gherkin',
   // Scotland.
-  'edinburgh-castle', 'royal-mile',
+  'edinburgh-castle', 'royal-mile', 'canongate',
   // England.
-  'nottingham-castle', 'chatsworth', 'crooked-spire',
+  'nottingham-castle', 'chatsworth', 'crooked-spire', 'hardwick-hall', 'wollaton-hall',
   // Bavaria.
   'neuschwanstein',
   // Sydney.
@@ -166,9 +166,12 @@ const KEYWORD_RULES = [
   { rule: 'Tower of London / White Tower keyword', model: 'tower-of-london', re: /tower of london|white tower/ },
   { rule: 'Edinburgh Castle keyword (Castle Rock, before the castle bucket)', model: 'edinburgh-castle', re: /edinburgh castle/ },
   { rule: 'Royal Mile keyword (the street itself, Castlehill to the Netherbow)', model: 'royal-mile', re: /^(the )?royal mile(,? edinburgh)?$/ },
+  { rule: 'Canongate keyword (the lower Royal Mile, Netherbow to Holyrood)', model: 'canongate', re: /^(the )?canongate(,? edinburgh)?$/ },
   { rule: 'Nottingham Castle keyword (Castle Rock and the ducal mansion, before the castle bucket)', model: 'nottingham-castle', re: /nottingham castle/ },
   { rule: "Chesterfield's Crooked Spire keyword (the parish church and its twisted spire)", model: 'crooked-spire', re: /crooked spire|chesterfield parish church|st mary and all saints,? chesterfield/ },
   { rule: 'Chatsworth House keyword (the courtyard house and its north wing)', model: 'chatsworth', re: /chatsworth house/ },
+  { rule: 'Hardwick Hall keyword (the New Hall and the Old Hall, not the Durham country park)', model: 'hardwick-hall', re: /hardwick (old |new )?hall(?! country park)/ },
+  { rule: 'Wollaton Hall keyword (Smythson\'s prospect house and its corner towers)', model: 'wollaton-hall', re: /wollaton hall/ },
   { rule: 'Neuschwanstein keyword (its ridge and the Palas, before the castle bucket)', model: 'neuschwanstein', re: /neuschwanstein/ },
   { rule: 'The Shard keyword', model: 'shard', re: /the shard|shard london/ },
   { rule: 'Gherkin / 30 St Mary Axe keyword', model: 'gherkin', re: /gherkin|30 st mary axe/ },

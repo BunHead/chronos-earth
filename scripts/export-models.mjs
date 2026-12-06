@@ -106,10 +106,13 @@ const FLEET = [
   ['great-wall-simatai', 'Simatai Great Wall'],
   ['great-wall-huangyaguan', 'Huangya Pass Great Wall'],
   ['great-wall-laolongtou', "Old Dragon's Head (Laolongtou)"],
+  ['canongate', 'Canongate'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['nottingham-castle', 'Nottingham Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
   ['chatsworth', 'Chatsworth House'],
+  ['hardwick-hall', 'Hardwick Hall'],
+  ['wollaton-hall', 'Wollaton Hall'],
 ];
 
 // Ruin variants — only for monuments that genuinely stand as ruins today,
@@ -190,6 +193,10 @@ const BUILD_STAGES = [
   // b25 the walled burgh 1513 · b45 1647 · b65 1765 · b85 the bridges 1834 ·
   // '' today (1893). Dates in STAGE_TABLE (lib/stageTable.ts).
   ['royal-mile', 'Royal Mile', [10, 25, 45, 65, 85]],
+  // The Canongate, Netherbow to Holyrood: b10 the abbey founded 1128 · b25
+  // 1513 · b40 1647 · b55 1691 · b70 1834 · b85 1880 · '' today (2004).
+  // Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['canongate', 'Canongate', [10, 25, 40, 55, 70, 85]],
   // Neuschwanstein: b15 the medieval twin castles c. 1100 · b30 their ruins by
   // 1800 · b50 the Gatehouse and the Palas in scaffolding 1873 · b75 the Palas
   // 1884 · '' complete 1892, today. Dates in STAGE_TABLE (lib/stageTable.ts).
@@ -210,6 +217,15 @@ const BUILD_STAGES = [
   // lawns and a service wing (1760s) · b80 the north wing 1840 · '' today.
   // Dates in STAGE_TABLE (lib/stageTable.ts).
   ['chatsworth', 'Chatsworth House', [10, 20, 35, 50, 65, 80]],
+  // Hardwick Hall: b10 Bess rebuilds the Old Hall c. 1587 · b20 the New Hall
+  // rising 1590 · b35 both halls 1597 · b50 the Old Hall in ruin (1700s, hedged)
+  // · b70 the service wing 1860 · '' today (National Trust, 1959). Dates in
+  // STAGE_TABLE (lib/stageTable.ts).
+  ['hardwick-hall', 'Hardwick Hall', [10, 20, 35, 50, 70]],
+  // Wollaton Hall: b10 building begins 1580 · b25 Smythson's house 1588 (and
+  // again from 1687) · b40 empty after the 1642 fire · '' Wyatville's wing
+  // 1823, the museum 1926, today. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['wollaton-hall', 'Wollaton Hall', [10, 25, 40]],
   // The Colossus of Rhodes (a representation): b30 being built c. 292 BCE ·
   // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
   // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).

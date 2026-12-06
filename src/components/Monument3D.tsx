@@ -29,8 +29,11 @@ import { buildNottinghamCastle } from './nottinghamCastle';
 import { buildColossus } from './colossus';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
+import { buildHardwickHall } from './hardwickHall';
+import { buildWollatonHall } from './wollatonHall';
 import { buildRoyalMile } from './royalMile';
 import { buildGreatWallSection, isGwSectionModel, SPECS as GW_SPECS, GW_SECTION_MODELS } from './greatWallSections';
+import { buildCanongate } from './canongate';
 import { esriMissingTileUrl, esriTileUrl, isMissingTile, sampleTile } from '../lib/esriImagery';
 
 /** Sun state driven by the SkyDial: which day, what local solar time, whether
@@ -6516,10 +6519,23 @@ export function buildModel(
     // (greatWallSections.ts): the OSM line, towers and gates, true metres.
     ground = GW_SPECS[GW_SECTION_MODELS[model]].land === 'gobi' ? '#9a8560' : '#55603a';
     buildGreatWallSection(group, model, buildFrac, ruined);
+  } else if (model === 'canongate') {
+    // The lower Royal Mile: the Canongate from the Netherbow to Holyroodhouse
+    // and Holyrood Abbey, through its history (canongate.ts). A representation.
+    ground = '#5f7a3d';
+    buildCanongate(group, buildFrac, stoneMat);
   } else if (model === 'chatsworth') {
     // Chatsworth House and the garden beside it, through its history (chatsworth.ts).
     ground = '#74914b';
     buildChatsworth(group, buildFrac, stoneMat);
+  } else if (model === 'hardwick-hall') {
+    // Hardwick Hall and the Old Hall beside it, through their history (hardwickHall.ts).
+    ground = '#6f8c48';
+    buildHardwickHall(group, buildFrac, stoneMat);
+  } else if (model === 'wollaton-hall') {
+    // Wollaton Hall, Nottingham, through its history (wollatonHall.ts).
+    ground = '#6f8f45';
+    buildWollatonHall(group, buildFrac, stoneMat);
   } else if (model.startsWith('meso-')) {
     // A whole-site temple measured off OpenStreetMap (scripts/build-meso-site.mjs).
     const spec = (MESO_TEMPLES as MesoTemple[]).find((t) => t.model === model);

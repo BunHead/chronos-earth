@@ -127,6 +127,9 @@ export function monumentModelForName(name: string): string | null {
   // The Royal Mile, Castlehill to the Netherbow, through its history
   // (royalMile.ts). Only the street's own name: St Giles' and the rest keep theirs.
   if (/^(the )?royal mile(,? edinburgh)?$/.test(n)) return 'royal-mile';
+  // The Canongate, the lower Royal Mile from the Netherbow to Holyrood
+  // (canongate.ts). Only the street's own name.
+  if (/^(the )?canongate(,? edinburgh)?$/.test(n)) return 'canongate';
   // Nottingham Castle on Castle Rock, through its history (nottinghamCastle.ts) —
   // what stands there today is a ducal mansion turned museum, not a castle box.
   if (/nottingham castle/.test(n)) return 'nottingham-castle';
@@ -136,6 +139,12 @@ export function monumentModelForName(name: string): string | null {
   // Chatsworth House, through its history (chatsworth.ts): a courtyard house
   // rebuilt one side at a time, then a long north wing. It had no 3D before.
   if (/chatsworth house/.test(n)) return 'chatsworth';
+  // Hardwick Hall, Derbyshire, and the Old Hall beside it, through their
+  // history (hardwickHall.ts). Not County Durham's country park.
+  if (/hardwick (old |new )?hall(?! country park)/.test(n)) return 'hardwick-hall';
+  // Wollaton Hall, through its history (wollatonHall.ts): Smythson's square
+  // prospect house with its corner towers. It had no 3D before.
+  if (/wollaton hall/.test(n)) return 'wollaton-hall';
   // Neuschwanstein on its ridge, through its history (neuschwanstein.ts) —
   // before the generic castle bucket, which could only give it a square fort.
   if (/neuschwanstein/.test(n)) return 'neuschwanstein';

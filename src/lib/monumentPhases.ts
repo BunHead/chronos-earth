@@ -25,6 +25,22 @@ export interface MonumentPhase {
   note?: string;
 }
 
+// Hardwick Hall, Derbyshire (components/hardwickHall.ts). Short notes, plain words.
+const HARDWICK: MonumentPhase[] = [
+  { fromYear: 1587, yearLabel: 'c. 1587', label: 'Bess rebuilds the Old Hall', model: 'hardwick-hall', build: 0.1,
+    note: 'Bess of Hardwick was born here. From about 1587 she rebuilt her father’s house, the Old Hall, with big windows and fine plasterwork. Which parts were old and which new is not shown: this stage is a picture of the work.' },
+  { fromYear: 1590, yearLabel: '1590', label: 'The New Hall rising', model: 'hardwick-hall', build: 0.2,
+    note: 'Her husband the Earl of Shrewsbury died in 1590. Bess, now very rich, began a new house 130 m from the old one, designed by Robert Smythson. The height of the walls here is a picture, not a record.' },
+  { fromYear: 1597, yearLabel: '1597', label: 'Both halls', model: 'hardwick-hall', build: 0.35,
+    note: 'Finished in 1597: “more glass than wall”. Six towers carry Bess’s initials ES (Elizabeth Shrewsbury). Each floor is taller than the one below. The Old Hall was kept for guests and servants. Bess died in 1608; Thomas Hobbes died here in 1679.' },
+  { fromYear: 1750, yearLabel: '1700s', label: 'The Old Hall falls to ruin', model: 'hardwick-hall', build: 0.5,
+    note: 'The family lived mostly at Chatsworth, so Hardwick was hardly changed. The Old Hall lost its roof and became a ruin. The sources we could reach do not give the year, so “the 1700s” is a guess. The New Hall was altered a little in 1788.' },
+  { fromYear: 1860, yearLabel: '1860', label: 'The service wing', model: 'hardwick-hall', build: 0.7,
+    note: 'A low service wing was added at the back (north-east) in 1860. By then the family kept the old house as it was, on purpose.' },
+  { fromYear: 1959, yearLabel: 'today', label: 'Today', model: 'hardwick-hall', build: 1,
+    note: 'Given to the nation in lieu of tax (1956) and passed to the National Trust in 1959, near to ruin, and restored. The Old Hall is a roofless ruin cared for by English Heritage; shields keep the rain off its plasterwork.' },
+];
+
 /** Chesterfield's parish church and its spire. Sources and hedges in
  * components/crookedSpire.ts. */
 const CROOKED_SPIRE: MonumentPhase[] = [
@@ -84,6 +100,28 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
         note: 'North Bridge (1772), Bank Street (1798) and George IV Bridge (1829-34) cut across the ridge. The Tolbooth and the Luckenbooths were pulled down by 1817. St Giles’ was re-cased in the 1830s, and the Tron got a stone spire (1828) after the fire of 1824.' },
       { fromYear: 1893, yearLabel: 'today', label: 'Today', model: 'royal-mile', build: 1,
         note: 'The Hub’s spire (1842-45) is the highest point of the Old Town. Ramsay Garden (1893) stands by the castle. The Mercat Cross was put back in 1885. Many old lands still stand, with closes running down between them.' },
+    ],
+  },
+  {
+    // The Canongate, the lower Royal Mile, Netherbow to Holyrood
+    // (components/canongate.ts). A representation: the plots and storeys are
+    // a pattern, not a record.
+    match: 'canongate',
+    phases: [
+      { fromYear: 1128, yearLabel: '1128', label: 'The abbey is founded', model: 'canongate', build: 0.1,
+        note: 'King David I founded Holyrood Abbey in 1128. About 1143 he let the canons start a burgh on the road up to Edinburgh: the "canons\u2019 gait". A few low houses of timber and thatch. The first church is known only from digging, so it is drawn small and plain.' },
+      { fromYear: 1513, yearLabel: '1513', label: 'Abbey and palace', model: 'canongate', build: 0.25,
+        note: 'The great Gothic abbey (rebuilt 1195-1230) had twin west towers, a central tower and a long choir. James IV built a palace beside it (1501-05), with a gatehouse on Abbey Strand. Its exact shape is not known. Houses had timber fronts.' },
+      { fromYear: 1647, yearLabel: '1647', label: 'Tower, Tolbooth and nave', model: 'canongate', build: 0.4,
+        note: 'James V\u2019s tower (1528-36) is the oldest part of the palace. The choir and transepts were pulled down in 1570; the nave was kept as a church. New: the Tolbooth (1591), Huntly House (1570), Moray House (after 1618).' },
+      { fromYear: 1691, yearLabel: '1691', label: 'Bruce\u2019s palace', model: 'canongate', build: 0.55,
+        note: 'After a fire in 1650, Sir William Bruce rebuilt the palace (1671-79) round a square court, with a second tower to match James V\u2019s. The Canongate Kirk (1688-91) and Queensberry House (1667-70) are new.' },
+      { fromYear: 1834, yearLabel: '1834', label: 'The abbey in ruins', model: 'canongate', build: 0.7,
+        note: 'The abbey\u2019s new stone roof fell in on 2 December 1768. It has been a roofless ruin since. Whitefoord House (1769) is new. The palace\u2019s outbuildings were cleared (1824-34). North Bridge (1772) took the traffic away, and the street declined.' },
+      { fromYear: 1880, yearLabel: '1880', label: 'Victorian Canongate', model: 'canongate', build: 0.85,
+        note: 'The Canongate joined Edinburgh in 1856. Breweries filled ground at the foot of the street (their buildings here are a pattern, not a record). The Tolbooth was restored in 1875. Smoke blackened the stone.' },
+      { fromYear: 2004, yearLabel: 'today', label: 'Today', model: 'canongate', build: 1,
+        note: 'Many houses were rebuilt in the 1950s and 60s. Dynamic Earth opened in 1999 and the Scottish Parliament in 2004, on old brewery ground. Queensberry House is part of the Parliament. The Tolbooth\u2019s clock (1884) hangs over the street.' },
     ],
   },
   {
@@ -169,6 +207,33 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
         note: 'The 6th Duke had Sir Jeffry Wyatville build the long north wing, about 120 m, ending in the Belvedere Tower. Its dining room was in use by 1832. An inscription in the house says the work was completed in 1840.' },
       { fromYear: 2018, yearLabel: 'today', label: 'Today', model: 'chatsworth', build: 1,
         note: 'Home of the Duke of Devonshire and open to visitors. Ten years of repairs finished in 2018; the west front’s window frames shine with gold leaf. The river, the bridge, the stables and the Cascade are in the real photo round the model.' },
+    ],
+  },
+  {
+    // Hardwick Hall and the Old Hall beside it (components/hardwickHall.ts); the
+    // globe swaps the same stages by date (lib/stageTable.ts). Two entries
+    // share the phases: the house and the Old Hall's own name.
+    match: 'hardwick hall',
+    phases: HARDWICK,
+  },
+  { match: 'hardwick old hall', phases: HARDWICK },
+  {
+    // Wollaton Hall (components/wollatonHall.ts); the globe swaps the same
+    // stages by date (lib/stageTable.ts).
+    match: 'wollaton hall',
+    phases: [
+      { fromYear: 1580, yearLabel: '1580', label: 'Building begins', model: 'wollaton-hall', build: 0.1,
+        note: 'Sir Francis Willoughby began a new house on the hill in 1580. Robert Smythson is believed to be the designer. The stone came from Ancaster in Lincolnshire. This stage is a picture of the work, not a record.' },
+      { fromYear: 1588, yearLabel: '1588', label: 'Smythson’s house', model: 'wollaton-hall', build: 0.25,
+        note: 'Finished in 1588: a square house with a tall Prospect Room rising from the middle and a three-storey tower at each corner. The size and shape come from the satellite photo; the heights and carving here are a best guess.' },
+      { fromYear: 1642, yearLabel: '1642', label: 'Fire, then empty', model: 'wollaton-hall', build: 0.4,
+        note: 'A fire in 1642, and the house stood unused for about forty years. The outside survived. Shown weathered and dark, not wrecked: how it really looked then is not recorded here.' },
+      { fromYear: 1687, yearLabel: '1687', label: 'Lived in again', model: 'wollaton-hall', build: 0.25,
+        note: 'The family moved back in 1687 and began re-doing the rooms inside. The ceilings of the two main stairs were painted around 1700. The outside stayed much as built.' },
+      { fromYear: 1823, yearLabel: '1823', label: 'Wyatville’s changes', model: 'wollaton-hall', build: 1,
+        note: 'Jeffry Wyatville re-modelled the house from 1801 into the 1830s. He gave the north front its straight flight of steps (about 1804) and, in 1823, built the low nine-bay service wing on the west side, with a yard at each end.' },
+      { fromYear: 1926, yearLabel: '1926', label: 'Natural History Museum', model: 'wollaton-hall', build: 1,
+        note: 'Nottingham bought the hall in 1925 and opened it as a museum in 1926. It reopened in 2007 after repairs. In 2011 it was filmed as Wayne Manor for The Dark Knight Rises. The park, lake and stables are in the real photo round the model.' },
     ],
   },
   {

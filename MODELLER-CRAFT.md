@@ -94,6 +94,18 @@ letter — every rule here was paid for with a real failure.
   than the basement band in front of it is simply hidden (Chatsworth's
   basement windows vanished until the panes were made deeper than the band).
 
+- **A house that is not on the grid** (Wollaton Hall, Dec 2026): build it in
+  its OWN frame (+z out of the entrance front) and turn that inner group to
+  face the real bearing (rotation.y = 180 − B); the fit stays facingDeg 0. A
+  test turns points back into the house's frame to check heights and the wing.
+- **Fix the fit box without an apron**: an INVISIBLE `viewerOnly` slab still
+  counts in the export's footprint (it is measured before viewer-only meshes
+  are dropped), so every stage keeps one scale and no grass lies over the
+  real park.
+- **A building site reads from shells, not solid blocks**: raise the outer
+  walls, the main inner walls and the towers as hollow rings, and lay a
+  cellar floor. A solid block at half height reads as a finished low house.
+
 ## Ruin philosophy (the Captain's law: aged, not blown up)
 
 - Ruins are CENTURIES OF QUARRYING: most upper structure is simply gone;
@@ -137,6 +149,14 @@ letter — every rule here was paid for with a real failure.
 - Cesium unpacks one piece per colour, and the whole fleet has a budget
   (modelFiles.test.ts). Many-section models should merge near colours (see
   `Bins.flush` in components/greatWallSections.ts).
+- render-model on the real site (LAT/LON) now hides viewerOnly meshes, as the
+  globe does; before, a model's own ground slab covered the photo. AT takes
+  an optional third figure, the look height (`AT=x,z,y`, scene units), to aim
+  a close camera at tower tops. In geo mode the model is fit-scaled, so AT is
+  not in metres there (Hardwick Hall).
+- A test that probes the highest point in a rectangle only sees VERTICES: a
+  rectangle inside a tall box's face finds nothing tall. Make the probe take
+  in the whole part, corners and all (Hardwick Hall towers).
 
 ## Scene truths
 
@@ -201,6 +221,15 @@ letter — every rule here was paid for with a real failure.
   the set that agrees with a reviewed `place:` move in
   `public/data/model-review.json` is the WGS84 one. Calibrate the other set
   from pairs that must line up (two gates that face each other).
+- A model that carries its own ground hides the satellite photo in a geo
+  render. `NOVIEWER=1` drops the `viewerOnly` meshes from the render, so the
+  buildings stand over the real streets (Canongate, Dec 2026). The harness
+  photo is coarse for a long street; for a 10 m check, draw the plan over
+  Esri tiles fetched at z18-19 as well.
+- The whole fleet has a budget of 1,500 .glb pieces (modelFiles.test.ts), and
+  each material is one piece. After the Canongate it stands at 1,497: a new
+  model must make room. Merge near-identical colours (one material each)
+  before adding stages.
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
 
