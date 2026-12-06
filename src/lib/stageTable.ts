@@ -237,6 +237,22 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1840, suffix: '-b80' }, // the 6th Duke: Wyatville's north wing (completed 1840)
     { from: 2018, suffix: '' },     // today: restored (2018), the window frames gilded
   ],
+  // Bolsover Castle (components/bolsoverCastle.ts). Dates: Wikipedia 'Bolsover
+  // Castle', Historic England 1108976 and the Derbyshire HER (as quoted). The
+  // c. 1100 start and the 1770 ruin are hedged ("12th century"; "by the 1770s").
+  'bolsover-castle': [
+    { from: 1100, suffix: '-b10' }, // c. 1100: the Peverel castle, banks and timber
+    { from: 1173, suffix: '-b20' }, // 1173-79: a stone keep and curtain wall
+    { from: 1243, suffix: '-b30' }, // by 1243: four towers, a kitchen and a barn (from 1223)
+    { from: 1553, suffix: '-b40' }, // the old castle in ruins (granted to Shrewsbury 1553)
+    { from: 1612, suffix: '-b50' }, // the Little Castle going up (1612)
+    { from: 1621, suffix: '-b60' }, // the Little Castle finished (c. 1621)
+    { from: 1634, suffix: '-b70' }, // the Terrace Range (c. 1627-42); the King's visit 1634
+    { from: 1644, suffix: '-b75' }, // surrendered to Parliament and slighted
+    { from: 1665, suffix: '-b85' }, // restored; the Riding House range (1660s)
+    { from: 1770, suffix: '-b92' }, // the Terrace Range a roofless ruin (by the 1770s)
+    { from: 1945, suffix: '' },     // given to the nation; English Heritage today
+  ],
   // Hardwick Hall and the Old Hall (components/hardwickHall.ts). Dates:
   // Wikipedia 'Hardwick Hall' and the Historic England list entries. When the
   // Old Hall lost its roof is not recorded in those: -b50 (1750) is hedged.

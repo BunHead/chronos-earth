@@ -26,6 +26,7 @@ import { buildColosseum } from './colosseum';
 import { buildEdinburghCastle } from './edinburghCastle';
 import { buildNeuschwanstein } from './neuschwanstein';
 import { buildNottinghamCastle } from './nottinghamCastle';
+import { buildBolsoverCastle } from './bolsoverCastle';
 import { buildColossus } from './colossus';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
@@ -6505,6 +6506,11 @@ export function buildModel(
     // Castle Rock and what stood on it, through its history (nottinghamCastle.ts).
     ground = '#4f6236';
     buildNottinghamCastle(group, buildFrac, stoneMat);
+  } else if (model === 'bolsover-castle') {
+    // The Little Castle, the Terrace Range, the Riding House range and the
+    // Fountain Garden, through their history (bolsoverCastle.ts).
+    ground = '#5f7340';
+    buildBolsoverCastle(group, buildFrac, stoneMat);
   } else if (model === 'crooked-spire') {
     // Chesterfield's parish church and its twisted spire, through its history (crookedSpire.ts).
     ground = '#55693c';

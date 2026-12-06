@@ -109,6 +109,7 @@ const FLEET = [
   ['canongate', 'Canongate'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['nottingham-castle', 'Nottingham Castle'],
+  ['bolsover-castle', 'Bolsover Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
   ['chatsworth', 'Chatsworth House'],
   ['hardwick-hall', 'Hardwick Hall'],
@@ -230,6 +231,12 @@ const BUILD_STAGES = [
   // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
   // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['colossus', 'Colossus of Rhodes', [30, 60]],
+  // Bolsover Castle: b10 the Peverel castle c. 1100 · b20 stone keep 1173 ·
+  // b30 four towers 1243 · b40 in ruins 1553 · b50 the Little Castle rising
+  // 1612 · b60 finished 1621 · b70 the Terrace Range 1634 · b75 slighted 1644 ·
+  // b85 the Riding House 1660s · b92 the Terrace Range a ruin 1770s · '' today.
+  // Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['bolsover-castle', 'Bolsover Castle', [10, 20, 30, 40, 50, 60, 70, 75, 85, 92]],
   // Great Wall sections' earlier walls. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['great-wall-jiayuguan', 'Jiayu Pass', [30]],
   ['great-wall-juyongguan', 'Juyong Pass', [40]],

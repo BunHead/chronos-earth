@@ -88,6 +88,7 @@ const MODELS: Array<[string, string]> = [
   ['nottingham-castle', 'Nottingham Castle (Castle Rock)'],
   ['crooked-spire', 'Chesterfield Crooked Spire (parish church)'],
   ['chatsworth', 'Chatsworth House'],
+  ['bolsover-castle', 'Bolsover Castle (Little Castle, Terrace Range, Riding House)'],
   ['hardwick-hall', 'Hardwick Hall (New and Old Halls)'],
   ['wollaton-hall', 'Wollaton Hall'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
@@ -167,6 +168,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   'nottingham-castle': { title: 'Nottingham Castle', lat: 52.9495, lon: -1.1545 },
   'crooked-spire': { title: 'Chesterfield Crooked Spire', lat: 53.23623, lon: -1.42431 }, // the crossing tower
   chatsworth: { title: 'Chatsworth House', lat: 53.2272, lon: -1.6117 },
+  'bolsover-castle': { title: 'Bolsover Castle', lat: 53.2307, lon: -1.29611 }, // the Wikidata point, in the Great Court
   'hardwick-hall': { title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874 },
   'wollaton-hall': { title: 'Wollaton Hall', lat: 52.948, lon: -1.2096 },
   'neuschwanstein': { title: 'Neuschwanstein Castle', lat: 47.5576, lon: 10.7498 },
@@ -218,6 +220,8 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // The Canongate's seven stages (canongate.ts); the globe swaps the same ones by date.
   canongate: { label: 'Through time — abbey founded · 1513 · 1647 · 1691 · 1834 · 1880 · today', max: 1, kind: 'build' },
   chatsworth: { label: 'Through time — building · Elizabethan · half rebuilt · Baroque · Brown’s lawns · north wing · today', max: 1, kind: 'build' },
+  // Bolsover Castle's eleven stages (bolsoverCastle.ts); the globe swaps the same ones by date.
+  'bolsover-castle': { label: 'Through time — timber · stone keep · towers · ruin · Little Castle rising · finished · Terrace Range · 1644 · Riding House · 1770s · today', max: 1, kind: 'build' },
   // Hardwick's six stages (hardwickHall.ts); the globe swaps the same ones by date.
   'hardwick-hall': { label: 'Through time — Old Hall · New Hall rising · both halls · Old Hall ruined · service wing · today', max: 1, kind: 'build' },
 };

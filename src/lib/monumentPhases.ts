@@ -188,6 +188,35 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // Bolsover Castle (components/bolsoverCastle.ts); the globe swaps the same
+    // stages by date (lib/stageTable.ts). Sources and hedges in the component.
+    match: 'bolsover castle',
+    phases: [
+      { fromYear: 1100, yearLabel: 'c. 1100', label: 'The Peverel castle', model: 'bolsover-castle', build: 0.1,
+        note: 'The Peverel family built the first castle here in the 1100s (some say earlier). No plan of it survives. It is shown as earth banks and a timber fence round the top of the hill.' },
+      { fromYear: 1173, yearLabel: '1173', label: 'A stone keep', model: 'bolsover-castle', build: 0.2,
+        note: 'A stone keep and a stone wall round the inner yard were built in about 1173-79, when Henry II’s sons rose against him. The keep stood where the Little Castle’s forecourt is now. Its look is a best guess.' },
+      { fromYear: 1243, yearLabel: '1220s-40s', label: 'Towers, a kitchen and a barn', model: 'bolsover-castle', build: 0.3,
+        note: 'The castle was taken after a siege in 1217. From 1223 the Crown mended it and added four towers, a kitchen and a barn. Where the towers stood is not known; they are spaced round the wall here.' },
+      { fromYear: 1553, yearLabel: '1553', label: 'The old castle in ruins', model: 'bolsover-castle', build: 0.4,
+        note: 'From 1290 the castle was let to local farmers and slowly fell down. In 1553 it went to the Earl of Shrewsbury. When Sir Charles Cavendish bought it after 1590, it was a ruin.' },
+      { fromYear: 1612, yearLabel: '1612', label: 'The Little Castle goes up', model: 'bolsover-castle', build: 0.5,
+        note: 'Sir Charles Cavendish began a new “castle” in 1612, designed with Robert Smythson. It was built for fine living and parties, not for war, but made to look like an old Norman keep.' },
+      { fromYear: 1621, yearLabel: 'c. 1621', label: 'The Little Castle', model: 'bolsover-castle', build: 0.6,
+        note: 'Finished in about 1621 by his son William: a square tower with corner turrets, a taller stair tower and a lantern on the roof. The old inner yard became the walled Fountain Garden, with a walk along the wall top.' },
+      { fromYear: 1634, yearLabel: '1634', label: 'The Terrace Range', model: 'bolsover-castle', build: 0.7,
+        note: 'From about 1627 a long range of grand rooms went up along the edge of the hill. On 30 July 1634 King Charles I came here and saw Ben Jonson’s masque, Love’s Welcome at Bolsover.' },
+      { fromYear: 1644, yearLabel: '1644', label: 'The Civil War', model: 'bolsover-castle', build: 0.75,
+        note: 'William Cavendish fought for the King. In 1644 the castle gave in to Parliament and was “slighted”: damaged so it could not be used. How much was broken is not fully known; it is shown roofless and gapped.' },
+      { fromYear: 1665, yearLabel: '1660s', label: 'Mended, and the Riding House', model: 'bolsover-castle', build: 0.85,
+        note: 'After 1660 William, now a Duke, mended the castle and built the Riding House range, where horses were trained. It is one of the oldest riding houses in England to survive whole. New state rooms he added are not shown.' },
+      { fromYear: 1770, yearLabel: 'by the 1770s', label: 'The Terrace Range a ruin', model: 'bolsover-castle', build: 0.92,
+        note: 'Later owners lived elsewhere. By the 1770s the Terrace Range had lost its roofs and stood as an empty shell. The Little Castle and the Riding House kept theirs. Nobody lived here after 1883.' },
+      { fromYear: 1945, yearLabel: 'today', label: 'Today', model: 'bolsover-castle', build: 1,
+        note: 'In 1945 the Duke of Portland gave the castle to the nation. English Heritage looks after it now. The visitor centre and car park are in the real photo, not in the model.' },
+    ],
+  },
+  {
     // Chatsworth House (components/chatsworth.ts); the globe swaps the same
     // stages by date (lib/stageTable.ts). One courtyard plan, rebuilt a side
     // at a time, then doubled in length by the north wing.

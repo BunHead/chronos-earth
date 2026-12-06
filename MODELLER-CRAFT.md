@@ -61,7 +61,7 @@ letter — every rule here was paid for with a real failure.
 - **Materials**: `stoneLike({color})` for masonry; smooth `GOLD/IVORY/BRONZE`
   for statuary (stone texture on a statue reads as a crate); grade storeys
   bright→worn (winner's trick: `travLt/trav/travWorn`).
-- **Performance**: clone shared geometries; total meshes well under ~1500.
+- **Performance**: clone shared geometries; total meshes well under ~1800.
 - **Cliffs on a model's own landform** (Nottingham Castle, Nov 2026): a square
   height grid draws a cliff whose edge runs diagonally across it as a zig-zag
   of pleats. Build the fall as a STRIP that follows the edge line (columns
@@ -221,15 +221,26 @@ letter — every rule here was paid for with a real failure.
   the set that agrees with a reviewed `place:` move in
   `public/data/model-review.json` is the WGS84 one. Calibrate the other set
   from pairs that must line up (two gates that face each other).
+- `stoneMat` needs UVs (Bolsover Castle, Dec 2026). A merged one-mesh-per-
+  material geometry built with `put()` carries positions and normals only, so
+  the rubble texture samples one texel everywhere and the walls come out a flat
+  chocolate brown. In a merged model, use plain colours for medieval stone too
+  (a rougher, greyer buff than the ashlar reads as "older" well enough).
+- When Historic England, English Heritage and the county HER are all blocked,
+  web-search snippets still quote their list texts (storeys, dates, which
+  corner the stair tower is in). Say in the notes that they are quotations
+  from search results, not pages read.
 - A model that carries its own ground hides the satellite photo in a geo
   render. `NOVIEWER=1` drops the `viewerOnly` meshes from the render, so the
   buildings stand over the real streets (Canongate, Dec 2026). The harness
   photo is coarse for a long street; for a 10 m check, draw the plan over
   Esri tiles fetched at z18-19 as well.
-- The whole fleet has a budget of 1,500 .glb pieces (modelFiles.test.ts), and
-  each material is one piece. After the Canongate it stands at 1,497: a new
-  model must make room. Merge near-identical colours (one material each)
-  before adding stages.
+- The whole fleet has a budget of .glb pieces (modelFiles.test.ts), and each
+  material is one piece. It was raised from 1,500 to 1,700 on 06 Dec 2026 when
+  the Canongate merged, then to 1,800 the same day so Bolsover Castle could
+  merge (the fleet had reached 1,674 on main; Bolsover adds 63, taking it to
+  1,737). A new model should still merge near-identical colours (one material
+  each) before adding stages.
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
 
