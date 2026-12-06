@@ -136,6 +136,16 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 956, suffix: '-b60' },   // 956: the top 20 m and the statue fall; a small domed oratory later
     { from: 1303, suffix: '-ruin' }, // 1303: the earthquake; a broken shell until Qaitbay's fort (1477-80)
   ],
+  // The Mausoleum at Halicarnassus (components/mausoleum.ts), a representation.
+  // Dates hedged: Wikipedia (built 353-351 BCE; earthquakes from the 12th
+  // century; in ruins when the Knights came in 1402; broken up 1494-1522).
+  // The pin's own dates (-350, fade 1522) are unchanged.
+  mausoleum: [
+    { from: -355, suffix: '-b30' },  // c. 355 BCE: building (perhaps begun by Mausolus; hedged)
+    { from: -350, suffix: '' },      // c. 350 BCE: finished
+    { from: 1200, suffix: '-b60' },  // from the 1100s: broken by earthquakes (a nominal date)
+    { from: 1402, suffix: '-ruin' }, // 1402: in ruins; quarried away by the Knights, 1494-1522
+  ],
   // Tower Bridge (towerBridgeSite.ts): only the paint changed. Opened 30 June 1894.
   'tower-bridge-site': [
     { from: 1894, suffix: '-b30' }, // chocolate-brown ironwork

@@ -213,6 +213,9 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // same stages by date. (Its fallen remains are the Ruin phase.)
   // The Lighthouse of Alexandria (pharos.ts), a representation; the globe
   // swaps the same stages by date. (Its broken shell is the Ruin phase.)
+  // The Mausoleum at Halicarnassus (mausoleum.ts), a representation; the
+  // globe swaps the same stages by date. (Its ruined stump is the Ruin phase.)
+  mausoleum: { label: 'Through time — being built · broken by earthquakes · finished', max: 1, kind: 'build' },
   pharos: { label: 'Through time — being built · top fallen (956) · finished', max: 1, kind: 'build' },
   colossus: { label: 'Through time — being built · thrown down · standing', max: 1, kind: 'build' },
   // Chatsworth's seven stages (chatsworth.ts); the globe swaps the same ones by date.

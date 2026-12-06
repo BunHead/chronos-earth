@@ -458,12 +458,19 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Mausoleum at Halicarnassus (components/mausoleum.ts), a
+    // REPRESENTATION after Pliny and the Danish excavation. The build
+    // fractions pick its stages; the globe swaps the same ones by date.
     match: 'mausoleum',
     phases: [
-      { fromYear: -350, yearLabel: 'c. 350 BCE', label: 'The tomb of Mausolus', model: 'mausoleum',
-        note: 'The towering tomb at Halicarnassus, crowned by a marble chariot — so renowned it gave us the word “mausoleum”.' },
-      { fromYear: 1404, yearLabel: 'by 1404', label: 'Fallen to earthquakes', model: 'mausoleum', state: 'ruin',
-        note: 'Earthquakes toppled the tomb over the centuries, and crusader knights later quarried its stone for a castle. Only foundations remain.' },
+      { fromYear: -355, yearLabel: 'c. 355 BCE', label: 'Being built', model: 'mausoleum', build: 0.3,
+        note: 'The tomb of Mausolus, ruler of Caria. It may have been begun in his lifetime; he died in 353 BCE and his wife Artemisia carried it on. Shown with the podium up and the first columns standing. How it was built is a guess.' },
+      { fromYear: -350, yearLabel: 'c. 350 BCE', label: 'The tomb of Mausolus', model: 'mausoleum', build: 1,
+        note: 'About 45 m high: a tall podium lined with statues, 36 Ionic columns, a pyramid of 24 steps and a marble four-horse chariot on top. Four great sculptors carved its sides. So famous it gave us the word “mausoleum”.' },
+      { fromYear: 1200, yearLabel: 'from the 1100s', label: 'Broken by earthquakes', model: 'mausoleum', build: 0.6,
+        note: 'Earthquakes from the 12th century brought down the chariot, much of the pyramid and many columns. The date shown is only a rough one.' },
+      { fromYear: 1402, yearLabel: '1402–1522', label: 'In ruins', model: 'mausoleum', state: 'ruin',
+        note: 'When the Knights of St John came in 1402 it lay in ruins. From 1494 they broke it up to build their castle at Bodrum; by 1522 little was left. Its sculptures, found in the castle and the ground, are now in the British Museum.' },
     ],
   },
   {

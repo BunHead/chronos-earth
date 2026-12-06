@@ -52,6 +52,10 @@ export class Kit {
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
     if (!g.attributes.normal) g.computeVertexNormals();
     if (m) g.applyMatrix4(m);
+    // Nothing may dip below the ground (y = 0): the export stands a model on
+    // its lowest point, so a sunk block would lift a whole stage.
+    g.computeBoundingBox();
+    if (g.boundingBox!.min.y < 0) g.translate(0, -g.boundingBox!.min.y, 0);
     const pos = g.attributes.position;
     const n = pos.count;
     const col = new Float32Array(n * 3);

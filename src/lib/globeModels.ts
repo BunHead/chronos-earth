@@ -414,6 +414,11 @@ const PLACEMENTS: Placement[] = [
   // finished c. 280 BCE, gone by 1480 (the fort). Its building (from c. 297
   // BCE), the fall of its top (956) and its ruin (1303) are in STAGE_TABLE.
   { model: 'pharos', title: 'Lighthouse of Alexandria', lat: 31.2139, lon: 29.8856, builtYear: -280, endYear: 1480 },
+  // The Mausoleum at Halicarnassus (components/mausoleum.ts): a representation
+  // on its pin at Bodrum. The pin's own dates: finished c. 350 BCE, gone by
+  // 1522 (broken up for the Knights' castle). Its building (from c. 355 BCE),
+  // its earthquakes (from the 1100s) and its ruin (1402) are in STAGE_TABLE.
+  { model: 'mausoleum', title: 'Mausoleum at Halicarnassus', lat: 37.038, lon: 27.4241, builtYear: -350, endYear: 1522 },
   { model: 'liberty', title: 'Statue of Liberty', lat: 40.6892, lon: -74.0445, builtYear: 1886 },
   { model: 'leaning-tower', title: 'Leaning Tower of Pisa', lat: 43.723, lon: 10.3966, builtYear: 1372 },
   { model: 'aqueduct', title: 'Pont du Gard', lat: 43.9475, lon: 4.535, builtYear: 60 },
