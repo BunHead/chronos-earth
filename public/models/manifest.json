@@ -100,8 +100,8 @@
     "kb": 12
   },
   "hanging-gardens": {
-    "footprint": 45.9,
-    "kb": 98
+    "footprint": 7.68,
+    "kb": 95
   },
   "zeus-statue": {
     "footprint": 11,
@@ -1202,6 +1202,18 @@
   },
   "mausoleum-b60": {
     "footprint": 9,
+    "kb": 46
+  },
+  "hanging-gardens-ruin": {
+    "footprint": 7.68,
+    "kb": 19
+  },
+  "hanging-gardens-b30": {
+    "footprint": 7.68,
+    "kb": 8
+  },
+  "hanging-gardens-b60": {
+    "footprint": 7.68,
     "kb": 46
   }
 }

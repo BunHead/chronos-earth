@@ -137,6 +137,8 @@ const RUINS = [
   ['pharos', 'Lighthouse of Alexandria'],
   // The Mausoleum's ruined stump from 1402 (mausoleum.ts).
   ['mausoleum', 'Mausoleum at Halicarnassus'],
+  // The Hanging Gardens as a ruined mound, c. 100 CE-1899 (a representation).
+  ['hanging-gardens', 'Hanging Gardens of Babylon'],
   // The Great Wall sections' unkept walls (each builds its own aged form).
   ['great-wall-han', 'Han Great Wall near Yumen Pass'],
   ['great-wall-yumenguan', 'Yumen Pass (Jade Gate)'],
@@ -243,6 +245,10 @@ const BUILD_STAGES = [
   // BCE · '' finished c. 350 BCE · b60 broken by earthquakes (from the 1100s)
   // · -ruin (above) in ruins from 1402. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['mausoleum', 'Mausoleum at Halicarnassus', [30, 60]],
+  // The Hanging Gardens of Babylon (a REPRESENTATION): b30 being built 605 BCE
+  // · '' the gardens c. 600 BCE · b60 neglected c. 275 BCE · -ruin (above) a
+  // ruined mound from c. 100 CE. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['hanging-gardens', 'Hanging Gardens of Babylon', [30, 60]],
   // Bolsover Castle: b10 the Peverel castle c. 1100 · b20 stone keep 1173 ·
   // b30 four towers 1243 · b40 left to decay, granted to Shrewsbury 1553 · b50 the Little Castle rising
   // 1612 · b60 finished 1621 · b70 the Terrace Range 1634 · b75 slighted 1644 ·

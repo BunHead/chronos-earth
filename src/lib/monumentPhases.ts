@@ -458,6 +458,22 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Hanging Gardens of Babylon (components/hangingGardens.ts): a
+    // REPRESENTATION of what Greek and Roman writers describe. Whether they
+    // existed, and whether at Babylon, is debated; every label says so.
+    match: 'hanging gardens',
+    phases: [
+      { fromYear: -605, yearLabel: 'c. 605 BCE', label: 'Being built (a representation)', model: 'hanging-gardens', build: 0.3,
+        note: 'A picture, not a record. A later writer, Berossus, says King Nebuchadnezzar II built a garden for his queen, who missed the hills of her home. No Babylonian text mentions it, and no trace has been found. Shown here with its brick vaults going up.' },
+      { fromYear: -600, yearLabel: 'c. 600 BCE', label: 'The Hanging Gardens (a representation)', model: 'hanging-gardens', build: 1,
+        note: 'What Greek writers describe: a square about 120 m a side, terraces rising like a theatre to about 25 m, galleries on pillars, deep soil with trees, and screws lifting water from the river. Some scholars think the real gardens were at Nineveh, built by King Sennacherib; others that they never existed.' },
+      { fromYear: -275, yearLabel: 'c. 275 BCE', label: 'Neglected (a representation)', model: 'hanging-gardens', build: 0.6,
+        note: 'In about 275 BCE many people of Babylon were moved to the new city of Seleucia. No writer says when the gardens were neglected: this stage is a guess.' },
+      { fromYear: 100, yearLabel: 'c. 100 CE', label: 'A ruined mound (a representation)', model: 'hanging-gardens', state: 'ruin',
+        note: 'One view is that they were destroyed about the 1st century CE. Shown as a worn mound of mud brick. When Robert Koldewey dug Babylon (1899–1917), no certain trace of the gardens was found.' },
+    ],
+  },
+  {
     // The Mausoleum at Halicarnassus (components/mausoleum.ts), a
     // REPRESENTATION after Pliny and the Danish excavation. The build
     // fractions pick its stages; the globe swaps the same ones by date.
