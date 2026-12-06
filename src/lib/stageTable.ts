@@ -254,7 +254,7 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1100, suffix: '-b10' }, // c. 1100: the Peverel castle, banks and timber
     { from: 1173, suffix: '-b20' }, // 1173-79: a stone keep and curtain wall
     { from: 1243, suffix: '-b30' }, // by 1243: four towers, a kitchen and a barn (from 1223)
-    { from: 1553, suffix: '-b40' }, // the old castle in ruins (granted to Shrewsbury 1553)
+    { from: 1553, suffix: '-b40' }, // left to decay (granted to Shrewsbury 1553; "the ruins" by the 1590 sale)
     { from: 1612, suffix: '-b50' }, // the Little Castle going up (1612)
     { from: 1621, suffix: '-b60' }, // the Little Castle finished (c. 1621)
     { from: 1634, suffix: '-b70' }, // the Terrace Range (c. 1627-42); the King's visit 1634
