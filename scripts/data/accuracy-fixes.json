@@ -12813,6 +12813,36 @@
       "dateNote": "Uncertain date: the skull is said to have been found in 1933 by a man building a bridge in Harbin, who hid it in a well. It only reached scientists in 2018 and was named Homo longi in 2021, so 1933 rests on his family's story. In October 2026 ancient proteins showed that fossils from Xujiayao, in northern China, were Denisovan too (Nature).",
       "why": "Fossil fact-check batch 10 (3 Nov 2026), checked by hand, date still uncertain, the panel now says so: Wikidata P575 gives 1933, but that year comes only from the finder's family; the skull was hidden in a well until 2018. The October 2026 Xujiayao note is kept.",
       "source": "https://en.wikipedia.org/wiki/Harbin_cranium"
+    },
+    "q25247871": {
+      "lat": 41.0333,
+      "lon": 28.9333,
+      "why": "Fact-check 06/12/2026: Wikidata P625 is 42.0333, 28.9333, a typo of one degree that puts the battle in the Black Sea, about 114 km north of the city. English Wikipedia gives 41.0333, 28.9333, the outskirts of Constantinople.",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Constantinople_(922); https://www.wikidata.org/wiki/Q25247871"
+    },
+    "q9366875": {
+      "startYear": 1461,
+      "dateNote": "The Ottoman siege and surrender of Trebizond ended on 15/08/1461. Wikidata gives 1460, the year before the campaign.",
+      "why": "Fact-check 06/12/2026: the row is named \"Siege of Trebizond in 1461\" but started in 1460. The siege and fall were in 1461.",
+      "source": "https://en.wikipedia.org/wiki/Siege_of_Trebizond_(1461); https://www.wikidata.org/wiki/Q9366875"
+    },
+    "q4872808": {
+      "lat": 45.5667,
+      "lon": 25.3333,
+      "why": "Fact-check 06/12/2026: Wikidata P625 (46.5632, 25.341) is about 111 km north of the battle. The battle of 11/08/1690 was fought near Zărnești, 45.5667, 25.3333 on English Wikipedia.",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Zernest; https://en.wikipedia.org/wiki/Z%C4%83rne%C8%99ti"
+    },
+    "q4035016": {
+      "lat": -10.1169,
+      "lon": -39.2614,
+      "why": "Fact-check 06/12/2026: Wikidata P625 (-12.52, -41.69) is about 240 km from the find. The meteorite was found in 1784 near Monte Santo, Bahia; English Wikipedia places it at -10.1169, -39.2614.",
+      "source": "https://en.wikipedia.org/wiki/Bendeg%C3%B3_meteorite; https://www.wikidata.org/wiki/Q4035016"
+    },
+    "q427535": {
+      "lat": 54.9,
+      "lon": 91.8,
+      "why": "Fact-check 06/12/2026: Wikidata P625 (59.8833, 91.6667) is about 500 km north of the find. The Pallas iron was found in 1749 near Medvedevo, about 145 miles (230 km) south of Krasnoyarsk; English Wikipedia places it at 54.9, 91.8.",
+      "source": "https://en.wikipedia.org/wiki/Krasnojarsk_(meteorite); https://www.wikidata.org/wiki/Q427535"
     }
   }
 }

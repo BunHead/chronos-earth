@@ -84,7 +84,7 @@ import * as THREE from 'three';
  *  1  < 0.15  c. 1100: the Peverel castle, banks and timber
  *  2  < 0.25  1173: a stone keep and curtain wall
  *  3  < 0.35  1243: four towers, a kitchen and a barn added
- *  4  < 0.45  1553: the old castle in ruins
+ *  4  < 0.45  1553: left to decay (the grant to Shrewsbury; "the ruins" by the 1590 sale)
  *  5  < 0.55  1612: the Little Castle going up
  *  6  < 0.65  1621: the Little Castle finished, the Fountain Garden walled
  *  7  < 0.73  1634: the Terrace Range; the King's visit

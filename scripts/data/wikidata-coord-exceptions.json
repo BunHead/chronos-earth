@@ -27,5 +27,9 @@
   "q717505": "Battle of Xinkou: Wikidata's coordinates are about 90 km out; the pin follows https://www.wikidata.org/wiki/Q109410819. Checked 15 Oct 2026.",
   "q2469370": "Battle of Motien Pass: Wikidata's coordinates are about 151 km out; the pin follows https://www.wikidata.org/wiki/Q13748129. Checked 15 Oct 2026.",
   "q3772937": "Battle of Guinea: Wikidata's coordinates are about 748 km out; the pin follows https://en.wikipedia.org/wiki/Elmina. Checked 15 Oct 2026.",
-  "q1720307": "Battle of the Hellespont: Wikidata's coordinates are about 138 km out; the pin follows https://en.wikipedia.org/wiki/Dardanelles. Checked 15 Oct 2026."
+  "q1720307": "Battle of the Hellespont: Wikidata's coordinates are about 138 km out; the pin follows https://en.wikipedia.org/wiki/Dardanelles. Checked 15 Oct 2026.",
+  "q25247871": "Wikidata's latitude is a one-degree typo (42.03, in the Black Sea); the pin follows the English Wikipedia article at 41.03, 28.93 (see accuracy-fixes.json). Checked 06/12/2026.",
+  "q4872808": "Wikidata's point is about 111 km north of the battle; the pin is on Zărnești (see accuracy-fixes.json). Checked 06/12/2026.",
+  "q4035016": "Wikidata's point is about 240 km from the find; the pin follows the English Wikipedia article, near Monte Santo, Bahia (see accuracy-fixes.json). Checked 06/12/2026.",
+  "q427535": "Wikidata's point is about 500 km north of the find; the pin follows the English Wikipedia article, about 230 km south of Krasnoyarsk (see accuracy-fixes.json). Checked 06/12/2026."
 }
