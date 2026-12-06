@@ -60,10 +60,10 @@ describe('the Hanging Gardens of Babylon (a representation)', () => {
       const p = o.geometry.attributes.position;
       const c = o.geometry.attributes.color;
       for (let i = 0; i < p.count; i++) {
-        const z = m(p.getZ(i) * GARDENS.U), y = m(p.getY(i) * GARDENS.U);
+        const x = m(p.getX(i) * GARDENS.U), z = m(p.getZ(i) * GARDENS.U), y = m(p.getY(i) * GARDENS.U);
         if (!structural(c, i)) continue; // skip the trees
         if (z < -40) hi.n = Math.max(hi.n, y);
-        if (z > 40) hi.s = Math.max(hi.s, y);
+        if (z > 22 && z < 42 && Math.abs(x - 4) < 16) hi.s = Math.max(hi.s, y); // the open, low south: the pool's lobe, before the river wall
       }
     });
     expect(hi.n).toBeGreaterThan(24);
@@ -96,22 +96,24 @@ describe('the Hanging Gardens of Babylon (a representation)', () => {
     expect(probe('wonder-matte', -42, -22, -10, 20).top).toBeGreaterThan(14); // the west arm
     expect(probe('wonder-matte', 30, 50, -10, 20).top).toBeGreaterThan(14); // the east arm
     expect(probe('wonder-matte', -10, 18, -50, -36).top).toBeGreaterThan(GARDENS.topM - 1); // the north: the top tier
-    expect(probe('wonder-matte', -12, 20, 38, 50).n).toBe(0); // the open south, between horseshoe and river wall
+    expect(probe('wonder-matte', -12, 20, 24, 42).top).toBeLessThan(6); // the open south: lake with boats (sails), not tiers
     // The pool: water at the middle, no tier in it.
-    const pool = probe('wonder-marble', -6, 14, 8, 24, false);
+    const pool = probe('wonder-marble', -30, 30, 20, 45, false); // the lake's outline vertices
     expect(pool.n).toBeGreaterThan(0);
     expect(pool.top).toBeLessThan(2);
     expect(probe('wonder-matte', -4, 12, 12, 22).top).toBeLessThan(2); // nothing but the pier and boats (timber is not structural)
     // The river wall along the south edge, with towers; the palace blocks on the left; the aqueduct on the right.
-    expect(probe('wonder-matte', -62, 62, 53, 62).top).toBeGreaterThan(8);
-    expect(probe('wonder-matte', -62, 62, 53, 62).top).toBeLessThan(12);
-    expect(probe('wonder-matte', -62, -46, -44, -6).top).toBeGreaterThan(10);
+    expect(probe('wonder-matte', -62, 62, 44, 54).top).toBeGreaterThan(15); // a massive wall, with towers taller still
+    expect(probe('wonder-matte', -62, 62, 44, 54).top).toBeLessThan(24);
+    expect(probe('wonder-marble', -62, 62, 53, 64, false).n).toBeGreaterThan(0); // the Euphrates, outside the wall
+    expect(probe('wonder-marble', -20, 20, 33, 43, false).n).toBeGreaterThan(0); // the lake's south lobe, close to the wall
+    expect(probe('wonder-matte', -62, -46, -44, -6).top).toBeGreaterThan(15); // the stepped palace complex
     expect(probe('wonder-matte', 54, 62, -40, 20).top).toBeGreaterThan(6);
     // Bronze screws are the only metal; the planted trees are many but light.
     let metal = false; fin.traverse((o) => { if (o.name === 'wonder-metal') metal = true; });
     expect(metal).toBe(true);
     let tris = 0; fin.traverse((o) => { if (o instanceof THREE.Mesh) tris += o.geometry.attributes.position.count / 3; });
-    expect(tris).toBeLessThan(60000);
+    expect(tris).toBeLessThan(90000);
   });
 
   it('has the roofed colonnade with trees on top of the top tier', () => {
