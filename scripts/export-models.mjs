@@ -95,11 +95,24 @@ const FLEET = [
   ['terracotta-army', 'Terracotta Army'],
   ['edinburgh-castle', 'Edinburgh Castle'],
   ['royal-mile', 'Royal Mile'],
+  // Great Wall sections, west to east (components/greatWallSections.ts).
+  ['great-wall-han', 'Han Great Wall near Yumen Pass'],
+  ['great-wall-yumenguan', 'Yumen Pass (Jade Gate)'],
+  ['great-wall-jiayuguan', 'Jiayu Pass'],
+  ['great-wall-juyongguan', 'Juyong Pass'],
+  ['great-wall-mutianyu', 'Mutianyu Great Wall'],
+  ['great-wall-gubeikou', 'Gubeikou Great Wall'],
+  ['great-wall-jinshanling', 'Jinshanling Great Wall'],
+  ['great-wall-simatai', 'Simatai Great Wall'],
+  ['great-wall-huangyaguan', 'Huangya Pass Great Wall'],
+  ['great-wall-laolongtou', "Old Dragon's Head (Laolongtou)"],
+  ['canongate', 'Canongate'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['nottingham-castle', 'Nottingham Castle'],
   ['bolsover-castle', 'Bolsover Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
   ['chatsworth', 'Chatsworth House'],
+  ['hardwick-hall', 'Hardwick Hall'],
   ['wollaton-hall', 'Wollaton Hall'],
 ];
 
@@ -120,6 +133,16 @@ const RUINS = [
   // The Colossus of Rhodes' fallen remains, weathered and in pieces
   // (components/colossus.ts builds them itself), c. 200 BCE to c. 654 CE.
   ['colossus', 'Colossus of Rhodes'],
+  // The Great Wall sections' unkept walls (each builds its own aged form).
+  ['great-wall-han', 'Han Great Wall near Yumen Pass'],
+  ['great-wall-yumenguan', 'Yumen Pass (Jade Gate)'],
+  ['great-wall-juyongguan', 'Juyong Pass'],
+  ['great-wall-mutianyu', 'Mutianyu Great Wall'],
+  ['great-wall-gubeikou', 'Gubeikou Great Wall'],
+  ['great-wall-jinshanling', 'Jinshanling Great Wall'],
+  ['great-wall-simatai', 'Simatai Great Wall'],
+  ['great-wall-huangyaguan', 'Huangya Pass Great Wall'],
+  ['great-wall-laolongtou', "Old Dragon's Head (Laolongtou)"],
   // Not a ruin but an EXCAVATION: the open pit as shown since 1974.
   ['terracotta-army', 'Terracotta Army'],
 ];
@@ -171,6 +194,10 @@ const BUILD_STAGES = [
   // b25 the walled burgh 1513 · b45 1647 · b65 1765 · b85 the bridges 1834 ·
   // '' today (1893). Dates in STAGE_TABLE (lib/stageTable.ts).
   ['royal-mile', 'Royal Mile', [10, 25, 45, 65, 85]],
+  // The Canongate, Netherbow to Holyrood: b10 the abbey founded 1128 · b25
+  // 1513 · b40 1647 · b55 1691 · b70 1834 · b85 1880 · '' today (2004).
+  // Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['canongate', 'Canongate', [10, 25, 40, 55, 70, 85]],
   // Neuschwanstein: b15 the medieval twin castles c. 1100 · b30 their ruins by
   // 1800 · b50 the Gatehouse and the Palas in scaffolding 1873 · b75 the Palas
   // 1884 · '' complete 1892, today. Dates in STAGE_TABLE (lib/stageTable.ts).
@@ -191,6 +218,11 @@ const BUILD_STAGES = [
   // lawns and a service wing (1760s) · b80 the north wing 1840 · '' today.
   // Dates in STAGE_TABLE (lib/stageTable.ts).
   ['chatsworth', 'Chatsworth House', [10, 20, 35, 50, 65, 80]],
+  // Hardwick Hall: b10 Bess rebuilds the Old Hall c. 1587 · b20 the New Hall
+  // rising 1590 · b35 both halls 1597 · b50 the Old Hall in ruin (1700s, hedged)
+  // · b70 the service wing 1860 · '' today (National Trust, 1959). Dates in
+  // STAGE_TABLE (lib/stageTable.ts).
+  ['hardwick-hall', 'Hardwick Hall', [10, 20, 35, 50, 70]],
   // Wollaton Hall: b10 building begins 1580 · b25 Smythson's house 1588 (and
   // again from 1687) · b40 empty after the 1642 fire · '' Wyatville's wing
   // 1823, the museum 1926, today. Dates in STAGE_TABLE (lib/stageTable.ts).
@@ -205,6 +237,14 @@ const BUILD_STAGES = [
   // b85 the Riding House 1660s · b92 the Terrace Range a ruin 1770s · '' today.
   // Dates in STAGE_TABLE (lib/stageTable.ts).
   ['bolsover-castle', 'Bolsover Castle', [10, 20, 30, 40, 50, 60, 70, 75, 85, 92]],
+  // Great Wall sections' earlier walls. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['great-wall-jiayuguan', 'Jiayu Pass', [30]],
+  ['great-wall-juyongguan', 'Juyong Pass', [40]],
+  ['great-wall-mutianyu', 'Mutianyu Great Wall', [20, 50]],
+  ['great-wall-gubeikou', 'Gubeikou Great Wall', [30]],
+  ['great-wall-jinshanling', 'Jinshanling Great Wall', [40]],
+  ['great-wall-simatai', 'Simatai Great Wall', [20, 50]],
+  ['great-wall-huangyaguan', 'Huangya Pass Great Wall', [30]],
 ];
 
 await mkdir(OUT, { recursive: true });

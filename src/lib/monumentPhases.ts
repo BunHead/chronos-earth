@@ -25,6 +25,22 @@ export interface MonumentPhase {
   note?: string;
 }
 
+// Hardwick Hall, Derbyshire (components/hardwickHall.ts). Short notes, plain words.
+const HARDWICK: MonumentPhase[] = [
+  { fromYear: 1587, yearLabel: 'c. 1587', label: 'Bess rebuilds the Old Hall', model: 'hardwick-hall', build: 0.1,
+    note: 'Bess of Hardwick was born here. From about 1587 she rebuilt her father’s house, the Old Hall, with big windows and fine plasterwork. Which parts were old and which new is not shown: this stage is a picture of the work.' },
+  { fromYear: 1590, yearLabel: '1590', label: 'The New Hall rising', model: 'hardwick-hall', build: 0.2,
+    note: 'Her husband the Earl of Shrewsbury died in 1590. Bess, now very rich, began a new house 130 m from the old one, designed by Robert Smythson. The height of the walls here is a picture, not a record.' },
+  { fromYear: 1597, yearLabel: '1597', label: 'Both halls', model: 'hardwick-hall', build: 0.35,
+    note: 'Finished in 1597: “more glass than wall”. Six towers carry Bess’s initials ES (Elizabeth Shrewsbury). Each floor is taller than the one below. The Old Hall was kept for guests and servants. Bess died in 1608; Thomas Hobbes died here in 1679.' },
+  { fromYear: 1750, yearLabel: '1700s', label: 'The Old Hall falls to ruin', model: 'hardwick-hall', build: 0.5,
+    note: 'The family lived mostly at Chatsworth, so Hardwick was hardly changed. The Old Hall lost its roof and became a ruin. The sources we could reach do not give the year, so “the 1700s” is a guess. The New Hall was altered a little in 1788.' },
+  { fromYear: 1860, yearLabel: '1860', label: 'The service wing', model: 'hardwick-hall', build: 0.7,
+    note: 'A low service wing was added at the back (north-east) in 1860. By then the family kept the old house as it was, on purpose.' },
+  { fromYear: 1959, yearLabel: 'today', label: 'Today', model: 'hardwick-hall', build: 1,
+    note: 'Given to the nation in lieu of tax (1956) and passed to the National Trust in 1959, near to ruin, and restored. The Old Hall is a roofless ruin cared for by English Heritage; shields keep the rain off its plasterwork.' },
+];
+
 /** Chesterfield's parish church and its spire. Sources and hedges in
  * components/crookedSpire.ts. */
 const CROOKED_SPIRE: MonumentPhase[] = [
@@ -84,6 +100,28 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
         note: 'North Bridge (1772), Bank Street (1798) and George IV Bridge (1829-34) cut across the ridge. The Tolbooth and the Luckenbooths were pulled down by 1817. St Giles’ was re-cased in the 1830s, and the Tron got a stone spire (1828) after the fire of 1824.' },
       { fromYear: 1893, yearLabel: 'today', label: 'Today', model: 'royal-mile', build: 1,
         note: 'The Hub’s spire (1842-45) is the highest point of the Old Town. Ramsay Garden (1893) stands by the castle. The Mercat Cross was put back in 1885. Many old lands still stand, with closes running down between them.' },
+    ],
+  },
+  {
+    // The Canongate, the lower Royal Mile, Netherbow to Holyrood
+    // (components/canongate.ts). A representation: the plots and storeys are
+    // a pattern, not a record.
+    match: 'canongate',
+    phases: [
+      { fromYear: 1128, yearLabel: '1128', label: 'The abbey is founded', model: 'canongate', build: 0.1,
+        note: 'King David I founded Holyrood Abbey in 1128. About 1143 he let the canons start a burgh on the road up to Edinburgh: the "canons\u2019 gait". A few low houses of timber and thatch. The first church is known only from digging, so it is drawn small and plain.' },
+      { fromYear: 1513, yearLabel: '1513', label: 'Abbey and palace', model: 'canongate', build: 0.25,
+        note: 'The great Gothic abbey (rebuilt 1195-1230) had twin west towers, a central tower and a long choir. James IV built a palace beside it (1501-05), with a gatehouse on Abbey Strand. Its exact shape is not known. Houses had timber fronts.' },
+      { fromYear: 1647, yearLabel: '1647', label: 'Tower, Tolbooth and nave', model: 'canongate', build: 0.4,
+        note: 'James V\u2019s tower (1528-36) is the oldest part of the palace. The choir and transepts were pulled down in 1570; the nave was kept as a church. New: the Tolbooth (1591), Huntly House (1570), Moray House (after 1618).' },
+      { fromYear: 1691, yearLabel: '1691', label: 'Bruce\u2019s palace', model: 'canongate', build: 0.55,
+        note: 'After a fire in 1650, Sir William Bruce rebuilt the palace (1671-79) round a square court, with a second tower to match James V\u2019s. The Canongate Kirk (1688-91) and Queensberry House (1667-70) are new.' },
+      { fromYear: 1834, yearLabel: '1834', label: 'The abbey in ruins', model: 'canongate', build: 0.7,
+        note: 'The abbey\u2019s new stone roof fell in on 2 December 1768. It has been a roofless ruin since. Whitefoord House (1769) is new. The palace\u2019s outbuildings were cleared (1824-34). North Bridge (1772) took the traffic away, and the street declined.' },
+      { fromYear: 1880, yearLabel: '1880', label: 'Victorian Canongate', model: 'canongate', build: 0.85,
+        note: 'The Canongate joined Edinburgh in 1856. Breweries filled ground at the foot of the street (their buildings here are a pattern, not a record). The Tolbooth was restored in 1875. Smoke blackened the stone.' },
+      { fromYear: 2004, yearLabel: 'today', label: 'Today', model: 'canongate', build: 1,
+        note: 'Many houses were rebuilt in the 1950s and 60s. Dynamic Earth opened in 1999 and the Scottish Parliament in 2004, on old brewery ground. Queensberry House is part of the Parliament. The Tolbooth\u2019s clock (1884) hangs over the street.' },
     ],
   },
   {
@@ -201,6 +239,14 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // Hardwick Hall and the Old Hall beside it (components/hardwickHall.ts); the
+    // globe swaps the same stages by date (lib/stageTable.ts). Two entries
+    // share the phases: the house and the Old Hall's own name.
+    match: 'hardwick hall',
+    phases: HARDWICK,
+  },
+  { match: 'hardwick old hall', phases: HARDWICK },
+  {
     // Wollaton Hall (components/wollatonHall.ts); the globe swaps the same
     // stages by date (lib/stageTable.ts).
     match: 'wollaton hall',
@@ -267,6 +313,132 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
         note: 'An earthquake threw it down, about 226 BCE (some say 227 or 224). It broke at the knees (Strabo). Which way it fell is not known; here it lies face up.' },
       { fromYear: -200, yearLabel: 'c. 200 BCE', label: 'The fallen remains', model: 'colossus', state: 'ruin',
         note: 'An oracle said not to raise it again, so it lay on the ground for about 800 years. Pliny saw huge hollows in the broken limbs, with rocks inside. It was sold for scrap in about 654 CE (a later, traditional account).' },
+    ],
+  },
+  {
+    // The Han wall west of the Jade Gate (components/greatWallSections.ts).
+    match: 'han great wall near yumen',
+    phases: [
+      { fromYear: -101, yearLabel: 'c. 101 BC', label: 'The Han wall', model: 'great-wall-han',
+        note: 'Emperor Wu of Han pushed the wall far into the west, about 100 BC. Here it was built of layers of gravel and reeds or tamarisk branches, packed hard, about 3 to 4 m high (a typical figure). A line of beacon towers ran with it. The line is from OpenStreetMap.' },
+      { fromYear: 400, yearLabel: 'later', label: 'Worn by the wind', model: 'great-wall-han', state: 'ruin',
+        note: 'Long abandoned (the date is approximate). Two thousand years of desert wind have worn it low, but stretches still stand two or three metres high, the reed layers still showing.' },
+    ],
+  },
+  {
+    // Xiaofangpan, the Jade Gate (components/greatWallSections.ts).
+    match: 'yumen pass',
+    phases: [
+      { fromYear: -111, yearLabel: 'c. 111 BC', label: 'The Jade Gate', model: 'great-wall-yumenguan',
+        note: 'A small square fort of rammed earth, about 24 m a side and 9.7 m high, with gates on the west and north. Jade from Khotan came into China through here, on the Silk Road. Its date is debated: some think the Han gate stood a little way off. The parapet on top is a guess. Placed on its OpenStreetMap footprint.' },
+      { fromYear: 400, yearLabel: 'later', label: 'The ruined fort', model: 'great-wall-yumenguan', state: 'ruin',
+        note: 'Abandoned long ago (the date is approximate). The walls still stand almost to their full height, worn at the top and corners.' },
+    ],
+  },
+  {
+    // Jiayuguan, the western end of the Ming wall (components/greatWallSections.ts).
+    match: 'jiayu pass',
+    phases: [
+      { fromYear: 1372, yearLabel: '1372', label: 'The first fort', model: 'great-wall-jiayuguan', build: 0.3,
+        note: 'General Feng Sheng built an earthen fort here in 1372, at the narrowest point of the Hexi Corridor. Shown as its inner city only, its corners at the corner towers. A picture, not a record.' },
+      { fromYear: 1539, yearLabel: '1539', label: 'The pass complete', model: 'great-wall-jiayuguan', build: 1,
+        note: 'By about 1539-40 the fort had its outer walls, its three great gate towers (Guanghua, Rouyuan and the Jiayu Pass tower, three storeys each) and walls running north and south to the hills. Walls, towers and gates are laid out from OpenStreetMap. It was restored in modern times.' },
+    ],
+  },
+  {
+    // Juyongguan, the pass below Badaling (components/greatWallSections.ts).
+    match: 'juyong pass',
+    phases: [
+      { fromYear: 1345, yearLabel: '1345', label: 'The Cloud Platform', model: 'great-wall-juyongguan', build: 0.4,
+        note: 'Built 1342-45 under the Yuan: a white marble platform with an arched way through it, carved with Buddhist pictures and texts in six scripts. Three white stupas stood on top. Their exact form is not known.' },
+      { fromYear: 1368, yearLabel: '1368', label: 'The Ming pass fort', model: 'great-wall-juyongguan', build: 1,
+        note: 'From 1368 the Ming built a fort right round the valley, its walls climbing both hills, with gates north and south. The stupas were gone.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Not kept up', model: 'great-wall-juyongguan', state: 'ruin',
+        note: 'In Qing times the wall was no longer needed and fell into ruin (the date is approximate).' },
+      { fromYear: 1998, yearLabel: '1990s', label: 'Rebuilt', model: 'great-wall-juyongguan', build: 1,
+        note: 'The fort walls and towers were rebuilt in the 1990s. The Cloud Platform is the original.' },
+    ],
+  },
+  {
+    // Mutianyu (components/greatWallSections.ts).
+    match: 'mutianyu',
+    phases: [
+      { fromYear: 555, yearLabel: 'c. 555', label: 'Northern Qi wall', model: 'great-wall-mutianyu', build: 0.2,
+        note: 'The first wall here was built under the Northern Qi in the mid-500s, of rammed earth. Shown on the Ming line, which is a simplification.' },
+      { fromYear: 1368, yearLabel: 'c. 1368', label: 'Early Ming wall', model: 'great-wall-mutianyu', build: 0.5,
+        note: 'Under the first Ming emperor a stone wall went up on the old line (the date is approximate).' },
+      { fromYear: 1569, yearLabel: '1569', label: 'The brick wall', model: 'great-wall-mutianyu', build: 1,
+        note: 'Rebuilt in brick in 1569. Mutianyu has battlements on BOTH sides, and Zhengguantai: three watchtowers side by side on one platform. Towers from OpenStreetMap.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Not kept up', model: 'great-wall-mutianyu', state: 'ruin',
+        note: 'In Qing times the wall was left to decay: battlements fell and trees grew on it (the date is approximate).' },
+      { fromYear: 1986, yearLabel: '1980s', label: 'Restored', model: 'great-wall-mutianyu', build: 1,
+        note: 'Restored in the 1980s and opened to visitors.' },
+    ],
+  },
+  {
+    // Gubeikou (components/greatWallSections.ts).
+    match: 'gubeikou great wall',
+    phases: [
+      { fromYear: 555, yearLabel: 'c. 555', label: 'Northern Qi wall', model: 'great-wall-gubeikou', build: 0.3,
+        note: 'Gubeikou guards the gap where the Chao River runs through the hills. The Northern Qi walled it in the mid-500s.' },
+      { fromYear: 1567, yearLabel: '1567', label: 'The Ming wall', model: 'great-wall-gubeikou', build: 1,
+        note: 'Qi Jiguang rebuilt the wall in brick from 1567, on the hills either side of the pass. Wall lines and towers from OpenStreetMap.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Wild wall', model: 'great-wall-gubeikou', state: 'ruin',
+        note: 'Never restored. It decayed from Qing times (the date is approximate), and was damaged in fighting in 1933. Much of it is still a ruin.' },
+    ],
+  },
+  {
+    // Jinshanling (components/greatWallSections.ts).
+    match: 'jinshanling',
+    phases: [
+      { fromYear: 1368, yearLabel: 'c. 1368', label: 'Early Ming wall', model: 'great-wall-jinshanling', build: 0.4,
+        note: 'An early Ming wall on this ridge (the date is approximate).' },
+      { fromYear: 1570, yearLabel: '1570', label: 'Qi Jiguang’s wall', model: 'great-wall-jinshanling', build: 1,
+        note: 'Rebuilt 1567-70 by Qi Jiguang and Tan Lun, with watchtowers very close together: about 18 in this 2 km, from OpenStreetMap. The Big and Little Jinshan towers are in the west.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Not kept up', model: 'great-wall-jinshanling', state: 'ruin',
+        note: 'Left to decay in Qing times (the date is approximate).' },
+      { fromYear: 1985, yearLabel: '1980s', label: 'Partly restored', model: 'great-wall-jinshanling', build: 1,
+        note: 'The middle part was restored from the 1980s. Parts at the ends are still old and worn.' },
+    ],
+  },
+  {
+    // Simatai, the steep east ridge (components/greatWallSections.ts).
+    match: 'simatai',
+    phases: [
+      { fromYear: 555, yearLabel: 'c. 555', label: 'Northern Qi wall', model: 'great-wall-simatai', build: 0.2,
+        note: 'First walled under the Northern Qi (mid-500s).' },
+      { fromYear: 1368, yearLabel: 'c. 1368', label: 'Early Ming wall', model: 'great-wall-simatai', build: 0.5,
+        note: 'An early Ming wall (the date is approximate).' },
+      { fromYear: 1569, yearLabel: '1569', label: 'Qi Jiguang’s wall', model: 'great-wall-simatai', build: 1,
+        note: 'Rebuilt in brick by Qi Jiguang. On the east ridge it climbs very steeply to Wangjing Tower ("looking at Beijing tower"), near 1,000 m up. The ridge line is from OpenStreetMap; the ground model smooths the knife-edge a little.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Old and worn', model: 'great-wall-simatai', state: 'ruin',
+        note: 'The east ridge was never rebuilt, so it is shown worn to this day (from about 1800, approximate). It is one of the most original parts of the wall.' },
+    ],
+  },
+  {
+    // Huangyaguan (components/greatWallSections.ts).
+    match: 'huangya pass',
+    phases: [
+      { fromYear: 557, yearLabel: '557', label: 'Northern Qi wall', model: 'great-wall-huangyaguan', build: 0.3,
+        note: 'First built under the Northern Qi in 557.' },
+      { fromYear: 1567, yearLabel: '1567', label: 'The Ming wall', model: 'great-wall-huangyaguan', build: 1,
+        note: 'Rebuilt in brick by Qi Jiguang from 1567. Wall lines from OpenStreetMap.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Not kept up', model: 'great-wall-huangyaguan', state: 'ruin',
+        note: 'Left to decay in Qing times (the date is approximate).' },
+      { fromYear: 1985, yearLabel: '1980s', label: 'Restored', model: 'great-wall-huangyaguan', build: 1,
+        note: 'Restored 1984-87.' },
+    ],
+  },
+  {
+    // Laolongtou, where the wall meets the sea (components/greatWallSections.ts).
+    match: 'old dragon\'s head',
+    phases: [
+      { fromYear: 1579, yearLabel: 'c. 1579', label: 'Into the sea', model: 'great-wall-laolongtou', build: 1,
+        note: 'Old Dragon’s Head: the eastern end of the wall, built out into the Bohai Sea in stone (about 1579). Chenghai Tower stands on the wall above it. Walls and buildings from OpenStreetMap.' },
+      { fromYear: 1900, yearLabel: '1900', label: 'Wrecked', model: 'great-wall-laolongtou', state: 'ruin',
+        note: 'Foreign troops wrecked it in 1900. Chenghai Tower was destroyed.' },
+      { fromYear: 1987, yearLabel: '1980s', label: 'Rebuilt', model: 'great-wall-laolongtou', build: 1,
+        note: 'Rebuilt in the 1980s, with Chenghai Tower.' },
     ],
   },
   {

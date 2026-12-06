@@ -348,6 +348,14 @@ const PLACEMENTS: Placement[] = [
   // lands' feet run down into the real slopes. Stages by date in STAGE_TABLE,
   // from David I's burgh (c. 1130) to today.
   { model: 'royal-mile', title: 'Royal Mile', lat: 55.9495, lon: -3.191, builtYear: 1130, sinkM: 34 },
+  // The Canongate, Netherbow to Holyrood (components/canongate.ts), at
+  // Wikidata's point for the street (Q4251125). Its lowest point is 38 m above
+  // the sea (the foot of its viewer-only ground, left out of the .glb); the
+  // street at the pin is about 50 m. Sinking it 12 m puts the street on the
+  // real ground at the pin. Its west edge meets the Royal Mile model's east
+  // edge at the Netherbow. Stages by date in STAGE_TABLE, from the abbey's
+  // founding (1128) to today.
+  { model: 'canongate', title: 'Canongate', lat: 55.9518, lon: -3.1777, builtYear: 1128, sinkM: 12 },
   // Neuschwanstein carries its OWN ridge (components/neuschwanstein.ts): its
   // courtyard at the pin stands 80 m over the model's lowest point, so sinking
   // it 80 m puts the courtyard on the real ground at the pin and lets the
@@ -377,6 +385,12 @@ const PLACEMENTS: Placement[] = [
   // STAGE_TABLE, from the Peverel earthworks (c. 1100) to today. Sunk 1 m: the
   // walls carry footings below the court so the scarp side does not float.
   { model: 'bolsover-castle', title: 'Bolsover Castle', lat: 53.2307, lon: -1.29611, builtYear: 1100, sinkM: 1 },
+  // Hardwick Hall and the Old Hall beside it (components/hardwickHall.ts): the
+  // pin is the middle of the New Hall's main block. The Old Hall's basement is
+  // carried 4 m below the New Hall's level (the ground falls west of it), so the
+  // model's underside is 4 m down and it is sunk 4 m. Stages by date in
+  // STAGE_TABLE, from Bess rebuilding the Old Hall (c. 1587) to today.
+  { model: 'hardwick-hall', title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874, builtYear: 1587, sinkM: 4 },
   // Wollaton Hall (components/wollatonHall.ts), turned in its own code to face
   // as it really does (entrance front to bearing 319). The pin is the middle
   // of the house's feet, read off Esri's photo and topo map (Wikipedia gives
@@ -415,6 +429,21 @@ const PLACEMENTS: Placement[] = [
   // its own ridge: it is sunk so its footing meets the real hills.
   { model: 'great-wall', title: 'Great Wall of China (Badaling)', lat: 40.36, lon: 116.02, builtYear: 1505,
     ...(GREAT_WALL_SINK_M != null ? { sinkM: GREAT_WALL_SINK_M } : {}) },
+  // More Great Wall sections, west to east (components/greatWallSections.ts),
+  // each in true metres on its surveyed ridge, the pin at the model's origin.
+  // sinkM puts the model's ground at the pin on the real ground there (the
+  // ground is viewer-only; the real hills carry the wall). Stages by date in
+  // STAGE_TABLE. builtYear is the wall the section is known for.
+  { model: 'great-wall-han', title: 'Han Great Wall near Yumen Pass', lat: 40.35631, lon: 93.81483, builtYear: -101, sinkM: 7.5 },
+  { model: 'great-wall-yumenguan', title: 'Yumen Pass (Jade Gate)', lat: 40.35356, lon: 93.8641, builtYear: -111, sinkM: 6.5 },
+  { model: 'great-wall-jiayuguan', title: 'Jiayu Pass', lat: 39.80146, lon: 98.21618, builtYear: 1372, sinkM: 37 },
+  { model: 'great-wall-juyongguan', title: 'Juyong Pass', lat: 40.287778, lon: 116.068611, builtYear: 1368, sinkM: 54.2 },
+  { model: 'great-wall-mutianyu', title: 'Mutianyu Great Wall', lat: 40.4335, lon: 116.5635, builtYear: 1569, sinkM: 232.6 },
+  { model: 'great-wall-gubeikou', title: 'Gubeikou Great Wall', lat: 40.6901, lon: 117.15718, builtYear: 1567, sinkM: 10 },
+  { model: 'great-wall-jinshanling', title: 'Jinshanling Great Wall', lat: 40.678766, lon: 117.25084, builtYear: 1570, sinkM: 196.9 },
+  { model: 'great-wall-simatai', title: 'Simatai Great Wall', lat: 40.6582, lon: 117.295, builtYear: 1569, sinkM: 402.9 },
+  { model: 'great-wall-huangyaguan', title: 'Huangya Pass Great Wall', lat: 40.232265, lon: 117.406082, builtYear: 1567, sinkM: 139.6 },
+  { model: 'great-wall-laolongtou', title: "Old Dragon's Head (Laolongtou)", lat: 39.96653, lon: 119.79549, builtYear: 1579, sinkM: 5.3 },
   // The Forbidden City, built 1406-1420 for the Yongle Emperor: the whole
   // palace (lib/forbiddenCity.ts), the Hall of Supreme Harmony at the pin.
   { model: 'forbidden-city', title: 'Forbidden City', lat: 39.916, lon: 116.397, builtYear: 1420, buildYears: 14 },

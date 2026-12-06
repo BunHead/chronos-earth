@@ -85,12 +85,45 @@ const { group, ground } = buildModel(
   wantRuin,
 );
 if (wantRuin && !group.userData.selfRuined) ruinify(group); // generic collapse for models without their own ruin form
+// NOVIEWER=1: hide viewer-only meshes (a model's own ground, which the globe
+// leaves out), so a geo render shows the buildings over the real photo.
+if (params.get('noviewer') === '1') {
+  const hide: THREE.Object3D[] = [];
+  group.traverse((o) => { if (o.userData.viewerOnly) hide.push(o); });
+  for (const o of hide) o.parent?.remove(o);
+}
 group.updateMatrixWorld(true);
 group.position.y -= boxOf(group).min.y;
 group.traverse((o) => {
   if (o instanceof THREE.Mesh && !o.userData.noShadow) { o.castShadow = true; o.receiveShadow = true; }
 });
 scene.add(group);
+
+// ?groundimg=<url> (GROUND_IMG in render-model.mjs): drape a north-up picture
+// over a model's own ground square (a mesh carrying userData.gwHalf: the Great
+// Wall sections). Used for the real-site check when the map tiles cannot be
+// reached: a Sentinel-2 picture of the same square, laid on the same ground.
+const groundImg = params.get('groundimg');
+let groundReady = !groundImg;
+if (groundImg) {
+  group.traverse((o) => {
+    if (!(o instanceof THREE.Mesh) || o.userData.gwHalf == null) return;
+    const half = o.userData.gwHalf as number;
+    const p = o.geometry.getAttribute('position');
+    const uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) {
+      uv[i * 2] = (p.getX(i) + half) / (2 * half);
+      uv[i * 2 + 1] = 1 - (p.getZ(i) + half) / (2 * half);
+    }
+    o.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    new THREE.TextureLoader().load(groundImg, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const m = o.material as THREE.MeshStandardMaterial;
+      m.map = tex; m.vertexColors = false; m.color.set('#ffffff'); m.needsUpdate = true;
+      groundReady = true;
+    }, undefined, () => { groundReady = true; });
+  });
+}
 
 // A wide neutral ground disc in the model's own ground colour.
 const disc = new THREE.Mesh(
@@ -115,6 +148,10 @@ if (hasGeo) {
   group.rotation.y = (facingDeg * Math.PI) / 180;
   group.updateMatrixWorld(true);
   group.position.y -= boxOf(group).min.y;
+  // On the globe a viewer-only mesh (a model's grass slab or bank) is left out
+  // of the .glb; hide it here too (after the fit, which counts it, as the
+  // export does), so the real photo shows round the model (Hardwick Hall).
+  group.traverse((o) => { if (o.userData.viewerOnly) o.visible = false; });
   const sat = new THREE.Mesh(
     new THREE.CircleGeometry(40, 64),
     new THREE.MeshStandardMaterial({ color: '#5b6470', roughness: 1 }),
@@ -190,7 +227,10 @@ const r = hasGeo ? 44 : modelR;
 // scene instead of the model's middle, for a part that is not in the middle
 // (the Crooked Spire seen from straight above its own tower).
 const atParam = params.get('at')?.split(',').map(Number);
-const at = atParam && atParam.length === 2 && atParam.every(Number.isFinite) ? atParam : null;
+const at = atParam && (atParam.length === 2 || atParam.length === 3) && atParam.every(Number.isFinite) ? atParam : null;
+// An optional third figure (AT=x,z,y) is the height to look at: a tower's top
+// (Hardwick Hall's ES crests), not the model's middle height.
+const lookY = at && at.length === 3 ? at[2] : null;
 const cx = at ? at[0] : hasGeo ? 0 : c.x;
 const cz = at ? at[1] : hasGeo ? 0 : c.z;
 
@@ -203,8 +243,8 @@ const camParam = params.get('cam');
 if (camParam) {
   const [az, el, k] = camParam.split(',').map(Number);
   const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180, d = (k || 1) * r;
-  cam.position.set(cx + Math.sin(a) * Math.cos(e) * d, c.y + Math.sin(e) * d, cz - Math.cos(a) * Math.cos(e) * d);
-  cam.lookAt(cx, c.y * 0.8, cz);
+  cam.position.set(cx + Math.sin(a) * Math.cos(e) * d, (lookY ?? c.y) + Math.sin(e) * d, cz - Math.cos(a) * Math.cos(e) * d);
+  cam.lookAt(cx, lookY ?? c.y * 0.8, cz);
 } else if (angle === 'top' || angle === 'plan') {
   // TRUE north-up map: real north (−Z) up-screen, real east (+X) right-screen.
   cam.up.set(0, 0, -1);
@@ -234,7 +274,7 @@ if (camParam) {
 let f = 0;
 function loop() {
   renderer.render(scene, cam);
-  if (f++ < 5 || (!satReady && f < 260)) requestAnimationFrame(loop);
+  if (f++ < 5 || ((!satReady || !groundReady) && f < 260)) requestAnimationFrame(loop);
   else {
     (window as unknown as { __ready?: boolean }).__ready = true;
     // Swap the progress bar for a "done" note so the window reads finished.

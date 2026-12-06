@@ -60,6 +60,63 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1800, suffix: '-ruin' }, // Qing: the wall no longer manned or kept up (approximate)
     { from: 1957, suffix: '' },     // restored, and opened to visitors
   ],
+  // More Great Wall sections (components/greatWallSections.ts), west to
+  // east. Dates are by reign and hedged in lib/monumentPhases.ts; a '-ruin'
+  // date is when the wall was no longer kept up (approximate), and a later
+  // '' is its restoration. Sections never restored stay '-ruin' to today.
+  'great-wall-han': [
+    { from: -101, suffix: '' },      // Han wall west of the Jade Gate, c. 101 BC (Emperor Wu's campaigns)
+    { from: 400, suffix: '-ruin' },  // long abandoned (approximate); worn by the wind ever since
+  ],
+  'great-wall-yumenguan': [
+    { from: -111, suffix: '' },      // the Jade Gate fort, Han (c. 111 BC; its date is debated)
+    { from: 400, suffix: '-ruin' },  // abandoned (approximate)
+  ],
+  'great-wall-jiayuguan': [
+    { from: 1372, suffix: '-b30' },  // Feng Sheng's earthen fort
+    { from: 1539, suffix: '' },      // the full pass: outer walls, gate towers, walls north and south (by 1539-40)
+  ],
+  'great-wall-juyongguan': [
+    { from: 1345, suffix: '-b40' },  // the Cloud Platform (1342-45), Yuan
+    { from: 1368, suffix: '' },      // the Ming pass fort (from 1368, Xu Da)
+    { from: 1800, suffix: '-ruin' }, // Qing: not kept up (approximate)
+    { from: 1998, suffix: '' },      // rebuilt in the 1990s
+  ],
+  'great-wall-mutianyu': [
+    { from: 555, suffix: '-b20' },   // Northern Qi earth wall (mid-6th century)
+    { from: 1368, suffix: '-b50' },  // early Ming wall on the old line (approximate)
+    { from: 1569, suffix: '' },      // rebuilt in brick, 1569
+    { from: 1800, suffix: '-ruin' }, // Qing: not kept up (approximate)
+    { from: 1986, suffix: '' },      // restored in the 1980s
+  ],
+  'great-wall-gubeikou': [
+    { from: 555, suffix: '-b30' },   // Northern Qi earth wall (mid-6th century)
+    { from: 1567, suffix: '' },      // Ming brick wall (Qi Jiguang, from 1567)
+    { from: 1800, suffix: '-ruin' }, // not kept up; never restored (battle scars of 1933 too)
+  ],
+  'great-wall-jinshanling': [
+    { from: 1368, suffix: '-b40' },  // early Ming wall (approximate)
+    { from: 1570, suffix: '' },      // Qi Jiguang and Tan Lun's brick wall, 1567-70
+    { from: 1800, suffix: '-ruin' }, // not kept up (approximate)
+    { from: 1985, suffix: '' },      // the middle part restored from the 1980s
+  ],
+  'great-wall-simatai': [
+    { from: 555, suffix: '-b20' },   // Northern Qi earth wall (mid-6th century)
+    { from: 1368, suffix: '-b50' },  // early Ming (approximate)
+    { from: 1569, suffix: '' },      // Qi Jiguang's brick wall
+    { from: 1800, suffix: '-ruin' }, // the east ridge was never rebuilt: old and worn to this day
+  ],
+  'great-wall-huangyaguan': [
+    { from: 557, suffix: '-b30' },   // Northern Qi earth wall (557)
+    { from: 1567, suffix: '' },      // Ming brick wall (Qi Jiguang)
+    { from: 1800, suffix: '-ruin' }, // not kept up (approximate)
+    { from: 1985, suffix: '' },      // restored 1984-87
+  ],
+  'great-wall-laolongtou': [
+    { from: 1579, suffix: '' },      // the stone head into the sea (c. 1579)
+    { from: 1900, suffix: '-ruin' }, // wrecked by foreign troops in 1900
+    { from: 1987, suffix: '' },      // rebuilt in the 1980s
+  ],
   // The Colossus of Rhodes (components/colossus.ts), a representation. Dates
   // are the traditional ones and hedged: Pliny NH 34.41 (12 years' work, fell
   // 56 years after it was set up), Strabo 14.2.5 (lying broken at the knees).
@@ -133,6 +190,17 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1834, suffix: '-b85' }, // the cuts: Bank Street 1798, Tolbooth gone 1817, George IV Bridge 1829-34
     { from: 1893, suffix: '' },     // today: The Hub, Ramsay Garden (1893)
   ],
+  // The Canongate, Netherbow to Holyrood (components/canongate.ts). Dates:
+  // Wikipedia and Wikidata (see the file).
+  canongate: [
+    { from: 1128, suffix: '-b10' }, // Holyrood Abbey founded; the canons' burgh follows (c. 1143)
+    { from: 1513, suffix: '-b25' }, // the Gothic abbey (1195-1230); James IV's palace (1501-05)
+    { from: 1647, suffix: '-b40' }, // James V's tower (1528-36); nave only (1570); the Tolbooth (1591)
+    { from: 1691, suffix: '-b55' }, // Bruce's palace (1671-79); the Canongate Kirk (1688-91)
+    { from: 1834, suffix: '-b70' }, // the abbey a ruin (roof fell 1768); Whitefoord House (1769)
+    { from: 1880, suffix: '-b85' }, // Victorian: breweries; the Tolbooth restored (1875)
+    { from: 2004, suffix: '' },     // today: the Parliament (2004) and Dynamic Earth (1999)
+  ],
   // Nottingham Castle on Castle Rock (components/nottinghamCastle.ts). Dates:
   // Wikipedia 'Nottingham Castle' and the Historic England list entries.
   'nottingham-castle': [
@@ -184,6 +252,17 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1665, suffix: '-b85' }, // restored; the Riding House range (1660s)
     { from: 1770, suffix: '-b92' }, // the Terrace Range a roofless ruin (by the 1770s)
     { from: 1945, suffix: '' },     // given to the nation; English Heritage today
+  ],
+  // Hardwick Hall and the Old Hall (components/hardwickHall.ts). Dates:
+  // Wikipedia 'Hardwick Hall' and the Historic England list entries. When the
+  // Old Hall lost its roof is not recorded in those: -b50 (1750) is hedged.
+  'hardwick-hall': [
+    { from: 1587, suffix: '-b10' }, // Bess rebuilds the Old Hall (c. 1587)
+    { from: 1590, suffix: '-b20' }, // the New Hall rising (begun 1590)
+    { from: 1597, suffix: '-b35' }, // the New Hall finished (1597); both halls in use
+    { from: 1750, suffix: '-b50' }, // the Old Hall left to fall into ruin (1700s, hedged)
+    { from: 1860, suffix: '-b70' }, // the service wing at the rear (1860)
+    { from: 1959, suffix: '' },     // today: the National Trust (1959); rain-shields in the Old Hall
   ],
   // Wollaton Hall (components/wollatonHall.ts). Dates: Wikipedia 'Wollaton
   // Hall' and Historic England list entry 1255269. The house's outside hardly

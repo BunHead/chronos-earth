@@ -80,9 +80,9 @@ export const VALID_MODELS = [
   'buckingham', 'westminster', 'london-eye',
   'tower-bridge', 'st-pauls', 'tower-of-london', 'shard', 'gherkin',
   // Scotland.
-  'edinburgh-castle', 'royal-mile',
+  'edinburgh-castle', 'royal-mile', 'canongate',
   // England.
-  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'wollaton-hall',
+  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'hardwick-hall', 'wollaton-hall',
   // Bavaria.
   'neuschwanstein',
   // Sydney.
@@ -99,6 +99,10 @@ export const VALID_MODELS = [
   'ravne-tunnels', 'bimini-beachrock', 'yonaguni-rock',
   // 3D monuments batch 2, true metres (lib/landmarkMesh.ts).
   'temple-of-heaven', 'trajans-column', 'pompeys-pillar', 'great-wall', 'forbidden-city',
+  // More Great Wall sections (src/components/greatWallSections.ts).
+  'great-wall-han', 'great-wall-yumenguan', 'great-wall-jiayuguan', 'great-wall-juyongguan',
+  'great-wall-mutianyu', 'great-wall-gubeikou', 'great-wall-jinshanling', 'great-wall-simatai',
+  'great-wall-huangyaguan', 'great-wall-laolongtou',
 ];
 
 /** Ancient-stone archetypes — believable only for genuinely ancient things.
@@ -162,10 +166,12 @@ const KEYWORD_RULES = [
   { rule: 'Tower of London / White Tower keyword', model: 'tower-of-london', re: /tower of london|white tower/ },
   { rule: 'Edinburgh Castle keyword (Castle Rock, before the castle bucket)', model: 'edinburgh-castle', re: /edinburgh castle/ },
   { rule: 'Royal Mile keyword (the street itself, Castlehill to the Netherbow)', model: 'royal-mile', re: /^(the )?royal mile(,? edinburgh)?$/ },
+  { rule: 'Canongate keyword (the lower Royal Mile, Netherbow to Holyrood)', model: 'canongate', re: /^(the )?canongate(,? edinburgh)?$/ },
   { rule: 'Nottingham Castle keyword (Castle Rock and the ducal mansion, before the castle bucket)', model: 'nottingham-castle', re: /nottingham castle/ },
   { rule: 'Bolsover Castle keyword (the Little Castle, Terrace Range and Riding House, before the castle bucket)', model: 'bolsover-castle', re: /bolsover castle/ },
   { rule: "Chesterfield's Crooked Spire keyword (the parish church and its twisted spire)", model: 'crooked-spire', re: /crooked spire|chesterfield parish church|st mary and all saints,? chesterfield/ },
   { rule: 'Chatsworth House keyword (the courtyard house and its north wing)', model: 'chatsworth', re: /chatsworth house/ },
+  { rule: 'Hardwick Hall keyword (the New Hall and the Old Hall, not the Durham country park)', model: 'hardwick-hall', re: /hardwick (old |new )?hall(?! country park)/ },
   { rule: 'Wollaton Hall keyword (Smythson\'s prospect house and its corner towers)', model: 'wollaton-hall', re: /wollaton hall/ },
   { rule: 'Neuschwanstein keyword (its ridge and the Palas, before the castle bucket)', model: 'neuschwanstein', re: /neuschwanstein/ },
   { rule: 'The Shard keyword', model: 'shard', re: /the shard|shard london/ },
@@ -176,6 +182,17 @@ const KEYWORD_RULES = [
   { rule: 'Temple of Heaven keyword (its Hall of Prayer for Good Harvests)', model: 'temple-of-heaven', re: /temple of heaven|hall of prayer for good harvests|^tiantan$/ },
   { rule: "Trajan's Column keyword", model: 'trajans-column', re: /trajan'?s column|column of trajan/ },
   { rule: "Pompey's Pillar keyword", model: 'pompeys-pillar', re: /pompey'?s pillar/ },
+  // More Great Wall sections (src/components/greatWallSections.ts) — mirrors panel.ts.
+  { rule: 'Old Dragon\'s Head / Laolongtou keyword (the Great Wall\'s sea end; not Shanhai Pass 4 km inland)', model: 'great-wall-laolongtou', re: /old dragon'?s head|laolongtou/ },
+  { rule: 'Jiayu Pass keyword (the fort; not Jiayuguan City)', model: 'great-wall-jiayuguan', re: /^(the )?jiayu (pass|guan)$|^jiayuguan( pass| fort)?$/ },
+  { rule: 'Juyong Pass keyword', model: 'great-wall-juyongguan', re: /^(the )?juyong (pass|guan)$|^juyongguan( pass)?$/ },
+  { rule: 'Yumen Pass / Jade Gate keyword', model: 'great-wall-yumenguan', re: /^(the )?yumen pass|^yumenguan$|jade gate|xiaofangpan/ },
+  { rule: 'Han Great Wall keyword', model: 'great-wall-han', re: /^han (dynasty )?great wall/ },
+  { rule: 'Mutianyu keyword', model: 'great-wall-mutianyu', re: /\bmutianyu\b/ },
+  { rule: 'Jinshanling keyword', model: 'great-wall-jinshanling', re: /\bjinshanling\b/ },
+  { rule: 'Simatai keyword', model: 'great-wall-simatai', re: /\bsimatai\b/ },
+  { rule: 'Gubeikou Great Wall keyword (the wall, not the town)', model: 'great-wall-gubeikou', re: /\bgubeikou great wall\b/ },
+  { rule: 'Huangya Pass keyword', model: 'great-wall-huangyaguan', re: /huangya (pass|guan)|\bhuangyaguan\b/ },
   { rule: 'Great Wall of China / Badaling keyword (not Gorgan or Hadrian\'s)', model: 'great-wall', re: /^(the )?great wall of china\b|\bbadaling\b/ },
   { rule: 'Forbidden City keyword (its Meridian Gate and Hall of Supreme Harmony)', model: 'forbidden-city', re: /^(the )?forbidden city$|hall of supreme harmony/ },
   { rule: 'Sydney Opera House keyword (Sydney-specific — not a generic opera house)', model: 'opera-house', re: /sydney opera/ },

@@ -74,10 +74,22 @@ const MODELS: Array<[string, string]> = [
   ['machu-picchu', 'Machu Picchu (Inca citadel)'],
   ['edinburgh-castle', 'Edinburgh Castle (Castle Rock)'],
   ['royal-mile', 'The Royal Mile (Castlehill to the Netherbow)'],
+  ['great-wall-han', 'Great Wall: Han wall near the Jade Gate'],
+  ['great-wall-yumenguan', 'Great Wall: Yumen Pass (the Jade Gate)'],
+  ['great-wall-jiayuguan', 'Great Wall: Jiayu Pass (western end)'],
+  ['great-wall-juyongguan', 'Great Wall: Juyong Pass'],
+  ['great-wall-mutianyu', 'Great Wall: Mutianyu'],
+  ['great-wall-gubeikou', 'Great Wall: Gubeikou'],
+  ['great-wall-jinshanling', 'Great Wall: Jinshanling'],
+  ['great-wall-simatai', 'Great Wall: Simatai'],
+  ['great-wall-huangyaguan', 'Great Wall: Huangya Pass'],
+  ['great-wall-laolongtou', "Great Wall: Old Dragon's Head (eastern end)"],
+  ['canongate', 'The Canongate (Netherbow to Holyrood)'],
   ['nottingham-castle', 'Nottingham Castle (Castle Rock)'],
   ['crooked-spire', 'Chesterfield Crooked Spire (parish church)'],
   ['chatsworth', 'Chatsworth House'],
   ['bolsover-castle', 'Bolsover Castle (Little Castle, Terrace Range, Riding House)'],
+  ['hardwick-hall', 'Hardwick Hall (New and Old Halls)'],
   ['wollaton-hall', 'Wollaton Hall'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['terracotta-army', 'Terracotta Army (Pit 1, Qin)'],
@@ -110,7 +122,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   'greek-temple': { title: 'Parthenon', lat: 37.9715, lon: 23.7267 },
   cathedral: { title: 'Notre-Dame de Paris', lat: 48.853, lon: 2.3499 },
   castle: { title: 'Bodiam Castle', lat: 51.0023, lon: 0.5435 }, // Nottingham Castle has its own model now
-  mansion: { title: 'Hardwick Hall', lat: 53.1688, lon: -1.3087 }, // Chatsworth House has its own model now
+  mansion: { title: 'Wollaton Hall', lat: 52.948, lon: -1.209 }, // Chatsworth House and Hardwick Hall have their own models now
   ziggurat: { title: 'Eridu', lat: 30.8158, lon: 45.9958 },
   angkor: { title: 'Angkor Wat', lat: 13.4125, lon: 103.867 },
   // Was Angkor Wat until Angkor got its own archetype (2026-09-18); Prambanan
@@ -142,10 +154,22 @@ const LIVE_SITES: Record<string, LiveSite> = {
   'machu-picchu': { title: 'Machu Picchu', lat: -13.163, lon: -72.545 },
   'edinburgh-castle': { title: 'Edinburgh Castle', lat: 55.9486, lon: -3.2008 },
   'royal-mile': { title: 'Royal Mile', lat: 55.9495, lon: -3.191 },
+  'great-wall-han': { title: 'Han Great Wall near Yumen Pass', lat: 40.35631, lon: 93.81483 },
+  'great-wall-yumenguan': { title: 'Yumen Pass (Jade Gate)', lat: 40.35356, lon: 93.8641 },
+  'great-wall-jiayuguan': { title: 'Jiayu Pass', lat: 39.80146, lon: 98.21618 },
+  'great-wall-juyongguan': { title: 'Juyong Pass', lat: 40.287778, lon: 116.068611 },
+  'great-wall-mutianyu': { title: 'Mutianyu Great Wall', lat: 40.4335, lon: 116.5635 },
+  'great-wall-gubeikou': { title: 'Gubeikou Great Wall', lat: 40.6901, lon: 117.15718 },
+  'great-wall-jinshanling': { title: 'Jinshanling Great Wall', lat: 40.678766, lon: 117.25084 },
+  'great-wall-simatai': { title: 'Simatai Great Wall', lat: 40.6582, lon: 117.295 },
+  'great-wall-huangyaguan': { title: 'Huangya Pass Great Wall', lat: 40.232265, lon: 117.406082 },
+  'great-wall-laolongtou': { title: "Old Dragon's Head (Laolongtou)", lat: 39.96653, lon: 119.79549 },
+  canongate: { title: 'Canongate', lat: 55.9518, lon: -3.1777 },
   'nottingham-castle': { title: 'Nottingham Castle', lat: 52.9495, lon: -1.1545 },
   'crooked-spire': { title: 'Chesterfield Crooked Spire', lat: 53.23623, lon: -1.42431 }, // the crossing tower
   chatsworth: { title: 'Chatsworth House', lat: 53.2272, lon: -1.6117 },
   'bolsover-castle': { title: 'Bolsover Castle', lat: 53.2307, lon: -1.29611 }, // the Wikidata point, in the Great Court
+  'hardwick-hall': { title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874 },
   'wollaton-hall': { title: 'Wollaton Hall', lat: 52.948, lon: -1.2096 },
   'neuschwanstein': { title: 'Neuschwanstein Castle', lat: 47.5576, lon: 10.7498 },
   'terracotta-army': { title: 'Terracotta Army', lat: 34.3847, lon: 109.2731 }, // Pit 1's hall (Wikipedia 34°23′5″N 109°16′23″E)
@@ -193,9 +217,13 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   'wollaton-hall': { label: 'Through time — building · as built · after the fire · Wyatville and museum', max: 1, kind: 'build' },
   // The Royal Mile's six stages (royalMile.ts); the globe swaps the same ones by date.
   'royal-mile': { label: 'Through time — new burgh · walled burgh · 1647 · 1765 · bridges · today', max: 1, kind: 'build' },
+  // The Canongate's seven stages (canongate.ts); the globe swaps the same ones by date.
+  canongate: { label: 'Through time — abbey founded · 1513 · 1647 · 1691 · 1834 · 1880 · today', max: 1, kind: 'build' },
   chatsworth: { label: 'Through time — building · Elizabethan · half rebuilt · Baroque · Brown’s lawns · north wing · today', max: 1, kind: 'build' },
   // Bolsover Castle's eleven stages (bolsoverCastle.ts); the globe swaps the same ones by date.
   'bolsover-castle': { label: 'Through time — timber · stone keep · towers · ruin · Little Castle rising · finished · Terrace Range · 1644 · Riding House · 1770s · today', max: 1, kind: 'build' },
+  // Hardwick's six stages (hardwickHall.ts); the globe swaps the same ones by date.
+  'hardwick-hall': { label: 'Through time — Old Hall · New Hall rising · both halls · Old Hall ruined · service wing · today', max: 1, kind: 'build' },
 };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });

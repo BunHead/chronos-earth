@@ -122,6 +122,138 @@ export const PLACES = [
       'the Qin joined the remaining northern walls together, and the Ming brick wall at Badaling came ' +
       'in 1505. Nothing of the Chu wall is modelled in 3D.',
   },
+  // MORE GREAT WALL SECTIONS, asked for on 3 Dec 2026 with their 3D models
+  // (components/greatWallSections.ts). Each pin's year is the wall the
+  // section is known for; its earlier and later stages are in STAGE_TABLE.
+  // Hand-set weights: enough to hold their own when you are looking at the region.
+  {
+    id: 'cur-great-wall-han',
+    name: 'Han Great Wall near Yumen Pass',
+    category: 'monument',
+    startYear: -101,
+    lat: 40.35631,
+    lon: 93.81483,
+    wikiTitle: 'Great Wall of China',
+    notability: 150,
+    dateNote:
+      'The Han dynasty carried the wall far into the west under Emperor Wu, about 100 BC (a hedged date: the campaigns ran from about 121 to 101 BC). This stretch, west of the Jade Gate near Dunhuang, was built of layers of gravel and reeds or tamarisk branches. It still stands two or three metres high in places. The pin is the middle of the stretch mapped in OpenStreetMap as the Han Great Wall.',
+  },
+  {
+    id: 'cur-great-wall-yumenguan',
+    name: 'Yumen Pass (Jade Gate)',
+    category: 'monument',
+    startYear: -111,
+    lat: 40.352172,
+    lon: 93.863826,
+    wikidataId: 'Q1324562',
+    wikiTitle: 'Yumen Pass',
+    notability: 150,
+    dateNote:
+      'The Jade Gate: the Han frontier pass on the Silk Road, set up about 111 BC (hedged). The square earth fort called Xiaofangpan, about 24 m a side and nearly 10 m high, is traditionally the Jade Gate; some scholars think the Han gate itself stood a little way off. The 3D model stands on the fort as OpenStreetMap maps it, 155 m north of this pin (Wikidata Q1324562).',
+  },
+  {
+    id: 'cur-great-wall-jiayuguan',
+    name: 'Jiayu Pass',
+    category: 'monument',
+    startYear: 1372,
+    lat: 39.80146,
+    lon: 98.21618,
+    wikidataId: 'Q1193122',
+    wikiTitle: 'Jiayu Pass',
+    notability: 150,
+    dateNote:
+      'The western end of the Ming Great Wall, in the narrow Hexi Corridor of Gansu. An earth fort was built here in 1372; the outer walls, the great gate towers and the walls north and south to the hills were finished by about 1539-40 (hedged). The best kept pass on the whole wall.',
+  },
+  {
+    id: 'cur-great-wall-juyongguan',
+    name: 'Juyong Pass',
+    category: 'monument',
+    startYear: 1368,
+    lat: 40.287778,
+    lon: 116.068611,
+    wikidataId: 'Q1330063',
+    wikiTitle: 'Juyong Pass',
+    notability: 150,
+    dateNote:
+      'One of the great passes north-west of Beijing, below Badaling. Its Cloud Platform (1342-45, Yuan) is carved with Buddhist texts in six scripts. The Ming built a fort right round the valley from 1368 (Xu Da; hedged). Rebuilt in the 1990s.',
+  },
+  {
+    id: 'cur-great-wall-mutianyu',
+    name: 'Mutianyu Great Wall',
+    category: 'monument',
+    startYear: 1569,
+    lat: 40.43802,
+    lon: 116.5619,
+    wikidataId: 'Q212610',
+    wikiTitle: 'Mutianyu',
+    notability: 150,
+    dateNote:
+      'A section of the Great Wall in Huairou, north of Beijing. First walled under the Northern Qi (mid-500s); the brick wall was rebuilt in 1569. It has battlements on both sides, and Zhengguantai, three watchtowers on one platform. Restored in the 1980s.',
+  },
+  {
+    id: 'cur-great-wall-gubeikou',
+    name: 'Gubeikou Great Wall',
+    category: 'monument',
+    startYear: 1567,
+    lat: 40.6901,
+    lon: 117.15718,
+    wikiTitle: 'Gubeikou',
+    notability: 150,
+    dateNote:
+      'Gubeikou guards the gap where the Chao River runs through the hills north-east of Beijing. Walled under the Northern Qi (mid-500s) and rebuilt in brick by Qi Jiguang from 1567 (hedged). Never restored, and scarred by fighting in 1933. The pin is Gubeikou town (Wikidata Q174041); the wall is on the hills each side.',
+  },
+  {
+    id: 'cur-great-wall-jinshanling',
+    name: 'Jinshanling Great Wall',
+    category: 'monument',
+    startYear: 1570,
+    lat: 40.678766,
+    lon: 117.25084,
+    wikidataId: 'Q1689619',
+    wikiTitle: 'Jinshanling',
+    notability: 150,
+    dateNote:
+      'A section of the Great Wall in Luanping, Hebei, rebuilt 1567-70 by Qi Jiguang and Tan Lun, with watchtowers unusually close together. The middle part has been restored; the ends are old and worn.',
+  },
+  {
+    id: 'cur-great-wall-simatai',
+    name: 'Simatai Great Wall',
+    category: 'monument',
+    startYear: 1569,
+    lat: 40.659139,
+    lon: 117.281756,
+    wikidataId: 'Q2287033',
+    wikiTitle: 'Simatai',
+    notability: 150,
+    dateNote:
+      'A section of the Great Wall in Miyun, Beijing. First walled under the Northern Qi; rebuilt in brick by Qi Jiguang (hedged: from about 1569). Its east ridge climbs very steeply to Wangjing Tower near 1,000 m. Much of it was never rebuilt, and keeps its old Ming look. The 3D model is the east ridge, about 1 km east of this pin.',
+  },
+  {
+    id: 'cur-great-wall-huangyaguan',
+    name: 'Huangya Pass Great Wall',
+    category: 'monument',
+    startYear: 1567,
+    lat: 40.232265,
+    lon: 117.406082,
+    wikidataId: 'Q844327',
+    wikiTitle: 'Huangyaguan',
+    notability: 150,
+    dateNote:
+      'A section of the Great Wall in Jizhou, Tianjin. First built under the Northern Qi in 557; rebuilt in brick by Qi Jiguang from 1567 (hedged). Restored 1984-87.',
+  },
+  {
+    id: 'cur-great-wall-laolongtou',
+    name: 'Old Dragon\'s Head (Laolongtou)',
+    category: 'monument',
+    startYear: 1579,
+    lat: 39.96653,
+    lon: 119.79549,
+    wikidataId: 'Q55179020',
+    wikiTitle: 'Great Wall of China',
+    notability: 150,
+    dateNote:
+      'Where the Great Wall meets the sea: the stone head built out into the Bohai Sea near Shanhai Pass (about 1579, hedged), with Chenghai Tower on the wall above it. Wrecked by foreign troops in 1900, rebuilt in the 1980s. (Shanhai Pass itself, 1381, has its own pin 4 km inland.)',
+  },
   // THE MAYA LOWLANDS, asked for on 10 Oct 2026 with a video on Minanbé (the
   // new city itself is a curated SITE in ancient-sites.json, with its facts).
   // Neither Wikidata nor the harvest dates these, so each date is the period
@@ -265,6 +397,28 @@ export const PLACES = [
       'The largest ahu (stone platform) on Rapa Nui, with 15 moai in a row facing inland. Rapa Nui ' +
       "ahu were built c. 1250–1500 CE. These moai were toppled, hit by the 1960 tsunami, and set back up " +
       'in 1992–96.',
+  },
+  // THE CANONGATE, 3 Dec 2026: the lower Royal Mile, Netherbow to Holyrood, got
+  // its own 3D model (components/canongate.ts). Wikidata Q4251125 ('The
+  // Canongate', street in Edinburgh; sitelink to the English Wikipedia
+  // article); P625 55.9518, -3.1777, the point the model is built round.
+  {
+    id: 'cur-canongate',
+    name: 'Canongate',
+    category: 'monument',
+    // The street owes its start to Holyrood Abbey, founded 1128; David I let
+    // the canons found the burgh about 1143. The pin starts with the abbey.
+    startYear: 1128,
+    lat: 55.9518,
+    lon: -3.1777,
+    wikidataId: 'Q4251125',
+    wikiTitle: 'The Canongate',
+    // Hand-set weight: enough to hold its own when you are looking at Edinburgh.
+    notability: 120,
+    dateNote:
+      'The lower part of the Royal Mile, from the Netherbow down to the Palace of Holyroodhouse. ' +
+      'It began with Holyrood Abbey (1128); the canons were allowed to found a burgh here about 1143. ' +
+      'It was a separate burgh until it joined Edinburgh in 1856.',
   },
 ];
 

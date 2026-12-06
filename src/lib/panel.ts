@@ -127,6 +127,9 @@ export function monumentModelForName(name: string): string | null {
   // The Royal Mile, Castlehill to the Netherbow, through its history
   // (royalMile.ts). Only the street's own name: St Giles' and the rest keep theirs.
   if (/^(the )?royal mile(,? edinburgh)?$/.test(n)) return 'royal-mile';
+  // The Canongate, the lower Royal Mile from the Netherbow to Holyrood
+  // (canongate.ts). Only the street's own name.
+  if (/^(the )?canongate(,? edinburgh)?$/.test(n)) return 'canongate';
   // Nottingham Castle on Castle Rock, through its history (nottinghamCastle.ts) —
   // what stands there today is a ducal mansion turned museum, not a castle box.
   if (/nottingham castle/.test(n)) return 'nottingham-castle';
@@ -139,6 +142,9 @@ export function monumentModelForName(name: string): string | null {
   // Chatsworth House, through its history (chatsworth.ts): a courtyard house
   // rebuilt one side at a time, then a long north wing. It had no 3D before.
   if (/chatsworth house/.test(n)) return 'chatsworth';
+  // Hardwick Hall, Derbyshire, and the Old Hall beside it, through their
+  // history (hardwickHall.ts). Not County Durham's country park.
+  if (/hardwick (old |new )?hall(?! country park)/.test(n)) return 'hardwick-hall';
   // Wollaton Hall, through its history (wollatonHall.ts): Smythson's square
   // prospect house with its corner towers. It had no 3D before.
   if (/wollaton hall/.test(n)) return 'wollaton-hall';
@@ -163,6 +169,18 @@ export function monumentModelForName(name: string): string | null {
   if (/temple of heaven|hall of prayer for good harvests|^tiantan$/.test(n)) return 'temple-of-heaven';
   if (/trajan'?s column|column of trajan/.test(n)) return 'trajans-column';
   if (/pompey'?s pillar/.test(n)) return 'pompeys-pillar';
+  // More Great Wall sections (components/greatWallSections.ts), matched
+  // BEFORE Badaling's rule so "... Great Wall" names get their own section.
+  if (/old dragon'?s head|laolongtou/.test(n)) return 'great-wall-laolongtou';
+  if (/^(the )?jiayu (pass|guan)$|^jiayuguan( pass| fort)?$/.test(n)) return 'great-wall-jiayuguan';
+  if (/^(the )?juyong (pass|guan)$|^juyongguan( pass)?$/.test(n)) return 'great-wall-juyongguan';
+  if (/^(the )?yumen pass|^yumenguan$|jade gate|xiaofangpan/.test(n)) return 'great-wall-yumenguan';
+  if (/^han (dynasty )?great wall/.test(n)) return 'great-wall-han';
+  if (/\bmutianyu\b/.test(n)) return 'great-wall-mutianyu';
+  if (/\bjinshanling\b/.test(n)) return 'great-wall-jinshanling';
+  if (/\bsimatai\b/.test(n)) return 'great-wall-simatai';
+  if (/\bgubeikou great wall\b/.test(n)) return 'great-wall-gubeikou';
+  if (/huangya (pass|guan)|\bhuangyaguan\b/.test(n)) return 'great-wall-huangyaguan';
   // The Great Wall's Badaling section, and the whole Forbidden City
   // (lib/landmarkMesh.ts, lib/forbiddenCity.ts). Not the other
   // "great walls" (Gorgan, Hadrian's) — only China's, by name.

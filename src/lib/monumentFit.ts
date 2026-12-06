@@ -187,6 +187,9 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // Castlehill to the Netherbow and the ridge under it, authored north-up in
   // true metres (components/royalMile.ts): 835 m west to east.
   'royal-mile': { widthM: 835, facingDeg: 0 }, // Castle Rock and its tail, authored north-up in true metres
+  // The Canongate, Netherbow to Holyrood, and the ground under it, authored
+  // north-up in true metres (components/canongate.ts): 830 m west to east.
+  canongate: { widthM: 830, facingDeg: 0 },
   'neuschwanstein': { widthM: 320, facingDeg: 0 }, // its ridge, authored north-up in true metres
   // Castle Rock and its skirt, authored north-up in true metres. (The old title
   // rule, 85 m facing 200, was for the generic boxes; the mansion's east front
@@ -204,6 +207,11 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // metres round the Wikidata point; the width is its own longest span, north
   // to south, the same in every stage (SITE_SPAN_M: 97 m north to 54 m south).
   'bolsover-castle': { widthM: 151, facingDeg: 0 },
+  // Hardwick Hall and the Old Hall (components/hardwickHall.ts), authored
+  // north-up in true metres: its ground slab and bank run 236 m west to east
+  // (the Old Hall stands 130 m west of the New Hall). The houses' own 6.5°
+  // turn is built in, read off Esri's map and photo.
+  'hardwick-hall': { widthM: 236, facingDeg: 0 },
   // The house, its 1823 wing and a pad of ground, in true metres. It turns
   // itself to face as it really does (components/wollatonHall.ts: the
   // entrance front to bearing 319, read off Esri's photo), so the facing is 0.
@@ -214,6 +222,19 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'temple-of-heaven': { widthM: 91, facingDeg: 0 }, // the altar's lowest tier, 91 m across
   'trajans-column': { widthM: 6.2, facingDeg: 0 }, // pedestal plinth
   'pompeys-pillar': { widthM: 5.4, facingDeg: 0 }, // pedestal footing
+  // More Great Wall sections (components/greatWallSections.ts): each is its
+  // ground square in true metres, north-up (the ground is viewer-only; the
+  // width is still what the .glb footprint is measured over).
+  'great-wall-mutianyu': { widthM: 2000, facingDeg: 0 },
+  'great-wall-jinshanling': { widthM: 2000, facingDeg: 0 },
+  'great-wall-simatai': { widthM: 1800, facingDeg: 0 },
+  'great-wall-juyongguan': { widthM: 1400, facingDeg: 0 },
+  'great-wall-jiayuguan': { widthM: 1200, facingDeg: 0 },
+  'great-wall-laolongtou': { widthM: 900, facingDeg: 0 },
+  'great-wall-gubeikou': { widthM: 2000, facingDeg: 0 },
+  'great-wall-huangyaguan': { widthM: 1800, facingDeg: 0 },
+  'great-wall-han': { widthM: 900, facingDeg: 0 },
+  'great-wall-yumenguan': { widthM: 240, facingDeg: 0 },
   'great-wall': { widthM: 671.926, facingDeg: 0 }, // the ridge strip, authored north-up (the wall runs SW-NE)
   'forbidden-city': { widthM: 1150.45, facingDeg: 0 }, // the whole palace: the north moat's far bank to the Meridian Gate's wing pavilions, north-up
   'opera-house': { widthM: 185, facingDeg: 205 }, // sails open to the harbour NNE; steps/front face the land SSW
