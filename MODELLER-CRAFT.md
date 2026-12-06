@@ -235,9 +235,10 @@ letter — every rule here was paid for with a real failure.
   buildings stand over the real streets (Canongate, Dec 2026). The harness
   photo is coarse for a long street; for a 10 m check, draw the plan over
   Esri tiles fetched at z18-19 as well.
-- The whole fleet has a budget of 1,500 .glb pieces (modelFiles.test.ts), and
-  each material is one piece. After the Canongate it stands at 1,497: a new
-  model must make room. Merge near-identical colours (one material each)
+- The whole fleet has a budget of .glb pieces (modelFiles.test.ts), and each
+  material is one piece. It was raised from 1,500 to 1,700 on 06 Dec 2026 when
+  the Canongate merged; after the Great Wall sections it stands at 1,674, and
+  Bolsover Castle (63 more) would take it to 1,737: a new model must make room. Merge near-identical colours (one material each)
   before adding stages.
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
