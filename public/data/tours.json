@@ -745,6 +745,174 @@
      "text": "The eastern end. Here the wall runs out into the Bohai Sea. It was wrecked in 1900 and rebuilt in the 1980s."
     }
    ]
+  },
+  {
+   "id": "wonders-and-wall",
+   "emoji": "🗺️",
+   "title": "The Seven Wonders and the Great Wall, through time",
+   "description": "Visit all seven ancient Wonders and the Great Wall, and watch each one built, standing and falling, with the dates.",
+   "steps": [
+    {
+     "year": -250,
+     "lon": 31.0,
+     "lat": 34.0,
+     "altitude": 4500000,
+     "title": "The Seven Wonders and the Great Wall",
+     "text": "Seven great works the Greeks listed as the Wonders of their world, then the Great Wall of China. All seven may only have stood at once for about 50 years, from c. 280 to 226 BCE. At each stop the timeline moves, so you see each one being built, standing, and falling."
+    },
+    {
+     "year": -2575,
+     "lon": 31.13421,
+     "lat": 29.97917,
+     "altitude": 1500,
+     "title": "Giza: the Great Pyramid rising",
+     "text": "c. 2575 BCE. The pyramid of King Khufu is going up, course by course. It took about 20 years and was finished c. 2566 BCE."
+    },
+    {
+     "year": -2450,
+     "lon": 31.13421,
+     "lat": 29.97917,
+     "altitude": 2500,
+     "title": "Giza: three pyramids",
+     "text": "By c. 2500 BCE Khafre and Menkaure had built theirs beside it. The Great Pyramid, first 146 m high, was the tallest building on Earth for nearly 4,000 years. It is the only Wonder still standing."
+    },
+    {
+     "year": -250,
+     "lon": 29.8856,
+     "lat": 31.2139,
+     "altitude": 400,
+     "title": "The Lighthouse of Alexandria",
+     "text": "Finished c. 280 BCE on the island of Pharos: a square tower, an eight-sided one, then a round one, over 100 m high, with a fire on top to guide ships into the harbour."
+    },
+    {
+     "year": 1166,
+     "lon": 29.8856,
+     "lat": 31.2139,
+     "altitude": 400,
+     "title": "The Lighthouse, its top fallen",
+     "text": "An earthquake in 956 brought down its top. In 1166 a traveller, al-Balawi, climbed it and found a small mosque where the fire had been."
+    },
+    {
+     "year": 1350,
+     "lon": 29.8856,
+     "lat": 31.2139,
+     "altitude": 400,
+     "title": "The Lighthouse in ruins",
+     "text": "The earthquake of 1303 left a broken shell. In about 1480 Sultan Qaitbay built a fort on the spot, partly with its stones. Many blocks still lie in the sea."
+    },
+    {
+     "year": -465,
+     "lon": 21.63,
+     "lat": 37.6379,
+     "altitude": 330,
+     "title": "Olympia: the temple of Zeus rising",
+     "text": "c. 472 to 456 BCE. Libon of Elis builds a great Doric temple, 6 by 13 columns, each 10.5 m high, of local stone coated in white stucco."
+    },
+    {
+     "year": -400,
+     "lon": 21.63,
+     "lat": 37.6379,
+     "altitude": 280,
+     "title": "The Statue of Zeus",
+     "text": "c. 435 BCE. Phidias made Zeus on his throne, about 12.4 m high, of ivory and gold. Writers said if he stood up he would lift the roof off. The model leaves part of the roof off so you can see him."
+    },
+    {
+     "year": 1900,
+     "lon": 21.63,
+     "lat": 37.6379,
+     "altitude": 330,
+     "title": "Olympia: the columns thrown down",
+     "text": "The temple burned in 426 CE; the statue was already gone. Earthquakes in 522 and 551 threw down the columns, and floods buried them. Dug out from 1875, the drums still lie where they fell."
+    },
+    {
+     "year": -300,
+     "lon": 27.3639,
+     "lat": 37.9497,
+     "altitude": 1500,
+     "title": "The Temple of Artemis at Ephesus",
+     "text": "A vast marble temple of Artemis, begun c. 550 BCE. Burned in 356 BCE, it was raised again, grander, and destroyed in 268 CE. Open its pin to step through its story in 3D."
+    },
+    {
+     "year": -340,
+     "lon": 27.4241,
+     "lat": 37.038,
+     "altitude": 320,
+     "title": "The Mausoleum at Halicarnassus",
+     "text": "The tomb of Mausolus, finished c. 350 BCE: a tall base lined with statues, 36 columns, a stepped pyramid and a marble four-horse chariot on top, about 45 m high. It gave us the word mausoleum."
+    },
+    {
+     "year": 1300,
+     "lon": 27.4241,
+     "lat": 37.038,
+     "altitude": 320,
+     "title": "The Mausoleum broken",
+     "text": "Earthquakes from the 1100s brought down the chariot, much of the pyramid and many columns."
+    },
+    {
+     "year": 1450,
+     "lon": 27.4241,
+     "lat": 37.038,
+     "altitude": 320,
+     "title": "The Mausoleum in ruins",
+     "text": "The Knights of St John found it in ruins in 1402. From 1494 they broke it up to build their castle at Bodrum; by 1522 little was left."
+    },
+    {
+     "year": -286,
+     "lon": 28.2278,
+     "lat": 36.451,
+     "altitude": 300,
+     "title": "Rhodes: the Colossus rising",
+     "text": "c. 292 to 280 BCE. The people of Rhodes spent 12 years building a bronze statue of the sun god Helios, 70 cubits (about 33 m) high."
+    },
+    {
+     "year": -250,
+     "lon": 28.2278,
+     "lat": 36.451,
+     "altitude": 300,
+     "title": "The Colossus of Rhodes",
+     "text": "c. 280 BCE. It stood on its own base by the harbour. The old picture of it striding across the harbour mouth is a later legend."
+    },
+    {
+     "year": -220,
+     "lon": 28.2278,
+     "lat": 36.451,
+     "altitude": 300,
+     "title": "The Colossus fallen",
+     "text": "An earthquake in c. 226 BCE snapped it at the knees, after only about 56 years. It lay broken for centuries; the story says it was sold for scrap c. 654 CE."
+    },
+    {
+     "year": -580,
+     "lon": 44.4209,
+     "lat": 32.5424,
+     "altitude": 520,
+     "title": "The Hanging Gardens of Babylon (a representation)",
+     "text": "Said to be built c. 600 BCE by King Nebuchadnezzar II: terraces of trees rising like a theatre, watered by screws lifting water from the river. No trace has been found, so this is a picture of what Greek writers describe."
+    },
+    {
+     "year": 500,
+     "lon": 44.4209,
+     "lat": 32.5424,
+     "altitude": 520,
+     "title": "The Hanging Gardens: a mound (a representation)",
+     "text": "Babylon emptied after c. 275 BCE, and one view is that the gardens were gone by about the 1st century CE. Some scholars think they were really at Nineveh; others that they never existed."
+    },
+    {
+     "year": -50,
+     "lon": 93.81483,
+     "lat": 40.35631,
+     "altitude": 2500,
+     "title": "The Great Wall: the Han wall",
+     "text": "Not one of the ancient Seven, but just as old a story. About 100 BCE, while most of the Wonders still stood, China's Han emperors built this wall of gravel and reeds far out in the desert."
+    },
+    {
+     "year": 1600,
+     "lon": 116.0,
+     "lat": 40.355,
+     "altitude": 3000,
+     "title": "The Great Wall at Badaling",
+     "text": "The brick and stone wall most people know was built by the Ming. This part near Beijing dates from 1505. Take the Great Wall tour to fly along the whole wall."
+    }
+   ]
   }
  ]
 }
