@@ -61,7 +61,7 @@ letter — every rule here was paid for with a real failure.
 - **Materials**: `stoneLike({color})` for masonry; smooth `GOLD/IVORY/BRONZE`
   for statuary (stone texture on a statue reads as a crate); grade storeys
   bright→worn (winner's trick: `travLt/trav/travWorn`).
-- **Performance**: clone shared geometries; total meshes well under ~1500.
+- **Performance**: clone shared geometries; total meshes well under ~1800.
 - **Cliffs on a model's own landform** (Nottingham Castle, Nov 2026): a square
   height grid draws a cliff whose edge runs diagonally across it as a zig-zag
   of pleats. Build the fall as a STRIP that follows the edge line (columns
@@ -237,9 +237,10 @@ letter — every rule here was paid for with a real failure.
   Esri tiles fetched at z18-19 as well.
 - The whole fleet has a budget of .glb pieces (modelFiles.test.ts), and each
   material is one piece. It was raised from 1,500 to 1,700 on 06 Dec 2026 when
-  the Canongate merged; after the Great Wall sections it stands at 1,674, and
-  Bolsover Castle (63 more) would take it to 1,737: a new model must make room. Merge near-identical colours (one material each)
-  before adding stages.
+  the Canongate merged, then to 1,800 the same day so Bolsover Castle could
+  merge (the fleet had reached 1,674 on main; Bolsover adds 63, taking it to
+  1,737). A new model should still merge near-identical colours (one material
+  each) before adding stages.
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
 
