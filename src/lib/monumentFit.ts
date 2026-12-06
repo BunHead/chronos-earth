@@ -147,7 +147,9 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'hanging-gardens': { widthM: 120, facingDeg: 0 },
   'zeus-statue': { widthM: 40, facingDeg: 0 },
   'artemis-temple': { widthM: 115, facingDeg: 0 },
-  mausoleum: { widthM: 40, facingDeg: 0 },
+  // The Mausoleum (components/mausoleum.ts) in true metres on its 60 m court,
+  // so widthM is the court's span. Its long axis runs east-west (Pliny).
+  mausoleum: { widthM: 60, facingDeg: 0 },
   // The Colossus (components/colossus.ts) in true metres on its 50 m apron, so
   // widthM is its own span (scale ×1). No source gives its facing: left at 0.
   colossus: { widthM: 50, facingDeg: 0 },

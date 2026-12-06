@@ -29,6 +29,7 @@ import { buildNottinghamCastle } from './nottinghamCastle';
 import { buildBolsoverCastle } from './bolsoverCastle';
 import { buildColossus } from './colossus';
 import { buildPharos } from './pharos';
+import { buildMausoleum } from './mausoleum';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
 import { buildHardwickHall } from './hardwickHall';
@@ -3903,53 +3904,10 @@ export function buildModel(
     group.add(block(7, 3.4, 4.6, 0, top + 2, 0, '#d2cab5')); // cella
     gableRoof(group, top + colH + 0.8, 7.5, 4.1, 2.6, '#cfc6ae');
   } else if (model === 'mausoleum') {
-    // The Mausoleum at Halicarnassus — the tomb of Mausolus: a tall podium, an
-    // Ionic colonnade, a stepped pyramid roof, crowned by a marble four-horse
-    // chariot. The origin of the word "mausoleum".
-    ground = '#8a8262';
-    const marble = '#e0dac9';
-    const marbleAlt = '#d2cab5';
-    const W = 9;
-    const D = 7;
-    group.add(block(W + 2, 3.4, D + 2, 0, 1.7, 0, marbleAlt)); // tall podium
-    group.add(block(W + 0.8, 0.6, D + 0.8, 0, 3.7, 0, marble));
-    const podTop = 4.0;
-    group.add(block(W - 2.6, 3.6, D - 2.6, 0, podTop + 1.8, 0, marbleAlt)); // cella
-    const colH = 4.0;
-    const placeCol = (x: number, z: number) => {
-      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, colH, 12), stoneLike({ color: marble }));
-      c.position.set(x, podTop + colH / 2, z);
-      group.add(c);
-      group.add(block(0.9, 0.35, 0.9, x, podTop + colH, z, marble)); // capital
-    };
-    const nx = 5;
-    const nz = 4;
-    for (let i = 0; i < nx; i++) {
-      const x = -W / 2 + (i / (nx - 1)) * W;
-      placeCol(x, D / 2);
-      placeCol(x, -D / 2);
-    }
-    for (let j = 1; j < nz - 1; j++) {
-      const z = -D / 2 + (j / (nz - 1)) * D;
-      placeCol(W / 2, z);
-      placeCol(-W / 2, z);
-    }
-    group.add(block(W + 1, 0.7, D + 1, 0, podTop + colH + 0.35, 0, marble)); // entablature
-    const steps = 7;
-    const stepH = 0.5;
-    const ry0 = podTop + colH + 0.7;
-    for (let s = 0; s < steps; s++) {
-      const f = 1 - s / steps;
-      group.add(block((W + 0.4) * f, stepH, (D + 0.4) * f, 0, ry0 + s * stepH + stepH / 2, 0, s % 2 ? marbleAlt : marble));
-    }
-    const apex = ry0 + steps * stepH;
-    group.add(block(2.4, 0.4, 2.0, 0, apex + 0.2, 0, marble)); // quadriga plinth
-    group.add(block(1.0, 1.0, 0.9, 0, apex + 0.9, -0.4, marbleAlt)); // chariot
-    for (let h = 0; h < 4; h++) {
-      const hx = -1.2 + h * 0.8;
-      group.add(block(0.35, 0.9, 1.4, hx, apex + 0.85, 0.7, marble)); // horse body
-      group.add(block(0.35, 0.35, 0.5, hx, apex + 1.4, 1.3, marble)); // head/neck
-    }
+    // The Mausoleum at Halicarnassus through its life (mausoleum.ts): a
+    // REPRESENTATION after Pliny and the Danish excavation, in true metres.
+    ground = '#a89c80';
+    buildMausoleum(group, buildFrac, ruined);
   } else if (model === 'colossus') {
     // The Colossus of Rhodes through its life (colossus.ts): a REPRESENTATION,
     // standing upright on its own pedestal. The old straddling-the-harbour

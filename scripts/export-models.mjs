@@ -135,6 +135,8 @@ const RUINS = [
   ['colossus', 'Colossus of Rhodes'],
   // The Lighthouse of Alexandria's broken shell after 1303 (pharos.ts).
   ['pharos', 'Lighthouse of Alexandria'],
+  // The Mausoleum's ruined stump from 1402 (mausoleum.ts).
+  ['mausoleum', 'Mausoleum at Halicarnassus'],
   // The Great Wall sections' unkept walls (each builds its own aged form).
   ['great-wall-han', 'Han Great Wall near Yumen Pass'],
   ['great-wall-yumenguan', 'Yumen Pass (Jade Gate)'],
@@ -237,6 +239,10 @@ const BUILD_STAGES = [
   // BCE · '' finished c. 280 BCE · b60 its top fallen 956 · -ruin (above) the
   // broken shell from 1303. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['pharos', 'Lighthouse of Alexandria', [30, 60]],
+  // The Mausoleum at Halicarnassus (a representation): b30 being built c. 355
+  // BCE · '' finished c. 350 BCE · b60 broken by earthquakes (from the 1100s)
+  // · -ruin (above) in ruins from 1402. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['mausoleum', 'Mausoleum at Halicarnassus', [30, 60]],
   // Bolsover Castle: b10 the Peverel castle c. 1100 · b20 stone keep 1173 ·
   // b30 four towers 1243 · b40 in ruins 1553 · b50 the Little Castle rising
   // 1612 · b60 finished 1621 · b70 the Terrace Range 1634 · b75 slighted 1644 ·
