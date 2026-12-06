@@ -222,7 +222,7 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // ground square in true metres, north-up (the ground is viewer-only; the
   // width is still what the .glb footprint is measured over).
   'great-wall-mutianyu': { widthM: 2000, facingDeg: 0 },
-  'great-wall-jinshanling': { widthM: 2000.804, facingDeg: 0 },
+  'great-wall-jinshanling': { widthM: 2000, facingDeg: 0 },
   'great-wall-simatai': { widthM: 1800, facingDeg: 0 },
   'great-wall-juyongguan': { widthM: 1400, facingDeg: 0 },
   'great-wall-jiayuguan': { widthM: 1200, facingDeg: 0 },

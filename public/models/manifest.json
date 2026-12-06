@@ -1049,7 +1049,7 @@
     "kb": 139
   },
   "great-wall-jinshanling": {
-    "footprint": 2000.804,
+    "footprint": 2000,
     "kb": 82
   },
   "great-wall-simatai": {
@@ -1085,7 +1085,7 @@
     "kb": 72
   },
   "great-wall-jinshanling-ruin": {
-    "footprint": 2000.804,
+    "footprint": 2000,
     "kb": 41
   },
   "great-wall-simatai-ruin": {

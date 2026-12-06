@@ -618,7 +618,15 @@ function towersAndBeacons(b: Bins, site: Site, sp: Spec, kind: GwKind, skipNear:
       beacon(b, cx, cz, ux, uz, 8, foot, g - base + 9, kind === 'ruin' ? aged(sp.wall) : sp.wall, kind === 'ruin' ? SCRUB : sp.walk);
       return;
     }
-    mingTower(b, cx, cz, ux, uz, tl * tall(name), tw * tall(name), foot, walk, th, sp.wall, kind === 'ruin', i * 7 + 3, tall(name) > 1.15 ? 2 : 1);
+    // Keep the tower inside the model's square (a tower mapped right at the
+    // edge, as at Jinshanling's west end, would poke past it and change the
+    // footprint, so the stages would not swap at the same scale). Slide it in
+    // along x/z by the little it overhangs, windows and parapet included.
+    const len = tl * tall(name), wid = tw * tall(name), pad = 1;
+    const ex = (Math.abs(ux) * len + Math.abs(uz) * wid) / 2 + pad, ez = (Math.abs(uz) * len + Math.abs(ux) * wid) / 2 + pad;
+    const lim = site.d.half;
+    const tx = Math.max(-lim + ex, Math.min(lim - ex, cx)), tz = Math.max(-lim + ez, Math.min(lim - ez, cz));
+    mingTower(b, tx, tz, ux, uz, len, wid, foot, walk, th, sp.wall, kind === 'ruin', i * 7 + 3, tall(name) > 1.15 ? 2 : 1);
   });
 }
 
