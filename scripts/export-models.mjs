@@ -95,6 +95,7 @@ const FLEET = [
   ['terracotta-army', 'Terracotta Army'],
   ['edinburgh-castle', 'Edinburgh Castle'],
   ['royal-mile', 'Royal Mile'],
+  ['canongate', 'Canongate'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['nottingham-castle', 'Nottingham Castle'],
   ['crooked-spire', 'Chesterfield Crooked Spire'],
@@ -171,6 +172,10 @@ const BUILD_STAGES = [
   // b25 the walled burgh 1513 · b45 1647 · b65 1765 · b85 the bridges 1834 ·
   // '' today (1893). Dates in STAGE_TABLE (lib/stageTable.ts).
   ['royal-mile', 'Royal Mile', [10, 25, 45, 65, 85]],
+  // The Canongate, Netherbow to Holyrood: b10 the abbey founded 1128 · b25
+  // 1513 · b40 1647 · b55 1691 · b70 1834 · b85 1880 · '' today (2004).
+  // Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['canongate', 'Canongate', [10, 25, 40, 55, 70, 85]],
   // Neuschwanstein: b15 the medieval twin castles c. 1100 · b30 their ruins by
   // 1800 · b50 the Gatehouse and the Palas in scaffolding 1873 · b75 the Palas
   // 1884 · '' complete 1892, today. Dates in STAGE_TABLE (lib/stageTable.ts).

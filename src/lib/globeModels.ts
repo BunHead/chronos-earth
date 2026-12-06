@@ -348,6 +348,14 @@ const PLACEMENTS: Placement[] = [
   // lands' feet run down into the real slopes. Stages by date in STAGE_TABLE,
   // from David I's burgh (c. 1130) to today.
   { model: 'royal-mile', title: 'Royal Mile', lat: 55.9495, lon: -3.191, builtYear: 1130, sinkM: 34 },
+  // The Canongate, Netherbow to Holyrood (components/canongate.ts), at
+  // Wikidata's point for the street (Q4251125). Its lowest point is 38 m above
+  // the sea (the foot of its viewer-only ground, left out of the .glb); the
+  // street at the pin is about 50 m. Sinking it 12 m puts the street on the
+  // real ground at the pin. Its west edge meets the Royal Mile model's east
+  // edge at the Netherbow. Stages by date in STAGE_TABLE, from the abbey's
+  // founding (1128) to today.
+  { model: 'canongate', title: 'Canongate', lat: 55.9518, lon: -3.1777, builtYear: 1128, sinkM: 12 },
   // Neuschwanstein carries its OWN ridge (components/neuschwanstein.ts): its
   // courtyard at the pin stands 80 m over the model's lowest point, so sinking
   // it 80 m puts the courtyard on the real ground at the pin and lets the

@@ -266,6 +266,28 @@ export const PLACES = [
       "ahu were built c. 1250–1500 CE. These moai were toppled, hit by the 1960 tsunami, and set back up " +
       'in 1992–96.',
   },
+  // THE CANONGATE, 3 Dec 2026: the lower Royal Mile, Netherbow to Holyrood, got
+  // its own 3D model (components/canongate.ts). Wikidata Q4251125 ('The
+  // Canongate', street in Edinburgh; sitelink to the English Wikipedia
+  // article); P625 55.9518, -3.1777, the point the model is built round.
+  {
+    id: 'cur-canongate',
+    name: 'Canongate',
+    category: 'monument',
+    // The street owes its start to Holyrood Abbey, founded 1128; David I let
+    // the canons found the burgh about 1143. The pin starts with the abbey.
+    startYear: 1128,
+    lat: 55.9518,
+    lon: -3.1777,
+    wikidataId: 'Q4251125',
+    wikiTitle: 'The Canongate',
+    // Hand-set weight: enough to hold its own when you are looking at Edinburgh.
+    notability: 120,
+    dateNote:
+      'The lower part of the Royal Mile, from the Netherbow down to the Palace of Holyroodhouse. ' +
+      'It began with Holyrood Abbey (1128); the canons were allowed to found a burgh here about 1143. ' +
+      'It was a separate burgh until it joined Edinburgh in 1856.',
+  },
 ];
 
 /**

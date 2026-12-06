@@ -80,7 +80,7 @@ export const VALID_MODELS = [
   'buckingham', 'westminster', 'london-eye',
   'tower-bridge', 'st-pauls', 'tower-of-london', 'shard', 'gherkin',
   // Scotland.
-  'edinburgh-castle', 'royal-mile',
+  'edinburgh-castle', 'royal-mile', 'canongate',
   // England.
   'nottingham-castle', 'chatsworth', 'crooked-spire', 'hardwick-hall', 'wollaton-hall',
   // Bavaria.
@@ -162,6 +162,7 @@ const KEYWORD_RULES = [
   { rule: 'Tower of London / White Tower keyword', model: 'tower-of-london', re: /tower of london|white tower/ },
   { rule: 'Edinburgh Castle keyword (Castle Rock, before the castle bucket)', model: 'edinburgh-castle', re: /edinburgh castle/ },
   { rule: 'Royal Mile keyword (the street itself, Castlehill to the Netherbow)', model: 'royal-mile', re: /^(the )?royal mile(,? edinburgh)?$/ },
+  { rule: 'Canongate keyword (the lower Royal Mile, Netherbow to Holyrood)', model: 'canongate', re: /^(the )?canongate(,? edinburgh)?$/ },
   { rule: 'Nottingham Castle keyword (Castle Rock and the ducal mansion, before the castle bucket)', model: 'nottingham-castle', re: /nottingham castle/ },
   { rule: "Chesterfield's Crooked Spire keyword (the parish church and its twisted spire)", model: 'crooked-spire', re: /crooked spire|chesterfield parish church|st mary and all saints,? chesterfield/ },
   { rule: 'Chatsworth House keyword (the courtyard house and its north wing)', model: 'chatsworth', re: /chatsworth house/ },

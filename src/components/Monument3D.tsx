@@ -32,6 +32,7 @@ import { buildChatsworth } from './chatsworth';
 import { buildHardwickHall } from './hardwickHall';
 import { buildWollatonHall } from './wollatonHall';
 import { buildRoyalMile } from './royalMile';
+import { buildCanongate } from './canongate';
 import { esriMissingTileUrl, esriTileUrl, isMissingTile, sampleTile } from '../lib/esriImagery';
 
 /** Sun state driven by the SkyDial: which day, what local solar time, whether
@@ -6512,6 +6513,11 @@ export function buildModel(
     // history (royalMile.ts). A representation, not a survey.
     ground = '#5f7a3d';
     buildRoyalMile(group, buildFrac, stoneMat);
+  } else if (model === 'canongate') {
+    // The lower Royal Mile: the Canongate from the Netherbow to Holyroodhouse
+    // and Holyrood Abbey, through its history (canongate.ts). A representation.
+    ground = '#5f7a3d';
+    buildCanongate(group, buildFrac, stoneMat);
   } else if (model === 'chatsworth') {
     // Chatsworth House and the garden beside it, through its history (chatsworth.ts).
     ground = '#74914b';

@@ -133,6 +133,17 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1834, suffix: '-b85' }, // the cuts: Bank Street 1798, Tolbooth gone 1817, George IV Bridge 1829-34
     { from: 1893, suffix: '' },     // today: The Hub, Ramsay Garden (1893)
   ],
+  // The Canongate, Netherbow to Holyrood (components/canongate.ts). Dates:
+  // Wikipedia and Wikidata (see the file).
+  canongate: [
+    { from: 1128, suffix: '-b10' }, // Holyrood Abbey founded; the canons' burgh follows (c. 1143)
+    { from: 1513, suffix: '-b25' }, // the Gothic abbey (1195-1230); James IV's palace (1501-05)
+    { from: 1647, suffix: '-b40' }, // James V's tower (1528-36); nave only (1570); the Tolbooth (1591)
+    { from: 1691, suffix: '-b55' }, // Bruce's palace (1671-79); the Canongate Kirk (1688-91)
+    { from: 1834, suffix: '-b70' }, // the abbey a ruin (roof fell 1768); Whitefoord House (1769)
+    { from: 1880, suffix: '-b85' }, // Victorian: breweries; the Tolbooth restored (1875)
+    { from: 2004, suffix: '' },     // today: the Parliament (2004) and Dynamic Earth (1999)
+  ],
   // Nottingham Castle on Castle Rock (components/nottinghamCastle.ts). Dates:
   // Wikipedia 'Nottingham Castle' and the Historic England list entries.
   'nottingham-castle': [

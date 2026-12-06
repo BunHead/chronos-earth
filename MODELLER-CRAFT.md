@@ -210,6 +210,15 @@ letter — every rule here was paid for with a real failure.
   the set that agrees with a reviewed `place:` move in
   `public/data/model-review.json` is the WGS84 one. Calibrate the other set
   from pairs that must line up (two gates that face each other).
+- A model that carries its own ground hides the satellite photo in a geo
+  render. `NOVIEWER=1` drops the `viewerOnly` meshes from the render, so the
+  buildings stand over the real streets (Canongate, Dec 2026). The harness
+  photo is coarse for a long street; for a 10 m check, draw the plan over
+  Esri tiles fetched at z18-19 as well.
+- The whole fleet has a budget of 1,500 .glb pieces (modelFiles.test.ts), and
+  each material is one piece. After the Canongate it stands at 1,497: a new
+  model must make room. Merge near-identical colours (one material each)
+  before adding stages.
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
 
