@@ -257,7 +257,7 @@ const BUILD_STAGES = [
   // 522 CE. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['zeus-statue', 'Statue of Zeus at Olympia', [20, 50, 80]],
   // Bolsover Castle: b10 the Peverel castle c. 1100 · b20 stone keep 1173 ·
-  // b30 four towers 1243 · b40 in ruins 1553 · b50 the Little Castle rising
+  // b30 four towers 1243 · b40 left to decay, granted to Shrewsbury 1553 · b50 the Little Castle rising
   // 1612 · b60 finished 1621 · b70 the Terrace Range 1634 · b75 slighted 1644 ·
   // b85 the Riding House 1660s · b92 the Terrace Range a ruin 1770s · '' today.
   // Dates in STAGE_TABLE (lib/stageTable.ts).
