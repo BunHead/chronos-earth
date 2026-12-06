@@ -180,6 +180,28 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1840, suffix: '-b80' }, // the 6th Duke: Wyatville's north wing (completed 1840)
     { from: 2018, suffix: '' },     // today: restored (2018), the window frames gilded
   ],
+  // Hardwick Hall and the Old Hall (components/hardwickHall.ts). Dates:
+  // Wikipedia 'Hardwick Hall' and the Historic England list entries. When the
+  // Old Hall lost its roof is not recorded in those: -b50 (1750) is hedged.
+  'hardwick-hall': [
+    { from: 1587, suffix: '-b10' }, // Bess rebuilds the Old Hall (c. 1587)
+    { from: 1590, suffix: '-b20' }, // the New Hall rising (begun 1590)
+    { from: 1597, suffix: '-b35' }, // the New Hall finished (1597); both halls in use
+    { from: 1750, suffix: '-b50' }, // the Old Hall left to fall into ruin (1700s, hedged)
+    { from: 1860, suffix: '-b70' }, // the service wing at the rear (1860)
+    { from: 1959, suffix: '' },     // today: the National Trust (1959); rain-shields in the Old Hall
+  ],
+  // Wollaton Hall (components/wollatonHall.ts). Dates: Wikipedia 'Wollaton
+  // Hall' and Historic England list entry 1255269. The house's outside hardly
+  // changed after 1588, so 1687 reuses the as-built file and 1926 the 1823 one.
+  'wollaton-hall': [
+    { from: 1580, suffix: '-b10' }, // building begins
+    { from: 1588, suffix: '-b25' }, // Smythson's house finished
+    { from: 1642, suffix: '-b40' }, // a fire; the house stood empty
+    { from: 1687, suffix: '-b25' }, // lived in again
+    { from: 1823, suffix: '' },     // Wyatville's steps (c. 1804) and service wing (1823)
+    { from: 1926, suffix: '' },     // the Natural History Museum
+  ],
   neuschwanstein: [
     { from: 1100, suffix: '-b15' }, // the twin castles of Vorder- and Hinterhohenschwangau
     { from: 1800, suffix: '-b30' }, // their ruins
