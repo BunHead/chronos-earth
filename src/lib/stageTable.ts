@@ -126,6 +126,16 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: -226, suffix: '-b60' },  // c. 226 BCE (some say 227 or 224): thrown down by the earthquake
     { from: -200, suffix: '-ruin' }, // c. 200 BCE (a nominal date): the weathered remains, until c. 654 CE
   ],
+  // The Lighthouse of Alexandria (components/pharos.ts), a representation.
+  // Dates hedged: Britannica (finished c. 280 BCE under Ptolemy II);
+  // Wikipedia after al-Balawi (956: the top 20 m fell); Ibn Battuta (1349:
+  // too ruined to enter). The pin's own dates (-280, fade 1480) are unchanged.
+  pharos: [
+    { from: -297, suffix: '-b30' },  // c. 297 BCE: building (begun under Ptolemy I; hedged)
+    { from: -280, suffix: '' },      // c. 280 BCE: finished
+    { from: 956, suffix: '-b60' },   // 956: the top 20 m and the statue fall; a small domed oratory later
+    { from: 1303, suffix: '-ruin' }, // 1303: the earthquake; a broken shell until Qaitbay's fort (1477-80)
+  ],
   // Tower Bridge (towerBridgeSite.ts): only the paint changed. Opened 30 June 1894.
   'tower-bridge-site': [
     { from: 1894, suffix: '-b30' }, // chocolate-brown ironwork

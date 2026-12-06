@@ -442,12 +442,19 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Lighthouse of Alexandria (components/pharos.ts), a REPRESENTATION
+    // after Thiersch (1909) from al-Balawi's measurements (1166). The build
+    // fractions pick its stages; the globe swaps the same ones by date.
     match: 'lighthouse of alexandria',
     phases: [
-      { fromYear: -280, yearLabel: 'c. 280 BCE', label: 'The Pharos', model: 'pharos',
-        note: 'The great lighthouse on Pharos island — over 100 m tall, its fire and mirror guiding ships into Alexandria for more than 1,500 years.' },
-      { fromYear: 1303, yearLabel: '1303–1480', label: 'Earthquakes topple it', model: 'pharos', state: 'ruin',
-        note: 'A series of earthquakes felled the last surviving ancient Wonder. Its stone was reused for a harbour fort; blocks still lie on the seabed today.' },
+      { fromYear: -297, yearLabel: 'c. 297 BCE', label: 'Being built', model: 'pharos', build: 0.3,
+        note: 'Sostratus of Cnidus built it on the tip of Pharos island, begun under Ptolemy I. Shown half built, in scaffolding. How it was built is a guess.' },
+      { fromYear: -280, yearLabel: 'c. 280 BCE', label: 'The lighthouse finished', model: 'pharos', build: 1,
+        note: 'Finished under Ptolemy II. About 100 m or more of light stone in three stages: square, eight-sided and round, with a fire at the top. A long ramp led to an Egyptian-style door. The statue on top and the corner Tritons are known only from coins.' },
+      { fromYear: 956, yearLabel: '956 CE', label: 'The top falls', model: 'pharos', build: 0.6,
+        note: 'Earthquakes cracked it in 796 and 951. In 956 the top 20 m and the statue fell. A small domed prayer room was later built on the top; a visitor measured it in 1166.' },
+      { fromYear: 1303, yearLabel: '1303–1480', label: 'A broken shell', model: 'pharos', state: 'ruin',
+        note: 'The great earthquake of 1303 broke it. In 1349 Ibn Battuta found it too ruined to enter: only the square tower and its ramp were left. From 1477 Sultan Qaitbay built his fort on the site, partly from its stone. Its blocks still lie on the sea bed.' },
     ],
   },
   {
