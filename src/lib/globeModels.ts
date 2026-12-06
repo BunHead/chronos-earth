@@ -16,6 +16,7 @@
  * heading = B − 90 = 90 − θ. GLOBE_HEADING_CAL is the one knob to turn if
  * the Captain's Westminster check reads otherwise.
  */
+import { isDrapedModel, drapePlacement, drapeStatus, drapeUri, requestDrape, resetDrapes } from './gwDrape';
 import WESTMINSTER_PLAN from '../data/westminster-plan.json';
 import BUCKINGHAM_PLAN from '../data/buckingham-plan.json';
 import { periodGround, periodTrees, PERIOD_GROUND_UNTIL } from './buckinghamGround';
@@ -448,15 +449,18 @@ const PLACEMENTS: Placement[] = [
   // (lib/landmarkMesh.ts). builtYear is the Ming brick wall (1505); its
   // earlier rammed-earth and early Ming walls, its Qing decay and its 1957
   // restoration are dated in STAGE_TABLE.
-  // Once surveyed (scripts/fetch-great-wall-profile.mjs) it no longer carries
-  // its own ridge: it is sunk so its footing meets the real hills.
+  // On the GLOBE it is not this model: its surveyed line (the 'badaling' entry
+  // of data/greatWallSections.ts) is draped on the globe's own terrain
+  // (lib/gwDrape.ts), and the made-up ridge of the workshop model never shows.
   { model: 'great-wall', title: 'Great Wall of China (Badaling)', lat: 40.36, lon: 116.02, builtYear: 1505,
     ...(GREAT_WALL_SINK_M != null ? { sinkM: GREAT_WALL_SINK_M } : {}) },
   // More Great Wall sections, west to east (components/greatWallSections.ts),
   // each in true metres on its surveyed ridge, the pin at the model's origin.
-  // sinkM puts the model's ground at the pin on the real ground there (the
-  // ground is viewer-only; the real hills carry the wall). Stages by date in
-  // STAGE_TABLE. builtYear is the wall the section is known for.
+  // On the globe each is DRAPED (lib/gwDrape.ts): rebuilt on heights sampled
+  // from the globe's own terrain along its surveyed line, so the wall meets the
+  // hills all along it. sinkM (the baked ground at the pin) is only the fallback
+  // when the terrain cannot be sampled. Stages by date in STAGE_TABLE.
+  // builtYear is the wall the section is known for.
   { model: 'great-wall-han', title: 'Han Great Wall near Yumen Pass', lat: 40.35631, lon: 93.81483, builtYear: -101, sinkM: 7.5 },
   { model: 'great-wall-yumenguan', title: 'Yumen Pass (Jade Gate)', lat: 40.35356, lon: 93.8641, builtYear: -111, sinkM: 6.5 },
   { model: 'great-wall-jiayuguan', title: 'Jiayu Pass', lat: 39.80146, lon: 98.21618, builtYear: 1372, sinkM: 37 },
@@ -708,6 +712,21 @@ function seat(entity: Cesium.Entity, p: Placement): void {
   // the ones the maker saved for the default model.
   const t = p.model === 'rings' ? {} : transforms[transformKey(model, p.lat, p.lon)] ?? {};
   const { widthM, facingDeg } = fitFor(p.title, model);
+  // A DRAPED Great Wall section hangs at an absolute height in its own frame,
+  // built on this very terrain (lib/gwDrape.ts): no trim, no sink, no clamp.
+  const dp = isDrapedModel(model) && modernTerrain() ? drapePlacement(model) : null;
+  if (dp) {
+    const at = Cesium.Cartesian3.fromDegrees(dp.lon, dp.lat, dp.refM);
+    entity.position = new Cesium.ConstantPositionProperty(at);
+    const hd = Cesium.Math.toRadians(90 - facingDeg + GLOBE_HEADING_CAL);
+    entity.orientation = new Cesium.ConstantProperty(
+      Cesium.Transforms.headingPitchRollQuaternion(at, new Cesium.HeadingPitchRoll(hd, 0, 0)),
+    );
+    entity.model.scale = new Cesium.ConstantProperty(1);
+    entity.model.heightReference = new Cesium.ConstantProperty(Cesium.HeightReference.NONE);
+    theViewer?.scene.requestRender();
+    return;
+  }
   const mPerDeg = 111_320;
   const lat = p.lat + (t.northM ?? 0) / mPerDeg;
   const lon = p.lon + (t.eastM ?? 0) / (mPerDeg * Math.cos((p.lat * Math.PI) / 180));
@@ -756,7 +775,20 @@ export function placementKeyFor(model: string, lat: number, lon: number): string
 export function reseatAll(): void {
   baseGround.clear(); // a new terrain has new bumps — re-found as each comes near
   ringGround.clear();
-  for (const { entity, p } of entities) seat(entity, p);
+  // The Great Wall is draped on the old terrain's heights: forget them (and the
+  // wall) so it is sampled again on the new one when the camera is near.
+  resetDrapes();
+  for (const { entity, p } of entities) {
+    if (isDrapedModel(p.model)) entity.show = false;
+    seat(entity, p);
+    if (isDrapedModel(p.model)) gate(entity, p);
+  }
+}
+
+/** True on the modern globe (real hills), false on the deep-time ellipsoid. */
+function modernTerrain(): boolean {
+  const v = theViewer;
+  return !!v && !v.isDestroyed() && !(v.terrainProvider instanceof Cesium.EllipsoidTerrainProvider);
 }
 
 /** How far a flat cover sheet floats over the ground at its centre (m). */
@@ -1078,7 +1110,7 @@ function gate(entity: Cesium.Entity, p: Placement): void {
   // placed by a dive before the plans finished loading.
   const supplanted = !!p.generic && sitePlanNear(p.lat, p.lon);
   entity.show = lastShowSites && born && !gone && !buried && !supplanted && cameraNear(p);
-  if (entity.show && !p.sinkM && !baseGround.has(entity.id) && !grounding.has(entity.id)) void findBase(entity, p);
+  if (entity.show && !p.sinkM && !isDrapedModel(model) && !baseGround.has(entity.id) && !grounding.has(entity.id)) void findBase(entity, p);
   gateClip(entity, p);
   // The photo comes true at the ruin date (or, with no ruin, the build date).
   const patches = covers.get(entity.id);
@@ -1097,10 +1129,47 @@ function gate(entity: Cesium.Entity, p: Placement): void {
   }
 
   if (!entity.model) return;
+  if (isDrapedModel(model) && entity.show && gateDraped(entity, p, suffix)) return;
   const uri = `./models/${fileFor(model + suffix)}.glb`;
   const current = (entity.model.uri as Cesium.Property | undefined)?.getValue(Cesium.JulianDate.now());
   if (current !== uri) entity.model.uri = new Cesium.ConstantProperty(uri);
   if (entity.show) loadWatch?.watch(entity.id, uri);
+}
+
+/**
+ * A Great Wall section that should be standing: stand its DRAPED build (sampled
+ * from the globe's terrain, lib/gwDrape.ts) instead of the rigid stock glb.
+ * Returns true when this took care of the entity (shown draped, hidden while
+ * the terrain is being sampled, or hidden on the ellipsoid); false to let the
+ * stock glb stand (sections only, when the terrain could not be sampled).
+ */
+function gateDraped(entity: Cesium.Entity, p: Placement, suffix: string): boolean {
+  const viewer = theViewer;
+  if (!viewer || !entity.model) return false;
+  if (!modernTerrain()) {
+    entity.show = false; // deep time: the smooth ellipsoid carries no wall
+    return true;
+  }
+  const again = () => gate(entity, p);
+  if (drapeStatus(p.model) === 'idle') requestDrape(viewer, p.model, again);
+  if (drapeStatus(p.model) === 'failed') {
+    // No terrain heights: a section keeps its stock glb; Badaling's stock one
+    // carries a made-up ridge, so it stays hidden rather than float on the hills.
+    if (p.model === 'great-wall') entity.show = false;
+    return p.model === 'great-wall';
+  }
+  const uri = drapeUri(p.model, suffix, again);
+  if (!uri) {
+    entity.show = false; // not built yet: never the rigid model meanwhile
+    return true;
+  }
+  const current = (entity.model.uri as Cesium.Property | undefined)?.getValue(Cesium.JulianDate.now());
+  if (current !== uri) {
+    seat(entity, p);
+    entity.model.uri = new Cesium.ConstantProperty(uri);
+  }
+  loadWatch?.watch(entity.id, uri);
+  return true;
 }
 
 /** Timeline + layer gate — call whenever the year or the Sites toggle moves. */

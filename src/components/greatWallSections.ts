@@ -23,8 +23,10 @@ import { GW_SECTIONS, type WallSectionData } from '../data/greatWallSections';
  *
  * FRAME: true metres, the pin at the origin, x east, z SOUTH (real north is
  * -Z), y up from the model's lowest point. The ground under and round each
- * wall is viewerOnly: on the globe the real hills carry the wall
- * (lib/globeModels.ts sinks each model so its ground meets the real ground).
+ * wall is viewerOnly: on the globe the real hills carry the wall. The globe
+ * does not stand these baked models: it builds each section again on heights
+ * sampled from its own terrain (buildGreatWallDraped, lib/gwDrape.ts), so the
+ * wall's footing follows the globe's hills all along the line.
  *
  * THROUGH TIME (buildFrac, and `ruined`): each section lists its stages in
  * SPECS below; the dates are in lib/stageTable.ts. Ruins are "aged, not
@@ -34,7 +36,8 @@ import { GW_SECTIONS, type WallSectionData } from '../data/greatWallSections';
 
 export type GwKey =
   | 'mutianyu' | 'jinshanling' | 'simatai' | 'juyongguan' | 'jiayuguan'
-  | 'laolongtou' | 'gubeikou' | 'huangyaguan' | 'han-wall' | 'yumenguan';
+  | 'laolongtou' | 'gubeikou' | 'huangyaguan' | 'han-wall' | 'yumenguan'
+  | 'badaling';
 
 /** Model name → section key. */
 export const GW_SECTION_MODELS: Record<string, GwKey> = {
@@ -53,6 +56,14 @@ export const GW_SECTION_MODELS: Record<string, GwKey> = {
 export function isGwSectionModel(model: string): boolean {
   return model in GW_SECTION_MODELS;
 }
+
+/**
+ * The models the GLOBE drapes on its own terrain (lib/gwDrape.ts): the ten
+ * sections, and Badaling. Badaling is NOT a section model (the workshop keeps
+ * its own ridge in lib/landmarkMesh.ts); on the globe its surveyed line (the
+ * 'badaling' entry of data/greatWallSections.ts) replaces that made-up ridge.
+ */
+export const GW_GLOBE_MODELS: Record<string, GwKey> = { ...GW_SECTION_MODELS, 'great-wall': 'badaling' };
 
 /** What stands in a stage. */
 export type GwKind =
@@ -109,6 +120,11 @@ export const SPECS: Record<GwKey, Spec> = {
   huangyaguan: { H: 6, both: false, outer: N, tower: [10, 9, 5.5], land: 'hills',
     stages: [['-b30', 'earth'], ['', 'ming']], ruin: 'ruin',
     wall: '#968d7c', walk: '#a9a191', merlon: '#8c8475' },
+  // Badaling: the brick wall 7.8 m high on the ridge, battlements on the outer (north) side.
+  // Its stages are those of lib/stageTable.ts's 'great-wall'.
+  badaling: { H: 7.8, both: false, outer: N, tower: [11, 9, 6], land: 'hills',
+    stages: [['-b30', 'earth'], ['-b60', 'early'], ['', 'ming']], ruin: 'ruin',
+    wall: '#938b7c', walk: '#a8a090', merlon: '#8a8376' },
   'han-wall': { H: 3.8, both: false, outer: N, tower: [8, 8, 6], land: 'gobi',
     stages: [['', 'han']], ruin: 'han-ruin',
     wall: '#a8916a', walk: '#b29c74', merlon: '#a8916a' },
@@ -116,6 +132,13 @@ export const SPECS: Record<GwKey, Spec> = {
     stages: [['', 'han']], ruin: 'han-ruin',
     wall: '#ad946a', walk: '#b39b72', merlon: '#a58d64' },
 };
+
+/** Which kind a stage-table suffix ('', '-b50', '-ruin') stands for. */
+export function gwKindForSuffix(key: GwKey, suffix: string): GwKind {
+  const sp = SPECS[key];
+  if (suffix === '-ruin') return sp.ruin;
+  return (sp.stages.find(([s]) => s === suffix) ?? sp.stages.find(([s]) => s === '')!)[1];
+}
 
 /** Which kind stands for a build fraction (the '-bNN' stage nearest it) or the ruin. */
 export function gwStageKind(key: GwKey, buildFrac?: number, ruined = false): GwKind {
@@ -174,20 +197,26 @@ interface Site {
 }
 
 const siteCache = new Map<GwKey, Site>();
-export function gwSite(key: GwKey): Site {
-  const hit = siteCache.get(key);
-  if (hit) return hit;
-  const d = GW_SECTIONS[key];
+
+/** The surveyed section's ground grid as a bilinear lookup (the baked SRTM DEM). */
+function demOf(d: WallSectionData): (x: number, z: number) => number {
   const bytes = b64ToBytes(d.dem), n = d.n, half = d.half;
   const grid = new Float32Array((n + 1) * (n + 1));
   for (let i = 0; i < grid.length; i++) grid[i] = d.base + (bytes[2 * i] | (bytes[2 * i + 1] << 8)) / 10;
-  const dem = (x: number, z: number): number => {
+  gridCache.set(d, grid);
+  return (x: number, z: number): number => {
     const fi = Math.min(n - 1e-6, Math.max(0, ((x + half) / (2 * half)) * n));
     const fj = Math.min(n - 1e-6, Math.max(0, ((z + half) / (2 * half)) * n));
     const i = Math.floor(fi), j = Math.floor(fj), tx = fi - i, tz = fj - j;
     const g = (a: number, b: number) => grid[b * (n + 1) + a];
     return (g(i, j) * (1 - tx) + g(i + 1, j) * tx) * (1 - tz) + (g(i, j + 1) * (1 - tx) + g(i + 1, j + 1) * tx) * tz;
   };
+}
+const gridCache = new WeakMap<WallSectionData, Float32Array>();
+
+/** A Site from section data and a ground lookup. `base` (the model's y = 0, m above
+ * the datum) is the lowest surveyed ground unless a draped site fixes it. */
+function makeSite(d: WallSectionData, dem: (x: number, z: number) => number, fixedBase?: number): Site {
   // Line stations in a 20 m hash, with their directions.
   type St = { x: number; z: number; g: number; ux: number; uz: number };
   const cell = 20, hash = new Map<string, St[]>();
@@ -215,16 +244,113 @@ export function gwSite(key: GwKey): Site {
   };
   const crest = (x: number, z: number) => station(x, z, 14)?.g ?? dem(x, z);
   let lo = Infinity;
-  for (const h of grid) lo = Math.min(lo, h);
+  if (fixedBase == null) for (const h of gridCache.get(d) ?? []) lo = Math.min(lo, h);
   for (const w of d.walls) for (const ring of w) for (const p of ring) lo = Math.min(lo, p[2] - 1.5);
   for (const line of d.lines) for (const p of line) lo = Math.min(lo, p[2] - 1.5);
   for (const b of d.buildings) lo = Math.min(lo, b[2] - 1.5);
-  const site: Site = { d, dem, crest, station, base: Math.floor(lo - 0.5) };
+  return { d, dem, crest, station, base: fixedBase ?? Math.floor(lo - 0.5) };
+}
+
+export function gwSite(key: GwKey): Site {
+  const hit = siteCache.get(key);
+  if (hit) return hit;
+  const d = GW_SECTIONS[key];
+  const site = makeSite(d, demOf(d));
   siteCache.set(key, site);
   return site;
 }
 
-/** How far to sink the model on the globe so its ground at the pin meets the real ground there (m). */
+// ── draping on the globe's own terrain ─────────────────────────────────────
+/**
+ * THE DRAPE (Dec 2026). The baked ground above is a 30 m SRTM DEM; the globe's
+ * hills are Esri's World Elevation, a different surface that changes detail as
+ * you fly. A rigid model planted at one pin (`sinkM`) can only be right at that
+ * pin: along a 2 km ridge it floated or cut through the hills. So on the globe
+ * the section is BUILT AGAIN, by this same builder, on heights sampled from the
+ * globe's own terrain at the surveyed points: `delta` = sampled − baked ground
+ * at each point, and every vertex is lifted by the delta there
+ * (y = sampled + (modelY − bakedGround)): the wall's own height above ground,
+ * and its buried footing, are kept. The workshop keeps the baked ground.
+ */
+export function gwDrapePoints(key: GwKey): Array<[number, number]> {
+  const d = GW_SECTIONS[key];
+  const seen = new Set<string>(), out: Array<[number, number]> = [];
+  const add = (x: number, z: number) => {
+    const k = `${Math.round(x / 2)},${Math.round(z / 2)}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push([x, z]);
+  };
+  for (const line of d.lines) for (const p of line) add(p[0], p[1]);
+  for (const [x, z] of d.towers) add(x, z);
+  for (const [, ring] of d.buildings) {
+    let cx = 0, cz = 0;
+    for (const [x, z] of ring) { add(x, z); cx += x; cz += z; }
+    add(cx / ring.length, cz / ring.length);
+  }
+  return out;
+}
+
+/**
+ * A draped Site: `heights[i]` is the globe's ground (m, in the globe's own
+ * datum) at gwDrapePoints(key)[i]. A point with no height (NaN) takes the mean
+ * lift of the others. Returns null when too few points were sampled to trust.
+ */
+export function gwDrapedSite(key: GwKey, heights: ArrayLike<number>): Site | null {
+  const baked = gwSite(key);
+  const pts = gwDrapePoints(key);
+  if (heights.length !== pts.length) return null;
+  const nodes: Array<{ x: number; z: number; dl: number }> = [];
+  for (let i = 0; i < pts.length; i++) {
+    const h = heights[i];
+    if (!Number.isFinite(h)) continue;
+    nodes.push({ x: pts[i][0], z: pts[i][1], dl: h - baked.crest(pts[i][0], pts[i][1]) });
+  }
+  if (nodes.length < Math.max(3, pts.length * 0.5)) return null;
+  const R = 40, hash = new Map<string, typeof nodes>();
+  for (const n of nodes) {
+    const k = `${Math.floor(n.x / R)},${Math.floor(n.z / R)}`;
+    (hash.get(k) ?? hash.set(k, []).get(k)!).push(n);
+  }
+  const mean = nodes.reduce((s, n) => s + n.dl, 0) / nodes.length;
+  /** The lift at a point: that of the sampled points near it, weighted by 1/distance². */
+  const delta = (x: number, z: number): number => {
+    for (let reach = 1; reach <= 8; reach *= 2) {
+      let num = 0, den = 0;
+      const ci = Math.floor(x / R), cj = Math.floor(z / R);
+      for (let a = ci - reach; a <= ci + reach; a++) {
+        for (let b = cj - reach; b <= cj + reach; b++) {
+          for (const n of hash.get(`${a},${b}`) ?? []) {
+            const dd = Math.hypot(n.x - x, n.z - z);
+            if (dd < 0.5) return n.dl;
+            if (dd > reach * R) continue;
+            const w = 1 / (dd * dd);
+            num += w * n.dl; den += w;
+          }
+        }
+      }
+      if (den > 0) return num / den;
+    }
+    return mean;
+  };
+  const d0 = baked.d;
+  const lift = <T extends [number, number, number]>(p: T): T => [p[0], p[1], p[2] + delta(p[0], p[1])] as unknown as T;
+  const d: WallSectionData = {
+    ...d0,
+    lines: d0.lines.map((l) => l.map(lift)),
+    walls: d0.walls.map((w) => w.map((ring) => ring.map(lift))),
+    buildings: d0.buildings.map(([nm, ring, g]) => {
+      let cx = 0, cz = 0;
+      for (const [x, z] of ring) { cx += x; cz += z; }
+      return [nm, ring, g + delta(cx / ring.length, cz / ring.length)] as [string, Array<[number, number]>, number];
+    }),
+  };
+  return makeSite(d, (x, z) => baked.dem(x, z) + delta(x, z));
+}
+
+/** How far to sink the baked model so its ground at the pin meets the real
+ * ground there (m). Only a fallback now: the globe drapes (lib/gwDrape.ts) and
+ * uses this only if its terrain cannot be sampled. */
 export function gwSinkM(key: GwKey): number {
   const s = gwSite(key);
   return Math.round((s.dem(0, 0) - s.base) * 10) / 10;
@@ -630,8 +756,8 @@ function towersAndBeacons(b: Bins, site: Site, sp: Spec, kind: GwKind, skipNear:
   });
 }
 
-function buildSection(root: THREE.Group, key: GwKey, kind: GwKind): void {
-  const site = gwSite(key), sp = SPECS[key], { d, base, dem } = site;
+function buildSection(root: THREE.Group, key: GwKey, kind: GwKind, site: Site = gwSite(key)): void {
+  const sp = SPECS[key], { d, base, dem } = site;
   const b = new Bins();
   const ruin = kind === 'ruin' || kind === 'han-ruin';
   const wallCol = ruin ? aged(sp.wall) : sp.wall, merlonCol = ruin ? aged(sp.merlon) : sp.merlon;
@@ -889,4 +1015,21 @@ export function buildGreatWallSection(group: THREE.Group, model: string, buildFr
   group.add(root);
   // Every stage builds its own ruin form, so callers skip the generic one.
   group.userData.selfRuined = true;
+}
+
+/**
+ * One section for the GLOBE: the same builder, on heights sampled from the
+ * globe's own terrain (see "draping" above), with no ground of its own. y = 0
+ * is `refM` metres in the globe's terrain datum (the model is hung there with
+ * an absolute height); x east, z south, from the section's own pin
+ * (GW_SECTIONS[key].pin). Returns null when too few heights were sampled.
+ */
+export function buildGreatWallDraped(group: THREE.Group, key: GwKey, kind: GwKind, heights: ArrayLike<number>): { refM: number } | null {
+  const site = gwDrapedSite(key, heights);
+  if (!site) return null;
+  const root = new THREE.Group();
+  root.name = `${key}-draped`;
+  buildSection(root, key, kind, site);
+  group.add(root);
+  return { refM: site.base };
 }

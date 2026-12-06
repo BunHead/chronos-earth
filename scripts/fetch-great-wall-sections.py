@@ -29,7 +29,7 @@ OpenStreetMap data (c) OpenStreetMap contributors, ODbL 1.0, via Overture Maps
 Foundation (release named in RELEASE). Terrain Tiles: see
 https://github.com/tilezen/joerd/blob/master/docs/attribution.md (SRTM: NASA).
 """
-import base64, io, json, math, os, struct, sys, time, urllib.request
+import base64, io, json, math, os, re, struct, sys, time, urllib.request
 from datetime import date
 
 import pyarrow.compute as pc
@@ -71,6 +71,11 @@ SECTIONS = {
     'yumenguan':   (40.35356, 93.86410, 120, 16, 'the fort mapped as 玉门关 in OpenStreetMap (Wikidata Q1324562 is 155 m south)', 2, 1),
 }
 BADALING = (40.36, 116.02)  # the repo's existing pin (lib/globeModels.ts)
+# The Badaling visitor wall (North 1-12 towers, South 1-7 towers) runs 0.3-1.7 km
+# west of that pin, so its section is windowed on the middle of the wall: the
+# pin of the DATA frame sits 700 m west and 300 m south of the old pin. Only the
+# globe's drape uses it (lib/gwDrape.ts); the workshop model keeps its own ridge.
+SECTIONS['badaling'] = (40.357305, 116.011764, 1250, 60, 'the middle of the Badaling visitor wall (North 8 to South 4 towers), 0.9 km WSW of the old Badaling pin', 3.0, 2)
 
 proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
 ca = '/root/.ccr/ca-bundle.crt' if os.path.exists('/root/.ccr/ca-bundle.crt') else None
@@ -298,9 +303,23 @@ export const GREAT_WALL_PROFILE: GreatWallProfile = {{
 
 
 def main():
-    out = {k: section(k, *v) for k, v in SECTIONS.items()}
+    only = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--only=')]
+    keys = only[0].split(',') if only else list(SECTIONS)
+    out = {k: section(k, *SECTIONS[k]) for k in keys}
+    if only:
+        # Merge into the committed file instead of re-fetching every section.
+        path = os.path.join(ROOT, 'src', 'data', 'greatWallSections.ts')
+        old = open(path).read()
+        m = old.index('export const GW_SECTIONS: Record<string, WallSectionData> = ') + len('export const GW_SECTIONS: Record<string, WallSectionData> = ')
+        prev = json.loads(old[m:old.rindex(';')])
+        prev.update(out)
+        out = prev
+        msrc = re.search(r'GW_SECTIONS_SOURCE = (".*?");', old)
+        keep_src = json.loads(msrc.group(1)) + f'; {",".join(keys)} re-fetched {date.today().isoformat()} (--only)'
     src = (f'OpenStreetMap (© OpenStreetMap contributors, ODbL) via Overture Maps {RELEASE}; ground: AWS Terrain '
            f'Tiles (Terrarium z{Z}, SRTM 30 m); fetched {date.today().isoformat()} by scripts/fetch-great-wall-sections.py')
+    if only:
+        src = keep_src
     ts = ('/**\n * greatWallSections.ts — the surveyed wall lines, watchtowers and ground of each\n'
           ' * Great Wall section model, written by scripts/fetch-great-wall-sections.py.\n'
           ' * Do not edit by hand: re-run the script.\n *\n'
