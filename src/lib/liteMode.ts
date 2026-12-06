@@ -238,3 +238,11 @@ export function markSlowDevice(): void {
   } catch { /* no storage */ }
   if (cachedReasons && !cachedReasons.includes('slow-fps')) cachedReasons = [...cachedReasons, 'slow-fps'];
 }
+
+/** Phase-one effects reuse Cesium's existing lighting pass on full graphics. */
+export const livingGlobeLimits = {
+  minimumLight: 0.78,
+  skySaturationShift: 0.08,
+  skyBrightnessShift: -0.08,
+  litePaleoLayerCap: 3,
+};

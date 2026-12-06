@@ -1,7 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type * as Cesium from 'cesium';
 
-vi.mock('../lib/renderTier', () => ({ mayWorkAhead: () => true }));
+vi.mock('../lib/renderTier', async (original) => ({
+  ...await original<typeof import('../lib/renderTier')>(),
+  mayWorkAhead: () => true,
+}));
 import { PaleoController } from './paleo';
 
 // The modern-Earth / deep-time swap (satellite imagery off, ocean base colour
@@ -45,16 +48,22 @@ const flush = async () => {
 
 describe('deep-time imagery swap', () => {
   beforeEach(() => {
-    vi.stubGlobal('window', { setTimeout: () => 1, clearTimeout: () => {} });
+    vi.stubGlobal('window', {
+      location: { search: '?livingGlobe=0' },
+      setTimeout: () => 1,
+      clearTimeout: () => {},
+    });
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => ({ ok: true, json: async () => ({ frames: [{ timeMa: 5, file: 'x.webp' }] }) })),
     );
   });
 
+  afterEach(() => vi.unstubAllGlobals());
+
   it('swaps only when the 4 Mya threshold is crossed', async () => {
     const { viewer, writes } = fakeViewer();
-    const paleo = new PaleoController(viewer, '/');
+    const paleo = new PaleoController(viewer, '/', false);
     await flush();
     const layer = countingLayer();
     const modern = [layer] as unknown as Cesium.ImageryLayer[];
@@ -77,9 +86,23 @@ describe('deep-time imagery swap', () => {
     expect(layer.show).toBe(true);
   });
 
+  it('keeps modern satellite visible while the first paleo map loads', async () => {
+    window.location.search = '';
+    vi.stubGlobal('document', { documentElement: { hasAttribute: () => false } });
+    const { viewer, writes } = fakeViewer();
+    const paleo = new PaleoController(viewer, '/', false);
+    await flush();
+    const satellite = countingLayer();
+    const modern = [countingLayer(), satellite] as unknown as Cesium.ImageryLayer[];
+    paleo.update(2, modern);
+    paleo.update(5, modern);
+    expect(satellite.show).toBe(true);
+    expect(writes()).toBe(1);
+  });
+
   it('re-applies when a new modern layer joins (the late-loading ice caps)', async () => {
     const { viewer } = fakeViewer();
-    const paleo = new PaleoController(viewer, '/');
+    const paleo = new PaleoController(viewer, '/', false);
     await flush();
     const first = countingLayer();
     const modern = [first] as unknown as Cesium.ImageryLayer[];

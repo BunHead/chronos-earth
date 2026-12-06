@@ -29,8 +29,8 @@ import { MigrationController, type MigrationSite } from './migration';
 import { DisasterFx, CURATED_DISASTERS, CURATED_YEARS, disasterKindFor } from './disasterFx';
 import { fetchNearbyHistory } from '../lib/liveFetch';
 import { isPhone, renderTier } from '../lib/renderTier';
-import { flightSeconds } from '../lib/motion';
-import { fpsTooLow, globeSettings, isLite, markSlowDevice, readLitePref } from '../lib/liteMode';
+import { eventFlightSeconds, flightSeconds, globeEase, livingGlobeEnabled, reducedMotion } from '../lib/motion';
+import { fpsTooLow, globeSettings, isLite, livingGlobeLimits, markSlowDevice, readLitePref } from '../lib/liteMode';
 import { eventPasses } from '../lib/subLayers';
 import type { CameraState } from '../lib/sceneState';
 import {
@@ -75,6 +75,7 @@ const PLACE_PER_CATEGORY_BY_TIER = [10, 24, 40, 60];
  * every marker handed over is work for a phone CPU. 1 on a PC. */
 // Lite mode (lib/liteMode — weak PCs and phones) halves them.
 const LITE = isLite();
+const LIVING_GLOBE = livingGlobeEnabled();
 const LITE_SETTINGS = globeSettings(LITE);
 const MARKER_SHARE = LITE ? LITE_SETTINGS.markerShare : isPhone() ? 0.6 : 1;
 const markerCap = (n: number) => Math.max(4, Math.round(n * MARKER_SHARE));
@@ -229,6 +230,7 @@ function eventVisibleAt(ev: TimelineEvent, year: number): boolean {
 /** Imperative handle so other components (panel, search) can move the camera. */
 export interface GlobeHandle {
   flyTo: (lon: number, lat: number, altitude: number) => void;
+  flyToEvent: (lon: number, lat: number) => void;
   /** Dive to a monument standing on the globe: oblique approach from the
    * south, framed by the monument's real width in metres. */
   flyToMonument: (lon: number, lat: number, widthM: number) => void;
@@ -352,6 +354,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   const riversRef = useRef<RiversController | null>(null);
   /** Lite switched on mid-visit by the slow-start check (see below). */
   const liteLiveRef = useRef(false);
+  const eventFlightActive = useRef(false);
+  const setGlobeLighting = useRef<(solar: boolean) => void>(() => {});
   const bordersRef = useRef<BordersController | null>(null);
   const campaignRef = useRef<CampaignController | null>(null);
   const faunaRef = useRef<FaunaController | null>(null);
@@ -689,6 +693,42 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     });
   };
 
+  const flyToEvent = (lon: number, lat: number) => {
+    const viewer = viewerRef.current;
+    if (cameraLockedRef.current || !viewer || viewer.isDestroyed()) return;
+    if (!LIVING_GLOBE) {
+      flyTo(lon, lat, 600_000);
+      return;
+    }
+
+    const { camera, scene } = viewer;
+    const lite = LITE || liteLiveRef.current;
+    const destination = Cesium.Cartesian3.fromDegrees(lon, lat, 600_000);
+    const angle = Cesium.Cartesian3.angleBetween(camera.positionWC, destination);
+    const duration = eventFlightSeconds(angle, lite, reducedMotion());
+    camera.cancelFlight();
+    eventFlightActive.current = duration > 0;
+    const finish = () => {
+      eventFlightActive.current = false;
+      scene.requestRender();
+    };
+    camera.flyTo({
+      destination,
+      duration,
+      easingFunction: lite ? Cesium.EasingFunction.QUADRATIC_OUT : globeEase,
+      // Avoid a high orbital arc on close targets or in lite mode.
+      maximumHeight: lite || angle < Math.PI / 6
+        ? Math.max(camera.positionCartographic.height, 600_000) : undefined,
+      complete: finish,
+      cancel: finish,
+    });
+    scene.requestRender();
+  };
+
+  useEffect(() => {
+    if (cameraLocked && eventFlightActive.current) viewerRef.current?.camera.cancelFlight();
+  }, [cameraLocked]);
+
   const flyToMonument = (lon: number, lat: number, widthM: number) => {
     const viewer = viewerRef.current;
     if (cameraLockedRef.current || !viewer) return;
@@ -720,14 +760,14 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   const setSunLighting = (on: boolean) => {
     const viewer = viewerRef.current;
     if (!viewer || viewer.isDestroyed()) return;
-    viewer.scene.globe.enableLighting = on;
+    setGlobeLighting.current(on);
     viewer.scene.requestRender();
   };
 
   const setSunTime = (date: Date, solarHours: number, lonRef: number) => {
     const viewer = viewerRef.current;
     if (!viewer || viewer.isDestroyed()) return;
-    viewer.scene.globe.enableLighting = true;
+    setGlobeLighting.current(true);
     // Solar time at the reference longitude → UTC: the sun is overhead at
     // solar noon, and each 15° of longitude is an hour.
     const utcMs =
@@ -854,7 +894,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     const openEvent = (ev: TimelineEvent) => {
       onSelectRef.current(eventToPanel(ev));
       onSeekRef.current(yearToYearsBP(ev.startYear));
-      flyTo(ev.lon, ev.lat, 600_000);
+      flyToEvent(ev.lon, ev.lat);
     };
     return placeDossierPanel(lat, lon, year, hit?.name, nearby, openEvent);
   };
@@ -866,7 +906,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     paleoRef.current?.setGpuCache(on);
   };
 
-  useImperativeHandle(ref, () => ({ flyTo, flyToMonument, setSunTime, setSunLighting, getHeading, getCamera, resetNorth, setManualSea, captureFrame, rebuildDossier, setGpuBorderCache, setEclipseShadow, eclipseObscurationHere, playEclipse, stopEclipse }));
+  useImperativeHandle(ref, () => ({ flyTo, flyToEvent, flyToMonument, setSunTime, setSunLighting, getHeading, getCamera, resetNorth, setManualSea, captureFrame, rebuildDossier, setGpuBorderCache, setEclipseShadow, eclipseObscurationHere, playEclipse, stopEclipse }));
 
   // --- Create the viewer once. -------------------------------------------
   useEffect(() => {
@@ -982,7 +1022,24 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       viewer.scene.globe.maximumScreenSpaceError = 3; // default 2
     }
 
-    viewer.scene.globe.enableLighting = false;
+    const globe = viewer.scene.globe;
+    const originalShadowDarkness = globe.vertexShadowDarkness;
+    const originalFadeIn = globe.lightingFadeInDistance;
+    let solarLighting = false;
+    setGlobeLighting.current = (solar) => {
+      solarLighting = solar;
+      const softLight = LIVING_GLOBE && !solar && !LITE && !liteLiveRef.current &&
+        !lightweight && !isPhone();
+      globe.enableLighting = solar || softLight;
+      globe.vertexShadowDarkness = softLight ? livingGlobeLimits.minimumLight : originalShadowDarkness;
+      // Cesium uses the distance fade for ellipsoid tiles without vertex normals.
+      globe.lightingFadeInDistance = softLight ? 4 * originalFadeIn : originalFadeIn;
+    };
+    setGlobeLighting.current(false);
+    if (LIVING_GLOBE && !LITE && !lightweight && !isPhone() && viewer.scene.skyAtmosphere) {
+      viewer.scene.skyAtmosphere.saturationShift = livingGlobeLimits.skySaturationShift;
+      viewer.scene.skyAtmosphere.brightnessShift = livingGlobeLimits.skyBrightnessShift;
+    }
     // Bare globe (imagery not yet streamed) reads as DESERT, not ocean —
     // Cesium's default blue base was hiding the ground under Giza whenever
     // tiles lagged, and blue-under-pyramids reads as "sea", not "loading".
@@ -1016,6 +1073,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
           markSlowDevice();
           applyLite(viewer);
           liteLiveRef.current = true;
+          setGlobeLighting.current(solarLighting);
+          paleoRef.current?.setLite();
           riversRef.current?.update(0, false);
         }
       }, 6000);
@@ -1075,6 +1134,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
             if (viewer.isDestroyed()) return;
             const layer = viewer.imageryLayers.addImageryProvider(provider);
             modernLayersRef.current.push(layer);
+            paleoRef.current?.update(yearsBPRef.current / 1_000_000, modernLayersRef.current);
             nudgeFrames();
           })
           .catch(() => {});
@@ -1127,7 +1187,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
         /* offline — keep the smooth ellipsoid globe */
       });
 
-    paleoRef.current = new PaleoController(viewer, import.meta.env.BASE_URL);
+    paleoRef.current = new PaleoController(viewer, import.meta.env.BASE_URL, LITE || lightweight);
     seaRef.current = new SeaLevelController(viewer);
     oceanRef.current = new OceanDrainController(viewer);
     eclipseRef.current = new EclipseShadowController(viewer);
@@ -1326,7 +1386,16 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
 
     // Click handler: prefer a marker (ancient site / battle); otherwise, if the
     // borders layer is active, identify the polity under the cursor.
-    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+    const canvas = viewer.scene.canvas;
+    const interruptEventFlight = (event: PointerEvent) => {
+      if (eventFlightActive.current && event.buttons && (event.movementX || event.movementY)) {
+        viewer.camera.cancelFlight();
+      }
+    };
+    // Cesium disables controller input during a flight. Cancel before it
+    // processes the first drag movement so the visitor can take over.
+    canvas.addEventListener('pointermove', interruptEventFlight, true);
+    const handler = new Cesium.ScreenSpaceEventHandler(canvas);
     handler.setInputAction((movement: Cesium.ScreenSpaceEventHandler.PositionedEvent) => {
       // While the site builder is tracing, its clicks are ITS OWN — a vertex
       // drop must never also open a place dossier underneath.
@@ -1367,7 +1436,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       if (event) {
         onSelectRef.current(eventToPanel(event));
         onSeekRef.current(yearToYearsBP(event.startYear));
-        flyTo(event.lon, event.lat, 600_000);
+        flyToEvent(event.lon, event.lat);
         // Clicking a disaster replays it where it happened.
         if (event.category === 'disaster') {
           fxRef.current?.play(disasterKindFor(event.name), event.lon, event.lat, 120);
@@ -1423,7 +1492,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
           const openEvent = (ev: TimelineEvent) => {
             onSelectRef.current(eventToPanel(ev));
             onSeekRef.current(yearToYearsBP(ev.startYear));
-            flyTo(ev.lon, ev.lat, 600_000);
+            flyToEvent(ev.lon, ev.lat);
           };
           onSelectRef.current(placeDossierPanel(lat, lon, year, hit?.name, nearby, openEvent));
 
@@ -1514,6 +1583,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       stopFpsProbe?.();
       stopGpuWatch();
       unbindRenderLease();
+      canvas.removeEventListener('pointermove', interruptEventFlight, true);
+      eventFlightActive.current = false;
       handler.destroy();
       faunaRef.current?.dispose();
       faunaRef.current = null;

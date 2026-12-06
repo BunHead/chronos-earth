@@ -890,13 +890,18 @@ export default function App() {
     if (year > -12000) setZoomIdx(1); // ~1,000-year window
   };
 
+  // Explicit event seeks stop playback. Ordinary scrubs only update time.
+  const seekEvent = (bp: number) => {
+    setIsPlaying(false);
+    setYearsBP(bp);
+  };
+
   // Search picks from the imported world: jump the timeline, fly there, open the panel.
   const handlePickEvent = (e: TimelineEvent) => {
-    setIsPlaying(false);
-    setYearsBP(yearToYearsBP(e.startYear));
+    seekEvent(yearToYearsBP(e.startYear));
     setPanel(eventToPanel(e));
     setFocusEvent(e);
-    globeRef.current?.flyTo(e.lon, e.lat, 600_000);
+    globeRef.current?.flyToEvent(e.lon, e.lat);
   };
 
   // Search picks a COUNTRY: show a year it is on the map, fly to it, and open the
@@ -1140,10 +1145,7 @@ export default function App() {
         onSelect={setPanel}
         onCampaignLabel={setCampaignLabel}
         onGraphicsLost={handleGraphicsLost}
-        onSeek={(bp) => {
-          setIsPlaying(false);
-          setYearsBP(bp);
-        }}
+        onSeek={seekEvent}
         onViewRegion={setViewRegion}
         onViewCentre={setViewCentre}
         initialCamera={initialScene.camera}

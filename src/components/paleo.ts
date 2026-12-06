@@ -16,11 +16,26 @@
  */
 import * as Cesium from 'cesium';
 import { adaptiveLayerCap } from '../lib/gpuBudget';
+import { livingGlobeLimits } from '../lib/liteMode';
+import { globeEase, livingGlobeEnabled, reducedMotion } from '../lib/motion';
 import { mayWorkAhead } from '../lib/renderTier';
 import { requestFrame, nudgeFrames } from '../lib/renderLease';
 
 /** Continents are essentially modern within the last few million years. */
 const ACTIVE_MA = 4;
+const MODERN_BLEND_START_MA = 3;
+
+export function paleoBlend(fraction: number, lite: boolean, reduced: boolean, legacy = false): number {
+  if (legacy) return Math.min(1, Math.max(0, (fraction - 0.3) / 0.4));
+  if (reduced) return fraction < 0.5 ? 0 : 1;
+  const margin = lite ? 0.3 : 0.2;
+  return globeEase((fraction - margin) / (1 - 2 * margin));
+}
+
+export function modernPaleoBlend(ma: number, reduced: boolean): number {
+  return reduced ? Number(ma >= ACTIVE_MA) :
+    globeEase((ma - MODERN_BLEND_START_MA) / (ACTIVE_MA - MODERN_BLEND_START_MA));
+}
 /** The deep-ocean tone of the relief maps, for the globe's base colour. */
 const OCEAN_CSS = '#10305a';
 const OCEAN_COLOR = Cesium.Color.fromCssColorString(OCEAN_CSS);
@@ -41,13 +56,20 @@ export class PaleoController {
   private ready = false;
   private pendingMa: number | undefined;
   private pendingBase: Cesium.ImageryLayer[] | undefined;
-  /** Which side of the deep-time threshold was last applied (undefined = none yet). */
-  private lastActive: boolean | undefined;
+  private disposed = false;
+  private lite: boolean;
+  private readonly legacy = !livingGlobeEnabled();
+  private failed = new Map<number, number>();
+
+  private showModern: boolean | undefined;
+  private arrival?: { time: number; start: number; fallback?: number };
+  private arrivalFrame?: number;
   private lastModernCount = -1;
 
-  constructor(viewer: Cesium.Viewer, baseUrl: string) {
+  constructor(viewer: Cesium.Viewer, baseUrl: string, lite: boolean) {
     this.viewer = viewer;
     this.baseUrl = baseUrl;
+    this.lite = lite;
     void this.init();
   }
 
@@ -56,6 +78,7 @@ export class PaleoController {
       const res = await fetch(`${this.baseUrl}data/paleo-relief/manifest.json`);
       if (!res.ok) throw new Error(`manifest HTTP ${res.status}`);
       const manifest = (await res.json()) as { frames: FrameEntry[] };
+      if (this.disposed) return;
       this.frames = manifest.frames ?? [];
       this.ready = true;
       if (this.pendingMa !== undefined) this.update(this.pendingMa, this.pendingBase);
@@ -80,23 +103,27 @@ export class PaleoController {
     this.evictFarEpochs(this.pendingMa ?? 0);
   }
 
-  /** Drop epoch textures furthest (in Ma) from where the traveller is, keeping
-   * the resident count inside the machine's budget. The vector coastlines stay
-   * cached by the browser, so re-rasterising an evicted epoch is a local redraw
-   * — never a download. */
-  private evictFarEpochs(anchorMa: number): void {
-    if (this.viewer.isDestroyed()) return;
+  setLite(): void {
+    this.lite = true;
+    if (this.pendingMa !== undefined) this.update(this.pendingMa, this.pendingBase);
+  }
+
+  private layerCap(): number {
     const cap = adaptiveLayerCap(this.gpuCacheOn);
+    return this.lite ? Math.min(cap, livingGlobeLimits.litePaleoLayerCap) : cap;
+  }
+
+  /** Make space for decoded images while protecting the visible fallback and target pair. */
+  private evictFarEpochs(anchorMa: number, reserve = 0): void {
+    const cap = this.layerCap() - this.loading.size - reserve;
     if (this.layers.size <= cap) return;
     const victims = [...this.layers.keys()].sort(
-      (a, b) => Math.abs(b - anchorMa) - Math.abs(a - anchorMa), // furthest first
+      (a, b) => Math.abs(b - anchorMa) - Math.abs(a - anchorMa),
     );
     for (const ma of victims) {
       if (this.layers.size <= cap) break;
-      // Never evict the two epochs currently cross-fading on screen.
-      if (Math.abs(ma - anchorMa) < 1e-6) continue;
-      const layer = this.layers.get(ma);
-      if (!layer || layer.show) continue;
+      const layer = this.layers.get(ma)!;
+      if ((layer.show && layer.alpha > 0) || this.wanted.has(ma)) continue;
       this.viewer.imageryLayers.remove(layer, true);
       this.layers.delete(ma);
     }
@@ -106,55 +133,48 @@ export class PaleoController {
   private wanted = new Set<number>();
   private ensureTimer: number | undefined;
 
-  /**
-   * Wait for the timeline to SETTLE before rasterising anything new.
-   *
-   * Dragging the timeline fast used to fire one full-globe rasterise per epoch
-   * skimmed past — twenty blocking PNG encodes queued back to back for frames
-   * nobody ever looked at, which is what put "Page Unresponsive" on the
-   * Captain's screen (2026-07-20). Already-loaded frames still cross-fade
-   * instantly during the drag, because that path never comes through here; only
-   * NEW work waits for the hand to stop.
-   */
-  //
-  // …BUT PLAYBACK NEVER SETTLES. This was a debounce — every timeline move
-  // reset the timer — and pressing Play moves the timeline several times a
-  // second for as long as it plays, so no new epoch was EVER drawn while
-  // playing, and 250 million years of drifting continents played as a blank
-  // ocean (the Captain, 26 Sept 2026). It is now a throttle: new work runs at
-  // most once per interval, but it does run, and it only ever draws the
-  // frames wanted at that moment (see `wanted`), so a fast drag still cannot
-  // queue up epochs nobody will see.
+  // Throttle decoding during scrubs without starving continuous playback.
   private scheduleEnsure(): void {
-    if (this.ensureTimer !== undefined) return; // already due — do not push it back
+    if (this.ensureTimer !== undefined || ![...this.wanted].some((time) =>
+      !this.layers.has(time) && !this.loading.has(time) &&
+      (this.failed.get(time) ?? 0) <= Date.now())) return;
     this.ensureTimer = window.setTimeout(() => {
       this.ensureTimer = undefined;
       for (const t of this.wanted) void this.ensureFrame(t);
-    }, mayWorkAhead() ? 120 : 260);
+    }, !this.lite && mayWorkAhead() ? 120 : 260);
   }
 
   private async ensureFrame(timeMa: number): Promise<void> {
     if (this.layers.has(timeMa) || this.loading.has(timeMa)) return;
     const file = this.frames.find((f) => f.timeMa === timeMa)?.file;
-    if (!file) return;
+    if (!file || (this.failed.get(timeMa) ?? 0) > Date.now()) return;
+    this.evictFarEpochs(this.pendingMa ?? timeMa, 1);
+    if (this.layers.size + this.loading.size >= this.layerCap()) return;
     this.loading.add(timeMa);
     try {
       const provider = await Cesium.SingleTileImageryProvider.fromUrl(
         `${this.baseUrl}data/paleo-relief/${file}`,
         { rectangle: FULL_GLOBE },
       );
-      if (this.viewer.isDestroyed()) return;
+      if (this.disposed || this.viewer.isDestroyed() || !this.wanted.has(timeMa) ||
+        this.layers.size >= this.layerCap()) return;
+      this.failed.delete(timeMa);
+      if (!this.legacy && !this.lite && !reducedMotion() &&
+          ![...this.wanted].some((time) => this.layers.has(time))) {
+        const fallback = [...this.layers].find(([, layer]) => layer.show && layer.alpha === 1)?.[0];
+        this.arrival = { time: timeMa, start: performance.now(), fallback };
+      }
       const layer = new Cesium.ImageryLayer(provider);
       layer.show = false;
       this.viewer.imageryLayers.add(layer);
       this.layers.set(timeMa, layer);
       nudgeFrames(); // a new epoch has arrived — make sure it is actually drawn
-      this.evictFarEpochs(timeMa);
-      if (this.pendingMa !== undefined) this.update(this.pendingMa, this.pendingBase);
     } catch (err) {
+      this.failed.set(timeMa, Date.now() + 5000);
       console.warn(`Failed to load paleo frame ${timeMa} Ma`, err);
     } finally {
       this.loading.delete(timeMa);
+      if (!this.disposed && this.pendingMa !== undefined) this.update(this.pendingMa, this.pendingBase);
     }
   }
 
@@ -164,81 +184,92 @@ export class PaleoController {
     this.pendingBase = modernLayers;
     if (!this.ready || this.viewer.isDestroyed()) return;
 
-    const active = ma >= ACTIVE_MA;
-    // The modern/deep-time swap happens ONCE per crossing of the threshold,
-    // not on every playback tick. (The layer list is checked too: the ice
-    // caps join it a moment after start-up and must be hidden as well.)
-    const count = modernLayers?.length ?? 0;
-    if (active !== this.lastActive || count !== this.lastModernCount) {
-      this.lastActive = active;
-      this.lastModernCount = count;
-      // Hide modern Earth imagery in deep time so the paleo-continents show.
-      for (const layer of modernLayers ?? []) layer.show = !active;
-      // Modern eras: bare (still-streaming) globe reads as DESERT, not black —
-      // black under half-loaded imagery read as "sea hiding the terrain"
-      // (the Captain's blue-under-Giza). Deep time keeps the paleo ocean.
-      this.viewer.scene.globe.baseColor = active ? OCEAN_COLOR : DESERT_COLOR;
-      requestFrame();
-    }
-
-    if (!active) {
-      for (const layer of this.layers.values()) if (layer.show) layer.show = false;
-      return;
-    }
-
-    const floor = this.floorFrame(ma);
-    const ceilIdx = this.frames.findIndex((f) => f.timeMa === floor) + 1;
-    const ceil = this.frames[ceilIdx]?.timeMa ?? floor;
-    const span = ceil - floor || 1;
-    const rawFrac = Cesium.Math.clamp((ma - floor) / span, 0, 1);
-    // Concentrate the cross-fade into the middle 40% of the span: each frame
-    // stays crisp most of the time instead of being a long two-frame blur.
-    const frac = Cesium.Math.clamp((rawFrac - 0.3) / 0.4, 0, 1);
-
-    // Only these two frames are wanted right now. Recording that lets an
-    // in-flight load for a frame the playhead has already left abandon
-    // itself instead of finishing work nobody will ever see.
-    this.wanted = ceil === floor ? new Set([floor]) : new Set([floor, ceil]);
+    this.paint(ma, modernLayers);
+    this.evictFarEpochs(ma);
     this.scheduleEnsure();
+  }
+
+  private paint(ma: number, modernLayers: Cesium.ImageryLayer[] | undefined): void {
+    const reduced = !this.legacy && reducedMotion();
+    const firstPaleo = this.frames.find((frame) => frame.timeMa >= ACTIVE_MA)?.timeMa ?? ACTIVE_MA;
+    const bridge = !this.legacy && ma < firstPaleo;
+    const opacity = this.legacy ? Number(ma >= ACTIVE_MA) : modernPaleoBlend(ma, reduced);
+    const floor = bridge ? firstPaleo : this.floorFrame(ma);
+    const ceil = bridge ? floor : this.frames[this.frames.findIndex((f) => f.timeMa === floor) + 1]?.timeMa ?? floor;
+    const frac = paleoBlend((ma - floor) / (ceil - floor || 1), this.lite, reduced, this.legacy);
+
+    // Start loading just before the blend begins; keep the existing two-frame limit.
+    const active = opacity > 0;
+    this.wanted = ma >= (this.legacy ? ACTIVE_MA : MODERN_BLEND_START_MA - 0.5) && this.frames.length
+      ? new Set([floor, ceil]) : new Set();
+
+    const hasTarget = this.layers.has(floor) || this.layers.has(ceil);
+    let fade = 1;
+    if (this.arrival) {
+      if (!this.lite && !reduced && active && this.wanted.has(this.arrival.time) &&
+          (this.arrival.fallback === undefined || !this.wanted.has(this.arrival.fallback))) {
+        fade = globeEase((performance.now() - this.arrival.start) / 180);
+      }
+      if (fade === 1) this.arrival = undefined;
+      else if (this.arrivalFrame === undefined) {
+        this.arrivalFrame = window.requestAnimationFrame(() => {
+          this.arrivalFrame = undefined;
+          if (this.pendingMa !== undefined) this.update(this.pendingMa, this.pendingBase);
+        });
+      }
+    }
+
+    const fallback = this.arrival?.fallback;
+    const showModern = this.legacy ? !active : opacity < 1 || !hasTarget || (fade < 1 && fallback === undefined);
+    const count = modernLayers?.length ?? 0;
+    if (showModern !== this.showModern || count !== this.lastModernCount) {
+      this.showModern = showModern;
+      this.lastModernCount = count;
+      for (const [index, layer] of (modernLayers ?? []).entries()) {
+        // The bundled offline map remains underneath newly streamed paleo tiles.
+        layer.show = showModern || (!this.legacy && index === 0);
+      }
+      this.viewer.scene.globe.baseColor = showModern ? DESERT_COLOR : OCEAN_COLOR;
+    }
 
     // NEVER A BLANK OCEAN: until the right epoch is drawn, show the nearest one
     // that is — a slightly out-of-date coastline beats none.
     let stand: number | undefined;
-    if (!this.layers.has(floor) && !(ceil !== floor && this.layers.has(ceil))) {
+    if (active && !hasTarget && (!bridge || this.legacy)) {
       for (const t of this.layers.keys()) {
         if (stand === undefined || Math.abs(t - ma) < Math.abs(stand - ma)) stand = t;
       }
     }
 
-    for (const [time, layer] of this.layers.entries()) {
-      if (time === stand) {
-        layer.show = true;
-        layer.alpha = 1;
-      } else if (time === floor) {
-        layer.show = true;
-        layer.alpha = 1;
-      } else if (time === ceil && ceil !== floor) {
-        layer.show = true;
-        layer.alpha = frac; // newer frame fades in on top of the older one
-      } else {
-        layer.show = false;
-      }
+    const lower = this.layers.has(floor) ? floor : stand ?? ceil;
+    const upper = lower === floor && ceil !== floor && this.layers.has(ceil) ? ceil : undefined;
+    const upperAlpha = upper === undefined ? 0 : frac * fade;
+    // Together the target pair contributes the fade weight over the fallback.
+    const lowerAlpha = upperAlpha === 1 ? 1 : (opacity * fade - upperAlpha) / (1 - upperAlpha);
+    const order: Cesium.ImageryLayer[] = [];
+    for (const time of [fallback, lower, upper]) {
+      if (time === undefined || (!active && !this.wanted.has(time))) continue;
+      const layer = this.layers.get(time);
+      if (layer) order.push(layer);
+    }
+    for (const [time, layer] of this.layers) {
+      // Keep an invisible target attached to warm its Cesium imagery tiles.
+      const show = order.includes(layer);
+      if (layer.show !== show) layer.show = show;
+      if (show) layer.alpha = time === fallback ? 1 : time === upper ? upperAlpha : lowerAlpha;
     }
 
-    // Guarantee the older (floor) frame sits just under the newer (ceil) frame so
-    // the opacity cross-fade reads correctly regardless of cache insertion order.
-    const floorLayer = this.layers.get(floor);
-    const ceilLayer = ceil !== floor ? this.layers.get(ceil) : undefined;
-    if (floorLayer) this.viewer.imageryLayers.raiseToTop(floorLayer);
-    if (ceilLayer) this.viewer.imageryLayers.raiseToTop(ceilLayer);
-    if (stand !== undefined) this.viewer.imageryLayers.raiseToTop(this.layers.get(stand)!);
-    // Show/alpha/order were all just set directly — ask for the frame that
-    // shows them, or the cross-fade never appears.
+    const imagery = this.viewer.imageryLayers;
+    if (order.some((layer, index) => imagery.indexOf(layer) !== imagery.length - order.length + index)) {
+      for (const layer of order) imagery.raiseToTop(layer);
+    }
     requestFrame();
   }
 
   dispose() {
+    this.disposed = true;
     window.clearTimeout(this.ensureTimer);
+    if (this.arrivalFrame !== undefined) window.cancelAnimationFrame(this.arrivalFrame);
     this.ensureTimer = undefined;
     this.wanted.clear();
     if (!this.viewer.isDestroyed()) {
