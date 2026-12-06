@@ -409,6 +409,11 @@ const PLACEMENTS: Placement[] = [
   // sale of c. 654 CE (traditional, Theophanes). Its building (from c. 292
   // BCE), its fall (c. 226 BCE) and its remains are dated in STAGE_TABLE.
   { model: 'colossus', title: 'Colossus of Rhodes', lat: 36.451, lon: 28.2278, builtYear: -280, endYear: 654 },
+  // The Lighthouse of Alexandria (components/pharos.ts): a representation on
+  // its pin at the Qaitbay fort, which stands on its site. The pin's own dates:
+  // finished c. 280 BCE, gone by 1480 (the fort). Its building (from c. 297
+  // BCE), the fall of its top (956) and its ruin (1303) are in STAGE_TABLE.
+  { model: 'pharos', title: 'Lighthouse of Alexandria', lat: 31.2139, lon: 29.8856, builtYear: -280, endYear: 1480 },
   { model: 'liberty', title: 'Statue of Liberty', lat: 40.6892, lon: -74.0445, builtYear: 1886 },
   { model: 'leaning-tower', title: 'Leaning Tower of Pisa', lat: 43.723, lon: 10.3966, builtYear: 1372 },
   { model: 'aqueduct', title: 'Pont du Gard', lat: 43.9475, lon: 4.535, builtYear: 60 },

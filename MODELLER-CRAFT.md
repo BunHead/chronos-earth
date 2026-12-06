@@ -106,6 +106,13 @@ letter — every rule here was paid for with a real failure.
   walls, the main inner walls and the towers as hollow rings, and lay a
   cellar floor. A solid block at half height reads as a finished low house.
 
+- **Colour costs no pieces** (the Seven Wonders, Dec 2026): `components/wonderKit.ts`
+  paints every part in VERTEX COLOURS and writes one merged geometry per
+  FINISH (matte, marble, metal, gold, glow). A whole dated stage is then 1-4
+  pieces however many stone tones it uses, and masonry courses are shaded per
+  band of triangles (`Kit.masonry`) with no texture. The Pharos' four stages
+  are 8 pieces in all; the old single model was 9.
+
 ## Ruin philosophy (the Captain's law: aged, not blown up)
 
 - Ruins are CENTURIES OF QUARRYING: most upper structure is simply gone;

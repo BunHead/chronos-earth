@@ -151,7 +151,9 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // The Colossus (components/colossus.ts) in true metres on its 50 m apron, so
   // widthM is its own span (scale ×1). No source gives its facing: left at 0.
   colossus: { widthM: 50, facingDeg: 0 },
-  pharos: { widthM: 50, facingDeg: 0 },
+  // The Pharos (components/pharos.ts) in true metres on its 64 m walled court,
+  // so widthM is the court's span. Its door faces +Z (south), toward the city.
+  pharos: { widthM: 64, facingDeg: 0 },
   giza: { widthM: 1000, facingDeg: 0 }, // the whole plateau scene
   'giza-khufu': { widthM: 230.33, facingDeg: 0 },
   'giza-khafre': { widthM: 215.25, facingDeg: 0 },

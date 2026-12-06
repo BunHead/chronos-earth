@@ -120,8 +120,8 @@
     "kb": 49
   },
   "pharos": {
-    "footprint": 9.2,
-    "kb": 54
+    "footprint": 6.4,
+    "kb": 21
   },
   "eiffel": {
     "footprint": 12.45,
@@ -1179,5 +1179,17 @@
   "bolsover-castle-b92": {
     "footprint": 15.1,
     "kb": 29
+  },
+  "pharos-ruin": {
+    "footprint": 6.4,
+    "kb": 30
+  },
+  "pharos-b30": {
+    "footprint": 6.4,
+    "kb": 7
+  },
+  "pharos-b60": {
+    "footprint": 6.4,
+    "kb": 12
   }
 }
