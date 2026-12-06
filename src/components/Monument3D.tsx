@@ -32,6 +32,7 @@ import { buildChatsworth } from './chatsworth';
 import { buildHardwickHall } from './hardwickHall';
 import { buildWollatonHall } from './wollatonHall';
 import { buildRoyalMile } from './royalMile';
+import { buildGreatWallSection, isGwSectionModel, SPECS as GW_SPECS, GW_SECTION_MODELS } from './greatWallSections';
 import { buildCanongate } from './canongate';
 import { esriMissingTileUrl, esriTileUrl, isMissingTile, sampleTile } from '../lib/esriImagery';
 
@@ -6513,6 +6514,11 @@ export function buildModel(
     // history (royalMile.ts). A representation, not a survey.
     ground = '#5f7a3d';
     buildRoyalMile(group, buildFrac, stoneMat);
+  } else if (isGwSectionModel(model)) {
+    // A Great Wall section on its surveyed ridge, through its history
+    // (greatWallSections.ts): the OSM line, towers and gates, true metres.
+    ground = GW_SPECS[GW_SECTION_MODELS[model]].land === 'gobi' ? '#9a8560' : '#55603a';
+    buildGreatWallSection(group, model, buildFrac, ruined);
   } else if (model === 'canongate') {
     // The lower Royal Mile: the Canongate from the Netherbow to Holyroodhouse
     // and Holyrood Abbey, through its history (canongate.ts). A representation.

@@ -60,6 +60,63 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1800, suffix: '-ruin' }, // Qing: the wall no longer manned or kept up (approximate)
     { from: 1957, suffix: '' },     // restored, and opened to visitors
   ],
+  // More Great Wall sections (components/greatWallSections.ts), west to
+  // east. Dates are by reign and hedged in lib/monumentPhases.ts; a '-ruin'
+  // date is when the wall was no longer kept up (approximate), and a later
+  // '' is its restoration. Sections never restored stay '-ruin' to today.
+  'great-wall-han': [
+    { from: -101, suffix: '' },      // Han wall west of the Jade Gate, c. 101 BC (Emperor Wu's campaigns)
+    { from: 400, suffix: '-ruin' },  // long abandoned (approximate); worn by the wind ever since
+  ],
+  'great-wall-yumenguan': [
+    { from: -111, suffix: '' },      // the Jade Gate fort, Han (c. 111 BC; its date is debated)
+    { from: 400, suffix: '-ruin' },  // abandoned (approximate)
+  ],
+  'great-wall-jiayuguan': [
+    { from: 1372, suffix: '-b30' },  // Feng Sheng's earthen fort
+    { from: 1539, suffix: '' },      // the full pass: outer walls, gate towers, walls north and south (by 1539-40)
+  ],
+  'great-wall-juyongguan': [
+    { from: 1345, suffix: '-b40' },  // the Cloud Platform (1342-45), Yuan
+    { from: 1368, suffix: '' },      // the Ming pass fort (from 1368, Xu Da)
+    { from: 1800, suffix: '-ruin' }, // Qing: not kept up (approximate)
+    { from: 1998, suffix: '' },      // rebuilt in the 1990s
+  ],
+  'great-wall-mutianyu': [
+    { from: 555, suffix: '-b20' },   // Northern Qi earth wall (mid-6th century)
+    { from: 1368, suffix: '-b50' },  // early Ming wall on the old line (approximate)
+    { from: 1569, suffix: '' },      // rebuilt in brick, 1569
+    { from: 1800, suffix: '-ruin' }, // Qing: not kept up (approximate)
+    { from: 1986, suffix: '' },      // restored in the 1980s
+  ],
+  'great-wall-gubeikou': [
+    { from: 555, suffix: '-b30' },   // Northern Qi earth wall (mid-6th century)
+    { from: 1567, suffix: '' },      // Ming brick wall (Qi Jiguang, from 1567)
+    { from: 1800, suffix: '-ruin' }, // not kept up; never restored (battle scars of 1933 too)
+  ],
+  'great-wall-jinshanling': [
+    { from: 1368, suffix: '-b40' },  // early Ming wall (approximate)
+    { from: 1570, suffix: '' },      // Qi Jiguang and Tan Lun's brick wall, 1567-70
+    { from: 1800, suffix: '-ruin' }, // not kept up (approximate)
+    { from: 1985, suffix: '' },      // the middle part restored from the 1980s
+  ],
+  'great-wall-simatai': [
+    { from: 555, suffix: '-b20' },   // Northern Qi earth wall (mid-6th century)
+    { from: 1368, suffix: '-b50' },  // early Ming (approximate)
+    { from: 1569, suffix: '' },      // Qi Jiguang's brick wall
+    { from: 1800, suffix: '-ruin' }, // the east ridge was never rebuilt: old and worn to this day
+  ],
+  'great-wall-huangyaguan': [
+    { from: 557, suffix: '-b30' },   // Northern Qi earth wall (557)
+    { from: 1567, suffix: '' },      // Ming brick wall (Qi Jiguang)
+    { from: 1800, suffix: '-ruin' }, // not kept up (approximate)
+    { from: 1985, suffix: '' },      // restored 1984-87
+  ],
+  'great-wall-laolongtou': [
+    { from: 1579, suffix: '' },      // the stone head into the sea (c. 1579)
+    { from: 1900, suffix: '-ruin' }, // wrecked by foreign troops in 1900
+    { from: 1987, suffix: '' },      // rebuilt in the 1980s
+  ],
   // The Colossus of Rhodes (components/colossus.ts), a representation. Dates
   // are the traditional ones and hedged: Pliny NH 34.41 (12 years' work, fell
   // 56 years after it was set up), Strabo 14.2.5 (lying broken at the knees).

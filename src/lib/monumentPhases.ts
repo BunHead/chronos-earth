@@ -287,6 +287,132 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The Han wall west of the Jade Gate (components/greatWallSections.ts).
+    match: 'han great wall near yumen',
+    phases: [
+      { fromYear: -101, yearLabel: 'c. 101 BC', label: 'The Han wall', model: 'great-wall-han',
+        note: 'Emperor Wu of Han pushed the wall far into the west, about 100 BC. Here it was built of layers of gravel and reeds or tamarisk branches, packed hard, about 3 to 4 m high (a typical figure). A line of beacon towers ran with it. The line is from OpenStreetMap.' },
+      { fromYear: 400, yearLabel: 'later', label: 'Worn by the wind', model: 'great-wall-han', state: 'ruin',
+        note: 'Long abandoned (the date is approximate). Two thousand years of desert wind have worn it low, but stretches still stand two or three metres high, the reed layers still showing.' },
+    ],
+  },
+  {
+    // Xiaofangpan, the Jade Gate (components/greatWallSections.ts).
+    match: 'yumen pass',
+    phases: [
+      { fromYear: -111, yearLabel: 'c. 111 BC', label: 'The Jade Gate', model: 'great-wall-yumenguan',
+        note: 'A small square fort of rammed earth, about 24 m a side and 9.7 m high, with gates on the west and north. Jade from Khotan came into China through here, on the Silk Road. Its date is debated: some think the Han gate stood a little way off. The parapet on top is a guess. Placed on its OpenStreetMap footprint.' },
+      { fromYear: 400, yearLabel: 'later', label: 'The ruined fort', model: 'great-wall-yumenguan', state: 'ruin',
+        note: 'Abandoned long ago (the date is approximate). The walls still stand almost to their full height, worn at the top and corners.' },
+    ],
+  },
+  {
+    // Jiayuguan, the western end of the Ming wall (components/greatWallSections.ts).
+    match: 'jiayu pass',
+    phases: [
+      { fromYear: 1372, yearLabel: '1372', label: 'The first fort', model: 'great-wall-jiayuguan', build: 0.3,
+        note: 'General Feng Sheng built an earthen fort here in 1372, at the narrowest point of the Hexi Corridor. Shown as its inner city only, its corners at the corner towers. A picture, not a record.' },
+      { fromYear: 1539, yearLabel: '1539', label: 'The pass complete', model: 'great-wall-jiayuguan', build: 1,
+        note: 'By about 1539-40 the fort had its outer walls, its three great gate towers (Guanghua, Rouyuan and the Jiayu Pass tower, three storeys each) and walls running north and south to the hills. Walls, towers and gates are laid out from OpenStreetMap. It was restored in modern times.' },
+    ],
+  },
+  {
+    // Juyongguan, the pass below Badaling (components/greatWallSections.ts).
+    match: 'juyong pass',
+    phases: [
+      { fromYear: 1345, yearLabel: '1345', label: 'The Cloud Platform', model: 'great-wall-juyongguan', build: 0.4,
+        note: 'Built 1342-45 under the Yuan: a white marble platform with an arched way through it, carved with Buddhist pictures and texts in six scripts. Three white stupas stood on top. Their exact form is not known.' },
+      { fromYear: 1368, yearLabel: '1368', label: 'The Ming pass fort', model: 'great-wall-juyongguan', build: 1,
+        note: 'From 1368 the Ming built a fort right round the valley, its walls climbing both hills, with gates north and south. The stupas were gone.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Not kept up', model: 'great-wall-juyongguan', state: 'ruin',
+        note: 'In Qing times the wall was no longer needed and fell into ruin (the date is approximate).' },
+      { fromYear: 1998, yearLabel: '1990s', label: 'Rebuilt', model: 'great-wall-juyongguan', build: 1,
+        note: 'The fort walls and towers were rebuilt in the 1990s. The Cloud Platform is the original.' },
+    ],
+  },
+  {
+    // Mutianyu (components/greatWallSections.ts).
+    match: 'mutianyu',
+    phases: [
+      { fromYear: 555, yearLabel: 'c. 555', label: 'Northern Qi wall', model: 'great-wall-mutianyu', build: 0.2,
+        note: 'The first wall here was built under the Northern Qi in the mid-500s, of rammed earth. Shown on the Ming line, which is a simplification.' },
+      { fromYear: 1368, yearLabel: 'c. 1368', label: 'Early Ming wall', model: 'great-wall-mutianyu', build: 0.5,
+        note: 'Under the first Ming emperor a stone wall went up on the old line (the date is approximate).' },
+      { fromYear: 1569, yearLabel: '1569', label: 'The brick wall', model: 'great-wall-mutianyu', build: 1,
+        note: 'Rebuilt in brick in 1569. Mutianyu has battlements on BOTH sides, and Zhengguantai: three watchtowers side by side on one platform. Towers from OpenStreetMap.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Not kept up', model: 'great-wall-mutianyu', state: 'ruin',
+        note: 'In Qing times the wall was left to decay: battlements fell and trees grew on it (the date is approximate).' },
+      { fromYear: 1986, yearLabel: '1980s', label: 'Restored', model: 'great-wall-mutianyu', build: 1,
+        note: 'Restored in the 1980s and opened to visitors.' },
+    ],
+  },
+  {
+    // Gubeikou (components/greatWallSections.ts).
+    match: 'gubeikou great wall',
+    phases: [
+      { fromYear: 555, yearLabel: 'c. 555', label: 'Northern Qi wall', model: 'great-wall-gubeikou', build: 0.3,
+        note: 'Gubeikou guards the gap where the Chao River runs through the hills. The Northern Qi walled it in the mid-500s.' },
+      { fromYear: 1567, yearLabel: '1567', label: 'The Ming wall', model: 'great-wall-gubeikou', build: 1,
+        note: 'Qi Jiguang rebuilt the wall in brick from 1567, on the hills either side of the pass. Wall lines and towers from OpenStreetMap.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Wild wall', model: 'great-wall-gubeikou', state: 'ruin',
+        note: 'Never restored. It decayed from Qing times (the date is approximate), and was damaged in fighting in 1933. Much of it is still a ruin.' },
+    ],
+  },
+  {
+    // Jinshanling (components/greatWallSections.ts).
+    match: 'jinshanling',
+    phases: [
+      { fromYear: 1368, yearLabel: 'c. 1368', label: 'Early Ming wall', model: 'great-wall-jinshanling', build: 0.4,
+        note: 'An early Ming wall on this ridge (the date is approximate).' },
+      { fromYear: 1570, yearLabel: '1570', label: 'Qi Jiguang’s wall', model: 'great-wall-jinshanling', build: 1,
+        note: 'Rebuilt 1567-70 by Qi Jiguang and Tan Lun, with watchtowers very close together: about 18 in this 2 km, from OpenStreetMap. The Big and Little Jinshan towers are in the west.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Not kept up', model: 'great-wall-jinshanling', state: 'ruin',
+        note: 'Left to decay in Qing times (the date is approximate).' },
+      { fromYear: 1985, yearLabel: '1980s', label: 'Partly restored', model: 'great-wall-jinshanling', build: 1,
+        note: 'The middle part was restored from the 1980s. Parts at the ends are still old and worn.' },
+    ],
+  },
+  {
+    // Simatai, the steep east ridge (components/greatWallSections.ts).
+    match: 'simatai',
+    phases: [
+      { fromYear: 555, yearLabel: 'c. 555', label: 'Northern Qi wall', model: 'great-wall-simatai', build: 0.2,
+        note: 'First walled under the Northern Qi (mid-500s).' },
+      { fromYear: 1368, yearLabel: 'c. 1368', label: 'Early Ming wall', model: 'great-wall-simatai', build: 0.5,
+        note: 'An early Ming wall (the date is approximate).' },
+      { fromYear: 1569, yearLabel: '1569', label: 'Qi Jiguang’s wall', model: 'great-wall-simatai', build: 1,
+        note: 'Rebuilt in brick by Qi Jiguang. On the east ridge it climbs very steeply to Wangjing Tower ("looking at Beijing tower"), near 1,000 m up. The ridge line is from OpenStreetMap; the ground model smooths the knife-edge a little.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Old and worn', model: 'great-wall-simatai', state: 'ruin',
+        note: 'The east ridge was never rebuilt, so it is shown worn to this day (from about 1800, approximate). It is one of the most original parts of the wall.' },
+    ],
+  },
+  {
+    // Huangyaguan (components/greatWallSections.ts).
+    match: 'huangya pass',
+    phases: [
+      { fromYear: 557, yearLabel: '557', label: 'Northern Qi wall', model: 'great-wall-huangyaguan', build: 0.3,
+        note: 'First built under the Northern Qi in 557.' },
+      { fromYear: 1567, yearLabel: '1567', label: 'The Ming wall', model: 'great-wall-huangyaguan', build: 1,
+        note: 'Rebuilt in brick by Qi Jiguang from 1567. Wall lines from OpenStreetMap.' },
+      { fromYear: 1800, yearLabel: 'c. 1800', label: 'Not kept up', model: 'great-wall-huangyaguan', state: 'ruin',
+        note: 'Left to decay in Qing times (the date is approximate).' },
+      { fromYear: 1985, yearLabel: '1980s', label: 'Restored', model: 'great-wall-huangyaguan', build: 1,
+        note: 'Restored 1984-87.' },
+    ],
+  },
+  {
+    // Laolongtou, where the wall meets the sea (components/greatWallSections.ts).
+    match: 'old dragon\'s head',
+    phases: [
+      { fromYear: 1579, yearLabel: 'c. 1579', label: 'Into the sea', model: 'great-wall-laolongtou', build: 1,
+        note: 'Old Dragon’s Head: the eastern end of the wall, built out into the Bohai Sea in stone (about 1579). Chenghai Tower stands on the wall above it. Walls and buildings from OpenStreetMap.' },
+      { fromYear: 1900, yearLabel: '1900', label: 'Wrecked', model: 'great-wall-laolongtou', state: 'ruin',
+        note: 'Foreign troops wrecked it in 1900. Chenghai Tower was destroyed.' },
+      { fromYear: 1987, yearLabel: '1980s', label: 'Rebuilt', model: 'great-wall-laolongtou', build: 1,
+        note: 'Rebuilt in the 1980s, with Chenghai Tower.' },
+    ],
+  },
+  {
     match: 'lighthouse of alexandria',
     phases: [
       { fromYear: -280, yearLabel: 'c. 280 BCE', label: 'The Pharos', model: 'pharos',

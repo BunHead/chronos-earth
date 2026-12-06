@@ -99,6 +99,32 @@ group.traverse((o) => {
 });
 scene.add(group);
 
+// ?groundimg=<url> (GROUND_IMG in render-model.mjs): drape a north-up picture
+// over a model's own ground square (a mesh carrying userData.gwHalf: the Great
+// Wall sections). Used for the real-site check when the map tiles cannot be
+// reached: a Sentinel-2 picture of the same square, laid on the same ground.
+const groundImg = params.get('groundimg');
+let groundReady = !groundImg;
+if (groundImg) {
+  group.traverse((o) => {
+    if (!(o instanceof THREE.Mesh) || o.userData.gwHalf == null) return;
+    const half = o.userData.gwHalf as number;
+    const p = o.geometry.getAttribute('position');
+    const uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) {
+      uv[i * 2] = (p.getX(i) + half) / (2 * half);
+      uv[i * 2 + 1] = 1 - (p.getZ(i) + half) / (2 * half);
+    }
+    o.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    new THREE.TextureLoader().load(groundImg, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const m = o.material as THREE.MeshStandardMaterial;
+      m.map = tex; m.vertexColors = false; m.color.set('#ffffff'); m.needsUpdate = true;
+      groundReady = true;
+    }, undefined, () => { groundReady = true; });
+  });
+}
+
 // A wide neutral ground disc in the model's own ground colour.
 const disc = new THREE.Mesh(
   new THREE.CircleGeometry(400, 64),
@@ -248,7 +274,7 @@ if (camParam) {
 let f = 0;
 function loop() {
   renderer.render(scene, cam);
-  if (f++ < 5 || (!satReady && f < 260)) requestAnimationFrame(loop);
+  if (f++ < 5 || ((!satReady || !groundReady) && f < 260)) requestAnimationFrame(loop);
   else {
     (window as unknown as { __ready?: boolean }).__ready = true;
     // Swap the progress bar for a "done" note so the window reads finished.
