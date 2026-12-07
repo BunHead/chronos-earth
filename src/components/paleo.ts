@@ -58,6 +58,10 @@ export class PaleoController {
   private pendingBase: Cesium.ImageryLayer[] | undefined;
   private disposed = false;
   private lite: boolean;
+  private startup = true;
+  private primed = false;
+  private playing = false;
+  private lookAhead?: number;
   private readonly legacy = !livingGlobeEnabled();
   private failed = new Map<number, number>();
 
@@ -108,6 +112,11 @@ export class PaleoController {
     if (this.pendingMa !== undefined) this.update(this.pendingMa, this.pendingBase);
   }
 
+  setPlaying(playing: boolean): void {
+    this.playing = playing;
+    if (this.pendingMa !== undefined) this.update(this.pendingMa, this.pendingBase);
+  }
+
   private layerCap(): number {
     const cap = adaptiveLayerCap(this.gpuCacheOn);
     return this.lite ? Math.min(cap, livingGlobeLimits.litePaleoLayerCap) : cap;
@@ -133,14 +142,32 @@ export class PaleoController {
   private wanted = new Set<number>();
   private ensureTimer: number | undefined;
 
-  // Throttle decoding during scrubs without starving continuous playback.
+  private canLoad(time: number): boolean {
+    return !this.layers.has(time) && !this.loading.has(time) &&
+      (this.failed.get(time) ?? 0) <= Date.now();
+  }
+
+  private missingFrames(): number[] {
+    const missing = [...this.wanted].filter((time) => this.canLoad(time));
+    if ([...this.wanted].every((time) => this.layers.has(time)) &&
+        this.lookAhead !== undefined && this.canLoad(this.lookAhead)) {
+      missing.push(this.lookAhead);
+    }
+    return missing;
+  }
+
+  // Prime the initial pair immediately. Throttle subsequent misses so a scrub
+  // never queues each epoch it passes through.
   private scheduleEnsure(): void {
-    if (this.ensureTimer !== undefined || ![...this.wanted].some((time) =>
-      !this.layers.has(time) && !this.loading.has(time) &&
-      (this.failed.get(time) ?? 0) <= Date.now())) return;
+    if (this.ensureTimer !== undefined || !this.missingFrames().length) return;
+    if (!this.legacy && this.startup && !this.primed && this.wanted.size) {
+      this.primed = true;
+      for (const t of this.missingFrames()) void this.ensureFrame(t);
+      return;
+    }
     this.ensureTimer = window.setTimeout(() => {
       this.ensureTimer = undefined;
-      for (const t of this.wanted) void this.ensureFrame(t);
+      for (const t of this.missingFrames()) void this.ensureFrame(t);
     }, !this.lite && mayWorkAhead() ? 120 : 260);
   }
 
@@ -156,10 +183,10 @@ export class PaleoController {
         `${this.baseUrl}data/paleo-relief/${file}`,
         { rectangle: FULL_GLOBE },
       );
-      if (this.disposed || this.viewer.isDestroyed() || !this.wanted.has(timeMa) ||
+      if (this.disposed || this.viewer.isDestroyed() || (!this.wanted.has(timeMa) && this.lookAhead !== timeMa) ||
         this.layers.size >= this.layerCap()) return;
       this.failed.delete(timeMa);
-      if (!this.legacy && !this.lite && !reducedMotion() &&
+      if (this.wanted.has(timeMa) && !this.legacy && !this.lite && !reducedMotion() &&
           ![...this.wanted].some((time) => this.layers.has(time))) {
         const fallback = [...this.layers].find(([, layer]) => layer.show && layer.alpha === 1)?.[0];
         this.arrival = { time: timeMa, start: performance.now(), fallback };
@@ -180,6 +207,7 @@ export class PaleoController {
 
   /** Called whenever the timeline moves. `ma` is millions of years before present. */
   update(ma: number, modernLayers: Cesium.ImageryLayer[] | undefined) {
+    if (this.pendingMa !== undefined && this.pendingMa !== ma) this.startup = false;
     this.pendingMa = ma;
     this.pendingBase = modernLayers;
     if (!this.ready || this.viewer.isDestroyed()) return;
@@ -195,13 +223,20 @@ export class PaleoController {
     const bridge = !this.legacy && ma < firstPaleo;
     const opacity = this.legacy ? Number(ma >= ACTIVE_MA) : modernPaleoBlend(ma, reduced);
     const floor = bridge ? firstPaleo : this.floorFrame(ma);
-    const ceil = bridge ? floor : this.frames[this.frames.findIndex((f) => f.timeMa === floor) + 1]?.timeMa ?? floor;
+    const floorIndex = this.frames.findIndex((f) => f.timeMa === floor);
+    const ceil = bridge ? floor : this.frames[floorIndex + 1]?.timeMa ?? floor;
     const frac = paleoBlend((ma - floor) / (ceil - floor || 1), this.lite, reduced, this.legacy);
 
-    // Start loading just before the blend begins; keep the existing two-frame limit.
+    // Start loading just before the blend begins.
     const active = opacity > 0;
     this.wanted = ma >= (this.legacy ? ACTIVE_MA : MODERN_BLEND_START_MA - 0.5) && this.frames.length
       ? new Set([floor, ceil]) : new Set();
+
+    // Play runs toward the present. Prepare only the next younger neighbour,
+    // after the active pair is ready and within the same cache/decoding cap.
+    const younger = this.frames[floorIndex - 1]?.timeMa;
+    this.lookAhead = !this.legacy && !bridge && (this.startup || this.playing) &&
+      younger !== undefined && younger >= firstPaleo ? younger : undefined;
 
     const hasTarget = this.layers.has(floor) || this.layers.has(ceil);
     let fade = 1;
@@ -243,20 +278,29 @@ export class PaleoController {
 
     const lower = this.layers.has(floor) ? floor : stand ?? ceil;
     const upper = lower === floor && ceil !== floor && this.layers.has(ceil) ? ceil : undefined;
-    const upperAlpha = upper === undefined ? 0 : frac * fade;
+    let upperAlpha = upper === undefined ? 0 : frac * fade;
+    if (upper !== undefined && this.startup && !this.legacy &&
+        !reduced && opacity === 1 && fade === 1) {
+      // Cesium selects an alpha shader only for a drawn layer with 0 < alpha < 1.
+      // An imperceptible bias warms the exact blend variant on the real startup
+      // textures, including in Lite, before Play needs it.
+      upperAlpha = Math.max(Number.EPSILON, Math.min(1 - Number.EPSILON, upperAlpha));
+    }
     // Together the target pair contributes the fade weight over the fallback.
     const lowerAlpha = upperAlpha === 1 ? 1 : (opacity * fade - upperAlpha) / (1 - upperAlpha);
     const order: Cesium.ImageryLayer[] = [];
-    for (const time of [fallback, lower, upper]) {
+    for (const time of [this.lookAhead, fallback, lower, upper]) {
       if (time === undefined || (!active && !this.wanted.has(time))) continue;
       const layer = this.layers.get(time);
-      if (layer) order.push(layer);
+      if (layer && !order.includes(layer)) order.push(layer);
     }
     for (const [time, layer] of this.layers) {
       // Keep an invisible target attached to warm its Cesium imagery tiles.
       const show = order.includes(layer);
       if (layer.show !== show) layer.show = show;
-      if (show) layer.alpha = time === fallback ? 1 : time === upper ? upperAlpha : lowerAlpha;
+      if (show) {
+        layer.alpha = time === fallback ? 1 : time === upper ? upperAlpha : time === lower ? lowerAlpha : 0;
+      }
     }
 
     const imagery = this.viewer.imageryLayers;

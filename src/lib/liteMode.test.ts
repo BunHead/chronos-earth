@@ -48,6 +48,16 @@ describe('lite mode detection', () => {
     expect(liteReasons({ ...strong, cores: 4, renderer: 'ANGLE (Intel, Intel(R) UHD Graphics 630 Direct3D11)' })).toEqual(['weak-gpu']);
   });
 
+  it('does not flag a Radeon 840M renderer on its own', () => {
+    expect(liteReasons({
+      userAgent: WIN_CHROME,
+      coarsePointer: false,
+      cores: 8,
+      deviceMemoryGb: 8,
+      renderer: 'ANGLE (AMD, AMD Radeon 840M Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)',
+    })).toEqual([]);
+  });
+
   it('missing signals never count as weak', () => {
     expect(liteReasons({})).toEqual([]);
     expect(liteReasons({ deviceMemoryGb: 0, cores: 0, renderer: null })).toEqual([]);

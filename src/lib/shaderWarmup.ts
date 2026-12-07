@@ -19,7 +19,6 @@
  * stay in Cesium's shader cache for the rest of the visit.
  */
 import * as Cesium from 'cesium';
-import { holdContinuousRender } from './renderLease';
 
 /** Up to this many extra layers above what is showing at boot. A traced
  * play-through needed tiles carrying up to 16 textures (TEXTURE_UNITS 16) —
@@ -36,15 +35,19 @@ function transparentPixel(): string {
 }
 
 /** Resolve after `n` frames have actually been drawn. */
-function frames(scene: Cesium.Scene, n: number): Promise<void> {
+function frames(scene: Cesium.Scene, n: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve) => {
     let left = n;
+    const finish = () => {
+      off();
+      signal.removeEventListener('abort', finish);
+      resolve();
+    };
     const off = scene.postRender.addEventListener(() => {
-      if (--left <= 0) {
-        off();
-        resolve();
-      }
+      if (--left <= 0) finish();
+      else scene.requestRender();
     });
+    signal.addEventListener('abort', finish, { once: true });
     scene.requestRender();
   });
 }
@@ -55,36 +58,41 @@ function shaderCount(scene: Cesium.Scene): number | undefined {
   return cache?._numberOfShaders;
 }
 
-let warmed = false;
-
-/**
- * Warm the shader cache once per visit. Safe to call more than once; resolves
- * with the program counts before and after, for the diagnostics log.
- */
-export async function warmGlobeShaders(viewer: Cesium.Viewer): Promise<{ before?: number; after?: number }> {
-  if (warmed || viewer.isDestroyed()) return {};
-  warmed = true;
+/** Warm before playback, with a hard limit to keep idle rendering bounded. */
+export async function warmGlobeShaders(
+  viewer: Cesium.Viewer,
+  stop: AbortSignal,
+): Promise<{ before?: number; after?: number }> {
+  if (stop.aborted || viewer.isDestroyed()) return {};
+  const budget = new AbortController();
+  const cancel = () => budget.abort();
+  stop.addEventListener('abort', cancel, { once: true });
+  const timeout = window.setTimeout(cancel, 1500);
   const scene = viewer.scene;
   const before = shaderCount(scene);
-  const release = holdContinuousRender();
   const added: Cesium.ImageryLayer[] = [];
   try {
     const provider = await Cesium.SingleTileImageryProvider.fromUrl(transparentPixel(), { rectangle: FULL_GLOBE });
     for (let k = 0; k < WARM_LAYERS; k++) {
-      if (viewer.isDestroyed()) break;
+      if (budget.signal.aborted || viewer.isDestroyed()) break;
       const layer = new Cesium.ImageryLayer(provider);
       viewer.imageryLayers.add(layer);
       added.push(layer);
       for (const alpha of [1, 0.5]) {
+        if (budget.signal.aborted) break;
         for (const l of added) l.alpha = alpha;
-        await frames(scene, 2);
+        await frames(scene, 2, budget.signal);
       }
     }
   } catch {
     /* warming is an optimisation — never let it break the globe */
   } finally {
-    if (!viewer.isDestroyed()) for (const l of added) viewer.imageryLayers.remove(l, true);
-    release();
+    window.clearTimeout(timeout);
+    stop.removeEventListener('abort', cancel);
+    if (!viewer.isDestroyed()) {
+      for (const layer of added) viewer.imageryLayers.remove(layer, true);
+      scene.requestRender();
+    }
   }
   return { before, after: viewer.isDestroyed() ? undefined : shaderCount(scene) };
 }
