@@ -425,6 +425,12 @@ const PLACEMENTS: Placement[] = [
   // Koldewey began digging Babylon and found no certain trace: from then on
   // the real site's photo stands alone.
   { model: 'hanging-gardens', title: 'Hanging Gardens of Babylon', lat: 32.5424, lon: 44.4209, builtYear: -600, endYear: 1899 },
+  // Sennacherib's palace garden at Nineveh (components/ninevehGarden.ts): the
+  // second variant, a REPRESENTATION of the leading theory (Dalley, 2013) and
+  // not a second Wonder. On the Kuyunjik mound. Building from c. 705 BCE, the
+  // garden from c. 700 BCE, grown by c. 645 BCE, a worn mound from 612 BCE
+  // (Nineveh falls), shown until 1846, when Layard began digging Kuyunjik.
+  { model: 'nineveh-garden', title: "Sennacherib's garden at Nineveh", lat: 36.3594, lon: 43.1528, builtYear: -700, endYear: 1846 },
   // The Statue of Zeus at Olympia in its temple (components/zeus.ts): a
   // representation on its pin. The pin fades in 475, when the statue was
   // lost; the TEMPLE stays on the globe: begun c. 472 BCE, burned 426 CE,

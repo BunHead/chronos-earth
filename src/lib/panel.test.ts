@@ -118,6 +118,11 @@ describe('the Seven Wonders of the Ancient World each carry their own archetype'
     'lighthouse-of-alexandria': 'pharos',
   };
 
+  it('the Nineveh variant of the Hanging Gardens is an extra pin, not an eighth Wonder', () => {
+    expect(resolveMonumentModel(byId['sennacherib-hanging-garden-nineveh'])).toBe('nineveh-garden');
+    expect(Object.keys(EXPECTED)).toHaveLength(7);
+  });
+
   it('all seven are present and resolve to their handcrafted model', () => {
     for (const [id, model] of Object.entries(EXPECTED)) {
       expect(byId[id], `missing wonder ${id}`).toBeTruthy();

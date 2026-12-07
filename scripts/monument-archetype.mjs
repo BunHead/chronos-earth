@@ -75,7 +75,7 @@ export const VALID_MODELS = [
   // The true-metre Colosseum, kept alongside 'amphitheatre' for comparison (no keyword routes to it yet).
   'colosseum',
   // Seven Wonders of the Ancient World (+ the Giza plateau scene).
-  'hanging-gardens', 'zeus-statue', 'artemis-temple', 'mausoleum', 'colossus', 'pharos', 'giza',
+  'hanging-gardens', 'nineveh-garden', 'zeus-statue', 'artemis-temple', 'mausoleum', 'colossus', 'pharos', 'giza',
   // London landmarks.
   'buckingham', 'westminster', 'london-eye',
   'tower-bridge', 'st-pauls', 'tower-of-london', 'shard', 'gherkin',

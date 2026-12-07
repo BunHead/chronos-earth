@@ -38,6 +38,7 @@ const MODELS: Array<[string, string]> = [
   ['pyramid', 'Pyramid'],
   ['sphinx', 'Great Sphinx'],
   ['hanging-gardens', 'Hanging Gardens of Babylon'],
+  ['nineveh-garden', 'Sennacherib\'s garden at Nineveh'],
   ['zeus-statue', 'Statue of Zeus at Olympia'],
   ['artemis-temple', 'Temple of Artemis at Ephesus'],
   ['mausoleum', 'Mausoleum at Halicarnassus'],
@@ -109,6 +110,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   pyramid: { title: 'Great Pyramid of Giza', lat: 29.9792, lon: 31.1342 },
   sphinx: { title: 'Great Sphinx of Giza', lat: 29.9753, lon: 31.1376 },
   'hanging-gardens': { title: 'Hanging Gardens of Babylon', lat: 32.5424, lon: 44.4209 },
+  'nineveh-garden': { title: 'Sennacherib\'s garden at Nineveh', lat: 36.3594, lon: 43.1528 },
   'zeus-statue': { title: 'Statue of Zeus at Olympia', lat: 37.6379, lon: 21.63 },
   'artemis-temple': { title: 'Temple of Artemis at Ephesus', lat: 37.9497, lon: 27.3639 },
   mausoleum: { title: 'Mausoleum at Halicarnassus', lat: 37.038, lon: 27.4241 },
@@ -218,6 +220,9 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // The Hanging Gardens of Babylon (hangingGardens.ts), a representation; the
   // globe swaps the same stages by date. (The ruined mound is the Ruin phase.)
   'hanging-gardens': { label: 'Through time (a representation) — being built · neglected · the gardens', max: 1, kind: 'build' },
+  // Sennacherib's garden at Nineveh (ninevehGarden.ts), a representation; the
+  // globe swaps the same stages by date. (The worn mound is the Ruin phase.)
+  'nineveh-garden': { label: 'Through time (a representation) — being built · the garden · grown full', max: 1, kind: 'build' },
   // The Statue of Zeus in its temple at Olympia (zeus.ts), a representation;
   // the globe swaps the same stages by date. (The fallen columns are the Ruin phase.)
   'zeus-statue': { label: 'Through time — temple being built · finished, empty · burned (426) · the statue', max: 1, kind: 'build' },
