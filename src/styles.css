@@ -201,10 +201,13 @@ body {
 :root[data-bar-fit='3'], :root[data-bar-fit='4'] {
   .brand p { display: none; }
 }
+/* When the title box would collide with the centred search, drop the
+   search to a second row but keep it at the top centre — not under the
+   title on the left (that looked like the box had moved). */
 :root[data-bar-fit='4'] .search-box {
   top: 72px;
-  left: 16px;
-  transform: none;
+  left: 50%;
+  transform: translateX(-50%);
 }
 .app-menu-btn {
   width: 34px;
