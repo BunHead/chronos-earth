@@ -181,6 +181,15 @@ letter — every rule here was paid for with a real failure.
   as a green apron over real streets. If the viewer then needs the landform
   closed down to its flat disc, put that bank in its own mesh with
   `userData.viewerOnly = true`; `export-models.ts` leaves it out of the .glb.
+- A LONG model on real relief cannot be one rigid mesh sunk at one pin
+  (`sinkM`): it is right at the pin only. The Great Wall (2–4 km, 200–400 m
+  of rise) floated over and cut through the globe's hills, because its baked
+  SRTM ground is not the globe's Esri terrain. The fix (lib/gwDrape.ts):
+  sample the GLOBE's terrain at the surveyed points once when the camera is
+  near, rebuild with the same builder lifted by (sampled − baked) at each
+  vertex, hang it at an absolute height, re-sample when the terrain changes.
+  Check it on the real globe with terrain loaded, looking along the ridge:
+  `render-model.mjs` drapes a photo on a flat disc and cannot show this.
 - The satellite photo and a MAP can disagree on a crag: at Nottingham Castle
   Esri's photo and Esri's topo map place the mansion 15–20 m apart. Lay the
   model out on the PHOTO (it is the ground the app shows) and say so.
