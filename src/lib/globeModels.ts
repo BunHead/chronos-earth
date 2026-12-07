@@ -30,7 +30,8 @@ import { GREAT_WALL_SINK_M } from './landmarkMesh';
 import { isBuilderActive, sitePlanNear, supplantSitePlans } from './sitePlanRender';
 import MESO_TEMPLES from '../data/meso-temples.json';
 import { budgetTier } from './renderTier';
-import { lightModelName, preferSmallModels } from './liteMode';
+import { isLite, lightModelName, preferSmallModels } from './liteMode';
+import { startMingWall, updateMingWall } from './mingWallLine';
 import { estuaryRibbon } from './atlantisVision';
 import { createModelLoadWatch, type LoadState, type ModelLoad, type ModelLoadWatch } from './modelLoadWatch';
 
@@ -789,6 +790,8 @@ export function reseatAll(): void {
     seat(entity, p);
     if (isDrapedModel(p.model)) gate(entity, p);
   }
+  // The Ming wall's line samples the new terrain itself (lib/mingWallLine.ts).
+  gateMingWall();
 }
 
 /** True on the modern globe (real hills), false on the deep-time ellipsoid. */
@@ -938,6 +941,7 @@ function addPlacement(p: Placement): void {
 /** Create the curated monument entities (once, after the viewer exists). */
 export async function loadGlobeModels(viewer: Cesium.Viewer): Promise<void> {
   theViewer = viewer;
+  startMingWall(viewer, isLite());
   loadWatch?.dispose();
   const log: ModelLoad[] = [];
   (window as unknown as { __chronosModelLog?: ModelLoad[] }).__chronosModelLog = log;
@@ -1007,6 +1011,7 @@ export async function loadGlobeModels(viewer: Cesium.Viewer): Promise<void> {
   viewer.camera.changed.addEventListener(() => {
     for (const { entity, p } of entities) gate(entity, p);
     gateCauseways();
+    gateMingWall();
   });
   // Whole-site plans arriving later supplant any generic stand-in (gate()).
   window.addEventListener('chronos:siteplans-loaded', () => {
@@ -1187,4 +1192,16 @@ export function updateGlobeModelVisibility(currentYearsBP: number, showSites: bo
   lastShowSites = showSites;
   for (const { entity, p } of entities) gate(entity, p);
   gateCauseways();
+  gateMingWall();
+}
+
+/**
+ * The Ming wall's whole line (lib/mingWallLine.ts), Jiayu Pass to Old Dragon's
+ * Head, in the Ming years. Inside a surveyed stretch's window it gives way to
+ * that stretch's own model while the model stands.
+ */
+function gateMingWall(): void {
+  updateMingWall(yearsBPToYear(lastYearsBP), lastShowSites, (model) =>
+    entities.some(({ entity, p }) => p.model === model && entity.show),
+  );
 }

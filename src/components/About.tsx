@@ -93,6 +93,15 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               structures' heights are estimated from their footprints.
             </li>
             <li>
+              <b>The Ming Great Wall's line</b> (Jiayu Pass to Old Dragon's Head, shown 1368–1644):
+              the wall ways mapped in{' '}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              (ODbL), read from the{' '}
+              <a href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              copy and joined into one line. Where OpenStreetMap maps no wall, the line is dashed:
+              a straight crossing, not the wall's course.
+            </li>
+            <li>
               <b>Globe imagery:</b> Natural Earth II, bundled with{' '}
               <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener noreferrer">CesiumJS</a>{' '}
               (used here with no account or token).

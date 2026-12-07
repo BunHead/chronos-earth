@@ -45,6 +45,13 @@ Continental drift reconstructions
   GPlates Web Service (EarthByte, University of Sydney), MERDITH2021 rotation
   model. https://gws.gplates.org/
 
+The Ming Great Wall's line (public/data/ming-great-wall.json)
+  Great Wall ways from OpenStreetMap, © OpenStreetMap contributors,
+  https://www.openstreetmap.org/copyright, read from the Overture Maps
+  Foundation's copy and joined into one line by
+  scripts/fetch-ming-great-wall.py.
+  Open Database License (ODbL) — SHARE-ALIKE, like the borders above.
+
 Globe imagery
   Natural Earth II, bundled with CesiumJS. Natural Earth is public domain.
   Satellite imagery is served live by Esri (© Esri, Maxar, Earthstar
