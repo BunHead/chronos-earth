@@ -210,10 +210,12 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // in true metres: 52.7 m long (173 ft), turned 3.5 degrees, so 55.64 m from
   // west to east over its end buttresses.
   'crooked-spire': { widthM: 55.64, facingDeg: 0 },
-  // The house, its wing and the garden beside it, authored north-up in true
-  // metres: the walls run north–south and east–west to within 1°, read off
-  // Esri's map and photo (components/chatsworth.ts).
-  'chatsworth': { widthM: 316, facingDeg: 0 },
+  // The house, its wing, the garden beside it, the Canal Pond and the Cascade,
+  // authored north-up in true metres: the walls run north–south and east–west
+  // to within 1°, read off Esri's map and photo (components/chatsworth.ts).
+  // 664 m is its longest span, north to south: the viewer's bank north of the
+  // gatehouse to the grass beyond the pond's south end.
+  'chatsworth': { widthM: 664, facingDeg: 0 },
   // Bolsover Castle (components/bolsoverCastle.ts), authored north-up in true
   // metres round the Wikidata point; the width is its own longest span, north
   // to south, the same in every stage (SITE_SPAN_M: 97 m north to 54 m south).

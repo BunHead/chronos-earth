@@ -284,9 +284,9 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1553, suffix: '-b10' }, // Bess of Hardwick's house going up (begun 1553)
     { from: 1569, suffix: '-b20' }, // the Elizabethan courtyard house (finished in the 1560s)
     { from: 1696, suffix: '-b35' }, // half rebuilt: Talman's south and east fronts (by 1696)
-    { from: 1707, suffix: '-b50' }, // the 1st Duke's Baroque house complete (north front 1707)
+    { from: 1707, suffix: '-b50' }, // the 1st Duke's Baroque house complete (north front 1707); the Canal Pond (1702), the Cascade (1701-03)
     { from: 1765, suffix: '-b65' }, // the 4th Duke: Brown's lawns, a service wing (1760s)
-    { from: 1840, suffix: '-b80' }, // the 6th Duke: Wyatville's north wing (completed 1840)
+    { from: 1840, suffix: '-b80' }, // the 6th Duke: Wyatville's north wing (completed 1840); the Emperor Fountain (1844)
     { from: 2018, suffix: '' },     // today: restored (2018), the window frames gilded
   ],
   // Bolsover Castle (components/bolsoverCastle.ts). Dates: Wikipedia 'Bolsover
