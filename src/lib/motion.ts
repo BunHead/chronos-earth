@@ -21,3 +21,20 @@ export function reducedMotion(): boolean {
 export function flightSeconds(normal: number): number {
   return flightSecondsFor(normal, reducedMotion());
 }
+
+/** Developer rollback for the phase-one presentation, without another setting. */
+export function livingGlobeEnabled(): boolean {
+  return typeof window === 'undefined' ||
+    new URLSearchParams(window.location.search).get('livingGlobe') !== '0';
+}
+
+export function eventFlightSeconds(distanceRadians: number, lite: boolean, reduced: boolean): number {
+  const distance = Math.min(1, Math.max(0, distanceRadians / Math.PI));
+  return flightSecondsFor(lite ? 0.5 + 0.5 * distance : 0.8 + 1.7 * distance, reduced);
+}
+
+/** Gentle departure and arrival with a steady glide through the middle. */
+export function globeEase(fraction: number): number {
+  const t = Math.min(1, Math.max(0, fraction));
+  return t * t * (3 - 2 * t);
+}
