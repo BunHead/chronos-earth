@@ -266,6 +266,27 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // Derby Cathedral (components/derbyCathedral.ts); the globe swaps the same
+    // stages by date (lib/stageTable.ts). Sources and hedges in the component.
+    match: 'derby cathedral',
+    phases: [
+      { fromYear: 1510, yearLabel: 'c. 1510', label: 'A new tower', model: 'derby-cathedral', build: 0.1,
+        note: 'All Saints was founded in about 943, but nothing of that church is left. The church here was built in the 1300s. In about 1510 work began on a new west tower (some sources say 1520). The old church’s look is a best guess.' },
+      { fromYear: 1532, yearLabel: 'c. 1532', label: 'The tower finished', model: 'derby-cathedral', build: 0.3,
+        note: 'The tower was finished in about 1532: three stages, a tall window for the bells on each side, battlements and tall pinnacles. It is 212 feet (about 65 m) to the pinnacle tops, one of the tallest church towers in England.' },
+      { fromYear: 1723, yearLabel: '1723', label: 'The old church pulled down', model: 'derby-cathedral', build: 0.5,
+        note: 'By 1700 the old church was falling down. In February 1723 the vicar, Dr Michael Hutchinson, had workmen pull it down overnight. Only the tower was kept. New walls to James Gibbs’s design went up behind it.' },
+      { fromYear: 1725, yearLabel: '1725', label: 'James Gibbs’s church', model: 'derby-cathedral', build: 0.7,
+        note: 'The new church opened in November 1725. It is plain and classical: five tall round-topped windows a side, paired pilasters and a balustrade on top. Inside, one big room with no galleries. A three-part “Venetian” window lit the east end.' },
+      { fromYear: 1927, yearLabel: '1927', label: 'A cathedral', model: 'derby-cathedral', build: 0.7,
+        note: 'On 1 July 1927 All Saints became Derby Cathedral, the seat of the new Bishop of Derby. The outside did not change. The clock dials (west and south) are shown from the next stage on; when they first went up is not known here.' },
+      { fromYear: 1967, yearLabel: '1967', label: 'The east end going up', model: 'derby-cathedral', build: 0.85,
+        note: 'From 1967 Sebastian Comper built a new east end (a retrochoir) behind the altar, in a style to match Gibbs. The ground falls away to the east here, toward Full Street and the river.' },
+      { fromYear: 1972, yearLabel: 'today', label: 'Today', model: 'derby-cathedral', build: 1,
+        note: 'The east end was finished in 1972, lower than Gibbs’s church and with a three-sided bay in the middle. Peregrine falcons have nested on the tower since 2006. The heights and window details here are a best guess from photos.' },
+    ],
+  },
+  {
     match: 'parthenon',
     phases: [
       { fromYear: -447, yearLabel: '447 BCE', label: 'Temple of Athena', model: 'greek-temple',

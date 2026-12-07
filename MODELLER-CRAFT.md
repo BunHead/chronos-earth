@@ -257,6 +257,13 @@ letter — every rule here was paid for with a real failure.
   merge (the fleet had reached 1,674 on main; Bolsover adds 63, taking it to
   1,737). A new model should still merge near-identical colours (one material
   each) before adding stages.
+- A tower photographed from down the street looks stockier than it is: the
+  foot is hidden and the camera looks up (Derby Cathedral, Dec 2026). Take the
+  WIDTH from the map's footprint and the HEIGHT from the published figure; use
+  the photo only for how the height splits between stages.
+- To check a plan to the metre, draw the model's outline (from its own
+  constants, turned to its bearing) straight onto the Esri map and photo tiles
+  at z19 (about 0.18 m a pixel in England). The harness photo is too coarse.
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
 
