@@ -40,6 +40,7 @@ import {
   nudgeFrames,
   onDemandRenderingEnabled,
   releaseBootLease,
+  holdContinuousRender,
 } from '../lib/renderLease';
 import { watchGpuLoss, type GpuLossReason } from '../lib/gpuRecovery';
 import { isSiteTwin } from '../lib/siteTwin';
@@ -271,6 +272,7 @@ export interface GlobeHandle {
 interface GlobeProps {
   /** Current position in time, in years before present. */
   currentYearsBP: number;
+  timelinePlaying?: boolean;
   /** Time Rift freezes the camera so its captured left frame stays registered. */
   cameraLocked?: boolean;
   sites: AncientSite[];
@@ -337,7 +339,7 @@ const DIVE_RADIUS_DEG = 0.45;
 const PALEO_MA = 4;
 
 const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
-  { currentYearsBP, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
+  { currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -345,6 +347,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   const cameraLockedRef = useRef(cameraLocked);
   cameraLockedRef.current = cameraLocked;
   const paleoRef = useRef<PaleoController | null>(null);
+  const stopStartupWork = useRef<(() => void) | undefined>(undefined);
   const seaRef = useRef<SeaLevelController | null>(null);
   const oceanRef = useRef<OceanDrainController | null>(null);
   const eclipseRef = useRef<EclipseShadowController | null>(null);
@@ -1050,39 +1053,46 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     if (viewer.scene.fog) viewer.scene.fog.enabled = !lightweight && !isPhone();
     if (LITE) applyLite(viewer);
 
-    // SLOW-START CHECK. A weak machine no other sign caught (Auto mode only):
-    // count frames from 2 s to 6 s after boot, while the boot lease still draws
-    // continuously. Under SLOW_FPS, switch the cheap viewer settings to lite
-    // now and remember it, so the next visit starts fully lite. A hidden tab
-    // throttles frames to nothing, so any hidden moment voids the test.
+    // Measure actual render throughput in Auto. On-demand may already
+    // have stopped drawing a still globe when the sample starts.
     let stopFpsProbe: (() => void) | undefined;
     if (!LITE && readLitePref() === 'auto' && typeof document !== 'undefined') {
       let frames = 0;
-      let counting = false;
+      let sampleStart = 0;
+      let finishTimer: number | undefined;
+      let releaseProbe: (() => void) | undefined;
       let voided = document.visibilityState !== 'visible';
-      const onFrame = () => { if (counting) frames++; };
+      const onFrame = () => { if (releaseProbe) frames++; };
       const onVis = () => { if (document.visibilityState !== 'visible') voided = true; };
       viewer.scene.postRender.addEventListener(onFrame);
       document.addEventListener('visibilitychange', onVis);
-      const t0 = window.setTimeout(() => { counting = true; }, 2000);
-      const t1 = window.setTimeout(() => {
-        counting = false;
-        stopFpsProbe?.();
-        if (voided || viewer.isDestroyed()) return;
-        if (fpsTooLow(frames / 4)) {
+      const startTimer = window.setTimeout(() => {
+        if (voided || viewer.isDestroyed()) {
+          stopFpsProbe?.();
+          return;
+        }
+        sampleStart = performance.now();
+        releaseProbe = holdContinuousRender();
+        finishTimer = window.setTimeout(() => {
+          const fps = frames * 1000 / (performance.now() - sampleStart);
+          stopFpsProbe?.();
+          if (voided || viewer.isDestroyed() || !fpsTooLow(fps)) return;
           markSlowDevice();
           applyLite(viewer);
           liteLiveRef.current = true;
           setGlobeLighting.current(solarLighting);
           paleoRef.current?.setLite();
           riversRef.current?.update(0, false);
-        }
-      }, 6000);
+        }, 4000);
+      }, 2000);
       stopFpsProbe = () => {
-        window.clearTimeout(t0);
-        window.clearTimeout(t1);
+        window.clearTimeout(startTimer);
+        window.clearTimeout(finishTimer);
+        releaseProbe?.();
+        releaseProbe = undefined;
         if (!viewer.isDestroyed()) viewer.scene.postRender.removeEventListener(onFrame);
         document.removeEventListener('visibilitychange', onVis);
+        stopFpsProbe = undefined;
       };
     }
     (viewer.cesiumWidget.creditContainer as HTMLElement).style.display = 'none';
@@ -1199,14 +1209,25 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     // frame's geojson (~8 MB over ~10s, one file at a time) so time-travel in
     // EITHER direction never waits on the network — only the quick rasterise.
     const warmTimer = window.setTimeout(() => bordersRef.current?.warmAllFrames(), 8000);
-    // Build the globe-surface shader programs while the visitor is still on
-    // the welcome card, not mid-Play (lib/shaderWarmup — roadmap 13, the
-    // freezes). The counts are kept for play-probe to read.
+    // Paleo warms its real imagery pair. Keep the existing general shader
+    // warm-up for other views separate from the Auto FPS probe and from Play.
+    const shaderWarmup = new AbortController();
     const shaderTimer = window.setTimeout(() => {
-      void warmGlobeShaders(viewer).then((r) => {
-        (window as unknown as { __shaderWarm?: unknown }).__shaderWarm = r;
+      if (LITE || liteLiveRef.current || lightweight || isPhone() ||
+          stopFpsProbe || !viewer.scene.globe.tilesLoaded ||
+          (LIVING_GLOBE && yearsBPRef.current >= PALEO_MA * 1_000_000)) return;
+      void warmGlobeShaders(viewer, shaderWarmup.signal).then((result) => {
+        (window as unknown as { __shaderWarm?: unknown }).__shaderWarm = result;
       });
-    }, 5000);
+    }, 6500);
+    const stopWarming = () => {
+      window.clearTimeout(shaderTimer);
+      shaderWarmup.abort();
+    };
+    stopStartupWork.current = () => {
+      stopFpsProbe?.();
+      stopWarming();
+    };
     fxRef.current = new DisasterFx(viewer, containerRef.current ?? undefined);
     campaignRef.current = new CampaignController(viewer, import.meta.env.BASE_URL);
     campaignRef.current.onActiveLabel = (label) => onCampaignLabelRef.current(label);
@@ -1580,7 +1601,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       }
       popAnimsRef.current.clear();
       cleanupRenderMode?.();
-      stopFpsProbe?.();
+      stopStartupWork.current?.();
+      stopStartupWork.current = undefined;
       stopGpuWatch();
       unbindRenderLease();
       canvas.removeEventListener('pointermove', interruptEventFlight, true);
@@ -1598,7 +1620,6 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       riversRef.current?.dispose();
       window.clearTimeout(warmTimer);
       stopHorizonCull();
-      window.clearTimeout(shaderTimer);
       bordersRef.current?.dispose();
       campaignRef.current?.dispose();
       fxRef.current?.dispose();
@@ -1617,6 +1638,11 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   }, []);
 
   // Drive continental drift + historical borders from the timeline.
+  useEffect(() => {
+    if (timelinePlaying) stopStartupWork.current?.();
+    paleoRef.current?.setPlaying(timelinePlaying);
+  }, [timelinePlaying]);
+
   useEffect(() => {
     const ma = currentYearsBP / 1_000_000;
     const year = yearsBPToYear(currentYearsBP);

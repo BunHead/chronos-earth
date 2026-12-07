@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Globe, { type GlobeHandle } from './components/Globe';
+import { livingGlobeEnabled } from './lib/motion';
 import { altitudeFor, placeIn, yearToShow, type CountryRow } from './lib/countryIndex';
 import {
   cellKeysForRect,
@@ -76,6 +77,7 @@ const SkyDial = lazy(() => import('./components/SkyDial'));
  * and recent history unfolds slowly.
  */
 const FULL_TRAVERSAL_SECONDS = 60;
+const PALEO_YEARS_PER_SECOND = 8_000_000;
 
 /**
  * When zoomed in, the playhead advances linearly at this fraction of the
@@ -1062,9 +1064,11 @@ export default function App() {
     let last = performance.now();
     const zoomedIn = zoomIdx < ZOOM_SPANS.length - 1;
     // On a weak machine, don't re-render the whole tree sixty times a second
-    // for a readout that has moved by a pixel. 0 on a capable machine, so the
-    // path most visitors take is byte-for-byte what it always was.
+    // for a readout that has moved by a pixel. Capable machines update every frame.
     const minStep = playFrameMs();
+    const livingGlobe = livingGlobeEnabled();
+    // Leave at least one sampled blend step even at the slowest globe throttle.
+    const paleoRate = Math.min(PALEO_YEARS_PER_SECOND, 1_500_000_000 / heavyMs);
     let lastPaint = 0;
 
     const tick = (now: number) => {
@@ -1094,19 +1098,26 @@ export default function App() {
         // break up (the Captain, 27 Sept 2026). 40% speed makes it ~35 s.
         const drift = yearsBPRef.current > 2_600_000 ? 0.4 : 1;
         const nextPos = pos + (dt / FULL_TRAVERSAL_SECONDS) * speed * brake * drift;
-        if (nextPos >= 1) {
+        const nextBP = posToYearsBP(nextPos);
+        // At the oldest end, a logarithmic step can cross several 5 Ma maps
+        // during one globe update. Leave enough time to load and see each fade
+        // at normal speed. A blocked frame also cannot spend its backlog here.
+        const currentBP = yearsBPRef.current;
+        const pacedBP = livingGlobe && currentBP > 2_600_000
+          ? Math.max(nextBP, currentBP - paleoRate * Math.min(dt, 0.1) * speed) : nextBP;
+        if (pacedBP <= 0) {
           setYearsBP(posToYearsBP(1));
           setIsPlaying(false);
           return;
         }
-        setYearsBP(posToYearsBP(nextPos));
+        setYearsBP(pacedBP);
       }
       raf = requestAnimationFrame(tick);
     };
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isPlaying, speed, zoomIdx]);
+  }, [isPlaying, speed, zoomIdx, heavyMs]);
 
   const handleTogglePlay = () => {
     // At full zoom, restarting from the present jumps back to the start.
@@ -1122,6 +1133,7 @@ export default function App() {
       <Globe
         ref={globeRef}
         currentYearsBP={heavyYearsBP}
+        timelinePlaying={isPlaying}
         cameraLocked={Boolean(timeRift)}
         sites={sites}
         battles={battles}
