@@ -115,6 +115,7 @@ const FLEET = [
   ['chatsworth', 'Chatsworth House'],
   ['hardwick-hall', 'Hardwick Hall'],
   ['wollaton-hall', 'Wollaton Hall'],
+  ['derby-cathedral', 'Derby Cathedral'],
 ];
 
 // Ruin variants — only for monuments that genuinely stand as ruins today,
@@ -239,6 +240,10 @@ const BUILD_STAGES = [
   // again from 1687) · b40 empty after the 1642 fire · '' Wyatville's wing
   // 1823, the museum 1926, today. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['wollaton-hall', 'Wollaton Hall', [10, 25, 40]],
+  // Derby Cathedral: b10 the tower going up 1510 · b30 finished c. 1532 · b50
+  // the old church pulled down 1723 · b70 Gibbs's church 1725 · b85 the
+  // retrochoir going up 1967 · '' today. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['derby-cathedral', 'Derby Cathedral', [10, 30, 50, 70, 85]],
   // The Colossus of Rhodes (a representation): b30 being built c. 292 BCE ·
   // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
   // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).

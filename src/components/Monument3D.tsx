@@ -37,6 +37,7 @@ import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
 import { buildHardwickHall } from './hardwickHall';
 import { buildWollatonHall } from './wollatonHall';
+import { buildDerbyCathedral } from './derbyCathedral';
 import { buildRoyalMile } from './royalMile';
 import { buildGreatWallSection, isGwSectionModel, SPECS as GW_SPECS, GW_SECTION_MODELS } from './greatWallSections';
 import { buildCanongate } from './canongate';
@@ -5845,6 +5846,11 @@ export function buildModel(
     // Wollaton Hall, Nottingham, through its history (wollatonHall.ts).
     ground = '#6f8f45';
     buildWollatonHall(group, buildFrac, stoneMat);
+  } else if (model === 'derby-cathedral') {
+    // Derby Cathedral: the 16th-century tower and James Gibbs's church, through
+    // its history (derbyCathedral.ts). A representation.
+    ground = '#6d8247';
+    buildDerbyCathedral(group, buildFrac);
   } else if (model.startsWith('meso-')) {
     // A whole-site temple measured off OpenStreetMap (scripts/build-meso-site.mjs).
     const spec = (MESO_TEMPLES as MesoTemple[]).find((t) => t.model === model);

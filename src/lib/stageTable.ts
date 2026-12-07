@@ -327,6 +327,17 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1823, suffix: '' },     // Wyatville's steps (c. 1804) and service wing (1823)
     { from: 1926, suffix: '' },     // the Natural History Museum
   ],
+  // Derby Cathedral (components/derbyCathedral.ts). Dates: Wikipedia 'Derby
+  // Cathedral' and the Historic England list entry 1228277 (as quoted). The
+  // tower is dated 1510-32 (the list entry says 1520-32): hedged.
+  'derby-cathedral': [
+    { from: 1510, suffix: '-b10' }, // the medieval church; the new tower going up
+    { from: 1532, suffix: '-b30' }, // the tower finished (c. 1532)
+    { from: 1723, suffix: '-b50' }, // the old church pulled down; Gibbs's walls rising
+    { from: 1725, suffix: '-b70' }, // Gibbs's church opened (25 November 1725); a cathedral 1927
+    { from: 1967, suffix: '-b85' }, // Sebastian Comper's retrochoir going up
+    { from: 1972, suffix: '' },     // the retrochoir finished: today
+  ],
   neuschwanstein: [
     { from: 1100, suffix: '-b15' }, // the twin castles of Vorder- and Hinterhohenschwangau
     { from: 1800, suffix: '-b30' }, // their ruins

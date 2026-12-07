@@ -1247,5 +1247,29 @@
   "nineveh-garden-b70": {
     "footprint": 8.4,
     "kb": 108
+  },
+  "derby-cathedral": {
+    "footprint": 7.185,
+    "kb": 48
+  },
+  "derby-cathedral-b10": {
+    "footprint": 7.185,
+    "kb": 11
+  },
+  "derby-cathedral-b30": {
+    "footprint": 7.185,
+    "kb": 18
+  },
+  "derby-cathedral-b50": {
+    "footprint": 7.185,
+    "kb": 19
+  },
+  "derby-cathedral-b70": {
+    "footprint": 7.185,
+    "kb": 34
+  },
+  "derby-cathedral-b85": {
+    "footprint": 7.185,
+    "kb": 40
   }
 }

@@ -399,6 +399,12 @@ const PLACEMENTS: Placement[] = [
   // 52.9480, −1.2096). Its lowest point is the basement, 2 m below the
   // ground at the walls' feet, so it sinks 2 m. Stages by date in STAGE_TABLE.
   { model: 'wollaton-hall', title: 'Wollaton Hall', lat: 52.948, lon: -1.2096, builtYear: 1580, sinkM: 2 },
+  // Derby Cathedral (components/derbyCathedral.ts), in true metres round the
+  // Wikidata point (inside the body), laid on the walls' feet as Esri's map
+  // draws them. The model's y = 0 is the ground at the east end, about 1 m
+  // below the pin's ground (the street falls east to Full Street), so it is
+  // sunk 1 m. Stages by date in STAGE_TABLE, from the tower going up (1510).
+  { model: 'derby-cathedral', title: 'Derby Cathedral', lat: 52.9248, lon: -1.4773, builtYear: 1510, sinkM: 1 },
   // THE TERRACOTTA ARMY, Pit 1 (the Captain, 8 Oct 2026). Shown painted and
   // complete, roof cut away, from c. 210 BCE; the pits were burned and caved
   // in by 206 BCE (traditionally blamed on Xiang Yu's rebels) and lay buried

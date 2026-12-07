@@ -92,6 +92,7 @@ const MODELS: Array<[string, string]> = [
   ['bolsover-castle', 'Bolsover Castle (Little Castle, Terrace Range, Riding House)'],
   ['hardwick-hall', 'Hardwick Hall (New and Old Halls)'],
   ['wollaton-hall', 'Wollaton Hall'],
+  ['derby-cathedral', 'Derby Cathedral (All Saints)'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['terracotta-army', 'Terracotta Army (Pit 1, Qin)'],
   ['circle', 'Stone circle'],
@@ -173,6 +174,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   'bolsover-castle': { title: 'Bolsover Castle', lat: 53.2307, lon: -1.29611 }, // the Wikidata point, in the Great Court
   'hardwick-hall': { title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874 },
   'wollaton-hall': { title: 'Wollaton Hall', lat: 52.948, lon: -1.2096 },
+  'derby-cathedral': { title: 'Derby Cathedral', lat: 52.9248, lon: -1.4773 }, // the Wikidata point, inside the body
   'neuschwanstein': { title: 'Neuschwanstein Castle', lat: 47.5576, lon: 10.7498 },
   'terracotta-army': { title: 'Terracotta Army', lat: 34.3847, lon: 109.2731 }, // Pit 1's hall (Wikipedia 34°23′5″N 109°16′23″E)
   circle: { title: 'Avebury Stone Circle', lat: 51.4286, lon: -1.854 },
@@ -232,6 +234,8 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // Chatsworth's seven stages (chatsworth.ts); the globe swaps the same ones by date.
   // Wollaton Hall's stages (wollatonHall.ts); the globe swaps the same ones by date.
   'wollaton-hall': { label: 'Through time — building · as built · after the fire · Wyatville and museum', max: 1, kind: 'build' },
+  // Derby Cathedral's six stages (derbyCathedral.ts); the globe swaps the same ones by date.
+  'derby-cathedral': { label: 'Through time — tower rising · tower done · rebuilding · Gibbs · retrochoir rising · today', max: 1, kind: 'build' },
   // The Royal Mile's six stages (royalMile.ts); the globe swaps the same ones by date.
   'royal-mile': { label: 'Through time — new burgh · walled burgh · 1647 · 1765 · bridges · today', max: 1, kind: 'build' },
   // The Canongate's seven stages (canongate.ts); the globe swaps the same ones by date.

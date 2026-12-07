@@ -148,6 +148,9 @@ export function monumentModelForName(name: string): string | null {
   // Wollaton Hall, through its history (wollatonHall.ts): Smythson's square
   // prospect house with its corner towers. It had no 3D before.
   if (/wollaton hall/.test(n)) return 'wollaton-hall';
+  // Derby Cathedral (All Saints), through its history (derbyCathedral.ts): the
+  // Perpendicular tower on James Gibbs's classical church, not a generic church box.
+  if (/derby cathedral|cathedral church of all saints,? derby|all saints'? (church|cathedral),? derby/.test(n)) return 'derby-cathedral';
   // Neuschwanstein on its ridge, through its history (neuschwanstein.ts) —
   // before the generic castle bucket, which could only give it a square fort.
   if (/neuschwanstein/.test(n)) return 'neuschwanstein';
