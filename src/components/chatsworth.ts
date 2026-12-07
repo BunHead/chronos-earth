@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 
 /**
- * Chatsworth House — the house and the garden beside it, through its history.
+ * Chatsworth House — the house, the garden beside it and its waterworks,
+ * through its history.
  *
  * WHY ITS OWN MODEL. The pin had no 3D at all ("Chatsworth House" matched no
  * keyword), and the generic 'mansion' box could not show what makes the place:
@@ -55,6 +56,39 @@ import * as THREE from 'three';
  *    OpenStreetMap, Historic England's own site and chatsworth.org could not
  *    be reached.
  *
+ *  WATERWORKS (added 7 Dec 2026; sources read that day):
+ *  - Wikipedia, "Chatsworth House": the Cascade "built in 1696 and rebuilt
+ *    more grandly in 1701", with "24 cut steps"; in 1703 "a grand baroque
+ *    Temple or Cascade House designed by Thomas Archer was added at the top";
+ *    the 1699 Kip and Knyff view shows "only the first, smaller version of the
+ *    Cascade" and the Canal Pond "not … dug"; the Canal Pond "dug in 1702",
+ *    "314 yd (287 m)-long", "to the south of the house"; Brown turned most
+ *    parterres to lawn but "several features were spared". The Emperor
+ *    Fountain, built for the Tsar's expected visit of 1844: its jet "on record
+ *    as reaching a height of 296 feet", and it "usually runs on partial power,
+ *    reaching half its full height". The Cascade's water was turned off early
+ *    in 2024; repairs began in September 2026.
+ *  - Wikipedia, "Listed buildings in Chatsworth, Derbyshire": the Emperor
+ *    Fountain (1843–44, Paxton; 53.22503, −1.61170, on the house's axis 241 m
+ *    south), "towards the north of the Canal Pond", "a metal jet surrounded by
+ *    boulders, and to the north are two sandstone sculptures of reclining
+ *    figures". Conduit House, Cascade and statues (53.22689, −1.60740): "a water
+ *    staircase with 22 shallow steps" (the article says 24; 24 are drawn),
+ *    "flanked by six statues in Carrara marble" added in the early 1800s; the
+ *    Conduit House of 1702 "in sandstone with rustication", square, "a round
+ *    arch with a keystone", "paired pilasters", "a parapet with statues", "a
+ *    stepped dome and a tall circular domed lantern", "semicircular flights of
+ *    steps" on its sides. (The Emperor Fountain article's own point, 200 m east
+ *    and 110 m south of the pin, falls among trees; the list's falls in the
+ *    pond.)
+ *  - Plan: Esri World Imagery (z19). The pond is 28 m by 281 m (x −15 to 13,
+ *    z 204 to 485); the Cascade runs due west from x 361 to x 190 along
+ *    z 30–38, the Cascade House at its head.
+ *  - Heights: AWS Terrain Tiles (Terrarium, z15), not the globe's own terrain
+ *    (ArcGIS World Elevation), read against the ground at the pin. The pond's
+ *    water lies flat 2 m up; the Cascade climbs from 18 m at its foot to 41 m
+ *    at its head (RISE below).
+ *
  * NOT SOURCED, so drawn plainly and hedged in the notes:
  *  - The Elizabethan house's look. Its plan, size, courtyard, west entrance and
  *    four west turrets are sourced; its height, windows and roofs are
@@ -69,10 +103,18 @@ import * as THREE from 'three';
  *  - Gold window frames are shown only on today's stage: that is when the
  *    source describes them.
  *
+ *  - The Cascade House's size (10 m square, judged from the photo), its
+ *    height, the boulders' and figures' places, and where the six statues
+ *    stand beside the Cascade.
+ *
+ * THE GROUND UNDER THE WATERWORKS. They lie 200–480 m from the house, the
+ * Cascade up a 40 m rise. On the globe the real ground is there, so only their
+ * stone and water are exported; carrying the ground would lay a green apron
+ * over the real park. In the viewer (one flat disc) a viewerOnly grass rise and
+ * lawn hold them up instead, at every stage, so all seven keep one footprint.
+ *
  * LEFT TO THE REAL PHOTO, not modelled: the river and Paine's bridge, the
- * stables, the Cascade, the Canal Pond and the Emperor Fountain, the site of
- * the Great Conservatory. They lie 150–500 m from the house on rising ground;
- * carrying that ground would lay a green apron over the real park.
+ * stables, the site of the Great Conservatory, the woods.
  *
  * A CATCH WORTH KNOWING. In Esri's photo the roofs lean about 8 m to the
  * south-east of the walls' feet (the picture was taken from the north-west).
@@ -87,9 +129,11 @@ import * as THREE from 'three';
  *  1  < 0.15  1553: Bess of Hardwick's house going up
  *  2  < 0.28  1560s: the Elizabethan courtyard house
  *  3  < 0.42  1696: half rebuilt: new south and east fronts, old west and north
- *  4  < 0.58  1707: the 1st Duke's Baroque house, complete, with its parterre
+ *  4  < 0.58  1707: the 1st Duke's Baroque house, complete, with its parterre,
+ *              the Canal Pond (1702) and the Cascade under its Cascade House
  *  5  < 0.72  1760s: the 4th Duke: lawns for parterres, a service wing
- *  6  < 0.92  1840s: the 6th Duke: Wyatville's north wing and Belvedere Tower
+ *  6  < 0.92  1840s: the 6th Duke: Wyatville's north wing and Belvedere Tower;
+ *              the Emperor Fountain (1844); statues beside the Cascade
  *  7  ≥ 0.92  today: restored (2018), the window frames gilded
  */
 export function buildChatsworth(
@@ -130,6 +174,7 @@ export function buildChatsworth(
   const gravel = plain('#cdbf9c'), earth = plain('#8d7a55'), paving = plain('#b9ad92');
   const water = plain('#4a6a80', 0.3, 0.1), hedge = plain('#324d28'), bedA = plain('#9a5a48'), bedB = plain('#c9a34a');
   const leaf = plain('#3f5f2c'), statue = plain('#b9b4a6');
+  const spray = plain('#eef2f4', 0.95); // white water: the fountain's jet, the Cascade's falls
 
   // ====================== ONE MESH PER MATERIAL ======================
   // Thousands of small boxes (windows, balusters, steps) are written into one
@@ -922,6 +967,170 @@ export function buildChatsworth(
     // The terrace wall between the west terrace and the garden below.
     wall(-45, ZN, -45, 40, Y_G, Y_W - Y_G + 1.1, ashlarDk, 0.7);
     for (let i = 0; i < 6; i++) blk(-45 - 0.5 - i * 0.6, -45 - i * 0.6, -2, 4, Y_G, Y_W - (i * (Y_W - Y_G)) / 6, ashlarDk); // steps down
+  }
+
+  // ======================= THE WATERWORKS (from 1702) =======================
+  // The Canal Pond and the Emperor Fountain south of the house, the Cascade
+  // and its Cascade House up the hill to the east. Heights are metres over the
+  // ground at the pin (where the globe seats the model), read off the terrain
+  // tiles: the pond lies 2 m up; the Cascade climbs from 18 m to 41 m. Only
+  // the stonework and the water go to the globe; the grass under them is the
+  // viewer's alone (below), so the real park shows round them.
+  /** The ground east of the house along the Cascade's line: [metres east, metres up]. */
+  const RISE: Array<[number, number]> = [
+    [40, 2.5], [60, 5.3], [80, 7], [100, 8.7], [120, 10.4], [140, 12.2], [160, 14.1], [180, 16.7], [200, 19.7],
+    [220, 22.5], [240, 25.2], [260, 27.8], [280, 30.4], [300, 33], [320, 35.6], [340, 38.3], [360, 40.7], [380, 42.3],
+  ];
+  const rise = (x: number) => {
+    if (x <= RISE[0][0]) return RISE[0][1];
+    for (let i = 1; i < RISE.length; i++) {
+      const [x1, y1] = RISE[i], [x0, y0] = RISE[i - 1];
+      if (x <= x1) return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+    }
+    return RISE[RISE.length - 1][1];
+  };
+  /** A dome (half sphere) on y. */
+  const dome = (r: number, x: number, y: number, z: number, mat: THREE.Material) => {
+    const g = new THREE.SphereGeometry(r, 16, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+    put(g, mat, M4.makeTranslation(x, y, z));
+    g.dispose();
+  };
+  /** A reclining figure or a standing statue on its plinth, by size. */
+  const figure = (x: number, y: number, z: number, lying: boolean) => {
+    box(lying ? 2.6 : 1.1, lying ? 0.9 : 1.6, 1.1, x, y, z, ashlarDk);
+    if (lying) box(2.2, 0.75, 0.8, x, y + 0.9, z, statue);
+    else cyl(0.28, 0.34, 1.9, x, y + 1.6, z, statue, 8);
+  };
+
+  // ---- THE CANAL POND (dug 1702): 28 m by 281 m on the house's axis, a stone
+  // edge level with the grass. Brown spared it in the 1760s.
+  const CW0 = -15, CW1 = 13, CN = 204, CS = 485, WL = 1.7; // its sides, ends and water level
+  if (P >= 4) {
+    for (const [a, b] of [[[CW0, CN], [CW1, CN]], [[CW0, CS], [CW1, CS]], [[CW0, CN], [CW0, CS]], [[CW1, CN], [CW1, CS]]] as Array<[[number, number], [number, number]]>) {
+      wall(a[0], a[1], b[0], b[1], 0, 2.25, ashlarDk, 0.8);
+    }
+    blk(CW0 + 0.4, CW1 - 0.4, CN + 0.4, CS - 0.4, 0.4, WL, water);
+  }
+
+  // ---- THE EMPEROR FOUNTAIN (1844): Paxton's jet near the north end of the
+  // pond, among boulders; two reclining figures north of it. Its record is
+  // 296 ft (90 m); it usually runs at about half that, as here.
+  if (P >= 6) {
+    const fx = (CW0 + CW1) / 2, fz = 241, JET = 45;
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2 + rnd(i, 51);
+      const r = 2.2 + 1.4 * rnd(i, 52);
+      box(1.2 + rnd(i, 53), 0.9 + 0.7 * rnd(i, 54), 1 + 0.8 * rnd(i, 55), fx + Math.cos(a) * r, WL - 0.6, fz + Math.sin(a) * r, tudorDk, 180 * rnd(i, 56));
+    }
+    cyl(6, 6, 0.12, fx, WL, fz, spray, 20); // the foam where it falls
+    const g = new THREE.IcosahedronGeometry(1, 1);
+    put(g, spray, M4.compose(PS.set(fx, WL, fz), QT.identity(), SC.set(4.5, 2.6, 4.5))); // the spray round its foot
+    g.dispose();
+    cyl(1.1, 0.55, JET - 8, fx, WL, fz, spray, 12); // the jet, spreading as it climbs
+    cyl(0.15, 1.1, 8, fx, WL + JET - 8, fz, spray, 12); // and thinning out at the top
+    for (const dx of [-5.5, 5.5]) figure(fx + dx, 2, CN - 3.5, true);
+  }
+
+  // ---- THE CASCADE (rebuilt 1701; the Cascade House 1702–03): a water
+  // staircase of 24 steps down the hill, 170 m long and 8 m wide, from the
+  // Cascade House at its head. The first, smaller Cascade of 1696 is not
+  // shown: its size is not known. Six marble statues beside it from the
+  // early 1800s.
+  const KX0 = 190, KX1 = 361, KZ0 = 30, KZ1 = 38, STEPS = 24;
+  if (P >= 4) {
+    const L = (KX1 - KX0) / STEPS;
+    const tread = (i: number) => rise(KX0 + (i + 1) * L) + 0.3; // level, just proud of the ground at its upper end
+    for (let i = 0; i < STEPS; i++) {
+      const xa = KX0 + i * L, xb = xa + L, y = tread(i);
+      const below = i > 0 ? tread(i - 1) : rise(KX0) - 0.4;
+      blk(xa, xb, KZ0, KZ1, rise(xa) - 1.5, y, ashlarDk); // the step, built up off the slope
+      blk(xa, xb - 0.05, KZ0 + 0.6, KZ1 - 0.6, y, y + 0.06, water);
+      blk(xa - 0.9, xa + 0.05, KZ0 + 0.6, KZ1 - 0.6, below, y + 0.1, spray); // the fall over its lip
+      for (const [z0, z1] of [[KZ0 - 0.6, KZ0 + 0.6], [KZ1 - 0.6, KZ1 + 0.6]]) blk(xa, xb, z0, z1, rise(xa) - 1.5, y + 0.45, ashlar); // the kerbs
+    }
+    // The foot, a shallow basin where the water goes underground.
+    const fy = rise(KX0) - 0.4;
+    blk(KX0 - 6, KX0, KZ0 - 0.6, KZ1 + 0.6, rise(KX0 - 6) - 1.5, fy, ashlar);
+    blk(KX0 - 5.4, KX0, KZ0, KZ1, fy, fy + 0.06, water);
+    if (P >= 6) {
+      for (const i of [4, 12, 20]) for (const z of [KZ0 - 2.4, KZ1 + 2.4]) figure(KX0 + (i + 0.5) * L, rise(KX0 + (i + 0.5) * L) - 0.2, z, false);
+    }
+
+    // The Cascade House (Thomas Archer): square, rusticated, a round arch in
+    // its west front with the water pouring from it; a parapet with statues, a
+    // stepped dome and a tall round lantern; curved steps up each side.
+    const hx0 = KX1, hx1 = KX1 + 10, hz0 = 29, hz1 = 39, hy = tread(STEPS - 1), HT = hy + 7.5;
+    const hzm = (hz0 + hz1) / 2;
+    blk(hx0, hx1, hz0, hz1, hy - 2, HT, ashlar);
+    const west: [number, number] = [hx0, hz0], westB: [number, number] = [hx0, hz1], out: [number, number] = [-1, 0];
+    for (let k = 0; k < 5; k++) band(west, westB, out, hy + 0.4 + k * 1.3, 0.25, 0.12, ashlarDk); // rustication
+    box(0.4, 4.2, 2.6, hx0 - 0.05, hy, hzm, glass); // the arch, round-headed, with its keystone
+    {
+      const ag = new THREE.CylinderGeometry(1.3, 1.3, 0.4, 16);
+      put(ag, glass, M4.makeRotationZ(Math.PI / 2).setPosition(hx0 - 0.05, hy + 4.2, hzm));
+      ag.dispose();
+      box(0.5, 0.8, 0.7, hx0 - 0.15, hy + 5.2, hzm, ashlarLt);
+    }
+    box(0.5, 4.1, 2.2, hx0 - 0.25, hy, hzm, spray); // the water coming out of it
+    for (const s of [0.2, 0.28, 0.72, 0.8, 0.03, 0.97]) pier(west, westB, out, s, 0.3, hy, HT - 1.2, false);
+    for (const [a, b, n] of [[[hx0, hz0], [hx0, hz1], [-1, 0]], [[hx1, hz0], [hx1, hz1], [1, 0]], [[hx0, hz0], [hx1, hz0], [0, -1]], [[hx0, hz1], [hx1, hz1], [0, 1]]] as Array<[[number, number], [number, number], [number, number]]>) {
+      band(a, b, n, HT - 1.2, 0.6, 0.3, ashlarLt);
+      band(a, b, n, HT - 0.6, 0.6, 0.7, ashlarLt, 0.7); // the cornice
+    }
+    blk(hx0 + 0.2, hx1 - 0.2, hz0 + 0.2, hz1 - 0.2, HT, HT + 1.1, ashlarLt); // the parapet
+    for (const z of [hz0 + 1, hzm - 2, hzm + 2, hz1 - 1]) cyl(0.3, 0.36, 1.8, hx0 + 0.6, HT + 1.1, z, statue, 8);
+    const dx = (hx0 + hx1) / 2;
+    cyl(4.4, 4.4, 0.6, dx, HT + 1.1, hzm, ashlarLt, 20); // the dome's steps
+    cyl(3.8, 3.8, 0.6, dx, HT + 1.7, hzm, ashlarLt, 20);
+    dome(3.4, dx, HT + 2.3, hzm, lead);
+    cyl(1.0, 1.0, 2.8, dx, HT + 5.2, hzm, ashlarLt, 12); // the lantern
+    dome(1.1, dx, HT + 8, hzm, lead);
+    cyl(0.08, 0.15, 1.2, dx, HT + 9, hzm, lead, 6);
+    // The curved flights up each side, to the ground behind.
+    for (const z of [hz0, hz1]) for (let k = 0; k < 4; k++) cyl(3.2 - k * 0.6, 3.2 - k * 0.6, 0.45, dx, hy - 0.4 + k * 0.45, z, ashlarDk, 18);
+  }
+
+  // THE VIEWER'S GROUND for the waterworks: the rise east of the house and the
+  // lawn out to the pond, grass shelving down to the viewer's flat disc. It is
+  // viewerOnly, like the bank round the house: on the globe the real ground is
+  // there, so it carries none of it. Drawn at every stage (the ground was
+  // there before the waterworks), so every stage keeps one footprint.
+  {
+    const pos: number[] = [];
+    /** A grid of grass at h(x, z) over a rectangle, falling away outside it. */
+    const land = (x0: number, x1: number, z0: number, z1: number, h: (x: number, z: number) => number) => {
+      const STEP = 10, FALL = 1.25; // 1 m down for every 0.8 m out
+      const out = Math.ceil((h(x1, z1) - Y_B) / FALL / STEP + 0.5) * STEP;
+      const at = (x: number, z: number) => {
+        const cx = Math.min(x1, Math.max(x0, x)), cz = Math.min(z1, Math.max(z0, z));
+        return Math.max(Y_B, h(cx, cz) - Math.hypot(x - cx, z - cz) * FALL);
+      };
+      const xs: number[] = [], zs: number[] = [];
+      for (let x = x0 - out; x < x1 + out; x += STEP) xs.push(x);
+      xs.push(x1 + out);
+      for (let z = z0 - out; z < z1 + out; z += STEP) zs.push(z);
+      zs.push(z1 + out);
+      for (let i = 0; i + 1 < xs.length; i++) for (let k = 0; k + 1 < zs.length; k++) {
+        const c = [[xs[i], zs[k]], [xs[i + 1], zs[k]], [xs[i + 1], zs[k + 1]], [xs[i], zs[k + 1]]].map(([x, z]) => [x, at(x, z), z]);
+        if (c.every((v) => v[1] <= Y_B + 0.01)) continue; // nothing to show on the disc
+        for (const t of [0, 3, 2, 0, 2, 1]) pos.push(...c[t]);
+      }
+    };
+    // The rise: flat lawn at the house's slab, then the real slope.
+    land(PX1, KX1 + 24, -60, 130, (x) => (x >= 120 ? rise(x) : (rise(120) * (x - PX1)) / (120 - PX1)));
+    // The lawn south to the pond, 2 m up, round the pond (its edges fall away
+    // under the water and the stone edge).
+    const south = (_x: number, z: number) => Math.min(2, (2 * (z - PZ1)) / 50);
+    land(CW0 - 11, CW0, PZ1, CS + 2, south);
+    land(CW1, CW1 + 11, PZ1, CS + 2, south);
+    land(CW0, CW1, PZ1, CN, south);
+    land(CW0, CW1, CS, CS + 2, south);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.computeVertexNormals();
+    const grass = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: P === 1 ? '#7d8c52' : '#74914b', roughness: 0.95, side: THREE.DoubleSide }));
+    grass.userData.viewerOnly = true;
+    root.add(grass);
   }
 
   // ============================ FLUSH ============================

@@ -57,11 +57,11 @@ describe('Chatsworth House', () => {
   it('keeps one footprint through every stage, so the true-metre scale never shifts', () => {
     for (const f of FRACS) {
       const { box } = build(f);
-      expect(box.max.z - box.min.z).toBeCloseTo(31.6, 3); // 316 m north to south, with the viewer's bank
-      expect(box.max.x - box.min.x).toBeLessThan(31.6);
+      expect(box.max.z - box.min.z).toBeCloseTo(66.4, 3); // 664 m north to south, with the viewer's ground
+      expect(box.max.x - box.min.x).toBeLessThan(66.4);
       expect(box.min.y).toBeCloseTo(-0.5, 3); // 5 m of ground under the south lawn: the globe sinks it 5 m
     }
-    expect(fitFor('Chatsworth House', 'chatsworth')).toEqual({ widthM: 316, facingDeg: 0 });
+    expect(fitFor('Chatsworth House', 'chatsworth')).toEqual({ widthM: 664, facingDeg: 0 });
   });
 
   it('is laid out north-up: the wing runs north, the west front is the taller one', () => {
@@ -75,9 +75,11 @@ describe('Chatsworth House', () => {
     expect(topIn(g, -29, 28, 45, 140)).toBeLessThan(3);
     expect(topIn(g, -92, -47, -150, 140)).toBeLessThan(0);
     expect(topIn(g, 36, 60, -140, 140)).toBeLessThan(1);
-    // The ground the model carries: 152 m by 292 m, the house inside it.
-    expect((solid.max.x - solid.min.x) / U).toBeCloseTo(152, 0);
-    expect((solid.max.z - solid.min.z) / U).toBeCloseTo(292, 0);
+    // What goes to the globe: from the west garden's wall to the Cascade
+    // House's side steps (464 m), and from the gatehouse to the pond's south
+    // end (637 m).
+    expect((solid.max.x - solid.min.x) / U).toBeCloseTo(463.7, 0);
+    expect((solid.max.z - solid.min.z) / U).toBeCloseTo(637.4, 0);
   });
 
   it('changes through time: the wing only from 1840, the old turrets only before 1707', () => {
@@ -102,6 +104,44 @@ describe('Chatsworth House', () => {
     for (const s of stages) {
       expect(s.meshes).toBeLessThan(40);
       expect(s.tris).toBeLessThan(60000);
+    }
+  });
+
+  it('has its waterworks from 1707: the Canal Pond, the Cascade; the Emperor Fountain from 1840', () => {
+    const at = (f: number) => {
+      const { g } = build(f);
+      return {
+        pond: topIn(g, -16, 14, 200, 490), // the pond's stone edge, 2 m up (no fountain before 1840)
+        jet: topIn(g, -5, 3, 236, 246), // the fountain, 241 m south on the axis
+        foot: topIn(g, 189.5, 197.5, 29, 39), // the Cascade's lowest step
+        head: topIn(g, 353.5, 359.5, 29, 39), // its highest (short of the Cascade House's pilasters)
+        house: topIn(g, 361, 371, 29, 39), // the Cascade House
+        east: topIn(g, 61, 400, -60, 130), // anything up the hill
+      };
+    };
+    // 1696: none of it (the first, smaller Cascade is not drawn).
+    const early = at(0.35);
+    expect(early.pond).toBeLessThan(0);
+    expect(early.east).toBeLessThan(0);
+    // 1707: the pond and the Cascade, but no fountain yet.
+    const baroque = at(0.5);
+    expect(baroque.pond).toBeGreaterThan(2);
+    expect(baroque.pond).toBeLessThan(2.5);
+    expect(baroque.jet).toBeLessThan(3);
+    // The steps follow the real rise: about 20 m up at the foot, 41 m at the
+    // head, the Cascade House over them.
+    expect(baroque.foot).toBeGreaterThan(18.5);
+    expect(baroque.foot).toBeLessThan(21.5);
+    expect(baroque.head).toBeGreaterThan(40.5);
+    expect(baroque.head).toBeLessThan(42.5);
+    expect(baroque.house).toBeGreaterThan(55);
+    // Brown spared them; the 6th Duke's fountain throws its jet about 45 m.
+    expect(at(0.65).pond).toBeGreaterThan(2);
+    for (const f of [0.8, 1]) {
+      const s = at(f);
+      expect(s.jet).toBeGreaterThan(45);
+      expect(s.jet).toBeLessThan(50);
+      expect(s.house).toBeGreaterThan(55);
     }
   });
 
