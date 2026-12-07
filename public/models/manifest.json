@@ -101,7 +101,7 @@
   },
   "hanging-gardens": {
     "footprint": 7.68,
-    "kb": 95
+    "kb": 273
   },
   "zeus-statue": {
     "footprint": 8.8,
@@ -1206,15 +1206,15 @@
   },
   "hanging-gardens-ruin": {
     "footprint": 7.68,
-    "kb": 19
+    "kb": 20
   },
   "hanging-gardens-b30": {
     "footprint": 7.68,
-    "kb": 8
+    "kb": 32
   },
   "hanging-gardens-b60": {
     "footprint": 7.68,
-    "kb": 46
+    "kb": 199
   },
   "zeus-statue-ruin": {
     "footprint": 8.8,
@@ -1230,6 +1230,22 @@
   },
   "zeus-statue-b80": {
     "footprint": 8.8,
+    "kb": 108
+  },
+  "nineveh-garden": {
+    "footprint": 8.4,
+    "kb": 105
+  },
+  "nineveh-garden-ruin": {
+    "footprint": 8.4,
+    "kb": 23
+  },
+  "nineveh-garden-b30": {
+    "footprint": 8.4,
+    "kb": 9
+  },
+  "nineveh-garden-b70": {
+    "footprint": 8.4,
     "kb": 108
   }
 }

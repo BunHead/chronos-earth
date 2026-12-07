@@ -62,6 +62,16 @@ describe('the Seven Wonders and the Great Wall tour', () => {
     for (const s of tour.steps.filter((x) => near(x, g.lon, g.lat))) expect(s.title).toMatch(/representation/i);
   });
 
+  it('puts the Nineveh stop before Babylon\'s, so the Gardens beat does not jump back in time', () => {
+    const at = (t: string) => tour.steps.findIndex((s) => s.title.startsWith(t));
+    const n = at('Sennacherib'), b = at('The Hanging Gardens of Babylon');
+    expect(n).toBeGreaterThan(-1);
+    expect(n).toBeLessThan(b);
+    expect(tour.steps[n].year!).toBeLessThanOrEqual(tour.steps[b].year!);
+    expect(tour.steps[n].year!).toBeLessThanOrEqual(-640);
+    expect(tour.steps[n].year!).toBeGreaterThanOrEqual(-700);
+  });
+
   it('goes west across the Mediterranean, then east to Babylon and China', () => {
     const order = ['giza', 'pharos', 'zeus', 'artemis', 'mausoleum', 'colossus', 'gardens', 'wall'] as const;
     const firstAt = order.map((k) => tour.steps.findIndex((s) => near(s, SITES[k].lon, SITES[k].lat)));

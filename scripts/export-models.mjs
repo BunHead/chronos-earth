@@ -75,6 +75,7 @@ const FLEET = [
   ['lighthouse', 'Lighthouse'],
   // (The impact crater is built by scripts/build-impact-crater.mjs.)
   ['hanging-gardens', 'Hanging Gardens of Babylon'],
+  ['nineveh-garden', "Sennacherib's garden at Nineveh"],
   ['zeus-statue', 'Statue of Zeus at Olympia'],
   ['artemis-temple', 'Temple of Artemis'],
   ['mausoleum', 'Mausoleum at Halicarnassus'],
@@ -139,6 +140,8 @@ const RUINS = [
   ['mausoleum', 'Mausoleum at Halicarnassus'],
   // The Hanging Gardens as a ruined mound, c. 100 CE-1899 (a representation).
   ['hanging-gardens', 'Hanging Gardens of Babylon'],
+  // Sennacherib's garden at Nineveh as a worn mound, from 612 BCE (a representation).
+  ['nineveh-garden', "Sennacherib's garden at Nineveh"],
   // The Temple of Zeus at Olympia, its columns thrown down in 522/551 (zeus.ts).
   ['zeus-statue', 'Statue of Zeus at Olympia'],
   // The Great Wall sections' unkept walls (each builds its own aged form).
@@ -251,6 +254,10 @@ const BUILD_STAGES = [
   // · '' the gardens c. 600 BCE · b60 neglected c. 275 BCE · -ruin (above) a
   // ruined mound from c. 100 CE. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['hanging-gardens', 'Hanging Gardens of Babylon', [30, 60]],
+  // Sennacherib's garden at Nineveh (a REPRESENTATION): b30 being built c. 705
+  // BCE · '' the garden c. 700 BCE · b70 grown full c. 645 BCE · -ruin (above) a
+  // worn mound from 612 BCE. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['nineveh-garden', "Sennacherib's garden at Nineveh", [30, 70]],
   // The Statue of Zeus at Olympia and its temple (zeus.ts): b20 the temple being
   // built c. 472 BCE · b50 the temple finished 456 BCE, still empty · '' the
   // statue c. 435 BCE · b80 burned 426 CE · -ruin (above) the earthquakes of

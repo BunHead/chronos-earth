@@ -147,6 +147,11 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // The Hanging Gardens (components/hangingGardens.ts), a representation in
   // true metres: Diodorus' 4 plethra (120 m) on a 128 m ground slab.
   'hanging-gardens': { widthM: 128, facingDeg: 0 },
+  // Sennacherib's garden at Nineveh (components/ninevehGarden.ts), a
+  // representation on a 140 m ground slab. facingDeg 90 turns the front (local
+  // +Z, the low side) to bearing 90: east, toward the river Khosr, which the
+  // mound's slope falls to in the Esri imagery (read 06 Dec 2026).
+  'nineveh-garden': { widthM: 140, facingDeg: 90 },
   'zeus-statue': { widthM: 88, facingDeg: 0 }, // the temple's precinct (zeus.ts): long axis east-west
   'artemis-temple': { widthM: 115, facingDeg: 0 },
   // The Mausoleum (components/mausoleum.ts) in true metres on its 60 m court,

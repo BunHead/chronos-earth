@@ -157,6 +157,18 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: -275, suffix: '-b60' },  // c. 275 BCE: neglected as Babylon empties (a guess)
     { from: 100, suffix: '-ruin' },  // c. 100 CE: a ruined mound, until Koldewey digs (1899)
   ],
+  // Sennacherib's garden at Nineveh (components/ninevehGarden.ts): the second,
+  // leading-theory variant of the Hanging Gardens, a REPRESENTATION, not a
+  // proof and not a second Wonder. All dates hedged: Sennacherib reigned
+  // 704-681 BCE and made Nineveh his capital c. 700 BCE (Archaeology magazine);
+  // Ashurbanipal reigned 668-627 BCE; Nineveh fell in 612 BCE. The Babylon
+  // variant's dates (above) are not touched.
+  'nineveh-garden': [
+    { from: -705, suffix: '-b30' },  // c. 705 BCE: Sennacherib's accession; building (a guess)
+    { from: -700, suffix: '' },      // c. 700 BCE: the garden (the pin's date)
+    { from: -645, suffix: '-b70' },  // c. 645 BCE: grown full, in Ashurbanipal's time (a guess)
+    { from: -612, suffix: '-ruin' }, // 612 BCE: Nineveh falls; a worn mound
+  ],
   // The Statue of Zeus at Olympia in its temple (zeus.ts), a representation.
   // Wikipedia ('Temple of Zeus, Olympia'; 'Statue of Zeus at Olympia').
   'zeus-statue': [
