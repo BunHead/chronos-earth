@@ -1311,10 +1311,22 @@ export default function App() {
       {showWelcome && (
         <Welcome
           onClose={() => { setShowWelcome(false); markWelcomeSeen(); }}
-          onTakeTour={tours.length > 0 ? () => { setActiveTour(tours[0]); setTourStep(0); } : undefined}
+          onTakeTour={tours.length > 0 ? () => {
+            setShowAbout(false);
+            setActiveTour(tours[0]);
+            setTourStep(0);
+          } : undefined}
         />
       )}
-      {showAbout && <Suspense fallback={null}><About onClose={() => setShowAbout(false)} onReplayWelcome={() => { setShowAbout(false); setShowWelcome(true); }} onOpenManifest={() => { setShowAbout(false); setShowManifest(true); }} /></Suspense>}
+      {showAbout && (
+        <Suspense fallback={null}>
+          <About
+            onClose={() => setShowAbout(false)}
+            onReplayWelcome={() => setShowWelcome(true)}
+            onOpenManifest={() => setShowManifest(true)}
+          />
+        </Suspense>
+      )}
       {showManifest && <Suspense fallback={null}><ShipsManifest onClose={() => setShowManifest(false)} /></Suspense>}
 
       {/* Roadmap 12, behind ?show=1 only. Deliberately plain: the engine is

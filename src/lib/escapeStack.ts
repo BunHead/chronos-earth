@@ -50,7 +50,7 @@ export function handleEscape(ctx: EscapeContext): boolean {
 function contextFor(e: KeyboardEvent): EscapeContext {
   const t = e.target as HTMLElement | null;
   const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-  const overlayOpen = !!document.querySelector('.bv-overlay, [aria-modal="true"]');
+  const overlayOpen = !!document.querySelector('dialog:modal, .bv-overlay:not(dialog), [aria-modal="true"]:not(dialog)');
   return { typing, overlayOpen };
 }
 
