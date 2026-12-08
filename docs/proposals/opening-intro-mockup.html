@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos Earth · Opening sequence concept</title>
+<style>
+:root{color-scheme:dark;color:#fff1db;background:#0f1119;font:1rem/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}
+main{max-width:78rem;margin:auto;padding:clamp(1rem,3vw,2.5rem)}
+header,.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem}
+h1,h2,p{margin:0}h1{font:normal clamp(2.2rem,6vw,4rem)/1.08 Georgia,serif}
+.kicker{font-weight:bold;color:#f1cb87;text-transform:uppercase;letter-spacing:.13em;font-size:.8rem}
+a{color:#ffdb9b}button{font:inherit;min-height:44px;padding:.35rem .75rem;color:#fff1db;background:#272a37;border:1px solid #8c8293;cursor:pointer}
+button.primary,button[aria-current=step]{background:#f1cb87;color:#211a12;border-color:#f1cb87;font-weight:bold}
+button:focus-visible,a:focus-visible{outline:3px solid #a9e1ff;outline-offset:3px}
+.panel{margin-top:1rem;background:#191c28;border:1px solid #726b7c;padding:.85rem 1rem}
+.sky{height:clamp(15rem,48vw,32rem);display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;
+background:radial-gradient(ellipse at 53% 45%,#29243e,#0b0c15 64%,#06070d)}
+.star{position:absolute;width:2px;height:2px;background:#ede0cb;border-radius:50%;z-index:-1}
+.disc{width:min(68%,32rem);aspect-ratio:2.8;border-radius:50%;transform:rotate(-16deg);background:
+radial-gradient(ellipse at center,#fff2b7 0 6%,#eea767 10%,#863b3e 22%,transparent 24%),
+repeating-radial-gradient(ellipse at center,#ed9a68 0%,#754361 5%,#291f37 9%,#b97f67 11%,#291f37 12%);
+box-shadow:0 0 3.5rem #d96f5d88;animation:disc-in 1.7s ease-out both}
+.planet{width:min(43%,17rem);aspect-ratio:1;border-radius:50%;background:
+radial-gradient(ellipse at 30% 38%,#ffcf8f 0 2%,#c86243 6%,transparent 23%),
+radial-gradient(ellipse at 41% 68%,#e88b5d 0 3%,#8b4537 10%,transparent 30%),
+radial-gradient(circle at 35% 23%,#d98761,#673a3d 56%,#1b1422 76%);border:2px solid #a0665e;
+box-shadow:0 0 2rem #e6836077,inset -.8rem -.5rem 2rem #0b0816;animation:planet-in 1.5s ease-out both}
+@keyframes disc-in{from{opacity:0;transform:scale(.65) rotate(-22deg)}}
+@keyframes planet-in{from{opacity:0;transform:scale(.55)}}
+.welcome{background:#262536;border:1px solid #b29b75;padding:1rem;width:min(90%,29rem)}
+.welcome h2{font:normal 2rem/1.13 Georgia,serif;margin:.25rem 0}.welcome button{margin-top:.75rem}
+.toolbar{justify-content:flex-start;margin-top:.65rem}.muted{color:#d2c8d2}
+.timeline{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}.timeline button{flex:1 1 9rem;text-align:left}
+.stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:0;width:min(92%,44rem);list-style:none}
+.stills li{background:#292738;border:1px solid #8c8293;padding:.55rem;overflow-wrap:anywhere}
+.glyph{display:block;color:#ffd69a;font-size:2rem}
+@media(prefers-reduced-motion:reduce){.disc,.planet{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div><p class="kicker">Chronos Earth · Opening sequence concept</p><h1>Before the first map</h1></div>
+<div class="toolbar"><button id="skip" class="primary" type="button">Skip intro</button><button id="replay" type="button">Replay intro</button></div></header>
+<section class="panel" aria-labelledby="scene-title">
+<div class="sky" id="sky">
+<div class="disc" id="disc" aria-hidden="true" hidden></div>
+<div class="planet" id="planet" aria-hidden="true" hidden></div>
+<ol class="stills" id="stills" hidden>
+<li><span class="glyph" aria-hidden="true">✧</span>Starfield</li>
+<li><span class="glyph" aria-hidden="true">◎</span>Disc around the young Sun</li>
+<li><span class="glyph" aria-hidden="true">●</span>Early Earth grows</li>
+</ol>
+<div class="welcome" id="welcome" hidden><p class="kicker">540 million years of mapped history</p>
+<h2>Welcome to Chronos Earth</h2>
+<p>Begin with Earth’s formation, then follow the evidence to the first available maps.</p>
+<button type="button" id="explore" class="primary">Explore the timeline</button>
+</div>
+<div class="welcome" id="globe" hidden><p class="kicker">Chronos Earth</p><h2>4.54 billion years ago</h2><p>Early Earth · illustrated era</p></div>
+</div>
+<h2 id="scene-title">Starfield</h2>
+<p id="description" class="muted">A dark starfield before the young Solar System comes into view.</p>
+<p id="status" role="status" class="muted"></p>
+<div class="toolbar" id="sequence" aria-label="Intro controls" role="group">
+<button id="pause" type="button" aria-pressed="false">Pause auto-advance</button>
+<button id="next" type="button">Next scene</button>
+</div>
+<section id="timeline" hidden aria-labelledby="time-heading">
+<h2 id="time-heading">Earth’s timeline</h2>
+<p class="muted">Overview milestones · spacing is schematic.</p>
+<div class="timeline" id="milestones"></div>
+<p id="time-note"></p>
+</section>
+</section>
+<p class="muted">Artist’s illustrations · sequence and timing compressed. The proposed 4.54 Ga opening extends the timeline. Maps remain limited to the eras with data.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const scenes=[
+ ['Starfield','A dark starfield before the young Solar System comes into view.'],
+ ['Protoplanetary disc','Dust and gas orbit the young Sun. Material gathers into larger bodies.'],
+ ['Early Earth','An artist’s impression of a growing, heating planet becoming rounded by gravity.'],
+ ['Welcome','The intro pauses here until you choose to explore.'],
+ ['Earth’s timeline','An overview from early Earth to the present.'],
+];
+const milestones=[
+ ['4.54 Ga','Earth forms','Approximate formation age. This stretch uses illustrations and sourced milestones.'],
+ ['~4 Ga','Early crust','Evidence is sparse. A milestone can explain what survives and what remains uncertain.'],
+ ['~2.4 Ga','Atmospheric oxygen rises','This label marks a broad transition with an approximate age.'],
+ ['538.8 Ma','Cambrian','The current mapped timeline begins here.'],
+ ['Present','Modern Earth','Modern imagery and the historical record.'],
+];
+let step=0,paused=false,timer;
+function remember(){try{localStorage.setItem('chronos-intro-concept-seen','1');}catch{}}
+function seen(){try{return localStorage.getItem('chronos-intro-concept-seen')==='1';}catch{return false;}}
+for(let i=0;i<120;i++){
+ const star=document.createElement('i');star.className='star';star.setAttribute('aria-hidden','true');
+ star.style.cssText=`left:${((i*83+19)%251)/2.51}%;top:${((i*i*19+23)%239)/2.39}%;opacity:${.27+(i%6)/10}`;
+ $('sky').prepend(star);
+}
+function update({announce=false}={}){
+ clearTimeout(timer);
+ const still=motion.matches && step<3;
+ const [title,text]=still?['The Solar System takes shape','A still sequence for reduced motion. The young Sun’s disc gives rise to early Earth.']:scenes[step];
+ $('scene-title').textContent=title;$('description').textContent=text;
+ $('disc').hidden=step!==1||still;$('planet').hidden=step!==2||still;
+ $('stills').hidden=!still;$('welcome').hidden=step!==3;$('globe').hidden=step!==4;
+ $('timeline').hidden=step!==4;$('sequence').hidden=step>=3;
+ $('pause').hidden=motion.matches;$('pause').setAttribute('aria-pressed',String(paused));
+ $('next').textContent=still?'Continue to Welcome':'Next scene';
+ $('skip').hidden=step===4;
+ if(announce)$('status').textContent=title;
+ if(step<3&&!paused&&!still)timer=setTimeout(()=>{
+   const moveFocus=step===2 && $('sequence').contains(document.activeElement);
+   step++;update({announce:true});if(moveFocus)$('explore').focus();
+ },[1900,3300,3000][step]);
+}
+function finish(){remember();step=4;update({announce:true});$('milestones').firstElementChild.focus();}
+$('skip').addEventListener('click',finish);
+$('explore').addEventListener('click',finish);
+$('replay').addEventListener('click',()=>{step=0;paused=false;update({announce:true});$('skip').focus();});
+$('next').addEventListener('click',()=>{step=motion.matches?3:step+1;update({announce:true});if(step===3)$('explore').focus();});
+$('pause').addEventListener('click',()=>{paused=!paused;update();$('status').textContent=paused?'Intro paused.':'Auto-advance resumed.';});
+motion.addEventListener('change',()=>{const wasPause=document.activeElement===$('pause');update();if(wasPause&&motion.matches)$('next').focus();});
+milestones.forEach(([age,title,note],i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=`${age} · ${title}`;
+ b.addEventListener('click',()=>{
+  [...$('milestones').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+  $('time-note').textContent=note;$('status').textContent=`${age}. ${title}. ${note}`;
+ });
+ b.setAttribute('aria-pressed',String(i===0));$('milestones').append(b);
+});
+$('time-note').textContent=milestones[0][2];
+step=seen()?4:0;update();
+</script>
+</body>
+</html>
