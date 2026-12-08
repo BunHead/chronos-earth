@@ -25,16 +25,33 @@ button:disabled{opacity:.65;cursor:default}:focus-visible{outline:3px solid #fff
 .transport{margin-top:1rem}.scrub{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.55rem 0}.scrub input{flex:1;min-width:8rem}
 a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}details{margin-top:1rem}li+li{margin-top:.35rem}
 @media(max-width:52rem){.layout{grid-template-columns:1fr}canvas{aspect-ratio:1.3}}
+
+@media(min-width:70rem) and (min-height:50rem){
+  #battle-theatre{position:relative;display:flex;flex-direction:column}
+  #battle-theatre canvas{aspect-ratio:1.39}
+  .transport{position:absolute;inset:auto .65rem .65rem;background:#191b17f5;margin:0;border-color:#b49761;box-shadow:0 8px 28px #0009}
+  #field-label{top:.75rem;bottom:auto}
+  .transport .controls{margin-top:0}
+  .transport{padding:.55rem .65rem}.transport .chips{margin-top:.35rem}
+  .transport .chips button{min-height:2.35rem}
+  #battle-theatre:has(#orbit:not([hidden])) .transport,#battle-theatre:has(#map:not([hidden])) .transport{position:static;box-shadow:none}
+}
+#battle-theatre.expanded{grid-column:1/-1}
+#battle-theatre:fullscreen{overflow:auto;background:#181a17}
+#battle-theatre:fullscreen canvas{height:min(78vh, calc(100vh - 12rem));aspect-ratio:auto}
+#battle-theatre:fullscreen .transport{position:static;margin:0}
+#volume{width:6rem}
+
 </style>
 </head>
 <body>
 <main>
 <header class="header">
-<div><p class="kicker">Chronos Earth · Battle viewer concept</p><h1>Hastings</h1><p>14 October 1066 · English and Norman forces</p></div>
+<div><p class="kicker">Chronos Earth · Battle viewer concept</p><h1>Hastings</h1><p>14 October 1066 · The fight for Senlac Ridge</p></div>
 <div class="weather"><strong>Morning · Overcast</strong><br><small>Art direction for review · historical verification pending</small></div>
 </header>
 <div class="layout">
-<figure>
+<figure id="battle-theatre">
 <div class="viewport" id="viewport">
 <canvas id="field" aria-hidden="true"></canvas>
 <svg id="map" hidden viewBox="0 0 840 465" role="img" aria-labelledby="map-title map-desc">
@@ -48,12 +65,28 @@ a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}detai
 <g id="map-normans"><path d="M250 310h330" stroke="#a7d5de" stroke-width="8" stroke-dasharray="14 9"/><text x="255" y="348">Norman archers and cavalry</text></g>
 </g></svg>
 <span id="field-label" aria-hidden="true">SENLAC RIDGE <b>·</b> OCTOBER MORNING</span>
+<section class="transport" aria-label="Battle playback">
+<div class="controls">
+<button id="play" type="button">Play</button><button id="pause" type="button">Pause</button>
+<label>Speed <select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="12">12×</option></select></label>
+<button id="mute" type="button" aria-pressed="true">Mute sound</button>
+<label>Volume <input id="volume" type="range" min="0" max="100" value="35"></label>
+<label><input id="still" type="checkbox"> Still frames</label>
+</div>
+<div class="chips" id="stages" role="group" aria-label="Jump to stage"></div>
+</section>
 </div>
 <figcaption>
+<div class="scrub"><label for="scrub">Reconstruction clock</label><input id="scrub" type="range" min="0" max="93" value="0" step=".1"><output id="clock" for="scrub" aria-live="off">0:00 / 1:33</output></div>
+<p class="muted" id="cue">Sound cue: quiet field ambience. Sounds are illustrative.</p>
+<p id="status" role="status" class="muted">Paused. At 1×, each reconstruction second takes one real second. This excerpt has illustrative durations.</p>
+<div class="controls"><button id="sample" type="button">Play sound sample</button></div>
+
 <p id="view">General’s view · overlooking the ridge</p>
 <div class="controls" id="cameras" role="group" aria-label="Camera presets">
 <button type="button" data-camera="general" aria-pressed="true">General’s view</button>
 <button type="button" data-camera="front" aria-pressed="false">Front-line POV</button>
+<button type="button" data-camera="follow" aria-pressed="false">Follow the charge</button>
 <button type="button" data-camera="orbit" aria-pressed="false">Free orbit</button>
 </div>
 <div class="controls" id="orbit" hidden role="group" aria-label="Orbit camera">
@@ -66,7 +99,7 @@ a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}detai
 <button type="button" data-shift="-14,0">Pan left</button><button type="button" data-shift="14,0">Pan right</button>
 <button type="button" data-shift="0,-14">Pan forward</button><button type="button" data-shift="0,14">Pan back</button>
 </div>
-<div class="controls"><label for="quality">Rendering</label><select id="quality"><option value="lite" selected>WebGL Lite</option><option value="full">WebGL full</option><option value="map">2D map</option></select></div>
+<div class="controls"><button type="button" id="expand" aria-pressed="false">Expand battlefield</button><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button><label for="quality">Rendering</label><select id="quality"><option value="full" selected>WebGL full</option><option value="lite">WebGL Lite</option><option value="map">2D map</option></select></div>
 <small>Modern OS Terrain 50 elevation. Original low-poly models and banners are illustrative. Positions and figure counts are schematic. In Free orbit, drag to rotate, Shift-drag to pan, or use the buttons.</small>
 </figcaption>
 </figure>
@@ -74,32 +107,21 @@ a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}detai
 <p class="kicker">Field report · <span id="phase-index">Stage 1 of 6</span></p>
 <h2 id="phase-name">Deployment</h2><p id="phase-note">The English line holds the ridge. Norman formations gather below.</p>
 <div class="unit"><strong>E · English line</strong><p>Housecarls with round shields and fyrd in wool tunics. Ridge position approximate. Formation strength unknown.</p></div>
-<div class="unit"><strong>N · Norman approach</strong><p>Archers with bows and mounted knights with kite shields. Routes and group locations are schematic.</p></div>
+<div class="unit"><strong>N · Norman approach</strong><p>Bowmen, illustrative crossbowmen and mounted Norman knights with kite shields. Routes and group locations are schematic.</p></div>
 </section>
 </div>
-<section class="transport" aria-label="Battle playback">
-<div class="controls">
-<button id="play" type="button">Play</button><button id="pause" type="button">Pause</button>
-<label>Speed <select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="12">12×</option></select></label>
-<button id="mute" type="button" aria-pressed="true">Mute sound</button>
-<label>Volume <input id="volume" type="range" min="0" max="100" value="35"></label>
-<label><input id="still" type="checkbox"> Still frames</label>
-</div>
-<div class="scrub"><label for="scrub">Reconstruction clock</label><input id="scrub" type="range" min="0" max="93" value="0" step=".1"><output id="clock" for="scrub" aria-live="off">0:00 / 1:33</output></div>
-<p class="muted" id="cue">Sound cue: quiet field ambience. Sounds are illustrative.</p>
-<p id="status" role="status" class="muted">Paused. At 1×, each reconstruction second takes one real second. This excerpt has illustrative durations.</p>
-<div class="controls"><button id="sample" type="button">Play sound sample</button></div>
-<div class="chips" id="stages" role="group" aria-label="Jump to stage"></div>
-</section>
+
 <details open><summary>Full text account and evidence</summary>
 <ol id="summary"></ol>
 <p><a href="hastings-preview/README.md">Terrain, model, audio and renderer credits</a></p>
+<p>The dragon of Wessex, Fighting Man and papal standard are interpreted motifs. Crossbowmen, mist, tracks, hedges and marsh locations are design studies pending historical review.</p>
 <p>Harold is killed and William wins. The manner of Harold’s death, exact unit positions and strength are uncertain. These stage divisions are editorial placeholders, pending Worf’s review.</p>
 </details>
 </main>
 <style>[hidden]{display:none!important}</style>
 <script src="hastings-preview/three-0.169.0.js"></script>
 <script src="hastings-preview/terrain.js"></script>
+<script src="hastings-preview/effects.js"></script>
 <script src="hastings-preview/scene.js"></script>
 <script src="hastings-preview/controls.js"></script>
 </body>

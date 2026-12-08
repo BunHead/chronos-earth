@@ -2,10 +2,10 @@
   const stages = [
     {name: 'Deployment', text: 'The English shield wall holds the ridge. Norman formations gather below.', seconds: 12, move: 0, sounds: ['shouts']},
     {name: 'Opening approach', text: 'Norman archers and mounted formations begin the approach. Exact starting positions are unknown.', seconds: 18, move: 8, sounds: ['arrows', 'hooves']},
-    {name: 'Assault on the ridge', text: 'William’s forces attack uphill. The English line holds during this portion of the reconstruction.', seconds: 17, move: 24, sounds: ['swords', 'shouts']},
+    {name: 'Assault on the ridge', text: 'William’s forces attack uphill. The English line holds during this portion of the reconstruction.', seconds: 17, move: 38, sounds: ['swords', 'shouts']},
     {name: 'Retreat and pursuit', text: 'Accounts describe retreat and pursuit. The intent and sequence remain uncertain.', seconds: 13, move: 10, sounds: ['shouts', 'hooves']},
-    {name: 'Renewed fighting', text: 'Fighting continues around the ridge. The positions illustrated here are schematic.', seconds: 19, move: 34, sounds: ['swords', 'arrows']},
-    {name: 'English defeat', text: 'Harold is killed and William wins. The manner of Harold’s death is disputed.', seconds: 14, move: 39, sounds: ['shouts']},
+    {name: 'Renewed fighting', text: 'Fighting continues around the ridge. The positions illustrated here are schematic.', seconds: 19, move: 42, sounds: ['swords', 'arrows']},
+    {name: 'English defeat', text: 'Harold is killed and William wins. The manner of Harold’s death is disputed.', seconds: 14, move: 47, sounds: ['shouts']},
   ];
   const names = {swords: 'clashing blades', shouts: 'distant shouts', hooves: 'galloping hooves', arrows: 'arrows in flight'};
   const $ = id => document.getElementById(id);
@@ -22,11 +22,12 @@
   const cameraNames = {
     general: 'General’s view · overlooking both armies',
     front: 'Front-line POV · at eye height beside the English shield wall',
+    follow: 'Follow camera · Norman mounted formation',
     orbit: 'Free orbit · rotate, pan and zoom',
   };
   let view, mode = 'general', playing = false, time = 0, frame = 0, start = 0, elapsed = 0, speed = 1, selected = -1;
   let lastDraw = -Infinity, drag, audio, output, sampleTimer;
-  let noise;
+  let noise, ambience, audioBeat = -1;
 
   const announce = message => { $('status').textContent = message; };
   function showMap(reason) {
@@ -46,7 +47,7 @@
       const mapOffset = Math.round(stage.move * -2.1);
       $('map-normans').setAttribute('transform', `translate(0 ${mapOffset})`);
     } else {
-      view.render(offset, time, still());
+      view.render(offset, time, still(), selected);
     }
     lastDraw = now;
   }
@@ -87,6 +88,14 @@
     syncVolume();
     await audio.resume();
   }
+  function wind(on) {
+    if (!on) { if (ambience) { ambience.stop(); ambience = null; } return; }
+    if (ambience || !audio || isMuted() || audio.state !== 'running') return;
+    ambience = audio.createBufferSource(); ambience.buffer = noise; ambience.loop = true;
+    const filter = audio.createBiquadFilter(), gain = audio.createGain();
+    filter.type = 'lowpass'; filter.frequency.value = 430; gain.gain.value = .093;
+    ambience.connect(filter).connect(gain).connect(output); ambience.start();
+  }
   function tone(at, duration, shape, from, to, volume) {
     const osc = audio.createOscillator(), gain = audio.createGain();
     osc.type = shape; osc.frequency.setValueAtTime(from, at);
@@ -126,7 +135,7 @@
     }
   }
   function cues(sounds, play) {
-    const text = sounds.map(name => names[name]).join(' · ');
+    const text = (playing ? 'wind · ' : '') + sounds.map(name => names[name]).join(' · ');
     $('cue').textContent = `Sound caption: ${text} (illustrative)`;
     if (play) sound(sounds[0]);
   }
@@ -155,8 +164,10 @@
   }
   function pause(message) {
     playing = false;
+    wind(false);
     cancelAnimationFrame(frame);
     $('play').disabled = false; $('pause').disabled = true;
+    if (selected >= 0) cues(stages[selected].sounds, false);
     if (message) announce(message);
   }
   function tick(now) {
@@ -164,6 +175,14 @@
     time = Math.min(total, elapsed + (now - start) / 1000 * speed);
     const previous = selected;
     update();
+    if (previous !== selected) audioBeat = -1;
+    const beat = Math.floor((time - stages[selected].start) / 2);
+    if (beat !== audioBeat) {
+      audioBeat = beat;
+      const sounds = stages[selected].sounds;
+      if (beat > 0) sound(sounds[beat % sounds.length]);
+      if ([2,4,5].includes(selected) && beat % 2 === 1) sound('swords');
+    }
     if (previous !== selected || (!still() && $('quality').value !== 'map' && now - lastDraw >= ($('quality').value === 'lite' ? 30 : 15))) render(now);
     if (time >= total) {
       const restore = document.activeElement === $('pause');
@@ -178,7 +197,8 @@
     elapsed = time; start = performance.now(); speed = Number($('speed').value); playing = true;
     $('play').disabled = true; $('pause').disabled = false; $('pause').focus();
     announce('Playing the reconstruction clock.');
-    if (!isMuted()) sound(stages[selected].sounds[0]);
+    audioBeat = -1; wind(true);
+    cues(stages[selected].sounds, true);
     frame = requestAnimationFrame(tick);
   });
   $('pause').addEventListener('click', () => { pause('Paused.'); $('play').focus(); });
@@ -196,13 +216,33 @@
   }
   $('scrub').addEventListener('input', () => seek(Number($('scrub').value)));
   $('quality').addEventListener('change', quality);
+  const theatre = $('battle-theatre');
+  function toggleTheatre() {
+    const expanded = theatre.classList.toggle('expanded');
+    $('expand').setAttribute('aria-pressed', String(expanded));
+    announce(expanded ? 'Battlefield expanded on the page.' : 'Battlefield returned to standard size.');
+  }
+  $('expand').addEventListener('click', toggleTheatre);
+  $('fullscreen').hidden = !document.fullscreenEnabled;
+  $('fullscreen').addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await theatre.requestFullscreen();
+    } catch {
+      announce('Fullscreen is unavailable. Use Expand battlefield to enlarge the view.');
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    $('fullscreen').setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
+  });
   $('still').addEventListener('change', () => render());
   motion.addEventListener('change', () => { $('still').checked = motion.matches; render(); });
   $('mute').addEventListener('click', async () => {
     $('mute').setAttribute('aria-pressed', String(!isMuted()));
     syncVolume();
+    wind(false);
     if (!isMuted()) {
-      try { await openAudio(); }
+      try { await openAudio(); wind(playing); }
       catch {
         $('mute').setAttribute('aria-pressed', 'true');
         announce('Audio unavailable. Text captions are still shown.');
@@ -272,5 +312,6 @@
       view.resize($('quality').value); render();
     }
   }).observe(canvas);
+  if (navigator.hardwareConcurrency <= 4 || navigator.deviceMemory && navigator.deviceMemory <= 4) $('quality').value = 'lite';
   update(); quality();
 })();
