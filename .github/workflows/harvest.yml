@@ -214,12 +214,10 @@ jobs:
       - name: Rebuild the core index
         if: '!cancelled()'
         run: node scripts/build-core-index.mjs
-      - name: Lint the data (report only — never lose a night's harvest)
+      - name: Lint the data before publishing
+        id: data-lint
         if: '!cancelled()'
-        # Warn-only: surfaces bad ids/coords/dates/categories in the log without
-        # discarding the whole additive harvest over one bad row. Run `npm run
-        # lint:data` locally (no --warn) to fail hard when cleaning up.
-        run: node scripts/lint-data.mjs --warn
+        run: node scripts/lint-data.mjs
       - name: Check hand-placed pins against Wikidata (warn only)
         if: '!cancelled()'
         # Lists any curated pin more than 25 km from its Wikidata P625, so a
@@ -229,7 +227,9 @@ jobs:
         timeout-minutes: 5
         run: node scripts/lint-data.mjs --warn --wikidata
       - name: Commit & push if the dataset grew
-        if: '!cancelled()'
+        # Earlier fetch failures can leave a usable partial harvest. Only
+        # publish if strict lint passed, regardless of those fetch outcomes.
+        if: ${{ !cancelled() && steps.data-lint.outcome == 'success' }}
         # CONFLICT-TOLERANT ON PURPOSE. This step used to be a bare
         # `git pull --rebase` + `git push`, and on 18 Sept 2026 somebody pushed
         # to public/data while the harvest was running: the rebase stopped on a
@@ -264,6 +264,7 @@ jobs:
 
           for attempt in 1 2 3; do
             if git pull --rebase --autostash origin main; then
+              node scripts/lint-data.mjs || exit 1
               if git push; then
                 echo "Harvest landed cleanly on attempt $attempt."
                 exit 0
@@ -292,6 +293,7 @@ jobs:
             node scripts/dedupe-places.mjs
             node scripts/disambiguate-names.mjs
             node scripts/build-core-index.mjs
+            node scripts/lint-data.mjs || exit 1
             git add public/data
             git diff --cached --quiet || git commit -m "Data: rebuild index after additive merge"
             if git push; then
