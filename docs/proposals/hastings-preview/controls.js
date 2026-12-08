@@ -22,6 +22,7 @@
   const cameraNames = {
     general: 'General’s view · overlooking both armies',
     front: 'Front-line POV · at eye height beside the English shield wall',
+    dawn: 'Morning light · looking east across the ridge',
     follow: 'Follow camera · Norman mounted formation',
     orbit: 'Free orbit · rotate, pan and zoom',
   };

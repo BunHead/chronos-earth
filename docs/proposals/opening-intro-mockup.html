@@ -21,6 +21,7 @@ background:radial-gradient(ellipse at 53% 45%,#29243e,#0b0c15 64%,#06070d)}
 .cosmos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .welcome{position:relative;z-index:1;background:#262536;border:1px solid #b29b75;padding:1rem;width:min(90%,29rem)}
 .welcome h2{font:normal 2rem/1.13 Georgia,serif;margin:.25rem 0}.welcome button{margin-top:.75rem}
+@media(max-width:44rem){#welcome{align-self:end;margin-bottom:.55rem}}
 .toolbar{justify-content:flex-start;margin-top:.65rem}.muted{color:#d2c8d2}
 .timeline{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}.timeline button{flex:1 1 9rem;text-align:left}
 .stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;padding:0;width:min(92%,44rem);list-style:none}
@@ -99,7 +100,13 @@ function progress(now){
   frame=requestAnimationFrame(progress);
 }
 $('cosmos').addEventListener('webglcontextlost', event=>{event.preventDefault();const focus=$('sequence').contains(document.activeElement);unavailable=true;update({announce:true});if(focus)$('next').focus();});
-$('intro-lite').addEventListener('change',()=>{if(paused&&visual&&step<3)visual(step,offset,lengths[step],$('intro-lite').checked);});
+function redrawStill() {
+  if(!visual||stillMode())return;
+  if(step===3)visual(3,lengths[2],lengths[2],$('intro-lite').checked);
+  if(paused&&step>0&&step<3)visual(step,offset,lengths[step],$('intro-lite').checked);
+}
+$('intro-lite').addEventListener('change',redrawStill);
+new ResizeObserver(redrawStill).observe($('cosmos'));
 function remember(){try{localStorage.setItem('chronos-intro-concept-seen','1');}catch{}}
 function seen(){try{return localStorage.getItem('chronos-intro-concept-seen')==='1';}catch{return false;}}
 for(let i=0;i<120;i++){
@@ -125,7 +132,7 @@ function update({announce=false}={}){
  $('skip').hidden=step===4;
  if(announce)$('status').textContent=title;
  if(step>0&&step<3&&!still)visual(step,offset,lengths[step],$('intro-lite').checked);
- if(step===3&&visual&&!stillMode())visual(2,lengths[2],lengths[2],$('intro-lite').checked);
+ if(step===3&&visual&&!stillMode())visual(3,lengths[2],lengths[2],$('intro-lite').checked);
  if(step<3&&!paused&&!still){started=performance.now()-offset*1000;frame=requestAnimationFrame(progress);}
 
 }

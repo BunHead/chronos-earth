@@ -1,32 +1,68 @@
 (() => {
   window.makeHastingsEffects = (T, scene, ground) => {
     const marker = new T.Object3D();
-    const forest = new T.InstancedMesh(new T.IcosahedronGeometry(1,1), new T.MeshStandardMaterial({color:0xffffff,roughness:1}), 540);
-    const trunks = new T.InstancedMesh(new T.CylinderGeometry(.23,.42,1,5), new T.MeshStandardMaterial({color:0x493826}), 440);
-    const shade = new T.InstancedMesh(new T.CircleGeometry(1,8),new T.MeshBasicMaterial({color:0x1d2923,transparent:true,opacity:.22,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}), 440);
     const color = new T.Color();
     const random = n => { const x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); };
-    const woods = [[-150,4,32,112],[150,16,32,105],[-103,153,74,29],[78,-67,62,19],[179,133,43,52]];
-    for(let i=0;i<forest.count;i++){
-      const hedgerow=i>=440;
-      const [cx,cz,rx,rz]=woods[i%woods.length];
-      const x=hedgerow ? -145 + (i-440)*2.9 : cx+(random(i)-.5)*2*rx;
-      const z=hedgerow ? -68+8*Math.sin(x*.02) : cz+(random(i+.7)-.5)*2*rz;
-      const y=ground(x,z), h=hedgerow ? 1.3+random(i+3) : 5+random(i+3)*9;
-      if(!hedgerow) {
-        marker.position.set(x,y+h*.43,z); marker.rotation.set(0,0,0); marker.scale.set(1,h*.86,1);
-        marker.updateMatrix(); trunks.setMatrixAt(i,marker.matrix);
-        marker.position.set(x-4,y+.05,z-3); marker.rotation.set(-Math.PI/2,0,.64); marker.scale.set(h,1.9,1);
-        marker.updateMatrix(); shade.setMatrixAt(i,marker.matrix);
+    // The two canopy silhouettes are baked from staggered crowns, with one instance per tree.
+    function crown(beech, lobes) {
+      const positions=[], normals=[], shades=[];
+      const lobe=new T.IcosahedronGeometry(1,0);
+      for (let i=0;i<lobes;i++) {
+        const a=i*2.39996, radius=i===0?0:.28+random(i+1)*.40;
+        const y=i===0?.60:(random(i+9)-.35)*.85;
+        const d=i===0?.60:.39+random(i+6)*.22;
+        const b=beech ? .76 : 1.16;
+        const mesh=lobe.clone().scale(d*b,d*(beech?1.3:.84),d*b)
+          .rotateY(a).translate(Math.cos(a)*radius*b,y,Math.sin(a)*radius*b);
+        const tint=.72+.27*random(i+4)+Math.max(0,y)*.22;
+        for(const value of mesh.attributes.position.array)positions.push(value);
+        for(const value of mesh.attributes.normal.array)normals.push(value);
+        for(let j=0;j<mesh.attributes.position.count;j++)shades.push(tint,tint,tint);
+        mesh.dispose();
       }
-      marker.position.set(x,y+h*.87,z);
-      marker.rotation.set(random(i)*.3,i,.25);
-      marker.scale.set(h*.42,h*.44,h*.37);
-      marker.updateMatrix(); forest.setMatrixAt(i,marker.matrix);
-      color.setHSL(.117+random(i+1)*.16,.30+random(i+2)*.24,.18+random(i+3)*.20);
-      forest.setColorAt(i,color);
+      lobe.dispose();
+      return new T.BufferGeometry()
+        .setAttribute('position',new T.Float32BufferAttribute(positions,3))
+        .setAttribute('normal',new T.Float32BufferAttribute(normals,3))
+        .setAttribute('color',new T.Float32BufferAttribute(shades,3));
     }
-    scene.add(shade,trunks,forest);
+    const leafy=new T.MeshStandardMaterial({vertexColors:true,roughness:1});
+    const oakFull=crown(false,13), beechFull=crown(true,13);
+    const oakLite=crown(false,6), beechLite=crown(true,6);
+    const oak=new T.InstancedMesh(oakFull,leafy,225);
+    const beech=new T.InstancedMesh(beechFull,leafy,215);
+    const bushes=new T.InstancedMesh(oakLite,leafy,194);
+    const trunks=new T.InstancedMesh(new T.CylinderGeometry(.19,.46,1,6),new T.MeshStandardMaterial({color:0x503a28}),880);
+    const shade=new T.InstancedMesh(new T.CircleGeometry(1,8),new T.MeshBasicMaterial({color:0x222a22,transparent:true,opacity:.19,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),440);
+    const palette=[0x35472b,0x46502a,0x697140,0x7f843a,0xa47c38,0xc38a44,0x935b39,0x915238];
+    const woods=[[-150,4,32,112],[150,16,32,105],[-103,153,74,29],[78,-67,62,19],[179,133,43,52]];
+    for (let i=0;i<440+bushes.count;i++) {
+      const hedge=i>=440;
+      const [cx,cz,rx,rz]=woods[i%woods.length];
+      const b=i-440;
+      const x=hedge ? -150+b*1.58 : cx+(random(i)-.5)*2*rx;
+      const z=hedge ? -68+7*Math.sin(x*.026)+(random(i+13)-.5)*2.8 : cz+(random(i+.7)-.5)*2*rz;
+      const y=ground(x,z), h=hedge ? .66+random(i+3)*.74 : 5+random(i+3)*9;
+      if (!hedge) {
+        marker.position.set(x,y+h*.36,z);marker.rotation.set(.043,i,.041);marker.scale.set(1,h*.72,1);
+        marker.updateMatrix();trunks.setMatrixAt(2*i,marker.matrix);
+        marker.position.set(x+.5,y+h*.61,z);marker.rotation.set(.21,i,.60);marker.scale.set(.62,h*.44,.62);
+        marker.updateMatrix();trunks.setMatrixAt(2*i+1,marker.matrix);
+        marker.position.set(x-h*.66,y+.05,z-h*.18);marker.rotation.set(-Math.PI/2,0,.36);marker.scale.set(h*.94,2.4,1);
+        marker.updateMatrix();shade.setMatrixAt(i,marker.matrix);
+      }
+      marker.position.set(x,y+h*(hedge?.57:.76),z);
+      marker.rotation.set(i*.027,i,.08);
+      marker.scale.set(h*(hedge?.96:.49), h*(hedge?.68:.48), h*(hedge?.94:.46));
+      marker.updateMatrix();
+      const tree=hedge?bushes:i<oak.count?oak:beech;
+      const index=hedge?b:i<oak.count?i:i-oak.count;
+      tree.setMatrixAt(index,marker.matrix);
+      const choices=hedge?4:palette.length;
+      color.setHex(palette[Math.floor(random(i+11)*choices)]).multiplyScalar(.76+random(i+6)*.33);
+      tree.setColorAt(index,color);
+    }
+    scene.add(shade,trunks,bushes,oak,beech);
     const wet = new T.Mesh(new T.CircleGeometry(1,32),new T.MeshStandardMaterial({color:0x3b605a,roughness:.27,metalness:.15}));
     wet.rotation.x=-Math.PI/2; wet.scale.set(15,6,1); wet.position.set(102,ground(102,124)+.45,124); scene.add(wet);
     const reeds = new T.InstancedMesh(new T.ConeGeometry(.15,1.2,3),new T.MeshStandardMaterial({color:0x8d7952}),105);
@@ -45,7 +81,7 @@
     const plume = new T.CanvasTexture(canvas);
     const mist=[];
     for(let i=0;i<17;i++){
-      const cloud=new T.Sprite(new T.SpriteMaterial({map:plume,color:i<12?0xdbe2d7:0x999387,transparent:true,opacity:.22,depthWrite:false,fog:false}));
+      const cloud=new T.Sprite(new T.SpriteMaterial({map:plume,color:i<12?0xdbe2d7:0x999387,transparent:true,opacity:.26,depthWrite:false,fog:false}));
       mist.push(cloud);scene.add(cloud);
     }
     const tracks=new Float32Array(180*6);
@@ -83,6 +119,9 @@
       standards('#24454b','cross',37,73,true),
     ];
     return (time,advance,phase,still,lite)=>{
+      oak.geometry=lite?oakLite:oakFull;
+      beech.geometry=lite?beechLite:beechFull;
+      shade.visible=!lite;
       for(const [i,{flag,cloth,x,z,moving}] of flags.entries()){
         const pos=moving?z-advance*1.55:z;
         flag.position.set(x,ground(x,pos),pos);
@@ -101,7 +140,7 @@
         const x=smoke?24+(i-12)*12+drift%14:-117+i*22+Math.sin(drift*.15+i)*7;
         const z=smoke?74-advance*1.65:108+Math.sin(i)*17;
         cloud.position.set(x,ground(x,z)+(smoke?1.5+i*.19:3.6),z);
-        cloud.scale.set(smoke?16:41,smoke?8:11,1);
+        cloud.scale.set(smoke?16:49,smoke?8:8.5,1);
       }
       shafts.visible=!lite&&!still&&[1,2,4].includes(phase);
       if(shafts.visible){

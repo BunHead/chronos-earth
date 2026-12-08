@@ -18,7 +18,15 @@
   const skin = 0xc49b77, wood = 0x684b31, gold = 0xc6a460, red = 0x923d31;
   const linen = 0xb7a989, blue = 0x38595b;
   const box = new T.BoxGeometry(1, 1, 1), ball = new T.IcosahedronGeometry(1, 0);
-  const torso = new T.CylinderGeometry(.95, 1.11, 1, 6);
+  const torso = new T.CylinderGeometry(.96, 1.04, 1, 10);
+  const head = new T.SphereGeometry(1, 12, 8);
+  const helmet = new T.LatheGeometry([
+    new T.Vector2(0, .79), new T.Vector2(.46,.59), new T.Vector2(.81,.19),
+    new T.Vector2(1,-.28), new T.Vector2(1,-.38),
+  ], 12);
+  const link = new T.RingGeometry(.62, 1, 6);
+  const ring = new T.TorusGeometry(1,.10,4,10);
+  const shieldRim = new T.TorusGeometry(.373,.018,5,28);
   const tube = new T.CylinderGeometry(1, 1, 1, 8), cone = new T.ConeGeometry(1, 1, 8);
   const kite = new T.Shape();
   kite.moveTo(0, -.48); kite.lineTo(-.27, .17); kite.lineTo(-.26, .32);
@@ -43,15 +51,15 @@
       part(torso, tunic, 0, .88, 0, .219, .33, .155),
       part(box, leather, 0, 1.07, 0, .42, .065, .31),
       part(box, leather, -.10, 1.27, -.151, .041, .49, .026, 0, 0, -.44),
-      part(ball, skin, 0, 1.59, .03, .135, .17, .13),
-      part(cone, armored ? iron : linen, 0, 1.74, 0, .16, .21, .15),
+      part(head, skin, 0, 1.59, .022, .106, .139, .109),
+      part(helmet, armored ? iron : linen, 0, 1.692, .005, .135, .22, .132),
     ];
-    if (armored) pieces.push(part(box, iron, 0, 1.59, .147, .032, .14, .026));
+    if (armored) pieces.push(part(box, iron, 0, 1.61, .126, .023, .135, .024));
     for (const side of [-1, 1]) {
-      pieces.push(part(box, leather, side * (mounted ? .27 : .12), .48, 0, .13, .79, .15, 0, 0, mounted ? side * .32 : 0));
+      pieces.push(part(torso, leather, side * (mounted ? .27 : .114), .48, 0, .073, .79, .085, 0, 0, mounted ? side * .32 : 0));
       pieces.push(part(box, leather, side * (mounted ? .39 : .12), .085, .05, .15, .16, .25));
-      pieces.push(part(box, tunic, side * .265, 1.25, .10, .14, .36, .15, -.58, 0, side * .17));
-      pieces.push(part(ball, skin, side * .31, 1.14, .25, .08, .08, .09));
+      pieces.push(part(torso, tunic, side * .255, 1.25, .10, .078, .40, .074, -.58, 0, side * .17));
+      pieces.push(part(head, skin, side * .304, 1.12, .25, .055, .072, .062));
     }
     if (mounted) {
       pieces.push(part(kiteBoard, blue, -.28, 1.04, .31, 1, 1, 1, 0, -.16, .17));
@@ -86,7 +94,10 @@
     const y = role === 'knight' ? .86 : 0;
     const pieces = [
       part(box, gold, .04, y + 1.07, .164, .078, .065, .025),
-      part(ball, skin, 0, y + 1.58, .156, .035, .066, .042),
+      part(head, skin, 0, y + 1.572, .125, .026, .039, .034),
+      part(head, skin, -.106, y + 1.59, .023, .029, .042, .022),
+      part(head, skin, .106, y + 1.59, .023, .029, .042, .022),
+      part(box, 0x785047, 0, y + 1.531, .117, .053, .009, .008),
       part(box, leather, -.050, y + 1.621, .143, .032, .016, .014),
       part(box, leather, .050, y + 1.621, .143, .032, .016, .014),
       part(box, linen, 0, y + .754, -.158, .31, .027, .026),
@@ -95,12 +106,29 @@
       for (let row = 0; row < 7; row++) {
         for (let column = 0; column < 7; column++) {
           const x = (column - 3) * .047 + row % 2 * .016;
-          const z = .174 - Math.abs(x) * .30;
-          pieces.push(part(box, row % 2 ? 0x8b8b80 : 0x4a504d, x, y + 1.14 + row * .039, -z, .031, .012, .013, 0, 0, .25));
+          const z = .173 - Math.abs(x) * .25;
+          pieces.push(part(link, row % 2 ? 0x85877e : 0x525855, x, y + 1.13 + row * .041, -z, .022, .016, .014, .28, Math.PI+x*.8, .18));
+          if (column % 2 === 0) pieces.push(part(link, 0x92948a, x, y + 1.13 + row * .041, z, .018, .015, .014, .28, x*.8, -.18));
         }
       }
     }
     return pieces;
+  }
+  function shieldPaint(role) {
+    const trim = 0xd3ab62, pale = 0xe0c38c;
+    if (role === 'knight') return [
+      part(box, pale, -.29, 1.94, .386, .058,.56,.012,0,-.16,.17),
+      part(box, trim, -.284, 2.00, .388, .37,.051,.012,0,-.16,.17),
+      part(ring, iron, -.29, 1.99, .411,.081,.081,.047),
+    ];
+    if (role !== 'housecarl' && role !== 'fyrd') return [];
+    return [
+      part(shieldRim, trim, -.22,1.16,.406,1,1,1),
+      ...[0,1,2,3,4,5].map(i => {
+        const a=i*Math.PI/3;
+        return part(box, i%2?pale:trim, -.22+Math.cos(a)*.23, 1.16+Math.sin(a)*.23,.399,.19,.028,.014,0,0,a);
+      }),
+    ];
   }
   function horse() {
     const horse = 0x75513e;
@@ -151,10 +179,11 @@
   window.makeHastingsScene = canvas => {
     const renderer = new T.WebGLRenderer({canvas, antialias: false, powerPreference: 'low-power'});
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(56, 1, .18, 1250);
-    scene.fog = new T.FogExp2(0xa2a8a2, .00245);
+    scene.fog = new T.FogExp2(0xc5b8a5, .00185);
+    const morning = new T.Vector3(.91,.107,.39).normalize();
     const sky = new T.Mesh(new T.SphereGeometry(730, 22, 12), new T.ShaderMaterial({
       side: T.BackSide, depthWrite: false,
-      uniforms: {sunAt: {value: new T.Vector3(.79, .16, .59).normalize()}},
+      uniforms: {sunAt: {value: morning}},
       vertexShader: 'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader: `uniform vec3 sunAt; varying vec3 v;
         void main(){vec3 d=normalize(v);float h=max(d.y,0.);
@@ -162,18 +191,19 @@
         float cloud=sin(sky.x*5.3+sin(sky.y*3.6))+cos(sky.y*6.8+sin(sky.x*7.2))*.63;
         cloud+=.23*sin(sky.x*21.+sky.y*14.);
         cloud=smoothstep(-.55,1.35,cloud);
-        vec3 c=mix(vec3(.70,.72,.70),vec3(.34,.40,.44),sqrt(h));
-        c=mix(c,vec3(.60,.61,.60),cloud*.66*max(h,.28)); float glow=max(dot(d,sunAt),0.);
-        c+=vec3(.23,.16,.075)*pow(glow,14.);
-        c+=vec3(.18,.14,.08)*smoothstep(.9994,.99975,glow);gl_FragColor=vec4(c,1.);}`,
+        vec3 c=mix(vec3(.85,.75,.61),vec3(.32,.50,.66),sqrt(h));
+        c=mix(c,vec3(.82,.69,.56),cloud*.48*max(h,.29)); float glow=max(dot(d,sunAt),0.);
+        c+=vec3(.26,.12,.035)*pow(glow,22.);
+        c+=vec3(.36,.22,.09)*pow(glow,690.);
+        c=mix(c,vec3(1.,.962,.78),smoothstep(.999945,.999970,glow));gl_FragColor=vec4(c,1.);}`,
     }));
     scene.add(sky);
-    scene.add(new T.HemisphereLight(0xd8e0e3, 0x666046, 2.0));
-    const sun = new T.DirectionalLight(0xffdb9d, 1.75);
-    sun.position.set(155,48,142);sun.target.position.set(0,20,22);
+    scene.add(new T.HemisphereLight(0xc5d5e3, 0x57463b, 1.46));
+    const sun = new T.DirectionalLight(0xffc67c, 2.65);
+    sun.target.position.set(0,25,22);sun.position.copy(morning).multiplyScalar(237).add(sun.target.position);
     sun.shadow.mapSize.set(1024,1024);
     Object.assign(sun.shadow.camera,{left:-149,right:149,top:120,bottom:-120,near:1,far:420});
-    sun.shadow.normalBias=.18;sun.shadow.bias=-.00015;
+    sun.shadow.normalBias=.10;sun.shadow.bias=-.00015;
     scene.add(sun,sun.target);
 
     const terrain = new T.PlaneGeometry(span, span, 100, 100);
@@ -183,7 +213,7 @@
     for (let i = 0; i < vertices.count; i++) {
       const x = vertices.getX(i), z = vertices.getZ(i);
       vertices.setY(i, ground(x, z));
-      const tint = .84 + Math.sin(x * .14 + z * .33) * .12 + Math.cos(z * .062 + x * .09) * .26;
+      const tint = .84 + Math.sin(x * .041 + z * .08) * .11 + Math.cos(z * .022 + x * .04) * .23;
       const track = Math.exp(-((x + 78 - 17 * Math.sin(z * .019)) ** 2) / 32);
       const marsh = Math.exp(-((x - 98) ** 2 + (z - 110) ** 2) / 1800);
       const ink = turf.clone().multiplyScalar(tint).lerp(new T.Color(0x876047), track * .84).lerp(new T.Color(0x3e5042), marsh);
@@ -198,11 +228,16 @@
         vec2 cell=floor(fieldCoord*15.);
         float grit=fract(sin(dot(cell,vec2(127.1,311.7)))*43758.5453);
         float furrow=sin(fieldCoord.x*3.+sin(fieldCoord.y*.2)*1.4);
-        diffuseColor.rgb*=.90+.19*grit+.038*furrow;`);
+        float wear=1.-smoothstep(.6,2.9,abs(fieldCoord.x+78.-17.*sin(fieldCoord.y*.019)));
+        float bank=sin(fieldCoord.y*.36+fieldCoord.x*.45)*cos(fieldCoord.x*.31-fieldCoord.y*.3);
+        float wornGrass=smoothstep(.21,.66,bank+.27*sin(fieldCoord.y*.083));
+        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.19,.84,.61),max(.28*wornGrass,.88*wear));
+        diffuseColor.rgb*=.87+.21*grit+.023*furrow;`);
     };
     const field=new T.Mesh(terrain,turfMaterial);field.receiveShadow=true;scene.add(field);
 
     const puppet = new T.Object3D();
+    const tunics = [0xe9d8bc,0xa9c0b2,0xe7bca0,0xddd8c1,0xa4a9ba,0xc6b495].map(ink => new T.Color(ink));
     const groups = [
       {role:'housecarl', n: 560, columns: 112, x: -100, z: 0, spread: 1.8, rows: 1.6, angle: 0, move: .10},
       {role:'fyrd', n: 784, columns: 112, x: -106, z: -13, spread: 1.94, rows: -2.1, angle: 0, move: .12},
@@ -223,7 +258,8 @@
       else distant.push(part(box, ink, -.18, .98, .19, .53, .61, .10));
       const detailed = body(group.role, mounted ? .86 : 0);
       const limbs = detailed.splice(6 + (['housecarl','knight'].includes(group.role) ? 1 : 0), 8);
-      const equipment = detailed.splice(detailed.length - (group.role==='housecarl'?5:3));
+      const count = group.role === 'housecarl' ? 5 : ['knight','fyrd'].includes(group.role) ? 4 : 3;
+      const equipment = [...detailed.splice(-count), ...shieldPaint(group.role)];
       const make = (pieces, capacity) => {
         const mesh = new T.InstancedMesh(combine(pieces), material, capacity);
         mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); mesh.count = 0;
@@ -268,7 +304,7 @@
       mode = name;
       const centre = name === 'general' ? 42 : 19;
       target.set(0, ground(0, centre) + 2, centre);
-      [azimuth, elevation, radius] = name === 'general' ? [-.35, .61, 150] : [.5, .48, 110];
+      [azimuth, elevation, radius] = name === 'general' ? [-1.98, .30, 157] : [.5, .48, 110];
     }
     preset('general');
     function resize(next) {
@@ -284,6 +320,9 @@
       if (mode === 'front') {
         camera.position.set(-5, ground(-5, -2.2) + 1.67, -2.2);
         camera.lookAt(0, ground(0, 37) + 2.0, 37);
+      } else if (mode === 'dawn') {
+        camera.position.set(-74,ground(-74,5)+4.3,5);
+        camera.lookAt(-74+morning.x*42,camera.position.y+1.7,5+morning.z*42);
       } else if (mode === 'follow') {
         const z = still ? 39 : 73 - progress * 1.8;
         camera.position.set(16, ground(16, z + 17) + 8.5, z + 17);
@@ -308,14 +347,17 @@
           const retreat = stage === 5 && group.angle === 0 ? Math.max(0, progress - 42) * (1 + .5 * Math.sin(i * 3.4)) : 0;
           const z = group.z + row * group.rows + progress * group.move + Math.sin(x * .041) * 2.8 - retreat;
           const step = still ? 0 : Math.sin(time * (stage === 0 ? 2 : active ? 8 : 5) + i * .61);
-          const close = Math.hypot(x - camera.position.x, z - camera.position.z, camera.position.y - 24) < (lite ? 18 : 38) && group.near.count < (lite ? 32 : 120);
           const y = ground(x,z) + step * (stage === 0 ? .018 : group.mounted ? .11 : .055);
+          const close = Math.hypot(x-camera.position.x, z-camera.position.z, y-camera.position.y)
+            < (lite ? 18 : 38) && group.near.count < (lite ? 32 : 120);
           puppet.scale.setScalar(.93 + (i % 9) * .017);
           puppet.position.set(x,y,z); puppet.rotation.set(step * .032,group.angle,0); puppet.updateMatrix();
           if (!close) {
             group.far.setMatrixAt(group.far.count++,puppet.matrix);
             continue;
           }
+          const dyes=tunics[(i + row*3)%tunics.length];
+          group.near.setColorAt(group.near.count,dyes);
           group.near.setMatrixAt(group.near.count++,puppet.matrix);
           group.kit.setMatrixAt(group.kit.count++,puppet.matrix);
           if (group.mounted) {
@@ -338,6 +380,7 @@
           }
         }
         for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
+        if(group.near.instanceColor) group.near.instanceColor.needsUpdate = true;
       }
       puppet.scale.setScalar(1);
       effects(time, progress, stage, still, lite);
