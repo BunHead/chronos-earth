@@ -96,6 +96,7 @@ const MODELS: Array<[string, string]> = [
   ['hardwick-hall', 'Hardwick Hall (New and Old Halls)'],
   ['wollaton-hall', 'Wollaton Hall'],
   ['derby-cathedral', 'Derby Cathedral (All Saints)'],
+  ['peveril-castle', 'Peveril Castle (Castleton, the ruin and its history)'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['terracotta-army', 'Terracotta Army (Pit 1, Qin)'],
   ['circle', 'Stone circle'],
@@ -178,6 +179,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   'hardwick-hall': { title: 'Hardwick Hall', lat: 53.16883, lon: -1.30874 },
   'wollaton-hall': { title: 'Wollaton Hall', lat: 52.948, lon: -1.2096 },
   'derby-cathedral': { title: 'Derby Cathedral', lat: 52.9248, lon: -1.4773 }, // the Wikidata point, inside the body
+  'peveril-castle': { title: 'Peveril Castle', lat: 53.34028, lon: -1.77722 }, // Wikipedia's point, in the bailey
   'neuschwanstein': { title: 'Neuschwanstein Castle', lat: 47.5576, lon: 10.7498 },
   'terracotta-army': { title: 'Terracotta Army', lat: 34.3847, lon: 109.2731 }, // Pit 1's hall (Wikipedia 34°23′5″N 109°16′23″E)
   circle: { title: 'Avebury Stone Circle', lat: 51.4286, lon: -1.854 },
@@ -239,6 +241,8 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   'wollaton-hall': { label: 'Through time — building · as built · after the fire · Wyatville and museum', max: 1, kind: 'build' },
   // Derby Cathedral's six stages (derbyCathedral.ts); the globe swaps the same ones by date.
   'derby-cathedral': { label: 'Through time — tower rising · tower done · rebuilding · Gibbs · retrochoir rising · today', max: 1, kind: 'build' },
+  // Peveril Castle's five stages (peverilCastle.ts); the globe swaps the same ones by date.
+  'peveril-castle': { label: 'Through time — Norman castle · the keep · complete · lead stripped · ruin today', max: 1, kind: 'build' },
   // The Royal Mile's six stages (royalMile.ts); the globe swaps the same ones by date.
   'royal-mile': { label: 'Through time — new burgh · walled burgh · 1647 · 1765 · bridges · today', max: 1, kind: 'build' },
   // The Canongate's seven stages (canongate.ts); the globe swaps the same ones by date.

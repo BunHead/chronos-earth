@@ -164,6 +164,18 @@ letter — every rule here was paid for with a real failure.
 - A test that probes the highest point in a rectangle only sees VERTICES: a
   rectangle inside a tall box's face finds nothing tall. Make the probe take
   in the whole part, corners and all (Hardwick Hall towers).
+- Peveril Castle (Dec 2026, cloud): Esri's photo tiles at
+  server.arcgisonline.com reached; Historic England and English Heritage did
+  not (DNS). Wikipedia's raw pages gave 429, but its page PDF
+  (`/api/rest_v1/page/pdf/...`) came through.
+- OpenStreetMap's walls sat about 6 m south of Esri's photo at Peveril.
+  Register on a long straight wall, not on paths (paths are drawn roughly).
+  An aerial photo taken at an angle leans tall things: the keep's top showed
+  about 8 m from its feet. Match the feet, not the top.
+- A model on a crag: the .glb carries the crag top plus a short skirt; the
+  cliffs, the block's sides and the trees are viewerOnly. Viewer-only parts
+  still count in the footprint, so keep tree crowns inside the ground block.
+- `review-renders/` PNGs are gitignored: add them with `git add -f`.
 
 ## Scene truths
 

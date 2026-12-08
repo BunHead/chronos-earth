@@ -38,6 +38,7 @@ import { buildChatsworth } from './chatsworth';
 import { buildHardwickHall } from './hardwickHall';
 import { buildWollatonHall } from './wollatonHall';
 import { buildDerbyCathedral } from './derbyCathedral';
+import { buildPeverilCastle } from './peverilCastle';
 import { buildRoyalMile } from './royalMile';
 import { buildGreatWallSection, isGwSectionModel, SPECS as GW_SPECS, GW_SECTION_MODELS } from './greatWallSections';
 import { buildCanongate } from './canongate';
@@ -5851,6 +5852,13 @@ export function buildModel(
     // its history (derbyCathedral.ts). A representation.
     ground = '#6d8247';
     buildDerbyCathedral(group, buildFrac);
+  } else if (model === 'peveril-castle') {
+    // Peveril Castle on its crag at Castleton, through its history, to the
+    // fragmentary ruin of today (peverilCastle.ts). A representation.
+    ground = '#6f8a49';
+    buildPeverilCastle(group, buildFrac);
+    // It builds its own ruin (the last stage): never the generic collapse.
+    group.userData.selfRuined = true;
   } else if (model.startsWith('meso-')) {
     // A whole-site temple measured off OpenStreetMap (scripts/build-meso-site.mjs).
     const spec = (MESO_TEMPLES as MesoTemple[]).find((t) => t.model === model);

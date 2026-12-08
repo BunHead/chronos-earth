@@ -233,6 +233,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // turned onto its real bearing (82.8, read off Esri's map), so the facing is 0.
   // The width is the world span of its invisible pad (derbyFitWidthM()).
   'derby-cathedral': { widthM: 71.85, facingDeg: 0 },
+  // Peveril Castle (components/peverilCastle.ts), authored north-up in true
+  // metres round the pin, on its crag's ground block (168 m square, the same in
+  // every stage: peverilFitWidthM()), so the facing is 0.
+  'peveril-castle': { widthM: 168, facingDeg: 0 },
   'terracotta-army': { widthM: 266, facingDeg: 0 }, // Pit 1 (230 m) + its rim, authored north-up in true metres
   // 3D monuments batch 2, built in TRUE METRES (lib/landmarkMesh.ts): the
   // width is each model's own span (manifest footprint), so scale ×1.

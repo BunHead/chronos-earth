@@ -1271,5 +1271,25 @@
   "derby-cathedral-b85": {
     "footprint": 7.185,
     "kb": 40
+  },
+  "peveril-castle": {
+    "footprint": 16.8,
+    "kb": 72
+  },
+  "peveril-castle-b10": {
+    "footprint": 16.8,
+    "kb": 45
+  },
+  "peveril-castle-b30": {
+    "footprint": 16.8,
+    "kb": 57
+  },
+  "peveril-castle-b50": {
+    "footprint": 16.8,
+    "kb": 72
+  },
+  "peveril-castle-b70": {
+    "footprint": 16.8,
+    "kb": 71
   }
 }
