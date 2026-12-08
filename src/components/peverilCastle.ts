@@ -55,7 +55,7 @@ import { BASE_M, PIN_M, GRID, HEIGHTS_DM } from '../data/peverilGround';
  *    over Esri World Imagery (z19, 0.18 m pixels) OSM sits 6 m south of the
  *    photo, so every OSM point is moved 6 m north and 0.5 m east (OSM_SHIFT),
  *    which lays the north wall (low, so it barely leans in the photo) on the
- *    photo's. The photo was taken from the south: the keep's top leans about 5 m
+ *    photo's. The photo was taken from the south: the keep's top leans 5 to 8 m
  *    north of its feet there. Good to about 3 m.
  *  - GROUND: AWS Terrain Tiles (Terrarium, zoom 15), baked into
  *    data/peverilGround.ts by scripts/fetch-peveril-ground.py. The bailey falls

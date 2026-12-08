@@ -171,7 +171,7 @@ letter — every rule here was paid for with a real failure.
 - OpenStreetMap's walls sat about 6 m south of Esri's photo at Peveril.
   Register on a long straight wall, not on paths (paths are drawn roughly).
   An aerial photo taken at an angle leans tall things: the keep's top showed
-  about 8 m from its feet. Match the feet, not the top.
+  5 to 8 m from its feet. Match the feet, not the top.
 - A model on a crag: the .glb carries the crag top plus a short skirt; the
   cliffs, the block's sides and the trees are viewerOnly. Viewer-only parts
   still count in the footprint, so keep tree crowns inside the ground block.
