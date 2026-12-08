@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useModalDialog } from '../lib/modalDialog';
 
 /**
  * Welcome
@@ -51,26 +51,16 @@ interface WelcomeProps {
 }
 
 export default function Welcome({ onClose, onTakeTour }: WelcomeProps) {
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const dialog = useModalDialog(onClose, '#chronos-search');
 
   return (
-    <div className="welcome-scrim" onClick={onClose}>
-      <div
-        className="welcome-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="welcome-title"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <dialog
+      className="welcome-scrim modal-overlay"
+      aria-labelledby="welcome-title"
+      ref={dialog}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <div className="welcome-card">
         <p className="welcome-eyebrow">Free · No ads · No accounts</p>
         <h2 className="welcome-title" id="welcome-title">
           Welcome to Chronos Earth
@@ -98,7 +88,7 @@ export default function Welcome({ onClose, onTakeTour }: WelcomeProps) {
         </ol>
 
         <div className="welcome-actions">
-          <button className="welcome-go" ref={closeRef} onClick={onClose}>
+          <button className="welcome-go" data-modal-focus onClick={onClose}>
             Start exploring
           </button>
           {onTakeTour && (
@@ -118,6 +108,6 @@ export default function Welcome({ onClose, onTakeTour }: WelcomeProps) {
           lighter mode. You can read this again any time from <b>⋯ → About</b>.
         </p>
       </div>
-    </div>
+    </dialog>
   );
 }

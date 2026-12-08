@@ -31,6 +31,7 @@ import {
   type ReviewData,
   type ReviewStatus,
 } from './lib/review';
+import { openModalDialog } from './lib/modalDialog';
 
 removeLegacyMakerToken();
 
@@ -1279,7 +1280,9 @@ refresh(); // also boots the dial + sky
 // is reused card by card (sequentially, so the page never stutters), and each
 // card wears the model's review badge and opens it in the viewer on click.
 // ─────────────────────────────────────────────────────────────────────────
-const galleryEl = document.getElementById('gallery') as HTMLDivElement;
+const galleryEl = document.getElementById('gallery') as HTMLDialogElement;
+let closeGalleryDialog: (() => void) | undefined;
+let galleryTimer: number | undefined;
 const gGrid = document.getElementById('gGrid') as HTMLDivElement;
 const thumbCache = new Map<string, string>();
 let thumbRenderer: THREE.WebGLRenderer | null = null;
@@ -1351,8 +1354,14 @@ function needsApproval(model: string): boolean {
   return !rec.status && !rec.rework;
 }
 
+function closeGallery() {
+  window.clearTimeout(galleryTimer);
+  closeGalleryDialog?.();
+  closeGalleryDialog = undefined;
+}
+
 function openGallery() {
-  galleryEl.classList.add('open');
+  if (galleryEl.open) return;
   gGrid.innerHTML = '';
   // Never-reviewed models sort to the FRONT so the Captain sees at a glance
   // what still needs his eye; a count badge in the header tallies them.
@@ -1363,17 +1372,19 @@ function openGallery() {
     countEl.textContent = pending ? `${pending} need approval` : 'all reviewed ✓';
     countEl.classList.toggle('clear', pending === 0);
   }
+  closeGalleryDialog = openModalDialog(galleryEl, closeGallery, '#galleryBtn');
   const step = () => {
     const next = queue.shift();
-    if (!next || !galleryEl.classList.contains('open')) return;
+    if (!next || !galleryEl.open) return;
     const [model, label] = next;
-    const card = document.createElement('div');
+    const card = document.createElement('button');
+    card.type = 'button';
     card.className = needsApproval(model) ? 'gcard needs' : 'gcard';
     const badge = badgeFor(model);
-    card.innerHTML = `<img alt="${label}" /><div class="gmeta"><span class="gname">${label}</span><span class="gbadge ${badge.cls}">${badge.text}</span></div>`;
+    card.innerHTML = `<img alt="" /><span class="gmeta"><span class="gname">${label}</span><span class="gbadge ${badge.cls}">${badge.text}</span></span>`;
     (card.querySelector('img') as HTMLImageElement).src = renderThumb(model);
     card.addEventListener('click', () => {
-      galleryEl.classList.remove('open');
+      closeGallery();
       filterEl.value = '';
       populate();
       sel.value = model;
@@ -1381,12 +1392,12 @@ function openGallery() {
       renderReview();
     });
     gGrid.appendChild(card);
-    setTimeout(step, 16); // one card a frame — the page stays silky
+    galleryTimer = window.setTimeout(step, 16);
   };
   step();
 }
 document.getElementById('galleryBtn')!.addEventListener('click', openGallery);
-document.getElementById('galleryClose')!.addEventListener('click', () => galleryEl.classList.remove('open'));
+document.getElementById('galleryClose')!.addEventListener('click', closeGallery);
 
 // THE COMPASS — the app viewer's rose, as its own draggable window. The
 // needle tracks the camera: red always points TRUE NORTH (world −Z on the

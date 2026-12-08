@@ -1,6 +1,6 @@
 import { startWindowDrag } from '../lib/windowDrag';
 import { PATREON_URL } from '../lib/manifest';
-import { useEscape } from '../lib/escapeStack';
+import { useModalDialog } from '../lib/modalDialog';
 
 interface AboutProps {
   onClose: () => void;
@@ -18,16 +18,21 @@ interface AboutProps {
  * how the historical content was put together.
  */
 export default function About({ onClose, onReplayWelcome, onOpenManifest }: AboutProps) {
-  useEscape(onClose, true, true);
+  const dialog = useModalDialog(onClose, '.app-menu-btn');
   return (
-    <div className="bv-overlay" role="dialog" aria-label="About Chronos Earth" onClick={onClose}>
-      <div className="about-window" onClick={(e) => e.stopPropagation()}>
+    <dialog
+      className="bv-overlay modal-overlay"
+      aria-labelledby="about-title"
+      ref={dialog}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <div className="about-window">
         <header className="bv-header" onPointerDown={startWindowDrag} title="Drag to move">
           <div>
-            <h2>About Chronos Earth</h2>
+            <h2 id="about-title">About Chronos Earth</h2>
             <p>An interactive tour through 540 million years of Earth and human history.</p>
           </div>
-          <button className="info-close" onClick={onClose} aria-label="Close about">
+          <button className="info-close" onClick={onClose} aria-label="Close about" data-modal-focus>
             ×
           </button>
         </header>
@@ -40,7 +45,7 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
 
           {onReplayWelcome && (
             <p>
-              <button className="welcome-tour" onClick={onReplayWelcome}>
+              <button className="welcome-tour" onClick={(event) => { event.currentTarget.focus(); onReplayWelcome(); }}>
                 ↻ Show me how it works again
               </button>
             </p>
@@ -61,7 +66,7 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               ❤ Support on Patreon
             </a>
             {onOpenManifest && (
-              <button className="manifest-open" onClick={onOpenManifest}>
+              <button className="manifest-open" onClick={(event) => { event.currentTarget.focus(); onOpenManifest(); }}>
                 ⚓ See the ship's manifest
               </button>
             )}
@@ -207,6 +212,6 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
           </p>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

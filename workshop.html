@@ -124,23 +124,28 @@
 
       /* ── Contact-sheet gallery ────────────────────────────────────── */
       #gallery {
-        position: fixed; inset: 0; z-index: 20; display: none; overflow-y: auto;
+        position: fixed; inset: 0; display: none; overflow-y: auto;
+        width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+        border: 0; color: #eaf1f8;
         background: rgba(10, 15, 22, 0.94); backdrop-filter: blur(6px);
         padding: 26px 30px 40px; box-sizing: border-box;
       }
-      #gallery.open { display: block; }
+      #gallery[open] { display: block; }
+      #gallery::backdrop { background: transparent; }
+      #gallery :focus-visible { outline: 3px solid #a9d6ff; outline-offset: 3px; }
+      .gallery-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
       #gallery h2 { color: #eaf1f8; font-size: 17px; margin: 0 0 4px; }
       #gallery p.gsub { color: #93a5b7; font-size: 12px; margin: 0 0 18px; }
       #gallery .gclose {
-        position: fixed; top: 16px; right: 22px; z-index: 21;
-        background: #1b2a3a; color: #eaf1f8; border: 1px solid #3a4a5c;
+        background: #1b2a3a; color: #eaf1f8; border: 1px solid #869bb0;
         border-radius: 8px; padding: 7px 14px; font-size: 13px; cursor: pointer;
       }
       #gGrid {
         display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 14px;
       }
       .gcard {
-        background: #141d28; border: 1px solid #2b3a4c; border-radius: 11px;
+        padding: 0; font: inherit; text-align: left;
+        background: #141d28; border: 1px solid #869bb0; border-radius: 11px;
         overflow: hidden; cursor: pointer; transition: transform .12s, border-color .12s;
       }
       .gcard:hover { transform: translateY(-2px); border-color: #6fb1ff; }
@@ -297,12 +302,14 @@
 
     <!-- The contact sheet: every archetype rendered live, badged with its
          review status. Click a card to open it in the viewer. -->
-    <div id="gallery">
-      <button class="gclose" id="galleryClose">✕ Close</button>
-      <h2>🖼️ The fleet — every model at a glance<span class="gcount" id="gCount"></span></h2>
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-top">
+        <h2 id="gallery-title">🖼️ The fleet — every model at a glance<span class="gcount" id="gCount"></span></h2>
+        <button class="gclose" id="galleryClose" data-modal-focus>✕ Close</button>
+      </div>
       <p class="gsub">Rendered live in your browser just now. Models never reviewed glow gold and sort first — click any card to inspect and rule on it.</p>
       <div id="gGrid"></div>
-    </div>
+    </dialog>
     <script type="module" src="/src/workshop.ts"></script>
   </body>
 </html>

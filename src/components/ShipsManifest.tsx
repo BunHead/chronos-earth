@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useModalDialog } from '../lib/modalDialog';
 import { startWindowDrag } from '../lib/windowDrag';
 import { FOUNDING_BERTHS, PATREON_URL, loadManifest, type CrewMember } from '../lib/manifest';
 
@@ -20,21 +21,22 @@ export default function ShipsManifest({ onClose }: ShipsManifestProps) {
     void loadManifest().then((c) => { if (alive) setCrew(c); });
     return () => { alive = false; };
   }, []);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const dialog = useModalDialog(onClose, '.app-menu-btn');
 
   return (
-    <div className="bv-overlay" role="dialog" aria-label="The ship's manifest" onClick={onClose}>
-      <div className="about-window manifest-window" onClick={(e) => e.stopPropagation()}>
+    <dialog
+      className="bv-overlay modal-overlay"
+      aria-labelledby="manifest-title"
+      ref={dialog}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <div className="about-window manifest-window">
         <header className="bv-header" onPointerDown={startWindowDrag} title="Drag to move">
           <div>
-            <h2>The Ship&rsquo;s Manifest ⚓</h2>
+            <h2 id="manifest-title">The Ship&rsquo;s Manifest ⚓</h2>
             <p>The patrons keeping Chronos Earth free for everyone.</p>
           </div>
-          <button className="info-close" onClick={onClose} aria-label="Close the manifest">
+          <button className="info-close" onClick={onClose} aria-label="Close the manifest" data-modal-focus>
             ×
           </button>
         </header>
@@ -72,6 +74,6 @@ export default function ShipsManifest({ onClose }: ShipsManifestProps) {
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
