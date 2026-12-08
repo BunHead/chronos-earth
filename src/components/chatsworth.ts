@@ -68,12 +68,19 @@ import * as THREE from 'three';
  *    as reaching a height of 296 feet", and it "usually runs on partial power,
  *    reaching half its full height". The Cascade's water was turned off early
  *    in 2024; repairs began in September 2026.
+ *  - Chatsworth's own Cascade pages (chatsworth.org, cascade.chatsworth.org,
+ *    read 8 Dec 2026): "a water flight of 23 staircase-like steps", each
+ *    shaped differently so the water sounds different as it falls. The house's
+ *    own count wins over Wikipedia's 24 and the listing text's 22, so 23 steps
+ *    are drawn (24 until 8 Dec 2026). Their uneven heights and spacing are not
+ *    sourced; the steps are drawn evenly.
  *  - Wikipedia, "Listed buildings in Chatsworth, Derbyshire": the Emperor
  *    Fountain (1843–44, Paxton; 53.22503, −1.61170, on the house's axis 241 m
  *    south), "towards the north of the Canal Pond", "a metal jet surrounded by
  *    boulders, and to the north are two sandstone sculptures of reclining
  *    figures". Conduit House, Cascade and statues (53.22689, −1.60740): "a water
- *    staircase with 22 shallow steps" (the article says 24; 24 are drawn),
+ *    staircase with 22 shallow steps" (the article says 24; 23 are drawn, see
+ *    above),
  *    "flanked by six statues in Carrara marble" added in the early 1800s; the
  *    Conduit House of 1702 "in sandstone with rustication", square, "a round
  *    arch with a keystone", "paired pilasters", "a parapet with statues", "a
@@ -1032,11 +1039,11 @@ export function buildChatsworth(
   }
 
   // ---- THE CASCADE (rebuilt 1701; the Cascade House 1702–03): a water
-  // staircase of 24 steps down the hill, 170 m long and 8 m wide, from the
+  // staircase of 23 steps down the hill, 170 m long and 8 m wide, from the
   // Cascade House at its head. The first, smaller Cascade of 1696 is not
   // shown: its size is not known. Six marble statues beside it from the
   // early 1800s.
-  const KX0 = 190, KX1 = 361, KZ0 = 30, KZ1 = 38, STEPS = 24;
+  const KX0 = 190, KX1 = 361, KZ0 = 30, KZ1 = 38, STEPS = 23;
   if (P >= 4) {
     const L = (KX1 - KX0) / STEPS;
     const tread = (i: number) => rise(KX0 + (i + 1) * L) + 0.3; // level, just proud of the ground at its upper end

@@ -12843,6 +12843,101 @@
       "lon": 91.8,
       "why": "Fact-check 06/12/2026: Wikidata P625 (59.8833, 91.6667) is about 500 km north of the find. The Pallas iron was found in 1749 near Medvedevo, about 145 miles (230 km) south of Krasnoyarsk; English Wikipedia places it at 54.9, 91.8.",
       "source": "https://en.wikipedia.org/wiki/Krasnojarsk_(meteorite); https://www.wikidata.org/wiki/Q427535"
+    },
+    "q207165": {
+      "lat": -15.25,
+      "lon": 155.5833,
+      "placeNote": "A carrier battle fought across hundreds of km of ocean. The pin is where USS Lexington sank on 8 May 1942 (15°15′S 155°35′E), in the main carrier fight.",
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): pin moved about 730 km. Wikidata P625 (16°16′S 162°20′E) is where the US carrier task forces met on 1 May 1942, three days before the battle began.",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_the_Coral_Sea (Lexington sank at 19:52 on 8 May, 15°15′S 155°35′E, citing US Navy records); Office of Naval Intelligence, The Battle of the Coral Sea, Combat Narrative (1943), https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/b/battle-of-the-coral-sea-combat-narrative.html; https://www.wikidata.org/wiki/Q207165"
+    },
+    "q235344": {
+      "startYear": 1836,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong century (2001). The siege of the Alamo ran from 23 February to 6 March 1836; Wikidata P580/P582 agree.",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_the_Alamo; https://www.britannica.com/event/Battle-of-the-Alamo; https://www.wikidata.org/wiki/Q235344"
+    },
+    "q175653": {
+      "startYear": 1992,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (1990). Wikidata has a decade-only \"1990s\" point in time, which the harvest read as 1990; the siege began on 5 April 1992 (Wikidata P580) and ended 29 February 1996.",
+      "source": "https://en.wikipedia.org/wiki/Siege_of_Sarajevo; https://www.britannica.com/event/Siege-of-Sarajevo; https://www.wikidata.org/wiki/Q175653"
+    },
+    "q1443091": {
+      "startYear": 1503,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (1504). Fought 28–29 December 1503; Wikidata stores it in the Julian calendar and the harvest turned it into January 1504 (the calendar slip found in battles batch 1).",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Garigliano_(1503); https://www.britannica.com/biography/Gonzalo-Fernandez-de-Cordoba; https://www.wikidata.org/wiki/Q1443091"
+    },
+    "q3636579": {
+      "startYear": 1509,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (1510). Fought on 22 December 1509 (Julian); the harvest turned it into January 1510.",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Polesella; https://www.wikidata.org/wiki/Q3636579"
+    },
+    "q645257": {
+      "startYear": 1553,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (1554). Fought on 25 December 1553 (Julian), when Pedro de Valdivia was captured; the harvest turned it into January 1554.",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Tucapel; https://www.memoriachilena.gob.cl/602/w3-article-95492.html; https://www.wikidata.org/wiki/Q645257"
+    },
+    "q20178861": {
+      "startYear": 1222,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (1223). The earthquake struck on Christmas Day 1222 (Julian); the harvest turned it into January 1223.",
+      "source": "https://en.wikipedia.org/wiki/1222_Brescia_earthquake; https://www.wikidata.org/wiki/Q20178861"
+    },
+    "q2890177": {
+      "startYear": 995,
+      "dateNote": "Fought in 995 at the latest; some historians put it a few years earlier (about 991).",
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (1000). Wikidata gives only the century (\"10th century\"), which the harvest read as 1000. The battle is dated 995 at the latest.",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Thessalonica_(995); https://en.wikipedia.org/wiki/Gregory_Taronites; https://www.wikidata.org/wiki/Q2890177"
+    },
+    "q2575960": {
+      "startYear": 1018,
+      "dateNote": "Usually dated 1018; some sources say 1016.",
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (1010). Wikidata gives only the decade (\"1010s\"), which the harvest read as 1010. Most sources date Carham to 1018 (Britannica: 1016/18).",
+      "source": "https://www.britannica.com/topic/Battle-of-Carham; https://en.wikipedia.org/wiki/Battle_of_Carham; https://www.wikidata.org/wiki/Q2575960"
+    },
+    "q1125035": {
+      "startYear": 256,
+      "dateNote": "Besieged and taken by the Sasanian king Shapur I in 256, perhaps into 257. No written account survives; the date comes from the excavations.",
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (250). Wikidata gives only the decade (\"250s\"), which the harvest read as 250. The siege was in 256 (perhaps into 257).",
+      "source": "https://en.wikipedia.org/wiki/Siege_of_Dura-Europos_(256); https://www.iranicaonline.org/articles/dura-europos; https://www.wikidata.org/wiki/Q1125035"
+    },
+    "q112206624": {
+      "startYear": 2022,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 18 April 2022, during the Russian invasion of Ukraine (Wikidata P580).",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Kreminna; https://www.wikidata.org/wiki/Q112206624"
+    },
+    "q112245529": {
+      "startYear": 2022,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 2022 (to December 2023), during the Russian invasion of Ukraine (Wikidata P580).",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Marinka_(2022%E2%80%932023); https://www.wikidata.org/wiki/Q112245529"
+    },
+    "q112842362": {
+      "startYear": 2022,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 28 October 2022 (to October 2024), during the Russian invasion of Ukraine (Wikidata P580).",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Vuhledar; https://www.wikidata.org/wiki/Q112842362"
+    },
+    "q113464193": {
+      "startYear": 2022,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 3 August 2022 (to January 2023), during the Russian invasion of Ukraine (Wikidata P580).",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Soledar; https://www.wikidata.org/wiki/Q113464193"
+    },
+    "q113686822": {
+      "startYear": 2022,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 2022, during the Russian invasion of Ukraine (Wikidata P580).",
+      "source": "https://en.wikipedia.org/wiki/Shelling_of_Orikhiv; https://www.wikidata.org/wiki/Q113686822"
+    },
+    "q113686825": {
+      "startYear": 2022,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 14 March 2022, during the Russian invasion of Ukraine (Wikidata P580).",
+      "source": "https://en.wikipedia.org/wiki/Velyka_Novosilka_offensive; https://www.wikidata.org/wiki/Q113686825"
+    },
+    "q114500533": {
+      "startYear": 2022,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on October 2022, during the Russian invasion of Ukraine (Wikidata P580).",
+      "source": "https://en.wikipedia.org/wiki/Luhansk_Oblast_campaign; https://www.wikidata.org/wiki/Q114500533"
+    },
+    "q114566556": {
+      "startYear": 2022,
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 3 October 2022, during the Russian invasion of Ukraine (Wikidata P580).",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_Svatove; https://www.wikidata.org/wiki/Q114566556"
     }
   }
 }
