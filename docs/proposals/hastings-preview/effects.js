@@ -6,33 +6,47 @@
     // The two canopy silhouettes are baked from staggered crowns, with one instance per tree.
     function crown(beech, lobes) {
       const positions=[], normals=[], shades=[];
-      const lobe=new T.IcosahedronGeometry(1,0);
-      for (let i=0;i<lobes;i++) {
-        const a=i*2.39996, radius=i===0?0:.28+random(i+1)*.40;
-        const y=i===0?.60:(random(i+9)-.35)*.85;
-        const d=i===0?.60:.39+random(i+6)*.22;
-        const b=beech ? .76 : 1.16;
-        const mesh=lobe.clone().scale(d*b,d*(beech?1.3:.84),d*b)
-          .rotateY(a).translate(Math.cos(a)*radius*b,y,Math.sin(a)*radius*b);
-        const tint=.72+.27*random(i+4)+Math.max(0,y)*.22;
-        for(const value of mesh.attributes.position.array)positions.push(value);
-        for(const value of mesh.attributes.normal.array)normals.push(value);
-        for(let j=0;j<mesh.attributes.position.count;j++)shades.push(tint,tint,tint);
-        mesh.dispose();
+      const broadleaf = new T.Vector3();
+      const normal = new T.Vector3();
+      for(let i=0;i<lobes;i++){
+        const a=i*2.39996, fan=i/(lobes-1), radius=.16+random(i+21)*.62;
+        const y=beech ? -.21+fan*1.49 : -.21+random(i+4)*.94;
+        const width=(beech?.73:1.2)*(1-fan*.39);
+        const cx=Math.cos(a)*radius*width, cz=Math.sin(a)*radius*width;
+        const leaves=lobes>8?24:15;
+        for(let j=0;j<leaves;j++){
+          const seed=i*47+j, f=j/(leaves-1), turn=j*2.39996;
+          const arc=(.14+.36*random(seed+9))*Math.sqrt(f);
+          const x=cx+Math.cos(turn)*arc*width, z=cz+Math.sin(turn)*arc*width;
+          const top=y+(random(seed+3)-.43)*.49+arc*.42;
+          const size=(.092+.14*random(seed+19))*width;
+          const lean=.18+.50*random(seed+12);
+          broadleaf.set(size*Math.cos(turn),size*lean,size*Math.sin(turn));
+          normal.set(-broadleaf.z,.56*size,broadleaf.x).normalize();
+          const ax=broadleaf.x,az=broadleaf.z, bx=-az*.64,bz=ax*.64;
+          const leaf=[
+            [x-ax,top-.06,z-az],[x+bx,top+broadleaf.y,z+bz],[x+ax,top+.026,z+az],
+            [x-ax,top-.06,z-az],[x+ax,top+.026,z+az],[x-bx,top+.015,z-bz],
+          ];
+          const tint=.57+.38*random(seed+8)+Math.max(0,top)*.21;
+          for(const v of leaf){
+            positions.push(...v);normals.push(normal.x,normal.y,normal.z);
+            shades.push(tint,tint*.99,tint*.94);
+          }
+        }
       }
-      lobe.dispose();
       return new T.BufferGeometry()
         .setAttribute('position',new T.Float32BufferAttribute(positions,3))
         .setAttribute('normal',new T.Float32BufferAttribute(normals,3))
         .setAttribute('color',new T.Float32BufferAttribute(shades,3));
     }
-    const leafy=new T.MeshStandardMaterial({vertexColors:true,roughness:1});
-    const oakFull=crown(false,13), beechFull=crown(true,13);
-    const oakLite=crown(false,6), beechLite=crown(true,6);
+    const leafy=new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide});
+    const oakFull=crown(false,19), beechFull=crown(true,21);
+    const oakLite=crown(false,8), beechLite=crown(true,8);
     const oak=new T.InstancedMesh(oakFull,leafy,225);
     const beech=new T.InstancedMesh(beechFull,leafy,215);
     const bushes=new T.InstancedMesh(oakLite,leafy,194);
-    const trunks=new T.InstancedMesh(new T.CylinderGeometry(.19,.46,1,6),new T.MeshStandardMaterial({color:0x503a28}),880);
+    const trunks=new T.InstancedMesh(new T.CylinderGeometry(.19,.46,1,6),new T.MeshStandardMaterial({color:0x503a28}),1320);
     const shade=new T.InstancedMesh(new T.CircleGeometry(1,8),new T.MeshBasicMaterial({color:0x222a22,transparent:true,opacity:.19,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),440);
     const palette=[0x35472b,0x46502a,0x697140,0x7f843a,0xa47c38,0xc38a44,0x935b39,0x915238];
     const woods=[[-150,4,32,112],[150,16,32,105],[-103,153,74,29],[78,-67,62,19],[179,133,43,52]];
@@ -45,9 +59,11 @@
       const y=ground(x,z), h=hedge ? .66+random(i+3)*.74 : 5+random(i+3)*9;
       if (!hedge) {
         marker.position.set(x,y+h*.36,z);marker.rotation.set(.043,i,.041);marker.scale.set(1,h*.72,1);
-        marker.updateMatrix();trunks.setMatrixAt(2*i,marker.matrix);
+        marker.updateMatrix();trunks.setMatrixAt(3*i,marker.matrix);
         marker.position.set(x+.5,y+h*.61,z);marker.rotation.set(.21,i,.60);marker.scale.set(.62,h*.44,.62);
-        marker.updateMatrix();trunks.setMatrixAt(2*i+1,marker.matrix);
+        marker.updateMatrix();trunks.setMatrixAt(3*i+1,marker.matrix);
+        marker.position.set(x-.61,y+h*.59,z-.29);marker.rotation.set(-.3,i+.8,-.65);marker.scale.set(.53,h*.41,.53);
+        marker.updateMatrix();trunks.setMatrixAt(3*i+2,marker.matrix);
         marker.position.set(x-h*.66,y+.05,z-h*.18);marker.rotation.set(-Math.PI/2,0,.36);marker.scale.set(h*.94,2.4,1);
         marker.updateMatrix();shade.setMatrixAt(i,marker.matrix);
       }
@@ -63,7 +79,7 @@
       tree.setColorAt(index,color);
     }
     scene.add(shade,trunks,bushes,oak,beech);
-    const wet = new T.Mesh(new T.CircleGeometry(1,32),new T.MeshStandardMaterial({color:0x3b605a,roughness:.27,metalness:.15}));
+    const wet = new T.Mesh(new T.CircleGeometry(1,32),new T.MeshStandardMaterial({color:0x3b605a,roughness:.80,metalness:0}));
     wet.rotation.x=-Math.PI/2; wet.scale.set(15,6,1); wet.position.set(102,ground(102,124)+.45,124); scene.add(wet);
     const reeds = new T.InstancedMesh(new T.ConeGeometry(.15,1.2,3),new T.MeshStandardMaterial({color:0x8d7952}),105);
     for(let i=0;i<reeds.count;i++){

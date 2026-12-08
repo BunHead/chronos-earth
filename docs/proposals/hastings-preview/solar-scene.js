@@ -17,12 +17,11 @@
         'varying vec3 local,normalView,eye;void main(){local=position;vec4 p=modelViewMatrix*vec4(position,1.);normalView=normalize(normalMatrix*normal);eye=-p.xyz;gl_Position=projectionMatrix*p;}',
       fragmentShader:`uniform float time;varying vec3 local,normalView,eye;${noise}
         void main(){
-          vec3 p=normalize(local)*24.+vec3(time*.22,0.,0.);
-          float grains=n(p)*.63+n(p*2.8)*.24+n(p*6.7)*.13;
-          float cells=smoothstep(.15,.84,grains);
-          float limb=pow(max(0.,dot(normalize(normalView),normalize(eye))),.37);
-          vec3 hot=mix(vec3(1.,.50,.15),vec3(1.,.988,.875),.33+limb*.63);
-          vec3 light=hot*(.70+cells*.27)+vec3(.12,.095,.06)*limb;
+          vec3 p=normalize(local);
+          float granulation=(n(p*32.+time*.12)-.5)*.07+(n(p*13.)-.5)*.048;
+          float mu=max(0.,dot(normalize(normalView),normalize(eye)));
+          float brightness=.40+.62*pow(mu,.68)+granulation;
+          vec3 light=mix(vec3(1.,.46,.15),vec3(1.,.98,.80),pow(mu,.47))*brightness;
           gl_FragColor=vec4(light,1.);
         }`
     }));
@@ -50,16 +49,41 @@
         void main(){
           float r=length(screen),a=atan(screen.y,screen.x);
           float edge=max(0.,r-.225);
-          float structure=.68+.13*cos(a*7.+time*.13)+.12*sin(a*11.+r*8.)+.07*sin(a*22.-r*17.);
+          float structure=.8+.09*cos(a*7.+time*.13)+.08*sin(a*11.+r*8.);
           float corona=exp(-edge*11.)*structure*smoothstep(.18,.25,r);
           float spill=exp(-r*5.)*.38;
-          float brightness=(corona*.53+spill)*(1.-smoothstep(.68,1.,r))*strength;
+          float flare=pow(max(0.,cos(a-1.06+sin(r*17.)*.30)),26.)
+            +.52*pow(max(0.,cos(a+2.27-sin(r*19.)*.32)),34.);
+          float arc=flare*exp(-pow((r-.302)*26.,2.))*.34;
+          float brightness=(corona*.24+spill*.37+arc)*(1.-smoothstep(.62,1.,r))*strength;
           vec3 hue=mix(vec3(1.,.80,.51),vec3(1.,.35,.13),smoothstep(.22,.75,r));
           gl_FragColor=vec4(hue,brightness);
         }`
     }));
     halo.renderOrder=4;scene.add(halo);
-    const count=6500, blob=new Float32Array(count*3);
+    const gas = new T.Mesh(new T.PlaneGeometry(32,32),new T.ShaderMaterial({
+      transparent:true, depthWrite:false, side:T.DoubleSide, blending:T.AdditiveBlending,
+      uniforms:{time:{value:0},fade:{value:1}},
+      vertexShader:'varying vec2 disk;void main(){disk=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:`uniform float time,fade;varying vec2 disk;${noise}
+        void main(){
+          float r=length(disk), angle=atan(disk.y,disk.x), winding=angle*2.+r*.86-time*.27;
+          float curl=sin(winding+sin(r*.74)*.65);
+          float grain=n(vec3(disk*.72,time*.05));
+          float lanes=.37+.63*smoothstep(-.75,.87,curl+(grain-.5)*.77);
+          float gaps=1.-.89*exp(-pow((r-6.95+.22*curl)*1.44,2.))
+                         -.72*exp(-pow((r-10.9+.36*curl)*1.2,2.));
+          float filaments=.52+.48*pow(.5+.5*sin(r*4.9+grain*4.+curl),1.7);
+          float opacity=smoothstep(1.32,2.0,r)*(1.-smoothstep(10.7,15.6,r));
+          float heat=exp(-max(0.,r-1.6)*.27);
+          vec3 hue=mix(vec3(.39,.19,.35),vec3(1.,.52,.23),smoothstep(.02,.65,heat));
+          hue=mix(hue,vec3(1.,.82,.48),heat*heat);
+          gl_FragColor=vec4(hue,opacity*lanes*gaps*filaments*(.28+heat*.62)*fade);
+        }`
+    }));
+    gas.rotation.x=-Math.PI/2;
+    scene.add(gas);
+    const count=4600, blob=new Float32Array(count*3);
     for(let i=0;i<count;i++)blob.set([hash(i)*Math.PI*2,hash(i+count),hash(i+count*2)],i*3);
     const geometry=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(blob,3));
     const dust = new T.Points(geometry, new T.ShaderMaterial({
@@ -75,7 +99,7 @@
         gl_Position=projectionMatrix*mv;
         gl_PointSize=clamp((34.+seed*37.)*zoom/-mv.z,1.,8.);
         tint=mix(vec3(.55,.30,.64),vec3(1.,.54,.17),1.-position.y*.76);
-        opacity=(.31+seed*.65)*(.68+.32*wave)*(1.-formation*.86);
+        opacity=(.15+seed*.35)*(.68+.32*wave)*(1.-formation*.86);
         }`,
       fragmentShader:`varying vec3 tint;varying float opacity;
         void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(tint,(1.-smoothstep(.05,.51,r))*opacity);}`
@@ -91,23 +115,26 @@
       const u=Math.max(0,Math.min(1,seconds/duration)), smooth=u*u*(3-2*u);
       sun.visible=halo.visible=stage>0;dust.visible=stage===1||stage===2;planet.visible=stage>1;
       sun.material.uniforms.time.value=seconds;const welcome = stage===3;
-      const wide=Math.max(.66,Math.min(1.45,w/h));
+      const wide=Math.max(.25,Math.min(1.45,w/h));
+      gas.visible=stage===1||stage===2;
+      gas.material.uniforms.time.value=seconds;
+      gas.material.uniforms.fade.value=stage===1?1:1-smooth*.94;
       sun.position.set(stage===1?0:welcome?-(w<690?3.35:5.2)*wide:-2.7*wide*smooth,welcome?2.05:0,welcome?-.8:-.4*smooth);
       halo.position.copy(sun.position);
       halo.material.uniforms.time.value=seconds;
       halo.material.uniforms.strength.value=stage===1?.74+.26*u:welcome?.71:1-smooth*.43;
       dust.material.uniforms.t.value=seconds+(stage===2?5.4:0);
       dust.material.uniforms.formation.value=stage===2?smooth:0;
-      dust.material.uniforms.zoom.value=pixel;geometry.setDrawRange(0,lite?2000:count);
+      dust.material.uniforms.zoom.value=pixel;geometry.setDrawRange(0,lite?1100:count);
       planet.position.set(welcome?(w<690?3.2:4.75)*wide:3.8, welcome?-.5:0,.3);planet.rotation.y=seconds*.68;
       planet.scale.setScalar(.055+.96*T.MathUtils.smoothstep(u,0,.64));
       planet.material.uniforms.time.value=seconds;planet.material.uniforms.cool.value=T.MathUtils.smoothstep(u,.37,1);
       if(stage===1){
-        camera.position.set(6-5*smooth,10-4*smooth, 23-5*smooth);camera.lookAt(0,0,0);
+        camera.position.set(6-5*smooth,10-4*smooth, Math.max(23-5*smooth,12/(w/h)));camera.lookAt(0,0,0);
       } else if(welcome){
         camera.position.set(.1,2.4,Math.max(14,15/wide));camera.lookAt(.15,.45,0);
       } else {
-        camera.position.set(1+5*smooth,6-4.6*smooth,17-7*smooth);
+        camera.position.set(1+5*smooth,6-4.6*smooth,Math.max(17-7*smooth,13/(w/h)));
         camera.lookAt(2.15*smooth,0,.3);
       }
       halo.quaternion.copy(camera.quaternion);

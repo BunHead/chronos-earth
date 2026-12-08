@@ -19,11 +19,23 @@
   const linen = 0xb7a989, blue = 0x38595b;
   const box = new T.BoxGeometry(1, 1, 1), ball = new T.IcosahedronGeometry(1, 0);
   const torso = new T.CylinderGeometry(.96, 1.04, 1, 10);
-  const head = new T.SphereGeometry(1, 12, 8);
+  const head = new T.SphereGeometry(1, 16, 12);
+  const muscle = new T.SphereGeometry(1, 12, 8);
+  const skirt = new T.LatheGeometry([
+    new T.Vector2(1.16,-.50),new T.Vector2(1.13,-.42),new T.Vector2(1.01,-.12),
+    new T.Vector2(.92,.18),new T.Vector2(.89,.5),
+  ],20);
+  const folds = skirt.attributes.position;
+  for(let i=0;i<folds.count;i++){
+    const x=folds.getX(i),y=folds.getY(i),z=folds.getZ(i), a=Math.atan2(z,x);
+    const dr=1+(.5-y)*(.067*Math.cos(a*7+y*3)+.034*Math.cos(a*11-y*6));
+    folds.setXYZ(i,x*dr,y+.038*Math.cos(a*3)*(.5-y),z*dr);
+  }
+  skirt.computeVertexNormals();
   const helmet = new T.LatheGeometry([
     new T.Vector2(0, .79), new T.Vector2(.46,.59), new T.Vector2(.81,.19),
     new T.Vector2(1,-.28), new T.Vector2(1,-.38),
-  ], 12);
+  ], 18);
   const link = new T.RingGeometry(.62, 1, 6);
   const ring = new T.TorusGeometry(1,.10,4,10);
   const shieldRim = new T.TorusGeometry(.373,.018,5,28);
@@ -34,7 +46,7 @@
   const axe = new T.Shape();
   axe.moveTo(-.10, .16); axe.quadraticCurveTo(.07, .12, .30, .29);
   axe.quadraticCurveTo(.37, .03, .24, -.25); axe.quadraticCurveTo(.10, -.08, -.10, -.07); axe.closePath();
-  const axeHead = new T.ExtrudeGeometry(axe, {depth: .03, bevelEnabled: false, curveSegments: 5});
+  const axeHead = new T.ExtrudeGeometry(axe, {depth: .022, bevelEnabled: true, bevelThickness:.006, bevelSize:.007, bevelSegments:1, curveSegments: 8});
   const kiteBoard = new T.ExtrudeGeometry(kite, {depth: .045, bevelEnabled: false, curveSegments: 3});
   const bow = new T.TorusGeometry(.42, .018, 4, 12, Math.PI * .9);
   bow.rotateZ(Math.PI * .05);
@@ -48,7 +60,7 @@
     const tunic = armored ? mail : ['archer','crossbow'].includes(type) ? blue : cloth;
     const pieces = [
       part(torso, tunic, 0, 1.24, 0, .224, .48, .166),
-      part(torso, tunic, 0, .88, 0, .219, .33, .155),
+      part(skirt, tunic, 0, .875, 0, .199, .42, .146),
       part(box, leather, 0, 1.07, 0, .42, .065, .31),
       part(box, leather, -.10, 1.27, -.151, .041, .49, .026, 0, 0, -.44),
       part(head, skin, 0, 1.59, .022, .106, .139, .109),
@@ -56,8 +68,8 @@
     ];
     if (armored) pieces.push(part(box, iron, 0, 1.61, .126, .023, .135, .024));
     for (const side of [-1, 1]) {
-      pieces.push(part(torso, leather, side * (mounted ? .27 : .114), .48, 0, .073, .79, .085, 0, 0, mounted ? side * .32 : 0));
-      pieces.push(part(box, leather, side * (mounted ? .39 : .12), .085, .05, .15, .16, .25));
+      pieces.push(part(muscle, leather, side * (mounted ? .27 : .114), .49, side*.056, .073, .416, .085, side*.16, 0, mounted ? side * .32 : side*.044));
+      pieces.push(part(muscle, leather, side * (mounted ? .39 : .12), .087, .052+side*.10, .078, .087, .144));
       pieces.push(part(torso, tunic, side * .255, 1.25, .10, .078, .40, .074, -.58, 0, side * .17));
       pieces.push(part(head, skin, side * .304, 1.12, .25, .055, .072, .062));
     }
@@ -78,8 +90,8 @@
       pieces.push(part(tube, armored ? red : cloth, -.22, 1.16, .36, .38, .066, .38, Math.PI / 2));
       pieces.push(part(ball, iron, -.22, 1.16, .41, .09, .09, .064));
       if (armored) {
-        pieces.push(part(tube, wood, .34, 1.39, .22, .024, 1.65, .024, -.24, 0, -.31));
-        pieces.push(part(axeHead, iron, .61, 2.11, .045, .88, .88, 1, -.24, 0, -.31));
+        pieces.push(part(tube, wood, .34, 1.40, .22, .018, 1.51, .018, -.24, 0, -.31));
+        pieces.push(part(axeHead, 0x777b79, .48, 2.075, .051, .54, .52, .86, -.24, 0, -.31));
         pieces.push(part(box, gold, -.22, 1.17, .411, .52, .033, .012));
       } else {
         pieces.push(part(tube, wood, .32, 1.27, .32, .023, 2.42, .023, -.09));
@@ -100,7 +112,9 @@
       part(box, 0x785047, 0, y + 1.531, .117, .053, .009, .008),
       part(box, leather, -.050, y + 1.621, .143, .032, .016, .014),
       part(box, leather, .050, y + 1.621, .143, .032, .016, .014),
-      part(box, linen, 0, y + .754, -.158, .31, .027, .026),
+      part(box, linen, 0, y + .694, -.155, .26, .022, .019),
+      part(muscle, leather, .14, y + .99, -.15, .073, .102, .048),
+      part(muscle, armored ? iron : linen, 0, y + 1.51, -.067, .108, .082, .072),
     ];
     if (armored) {
       for (let row = 0; row < 7; row++) {
@@ -114,7 +128,7 @@
     }
     return pieces;
   }
-  function shieldPaint(role) {
+  function shieldPaint(role, alternate = false) {
     const trim = 0xd3ab62, pale = 0xe0c38c;
     if (role === 'knight') return [
       part(box, pale, -.29, 1.94, .386, .058,.56,.012,0,-.16,.17),
@@ -122,6 +136,11 @@
       part(ring, iron, -.29, 1.99, .411,.081,.081,.047),
     ];
     if (role !== 'housecarl' && role !== 'fyrd') return [];
+    if(alternate) return [
+      part(shieldRim, trim, -.22,1.16,.406,1,1,1),
+      part(box, pale, -.22,1.16,.402,.048,.66,.014,0,0,.68),
+      part(box, trim, -.22,1.16,.403,.045,.66,.014,0,0,-.88),
+    ];
     return [
       part(shieldRim, trim, -.22,1.16,.406,1,1,1),
       ...[0,1,2,3,4,5].map(i => {
@@ -133,26 +152,31 @@
   function horse() {
     const horse = 0x75513e;
     const pieces = [
-      part(ball, horse, 0, 1.16, -.04, .40, .46, .95),
-      part(ball, horse, 0, 1.57, .57, .24, .55, .31, -.5),
-      part(ball, horse, 0, 1.95, .92, .19, .24, .38, -.42),
-      part(box, leather, 0, 1.87, 1.1, .32, .065, .18, -.42),
-      part(box, leather, 0, 1.52, -.06, .64, .12, .62),
-      part(box, red, 0, 1.38, -.05, .75, .12, .64),
-      part(cone, leather, 0, 1, -1, .065, .85, .065, .48, 0, Math.PI),
+      part(muscle, horse, 0, 1.18, -.08, .365, .425, .86),
+      part(muscle, horse, 0, 1.56, .54, .224, .57, .311, .49),
+      part(muscle, horse, 0, 1.94, .88, .153, .183, .306, .52),
+      part(muscle, leather, 0, 1.81, 1.107, .129, .107, .129, .31),
+      part(muscle, leather, 0, 1.545, -.09, .34, .103, .342),
+      part(muscle, 0x6c3a34, 0, 1.42, -.09, .39, .115, .371),
+      part(muscle, leather, 0, .9, -.956, .072, .50, .094, .31),
     ];
     for (const side of [-1, 1]) {
       pieces.push(part(cone, horse, side * .10, 2.18, .85, .058, .19, .065));
       for (const z of [-.59, .49]) {
         pieces.push(part(tube, horse, side * .25, .69, z, .105, .85, .085, (z > 0 ? 1 : -1) * .15));
-        pieces.push(part(box, leather, side * .25, .24, z, .15, .35, .15));
-        pieces.push(part(box, leather, side * .25, .08, z + .07, .17, .15, .26));
+        pieces.push(part(torso, leather, side * .25, .25, z+.026, .075, .36, .075, -.11));
+        pieces.push(part(muscle, leather, side * .25, .077, z + .067, .092, .082, .113));
       }
     }
-    pieces.push(part(ball, leather, 0, 1.74, .47, .17, .43, .25, -.52));
-    pieces.push(part(box, linen, 0, 1.94, 1.19, .30, .033, .035));
+    pieces.push(part(muscle, leather, 0, 1.80, .46, .076, .49, .185, .52));
+    pieces.push(part(muscle, linen, 0, 1.89, 1.059, .163, .024, .111, .52));
     pieces.push(part(ball, leather, -.14, 2.00, .99, .036, .034, .029));
     pieces.push(part(ball, leather, .14, 2.00, .99, .036, .034, .029));
+    for (const side of [-1,1]){
+      pieces.push(part(tube, leather, side*.158, 1.89, .66, .014, .83, .014, Math.PI/2));
+      pieces.push(part(tube, leather, side*.273, 1.29, .016, .022, .44, .018, .05, 0, side*.17));
+      pieces.push(part(ring, iron, side*.335, 1.029, .038, .066, .082, .048, 0, Math.PI/2));
+    }
     return pieces;
   }
   // Bake small original parts into one vertex-coloured geometry per unit type.
@@ -187,12 +211,10 @@
       vertexShader: 'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader: `uniform vec3 sunAt; varying vec3 v;
         void main(){vec3 d=normalize(v);float h=max(d.y,0.);
-        vec2 sky=d.xz/(.20+h);
-        float cloud=sin(sky.x*5.3+sin(sky.y*3.6))+cos(sky.y*6.8+sin(sky.x*7.2))*.63;
-        cloud+=.23*sin(sky.x*21.+sky.y*14.);
-        cloud=smoothstep(-.55,1.35,cloud);
-        vec3 c=mix(vec3(.85,.75,.61),vec3(.32,.50,.66),sqrt(h));
-        c=mix(c,vec3(.82,.69,.56),cloud*.48*max(h,.29)); float glow=max(dot(d,sunAt),0.);
+        float altitude=d.y;
+        float air=1.-smoothstep(-.06,.51,altitude);
+        vec3 c=mix(vec3(.30,.49,.65),vec3(.85,.73,.59),air);
+        float glow=max(dot(d,sunAt),0.);
         c+=vec3(.26,.12,.035)*pow(glow,22.);
         c+=vec3(.36,.22,.09)*pow(glow,690.);
         c=mix(c,vec3(1.,.962,.78),smoothstep(.999945,.999970,glow));gl_FragColor=vec4(c,1.);}`,
@@ -239,11 +261,11 @@
     const puppet = new T.Object3D();
     const tunics = [0xe9d8bc,0xa9c0b2,0xe7bca0,0xddd8c1,0xa4a9ba,0xc6b495].map(ink => new T.Color(ink));
     const groups = [
-      {role:'housecarl', n: 560, columns: 112, x: -100, z: 0, spread: 1.8, rows: 1.6, angle: 0, move: .10},
-      {role:'fyrd', n: 784, columns: 112, x: -106, z: -13, spread: 1.94, rows: -2.1, angle: 0, move: .12},
-      {role:'archer', n: 408, columns: 68, x: -103, z: 54, spread: 1.45, rows: 1.6, angle: Math.PI, move: -.93},
-      {role:'crossbow', n: 246, columns: 41, x: 13, z: 52, spread: 1.64, rows: 1.8, angle: Math.PI, move: -.94},
-      {role:'knight', n: 310, columns: 62, x: -109, z: 74, spread: 3.45, rows: 3.8, angle: Math.PI, move: -1.83},
+      {role:'housecarl', n: 560, columns: 70, x: -59, z: 0, spread: 1.68, rows: -1.32, angle: 0, move: .10},
+      {role:'fyrd', n: 784, columns: 72, x: -64, z: -13, spread: 1.78, rows: -1.48, angle: 0, move: .12},
+      {role:'archer', n: 408, columns: 42, x: -69, z: 52, spread: 1.50, rows: 1.48, angle: Math.PI, move: -.93},
+      {role:'crossbow', n: 246, columns: 27, x: 13, z: 52, spread: 1.64, rows: 1.55, angle: Math.PI, move: -.94},
+      {role:'knight', n: 310, columns: 35, x: -48, z: 77, spread: 2.65, rows: 3.45, angle: Math.PI, move: -1.83},
     ];
     for (const group of groups) {
       const mounted = group.role === 'knight';
@@ -259,7 +281,7 @@
       const detailed = body(group.role, mounted ? .86 : 0);
       const limbs = detailed.splice(6 + (['housecarl','knight'].includes(group.role) ? 1 : 0), 8);
       const count = group.role === 'housecarl' ? 5 : ['knight','fyrd'].includes(group.role) ? 4 : 3;
-      const equipment = [...detailed.splice(-count), ...shieldPaint(group.role)];
+      const equipment = detailed.splice(-count);
       const make = (pieces, capacity) => {
         const mesh = new T.InstancedMesh(combine(pieces), material, capacity);
         mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); mesh.count = 0;
@@ -275,7 +297,11 @@
       }
       group.left = make(limbs.slice(0,4),120);
       group.right = make(limbs.slice(4),120);
-      group.kit = make(equipment,120);
+      group.kit = make([...equipment,...shieldPaint(group.role)],120);
+      if(!mounted && group.angle===0){
+        const alternate=equipment.map((piece,i)=>i===0?[piece[0],0x526348,...piece.slice(2)]:piece);
+        group.alternate=make([...alternate,...shieldPaint(group.role,true)],120);
+      }
       group.mounted = mounted;
     }
     const effects = window.makeHastingsEffects(T, scene, ground, material);
@@ -304,7 +330,7 @@
       mode = name;
       const centre = name === 'general' ? 42 : 19;
       target.set(0, ground(0, centre) + 2, centre);
-      [azimuth, elevation, radius] = name === 'general' ? [-1.98, .30, 157] : [.5, .48, 110];
+      [azimuth, elevation, radius] = name === 'general' ? [-1.73, .32, 139] : [.5, .48, 110];
     }
     preset('general');
     function resize(next) {
@@ -318,8 +344,8 @@
     }
     function render(progress, time, still, stage = 0) {
       if (mode === 'front') {
-        camera.position.set(-5, ground(-5, -2.2) + 1.67, -2.2);
-        camera.lookAt(0, ground(0, 37) + 2.0, 37);
+        camera.position.set(-4, ground(-4, 5.6) + 1.68, 5.6);
+        camera.lookAt(1, ground(1, -1) + 1.39, -1);
       } else if (mode === 'dawn') {
         camera.position.set(-74,ground(-74,5)+4.3,5);
         camera.lookAt(-74+morning.x*42,camera.position.y+1.7,5+morning.z*42);
@@ -339,13 +365,15 @@
       for (const group of groups) {
         const meshes = [group.far,group.near,group.left,group.right,group.kit];
         if(group.mounted) meshes.push(group.fore,group.hind);
+        if(group.alternate) meshes.push(group.alternate);
         for (const mesh of meshes) mesh.count = 0;
-        const stride = lite ? 3 : 1;
-        for (let i = 0; i < group.n; i += stride) {
-          const row = Math.floor(i / group.columns);
-          const x = group.x + (i % group.columns) * group.spread + .3 * Math.sin(i * 6.19);
+        for (let i = 0; i < group.n; i++) {
+          const row = Math.floor(i / group.columns), column = i % group.columns;
+          if (lite && (column+row)%3!==0) continue;
+          const x = group.x + column * group.spread + Math.floor(column/18)*2.0
+            + (row%2)*.42 + .40*Math.sin(i*6.19);
           const retreat = stage === 5 && group.angle === 0 ? Math.max(0, progress - 42) * (1 + .5 * Math.sin(i * 3.4)) : 0;
-          const z = group.z + row * group.rows + progress * group.move + Math.sin(x * .041) * 2.8 - retreat;
+          const z = group.z + row * group.rows + progress * group.move + Math.sin(x * .041) * 2.0 + .49*Math.cos(i*2.19) - retreat;
           const step = still ? 0 : Math.sin(time * (stage === 0 ? 2 : active ? 8 : 5) + i * .61);
           const y = ground(x,z) + step * (stage === 0 ? .018 : group.mounted ? .11 : .055);
           const close = Math.hypot(x-camera.position.x, z-camera.position.z, y-camera.position.y)
@@ -359,7 +387,8 @@
           const dyes=tunics[(i + row*3)%tunics.length];
           group.near.setColorAt(group.near.count,dyes);
           group.near.setMatrixAt(group.near.count++,puppet.matrix);
-          group.kit.setMatrixAt(group.kit.count++,puppet.matrix);
+          const kit=group.alternate && i%7<3 ? group.alternate : group.kit;
+          kit.setMatrixAt(kit.count++,puppet.matrix);
           if (group.mounted) {
             const gallop=stage===0?0:step*.19;
             puppet.rotation.x=gallop;puppet.position.z=z+gallop*.42;puppet.updateMatrix();
@@ -376,7 +405,7 @@
           if (active && !still && !group.mounted) {
             puppet.position.set(x,y + Math.max(0, step) * .22,z + step * .25);
             puppet.rotation.set(.32 * step,group.angle,.17 * step); puppet.updateMatrix();
-            group.kit.setMatrixAt(group.kit.count-1,puppet.matrix);
+            kit.setMatrixAt(kit.count-1,puppet.matrix);
           }
         }
         for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
