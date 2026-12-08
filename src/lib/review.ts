@@ -1,24 +1,7 @@
-/**
- * review.ts — the Workshop's model-review store (Stage A of the maker's tools).
- *
- * Zero-cost, single-curator persistence. The review file lives in the repo and
- * is served like any other data, so ANYONE can read it (status badges show for
- * all visitors). But only someone holding a GitHub write-token — the Captain,
- * in his own browser — can SAVE: decisions commit straight to GitHub's contents
- * API. The token lives only in localStorage, never in the site, never committed.
- * That is the vandal-proofing — you cannot change a monument without write
- * access to the repo, so a stranger's "Reject" simply never persists.
- *
- * All browser APIs (localStorage/fetch/btoa) are touched INSIDE functions only,
- * so importing this module stays safe under the node/parity tests.
- */
-
-const OWNER = 'BunHead';
-const REPO = 'chronos-earth';
-const FILE_PATH = 'public/data/model-review.json';
-const TOKEN_KEY = 'ce_maker_token';
+/** Public review data is read from the site. Maker changes stay on this device
+ * until someone submits the exported records through a pull request. */
 const LOCAL_MAKER_KEY = 'ce_maker_local';
-let validatedToken: string | null = null;
+const DRAFT_KEY = 'ce_review_drafts';
 
 export type ReviewStatus = 'approved' | 'allowed' | 'rejected';
 
@@ -53,34 +36,15 @@ export interface ReviewRecord {
 
 export type ReviewData = Record<string, ReviewRecord>;
 
-// ── maker identity ─────────────────────────────────────────────────────────
-export function getToken(): string | null {
+/** One-way migration from the previous publishing workflow. */
+export function removeLegacyMakerToken(): void {
   try {
-    return localStorage.getItem(TOKEN_KEY);
+    localStorage.removeItem('ce_maker_token');
   } catch {
-    return null;
+    // Storage access can be disabled.
   }
-}
-export function setToken(t: string): void {
-  validatedToken = null;
-  try {
-    if (t && t.trim()) localStorage.setItem(TOKEN_KEY, t.trim());
-    else localStorage.removeItem(TOKEN_KEY);
-  } catch {
-    /* private-mode / disabled storage — maker mode just stays off */
-  }
-}
-export function isMaker(): boolean {
-  const token = getToken();
-  return !!token && token === validatedToken;
 }
 
-/**
- * "Maker tools on this device" — the Captain's own switch (⋯ menu). It
- * unlocks the globe placement reins WITHOUT a GitHub key: he can move,
- * turn, scale and lift monuments and his tweaks persist on this device.
- * Publishing them for every visitor still needs the key (saveReview).
- */
 export function getLocalMaker(): boolean {
   try {
     return localStorage.getItem(LOCAL_MAKER_KEY) === '1';
@@ -117,38 +81,7 @@ export function saveLocalTransform(key: string, t: ModelTransform | undefined): 
   }
 }
 
-/**
- * Prove the token can actually write this repository before revealing maker
- * controls. A random string in localStorage is not identity; GitHub's own
- * repository permission response is the gate.
- */
-export async function validateMakerToken(candidate?: string): Promise<{ ok: boolean; msg: string }> {
-  const token = (candidate ?? getToken() ?? '').trim();
-  if (!token) return { ok: false, msg: 'Paste a GitHub token first.' };
-  if (validatedToken === token) return { ok: true, msg: 'Maker access verified.' };
-  try {
-    const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-      },
-      cache: 'no-store',
-    });
-    if (!res.ok) return { ok: false, msg: `GitHub rejected this key (HTTP ${res.status}).` };
-    const repo = (await res.json()) as { permissions?: { push?: boolean; admin?: boolean; maintain?: boolean } };
-    if (!repo.permissions?.push && !repo.permissions?.admin && !repo.permissions?.maintain) {
-      return { ok: false, msg: 'This key can read the repo but cannot save reviews.' };
-    }
-    validatedToken = token;
-    return { ok: true, msg: 'Maker access verified.' };
-  } catch {
-    return { ok: false, msg: 'Could not verify the key with GitHub. Check your connection.' };
-  }
-}
-
-// ── read (everyone) ────────────────────────────────────────────────────────
-/** The served review file, cache-busted so a fresh save is visible next load. */
+/** The published file is available to every visitor. */
 export async function loadReview(): Promise<ReviewData> {
   try {
     const r = await fetch(`./data/model-review.json?b=${Date.now()}`, { cache: 'no-store' });
@@ -159,61 +92,59 @@ export async function loadReview(): Promise<ReviewData> {
   }
 }
 
-// ── write (maker only) ─────────────────────────────────────────────────────
-/** Commit the whole review file to the repo via the GitHub contents API. */
-// Saving several monuments in quick succession used to race: each PUT needs
-// the file's current blob SHA, and two overlapping saves would both fetch the
-// SAME sha, so the second PUT was rejected ("is at X but expected Y"). We
-// SERIALIZE saves through one promise chain — each waits for the previous to
-// land before fetching a fresh sha — and retry once if GitHub still 409s
-// (its contents-GET can lag a beat behind a just-made commit).
-let saveChain: Promise<unknown> = Promise.resolve();
+// Keep edits available for export during this visit even with storage blocked.
+type ReviewPatch = { [Field in keyof ReviewRecord]?: ReviewRecord[Field] | null };
+type ReviewDrafts = Record<string, ReviewPatch>;
+let unsavedDrafts: ReviewDrafts = {};
 
-export function saveReview(data: ReviewData): Promise<{ ok: boolean; msg: string }> {
-  const run = saveChain.then(() => doSaveReview(data));
-  saveChain = run.catch(() => {}); // a failure must not break the chain
-  return run;
+function loadReviewDrafts(): ReviewDrafts {
+  try {
+    return { ...JSON.parse(localStorage.getItem(DRAFT_KEY) ?? '{}'), ...unsavedDrafts };
+  } catch {
+    return { ...unsavedDrafts };
+  }
 }
 
-async function doSaveReview(data: ReviewData): Promise<{ ok: boolean; msg: string }> {
-  const token = getToken();
-  if (!token) return { ok: false, msg: 'No maker token set.' };
-  const gate = await validateMakerToken(token);
-  if (!gate.ok) return gate;
-  const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
-  const headers: Record<string, string> = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-  };
-  const json = JSON.stringify(data, null, 2) + '\n';
-  const content = btoa(unescape(encodeURIComponent(json))); // UTF-8-safe base64
-
-  const fetchSha = async (): Promise<string | undefined> => {
-    try {
-      const cur = await fetch(`${api}?ref=main&b=${Date.now()}`, { headers, cache: 'no-store' });
-      return cur.ok ? (await cur.json()).sha : undefined;
-    } catch {
-      return undefined; // first write — no existing file
-    }
-  };
-
-  const put = async (sha: string | undefined): Promise<Response> => {
-    const body = { message: 'Workshop: update model review', content, branch: 'main', ...(sha ? { sha } : {}) };
-    return fetch(api, { method: 'PUT', headers, body: JSON.stringify(body) });
-  };
-
-  try {
-    let res = await put(await fetchSha());
-    if (!res.ok && res.status === 409) res = await put(await fetchSha()); // stale sha — retry once
-    if (res.ok) return { ok: true, msg: 'Saved ✓ — live in ~1 min after deploy.' };
-    if (res.status === 403) {
-      return { ok: false, msg: 'Kept on this device. To publish: your GitHub token needs Contents → Read AND write.' };
-    }
-    const err = await res.json().catch(() => ({}) as { message?: string });
-    return { ok: false, msg: err.message || `Save failed (HTTP ${res.status}).` };
-  } catch (e) {
-    return { ok: false, msg: `Network error: ${(e as Error).message}` };
+/** Apply device-local fields only. A null value explicitly clears a field. */
+export function reviewWithDrafts(published: ReviewData): ReviewData {
+  const merged = { ...published };
+  for (const [key, patch] of Object.entries(loadReviewDrafts())) {
+    const fields = Object.entries({ ...published[key], ...patch });
+    merged[key] = Object.fromEntries(fields.filter(([, value]) => value !== null));
   }
+  return merged;
+}
+
+export function saveReviewDraft(key: string, change: Partial<ReviewRecord>): boolean {
+  const drafts = loadReviewDrafts();
+  const fields = Object.entries(change).map(([name, value]) => [name, value ?? null]);
+  const record = { ...drafts[key], ...Object.fromEntries(fields), ts: Date.now() };
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...drafts, [key]: record }));
+    unsavedDrafts = {};
+    return true;
+  } catch {
+    unsavedDrafts = { ...unsavedDrafts, [key]: record };
+    return false;
+  }
+}
+
+export function downloadReviewDrafts(): string {
+  const drafts = loadReviewDrafts();
+  if (!Object.keys(drafts).length) return 'No review drafts to download.';
+  const file = new Blob([JSON.stringify(drafts, null, 2) + '\n'], { type: 'application/json' });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'model-review-drafts.json';
+  document.body.append(link);
+  try {
+    link.click();
+  } finally {
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return 'Review drafts exported. Submit the edited fields through a pull request.';
 }
 
 // ── app-side rejection (data-driven NO_3D) ─────────────────────────────────

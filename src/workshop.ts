@@ -23,14 +23,16 @@ import { buildModel, loadSatelliteGround, ruinify } from './components/Monument3
 import { computeFit, fitFor } from './lib/monumentFit';
 import {
   loadReview,
-  saveReview,
-  getToken,
-  setToken,
-  isMaker,
-  validateMakerToken,
+  reviewWithDrafts,
+  saveReviewDraft,
+  downloadReviewDrafts,
+  removeLegacyMakerToken,
+  type ReviewRecord,
   type ReviewData,
   type ReviewStatus,
 } from './lib/review';
+
+removeLegacyMakerToken();
 
 // Friendly labels for every archetype the modeller can draw.
 const MODELS: Array<[string, string]> = [
@@ -1573,33 +1575,22 @@ function renderBattleReview() {
   bNote.value = rec.note || '';
 }
 
-async function persistBattle() {
-  bMsg.textContent = 'Saving…';
-  const res = await saveReview(reviewData);
-  bMsg.textContent = res.msg;
+function persistBattle(change: Partial<ReviewRecord>) {
+  if (!bSel.value) return;
+  bMsg.textContent = persistReview(battleKey(), change);
+  renderBattleReview();
 }
 
 for (const b of bVerdictBtns) {
   b.addEventListener('click', () => {
-    const rec = (reviewData[battleKey()] ||= {});
-    rec.status = rec.status === b.dataset.v ? undefined : (b.dataset.v as ReviewStatus);
-    rec.ts = Date.now();
-    renderBattleReview();
-    persistBattle();
+    const current = reviewData[battleKey()]?.status;
+    persistBattle({ status: current === b.dataset.v ? undefined : b.dataset.v as ReviewStatus });
   });
 }
-bNote.addEventListener('change', () => {
-  const rec = (reviewData[battleKey()] ||= {});
-  rec.note = bNote.value.trim() || undefined;
-  rec.ts = Date.now();
-  persistBattle();
-});
-document.getElementById('bQueue')!.addEventListener('click', () => {
-  const rec = (reviewData[battleKey()] ||= {});
-  rec.rework = true;
-  rec.ts = Date.now();
-  renderBattleReview();
-  persistBattle();
+bNote.addEventListener('change', () => persistBattle({ note: bNote.value.trim() || undefined }));
+document.getElementById('bQueue')!.addEventListener('click', () => persistBattle({ rework: true }));
+document.getElementById('bExport')!.addEventListener('click', () => {
+  bMsg.textContent = downloadReviewDrafts();
 });
 
 // The Workshop window drags by its title bar — the same grab-and-move the
@@ -1664,23 +1655,15 @@ function loop() {
 loop();
 
 // ─────────────────────────────────────────────────────────────────────────
-// Maker's mode — Approve / Allow / Reject + notes + rework queue (Stage A).
-// The controls only work with the Captain's GitHub token; anyone can read the
-// status badge, but only a token-holder can save (see lib/review.ts).
-// ─────────────────────────────────────────────────────────────────────────
+// Review the published records and save editable drafts on this device.
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const makerBar = $<HTMLDivElement>('makerBar');
-const makerLabel = $<HTMLSpanElement>('makerLabel');
-const makerToggle = $<HTMLAnchorElement>('makerToggle');
-const keyBox = $<HTMLDivElement>('keyBox');
-const ghToken = $<HTMLInputElement>('ghToken');
-const makerPane = $<HTMLDivElement>('maker');
 const badge = $<HTMLSpanElement>('statusBadge');
 const noteEl = $<HTMLTextAreaElement>('note');
 const focusEl = $<HTMLSelectElement>('focus');
 const saveMsg = $<HTMLDivElement>('saveMsg');
-const verdictBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.verdict button'));
+const verdictBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#maker .verdict button'));
 
+let publishedReviews: ReviewData = {};
 let reviewData: ReviewData = {};
 const BADGE_TEXT: Record<string, string> = {
   approved: 'Approved',
@@ -1688,24 +1671,12 @@ const BADGE_TEXT: Record<string, string> = {
   rejected: 'Rejected — photo only',
 };
 
-function reflectMakerState() {
-  const on = isMaker();
-  makerBar.classList.toggle('on', on);
-  makerLabel.textContent = on ? 'Maker’s mode on' : 'Maker’s mode off';
-  makerToggle.textContent = on ? 'Key' : 'Enable';
-  // Show the review controls even when locked (greyed, inert) — so the maker
-  // tools are DISCOVERABLE: the Captain kept asking where the notes box and
-  // "queue rework" button were. The key still gates every actual save.
-  makerPane.style.display = 'block';
-  makerPane.classList.toggle('locked', !on);
+function persistReview(key: string, change: Partial<ReviewRecord>): string {
+  const saved = saveReviewDraft(key, change);
+  reviewData = reviewWithDrafts(publishedReviews);
+  return saved ? 'Draft saved on this device.' : 'Draft kept for this visit. Download it before closing.';
 }
 
-function flash(msg: string, kind: 'ok' | 'err' | '' = '') {
-  saveMsg.textContent = msg;
-  saveMsg.className = kind;
-}
-
-// Show the badge (for everyone) + the current model's saved review (for maker).
 function renderReview() {
   const model = sel.value;
   const rec = reviewData[model] || {};
@@ -1715,82 +1686,34 @@ function renderReview() {
   for (const b of verdictBtns) b.setAttribute('aria-pressed', String(b.dataset.v === st));
   noteEl.value = rec.note || '';
   focusEl.value = rec.focus || '';
-  flash('');
-}
-
-async function persist(model: string) {
-  flash('Saving…');
-  const res = await saveReview(reviewData);
-  flash(res.msg, res.ok ? 'ok' : 'err');
-  // Keep the badge in step even before the deploy round-trips.
-  if (res.ok && model === sel.value) renderReview();
 }
 
 for (const b of verdictBtns) {
   b.addEventListener('click', () => {
-    const model = sel.value;
     const v = b.dataset.v as ReviewStatus;
-    const rec = (reviewData[model] ||= {});
-    rec.status = rec.status === v ? undefined : v; // click again to clear
-    rec.ts = Date.now();
+    const status = reviewData[sel.value]?.status === v ? undefined : v;
+    saveMsg.textContent = persistReview(sel.value, { status });
     renderReview();
-    persist(model);
   });
 }
 noteEl.addEventListener('change', () => {
-  const model = sel.value;
-  const rec = (reviewData[model] ||= {});
-  rec.note = noteEl.value.trim() || undefined;
-  rec.ts = Date.now();
-  persist(model);
+  saveMsg.textContent = persistReview(sel.value, { note: noteEl.value.trim() || undefined });
 });
 $<HTMLButtonElement>('reworkBtn').addEventListener('click', () => {
-  const model = sel.value;
-  const rec = (reviewData[model] ||= {});
-  rec.rework = true;
-  rec.focus = focusEl.value || undefined;
-  rec.ts = Date.now();
+  saveMsg.textContent = persistReview(sel.value, { rework: true, focus: focusEl.value || undefined });
   renderReview();
-  persist(model);
 });
-
-// Key box: paste / save / clear the maker token.
-makerToggle.addEventListener('click', () => {
-  keyBox.style.display = keyBox.style.display === 'block' ? 'none' : 'block';
-  ghToken.value = getToken() || '';
-});
-$<HTMLButtonElement>('keySave').addEventListener('click', async () => {
-  const candidate = ghToken.value.trim();
-  setToken(candidate);
-  flash('Verifying repository write access…');
-  const gate = await validateMakerToken(candidate);
-  if (!gate.ok) setToken('');
-  keyBox.style.display = gate.ok ? 'none' : 'block';
-  reflectMakerState();
-  renderReview();
-  flash(gate.msg, gate.ok ? 'ok' : 'err');
-});
-$<HTMLButtonElement>('keyClear').addEventListener('click', () => {
-  setToken('');
-  ghToken.value = '';
-  keyBox.style.display = 'none';
-  reflectMakerState();
+$<HTMLButtonElement>('reviewExport').addEventListener('click', () => {
+  saveMsg.textContent = downloadReviewDrafts();
 });
 
 sel.addEventListener('change', renderReview);
 
-// Boot the review layer. A remembered token stays dark until GitHub confirms
-// it still has write access; mere presence in browser storage is not identity.
-reflectMakerState();
-if (getToken()) {
-  makerLabel.textContent = 'Checking maker key…';
-  void validateMakerToken().then((gate) => {
-    if (!gate.ok) setToken('');
-    reflectMakerState();
-    flash(gate.msg, gate.ok ? 'ok' : 'err');
-  });
-}
-loadReview().then((d) => {
-  reviewData = d;
+void loadReview().then((published) => {
+  publishedReviews = published;
+  reviewData = reviewWithDrafts(publishedReviews);
   renderReview();
+  renderBattleReview();
+  $<HTMLFieldSetElement>('maker').disabled = false;
+  $<HTMLFieldSetElement>('bReview').disabled = false;
 });
