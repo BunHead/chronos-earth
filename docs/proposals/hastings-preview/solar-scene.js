@@ -18,10 +18,13 @@
       fragmentShader:`uniform float time;varying vec3 local,normalView,eye;${noise}
         void main(){
           vec3 p=normalize(local);
-          float granulation=(n(p*32.+time*.12)-.5)*.07+(n(p*13.)-.5)*.048;
-          float mu=max(0.,dot(normalize(normalView),normalize(eye)));
-          float brightness=.40+.62*pow(mu,.68)+granulation;
-          vec3 light=mix(vec3(1.,.46,.15),vec3(1.,.98,.80),pow(mu,.47))*brightness;
+          vec3 flow=p*5.+vec3(time*.08,0.,0.);
+          float convection=n(flow);
+          float grains=n(p*37.+vec3(convection*2.));
+          float limb=max(0.,dot(normalize(normalView),normalize(eye)));
+          vec3 amber=vec3(.75,.20,.027), white=vec3(1.,.99,.89);
+          vec3 light=mix(amber,white,pow(limb,.48));
+          light*=.92+.053*convection+.05*grains;
           gl_FragColor=vec4(light,1.);
         }`
     }));
@@ -48,42 +51,52 @@
       fragmentShader:`uniform float time,strength;varying vec2 screen;
         void main(){
           float r=length(screen),a=atan(screen.y,screen.x);
-          float edge=max(0.,r-.225);
-          float structure=.8+.09*cos(a*7.+time*.13)+.08*sin(a*11.+r*8.);
-          float corona=exp(-edge*11.)*structure*smoothstep(.18,.25,r);
-          float spill=exp(-r*5.)*.38;
-          float flare=pow(max(0.,cos(a-1.06+sin(r*17.)*.30)),26.)
-            +.52*pow(max(0.,cos(a+2.27-sin(r*19.)*.32)),34.);
-          float arc=flare*exp(-pow((r-.302)*26.,2.))*.34;
-          float brightness=(corona*.24+spill*.37+arc)*(1.-smoothstep(.62,1.,r))*strength;
-          vec3 hue=mix(vec3(1.,.80,.51),vec3(1.,.35,.13),smoothstep(.22,.75,r));
+          float edge=max(0.,r-.23);
+          float stream=.54+.19*cos(a*7.+r*12.)+.14*sin(a*13.-r*17.);
+          float corona=exp(-edge*18.)*stream*smoothstep(.213,.24,r);
+          float spill=exp(-r*6.5)*.49;
+          float arc=.23+.027*exp(-pow(sin(a+.72+time*.09)*4.5,2.));
+          float flare=exp(-abs(r-arc)*210.)*pow(max(0.,cos(a+.72)),60.);
+          float secondFlare=pow(max(0.,cos(a-1.66+sin(r*17.)*.30)),36.)
+                            *exp(-pow((r-.287)*37.,2.));
+          float brightness=(corona*.47+spill+flare*.40+secondFlare*.13)*(1.-smoothstep(.70,1.,r))*strength;
+          vec3 hue=mix(vec3(1.,.83,.48),vec3(1.,.34,.08),smoothstep(.23,.68,r));
           gl_FragColor=vec4(hue,brightness);
         }`
     }));
     halo.renderOrder=4;scene.add(halo);
-    const gas = new T.Mesh(new T.PlaneGeometry(32,32),new T.ShaderMaterial({
-      transparent:true, depthWrite:false, side:T.DoubleSide, blending:T.AdditiveBlending,
-      uniforms:{time:{value:0},fade:{value:1}},
-      vertexShader:'varying vec2 disk;void main(){disk=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:`uniform float time,fade;varying vec2 disk;${noise}
+    // The transparent sheet supplies continuous optical depth, with sparse motes above and below it.
+    const discGeometry=new T.PlaneGeometry(32,32).rotateX(-Math.PI/2);
+    const disc=new T.Mesh(discGeometry,new T.ShaderMaterial({
+      transparent:true,depthWrite:false,side:T.DoubleSide,
+      uniforms:{time:{value:0},fade:{value:1},lite:{value:false},cameraLocal:{value:new T.Vector3()}},
+      vertexShader:vertex,
+      fragmentShader:`uniform float time,fade;uniform bool lite;uniform vec3 cameraLocal;varying vec3 local;${noise}
         void main(){
-          float r=length(disk), angle=atan(disk.y,disk.x), winding=angle*2.+r*.86-time*.27;
-          float curl=sin(winding+sin(r*.74)*.65);
-          float grain=n(vec3(disk*.72,time*.05));
-          float lanes=.37+.63*smoothstep(-.75,.87,curl+(grain-.5)*.77);
-          float gaps=1.-.89*exp(-pow((r-6.95+.22*curl)*1.44,2.))
-                         -.72*exp(-pow((r-10.9+.36*curl)*1.2,2.));
-          float filaments=.52+.48*pow(.5+.5*sin(r*4.9+grain*4.+curl),1.7);
-          float opacity=smoothstep(1.32,2.0,r)*(1.-smoothstep(10.7,15.6,r));
-          float heat=exp(-max(0.,r-1.6)*.27);
-          vec3 hue=mix(vec3(.39,.19,.35),vec3(1.,.52,.23),smoothstep(.02,.65,heat));
-          hue=mix(hue,vec3(1.,.82,.48),heat*heat);
-          gl_FragColor=vec4(hue,opacity*lanes*gaps*filaments*(.28+heat*.62)*fade);
+          vec3 ray=normalize(local-cameraLocal);
+          float impact=length(cross(ray,cameraLocal));
+          vec2 p=local.xz;
+          float r=length(p),a=atan(p.y,p.x);
+          float twist=2.*a-r*.54+time*.20;
+          float ripple=sin(twist)*.52+sin(3.*a+r*.23)*.17;
+          float orbit=r+ripple;
+          float turbulence=n(vec3(p*.43,2.));
+          float wisps=n(vec3(orbit*1.7,cos(a)*2.7,sin(a)*2.7));
+          if(!lite)wisps=mix(wisps,n(vec3(orbit*4.4,cos(a)*5.,sin(a)*5.)),.24);
+          float gap=(1.-exp(-pow((orbit-5.2)*3.6,2.))*.83)
+                   *(1.-exp(-pow((orbit-8.6)*2.8,2.))*.80)
+                   *(1.-exp(-pow((orbit-11.5)*2.5,2.))*.58);
+          float bands=.64+.24*cos(orbit*4.+turbulence*1.8)+.12*cos(orbit*8.6);
+          float inner=exp(-max(0.,r-1.6)*.26);
+          float edge=smoothstep(1.39,1.95,r)*(1.-smoothstep(11.0,15.6,r));
+          float density=edge*gap*(.39+.61*bands)*(.63+.37*turbulence);
+          vec3 gas=mix(vec3(.19,.10,.16),vec3(.91,.39,.105),inner);
+          gas=mix(gas,vec3(1.,.74,.35),pow(inner,3.)*wisps);
+          gl_FragColor=vec4(gas*(.65+wisps*.72),density*fade*smoothstep(1.17,1.65,impact));
         }`
     }));
-    gas.rotation.x=-Math.PI/2;
-    scene.add(gas);
-    const count=4600, blob=new Float32Array(count*3);
+    disc.renderOrder=1;scene.add(disc);
+    const count=2200, blob=new Float32Array(count*3);
     for(let i=0;i<count;i++)blob.set([hash(i)*Math.PI*2,hash(i+count),hash(i+count*2)],i*3);
     const geometry=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(blob,3));
     const dust = new T.Points(geometry, new T.ShaderMaterial({
@@ -99,12 +112,12 @@
         gl_Position=projectionMatrix*mv;
         gl_PointSize=clamp((34.+seed*37.)*zoom/-mv.z,1.,8.);
         tint=mix(vec3(.55,.30,.64),vec3(1.,.54,.17),1.-position.y*.76);
-        opacity=(.15+seed*.35)*(.68+.32*wave)*(1.-formation*.86);
+        opacity=(.10+seed*.27)*(.68+.32*wave)*(1.-formation*.86);
         }`,
       fragmentShader:`varying vec3 tint;varying float opacity;
         void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(tint,(1.-smoothstep(.05,.51,r))*opacity);}`
     }));
-    dust.frustumCulled=false;scene.add(dust);
+    dust.renderOrder=2;dust.frustumCulled=false;scene.add(dust);
     return (stage, seconds, duration, lite) => {
       const w=canvas.clientWidth,h=canvas.clientHeight;
       if(!w||!h)return;
@@ -113,30 +126,49 @@
         renderer.setPixelRatio(pixel);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
       }
       const u=Math.max(0,Math.min(1,seconds/duration)), smooth=u*u*(3-2*u);
-      sun.visible=halo.visible=stage>0;dust.visible=stage===1||stage===2;planet.visible=stage>1;
+      sun.visible=halo.visible=stage>0;disc.visible=dust.visible=stage===1||stage===2;planet.visible=stage>1;
+      disc.material.uniforms.time.value=seconds+(stage===2?5.4:0);
+      disc.material.uniforms.fade.value=stage===2?1-smooth:1;
+      disc.material.uniforms.lite.value=lite;
       sun.material.uniforms.time.value=seconds;const welcome = stage===3;
-      const wide=Math.max(.25,Math.min(1.45,w/h));
-      gas.visible=stage===1||stage===2;
-      gas.material.uniforms.time.value=seconds;
-      gas.material.uniforms.fade.value=stage===1?1:1-smooth*.94;
-      sun.position.set(stage===1?0:welcome?-(w<690?3.35:5.2)*wide:-2.7*wide*smooth,welcome?2.05:0,welcome?-.8:-.4*smooth);
-      halo.position.copy(sun.position);
+      const wide=Math.min(1.45,w/h);
+      const narrow=w<840;
+      sun.position.set(stage===1?0:-2.7*wide*smooth,0,stage===1?0:-.4*smooth);
+      disc.position.copy(sun.position);
       halo.material.uniforms.time.value=seconds;
       halo.material.uniforms.strength.value=stage===1?.74+.26*u:welcome?.71:1-smooth*.43;
       dust.material.uniforms.t.value=seconds+(stage===2?5.4:0);
       dust.material.uniforms.formation.value=stage===2?smooth:0;
-      dust.material.uniforms.zoom.value=pixel;geometry.setDrawRange(0,lite?1100:count);
-      planet.position.set(welcome?(w<690?3.2:4.75)*wide:3.8, welcome?-.5:0,.3);planet.rotation.y=seconds*.68;
+      dust.material.uniforms.zoom.value=pixel;geometry.setDrawRange(0,lite?550:count);
+      planet.position.set(3.8,0,.3);planet.rotation.y=seconds*.68;
       planet.scale.setScalar(.055+.96*T.MathUtils.smoothstep(u,0,.64));
       planet.material.uniforms.time.value=seconds;planet.material.uniforms.cool.value=T.MathUtils.smoothstep(u,.37,1);
       if(stage===1){
-        camera.position.set(6-5*smooth,10-4*smooth, Math.max(23-5*smooth,12/(w/h)));camera.lookAt(0,0,0);
+        camera.position.set(6-5*smooth,10-4*smooth, 23-5*smooth);camera.lookAt(0,0,0);
       } else if(welcome){
-        camera.position.set(.1,2.4,Math.max(14,15/wide));camera.lookAt(.15,.45,0);
+        camera.position.set(0,0,15);camera.lookAt(0,0,0);
+        // Keep both bodies in the open areas beside or above the copy.
+        const halfHeight=15*Math.tan(T.MathUtils.degToRad(camera.fov/2));
+        const halfWidth=halfHeight*camera.aspect;
+        const openHeight=narrow?Math.min(125,h*.44):h;
+        const centerY=narrow?1-openHeight/h:.11;
+        sun.position.set((narrow?-.44:-.70)*halfWidth,centerY*halfHeight,0);
+        planet.position.set((narrow?.44:.70)*halfWidth,centerY*halfHeight,0);
+        const scale=narrow?Math.min(1,openHeight/155,halfWidth*.40):1;
+        sun.scale.setScalar(scale);halo.scale.setScalar(scale);
+        planet.scale.multiplyScalar(scale);
       } else {
-        camera.position.set(1+5*smooth,6-4.6*smooth,Math.max(17-7*smooth,13/(w/h)));
+        camera.position.set(1+5*smooth,6-4.6*smooth,17-7*smooth);
         camera.lookAt(2.15*smooth,0,.3);
       }
+      if(!welcome&&wide<1){
+        // Pull back along the viewing axis to preserve horizontal framing on narrow screens.
+        const focus=stage===1?new T.Vector3():new T.Vector3(2.15*smooth,0,.3);
+        camera.position.sub(focus).multiplyScalar(1/wide).add(focus);
+      }
+      if(!welcome){sun.scale.setScalar(1);halo.scale.setScalar(1);}
+      disc.material.uniforms.cameraLocal.value.copy(camera.position).sub(disc.position);
+      halo.position.copy(sun.position);
       halo.quaternion.copy(camera.quaternion);
       renderer.render(scene,camera);
     };

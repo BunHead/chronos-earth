@@ -18,25 +18,41 @@
   const skin = 0xc49b77, wood = 0x684b31, gold = 0xc6a460, red = 0x923d31;
   const linen = 0xb7a989, blue = 0x38595b;
   const box = new T.BoxGeometry(1, 1, 1), ball = new T.IcosahedronGeometry(1, 0);
-  const torso = new T.CylinderGeometry(.96, 1.04, 1, 10);
+  const torso = new T.CylinderGeometry(1, 1, 1, 10, 5);
+  const garment = torso.attributes.position;
+  const folds = new Float32Array(garment.count*3);
+  for (let i=0;i<garment.count;i++) {
+    const x=garment.getX(i), y=garment.getY(i), z=garment.getZ(i);
+    const angle=Math.atan2(z,x);
+    const fold=Math.cos(5*angle+3*y)*.065+Math.sin(3*angle-6*y)*.039;
+    const taper=.90+.085*Math.cos((y-.23)*4)+fold;
+    garment.setXYZ(i,x*taper,y,z*taper);
+    folds.fill(1+fold*1.65,i*3,i*3+3);
+  }
+  torso.setAttribute('shade',new T.BufferAttribute(folds,3));
+  torso.computeVertexNormals();
+  const soft = new T.SphereGeometry(1,12,8);
+  const cheapRound = new T.SphereGeometry(1,8,5);
+  const boot = new T.CapsuleGeometry(.5,.35,3,8);
   const head = new T.SphereGeometry(1, 16, 12);
-  const muscle = new T.SphereGeometry(1, 12, 8);
   const skirt = new T.LatheGeometry([
     new T.Vector2(1.16,-.50),new T.Vector2(1.13,-.42),new T.Vector2(1.01,-.12),
     new T.Vector2(.92,.18),new T.Vector2(.89,.5),
   ],20);
-  const folds = skirt.attributes.position;
-  for(let i=0;i<folds.count;i++){
-    const x=folds.getX(i),y=folds.getY(i),z=folds.getZ(i), a=Math.atan2(z,x);
+  const hem = skirt.attributes.position;
+  for(let i=0;i<hem.count;i++){
+    const x=hem.getX(i),y=hem.getY(i),z=hem.getZ(i), a=Math.atan2(z,x);
     const dr=1+(.5-y)*(.067*Math.cos(a*7+y*3)+.034*Math.cos(a*11-y*6));
-    folds.setXYZ(i,x*dr,y+.038*Math.cos(a*3)*(.5-y),z*dr);
+    hem.setXYZ(i,x*dr,y+.038*Math.cos(a*3)*(.5-y),z*dr);
   }
   skirt.computeVertexNormals();
   const helmet = new T.LatheGeometry([
-    new T.Vector2(0, .79), new T.Vector2(.46,.59), new T.Vector2(.81,.19),
-    new T.Vector2(1,-.28), new T.Vector2(1,-.38),
+    new T.Vector2(0,.73), new T.Vector2(.18,.69), new T.Vector2(.43,.53),
+    new T.Vector2(.68,.28), new T.Vector2(.86,.04), new T.Vector2(.98,-.24),
+    new T.Vector2(1,-.34), new T.Vector2(.91,-.40),
   ], 18);
-  const link = new T.RingGeometry(.62, 1, 6);
+  const coif = new T.SphereGeometry(1,12,8,0,Math.PI*2,Math.PI*.29,Math.PI*.57);
+  const bridle = new T.TorusGeometry(1,.055,4,12);
   const ring = new T.TorusGeometry(1,.10,4,10);
   const shieldRim = new T.TorusGeometry(.373,.018,5,28);
   const tube = new T.CylinderGeometry(1, 1, 1, 8), cone = new T.ConeGeometry(1, 1, 8);
@@ -44,9 +60,18 @@
   kite.moveTo(0, -.48); kite.lineTo(-.27, .17); kite.lineTo(-.26, .32);
   kite.quadraticCurveTo(0, .49, .26, .32); kite.lineTo(.27, .17); kite.closePath();
   const axe = new T.Shape();
-  axe.moveTo(-.10, .16); axe.quadraticCurveTo(.07, .12, .30, .29);
-  axe.quadraticCurveTo(.37, .03, .24, -.25); axe.quadraticCurveTo(.10, -.08, -.10, -.07); axe.closePath();
-  const axeHead = new T.ExtrudeGeometry(axe, {depth: .022, bevelEnabled: true, bevelThickness:.006, bevelSize:.007, bevelSegments:1, curveSegments: 8});
+  axe.moveTo(-.042,.046);
+  axe.quadraticCurveTo(.045,.046,.172,.112);
+  axe.quadraticCurveTo(.214,.014,.155,-.137);
+  axe.quadraticCurveTo(.076,-.061,-.042,-.048);
+  axe.closePath();
+  const axeHead = new T.ExtrudeGeometry(axe, {
+    depth:.011, bevelEnabled:true, bevelThickness:.004, bevelSize:.004, bevelSegments:1, curveSegments:5,
+  });
+  const distantCloth = new T.CylinderGeometry(1,.88,1,6);
+  const distantShield = new T.CylinderGeometry(1,1,1,8);
+  const distantLeg = new T.CylinderGeometry(.74,1,1,4);
+  const axeEye = new T.CylinderGeometry(.027,.028,.083,8);
   const kiteBoard = new T.ExtrudeGeometry(kite, {depth: .045, bevelEnabled: false, curveSegments: 3});
   const bow = new T.TorusGeometry(.42, .018, 4, 12, Math.PI * .9);
   bow.rotateZ(Math.PI * .05);
@@ -59,19 +84,19 @@
     const mounted = type === 'knight';
     const tunic = armored ? mail : ['archer','crossbow'].includes(type) ? blue : cloth;
     const pieces = [
-      part(torso, tunic, 0, 1.24, 0, .224, .48, .166),
+      part(torso, tunic, 0, 1.23, 0, .228, .46, .147),
       part(skirt, tunic, 0, .875, 0, .199, .42, .146),
-      part(box, leather, 0, 1.07, 0, .42, .065, .31),
+      part(tube, leather, 0, 1.07, 0, .205, .041, .146),
       part(box, leather, -.10, 1.27, -.151, .041, .49, .026, 0, 0, -.44),
-      part(head, skin, 0, 1.59, .022, .106, .139, .109),
-      part(helmet, armored ? iron : linen, 0, 1.692, .005, .135, .22, .132),
+      part(head, skin, 0, 1.56, .022, .091, .112, .092),
+      part(helmet, armored ? iron : linen, 0, 1.655, .004, .106, .197, .114),
     ];
-    if (armored) pieces.push(part(box, iron, 0, 1.61, .126, .023, .135, .024));
+    if (armored) pieces.push(part(soft, iron, 0, 1.586, .119, .012, .052, .012));
     for (const side of [-1, 1]) {
-      pieces.push(part(muscle, leather, side * (mounted ? .27 : .114), .49, side*.056, .073, .416, .085, side*.16, 0, mounted ? side * .32 : side*.044));
-      pieces.push(part(muscle, leather, side * (mounted ? .39 : .12), .087, .052+side*.10, .078, .087, .144));
+      pieces.push(part(torso, leather, side * (mounted ? .27 : .114), .48, 0, .073, .79, .085, 0, 0, mounted ? side * .32 : 0));
+      pieces.push(part(boot, leather, side * (mounted ? .39 : .12), .084, .051, .136, .18, .114, Math.PI/2));
       pieces.push(part(torso, tunic, side * .255, 1.25, .10, .078, .40, .074, -.58, 0, side * .17));
-      pieces.push(part(head, skin, side * .304, 1.12, .25, .055, .072, .062));
+      pieces.push(part(cheapRound, skin, side * .299, 1.101, .226, .043, .057, .047));
     }
     if (mounted) {
       pieces.push(part(kiteBoard, blue, -.28, 1.04, .31, 1, 1, 1, 0, -.16, .17));
@@ -90,8 +115,9 @@
       pieces.push(part(tube, armored ? red : cloth, -.22, 1.16, .36, .38, .066, .38, Math.PI / 2));
       pieces.push(part(ball, iron, -.22, 1.16, .41, .09, .09, .064));
       if (armored) {
-        pieces.push(part(tube, wood, .34, 1.40, .22, .018, 1.51, .018, -.24, 0, -.31));
-        pieces.push(part(axeHead, 0x777b79, .48, 2.075, .051, .54, .52, .86, -.24, 0, -.31));
+        pieces.push(part(tube, wood, .37, 1.38, .17, .018, 1.44, .019, -.20, 0, -.28));
+        pieces.push(part(axeHead, 0x696c69, .559, 2.04, .029, 1, 1, 1, -.20, 0, -.28));
+        pieces.push(part(axeEye, 0x555855, .559, 2.04, .034, 1, 1, 1, -.20, 0, -.28));
         pieces.push(part(box, gold, -.22, 1.17, .411, .52, .033, .012));
       } else {
         pieces.push(part(tube, wood, .32, 1.27, .32, .023, 2.42, .023, -.09));
@@ -105,27 +131,15 @@
     const armored = role === 'housecarl' || role === 'knight';
     const y = role === 'knight' ? .86 : 0;
     const pieces = [
-      part(box, gold, .04, y + 1.07, .164, .078, .065, .025),
-      part(head, skin, 0, y + 1.572, .125, .026, .039, .034),
-      part(head, skin, -.106, y + 1.59, .023, .029, .042, .022),
-      part(head, skin, .106, y + 1.59, .023, .029, .042, .022),
-      part(box, 0x785047, 0, y + 1.531, .117, .053, .009, .008),
-      part(box, leather, -.050, y + 1.621, .143, .032, .016, .014),
-      part(box, leather, .050, y + 1.621, .143, .032, .016, .014),
-      part(box, linen, 0, y + .694, -.155, .26, .022, .019),
-      part(muscle, leather, .14, y + .99, -.15, .073, .102, .048),
-      part(muscle, armored ? iron : linen, 0, y + 1.51, -.067, .108, .082, .072),
+      part(ring, gold, .04, y+1.07, .146, .029, .024, .04),
+      part(cheapRound, skin, 0, y+1.552, .113, .018, .025, .019),
+      part(cheapRound, skin, -.087, y+1.555, .022, .017, .027, .016),
+      part(cheapRound, skin, .087, y+1.555, .022, .017, .027, .016),
+      part(cheapRound, 0x785047, 0, y+1.521, .103, .028, .006, .007),
+      part(cheapRound, leather, -.038, y+1.588, .104, .017, .0075, .007),
+      part(cheapRound, leather, .038, y+1.588, .104, .017, .0075, .007),
     ];
-    if (armored) {
-      for (let row = 0; row < 7; row++) {
-        for (let column = 0; column < 7; column++) {
-          const x = (column - 3) * .047 + row % 2 * .016;
-          const z = .173 - Math.abs(x) * .25;
-          pieces.push(part(link, row % 2 ? 0x85877e : 0x525855, x, y + 1.13 + row * .041, -z, .022, .016, .014, .28, Math.PI+x*.8, .18));
-          if (column % 2 === 0) pieces.push(part(link, 0x92948a, x, y + 1.13 + row * .041, z, .018, .015, .014, .28, x*.8, -.18));
-        }
-      }
-    }
+    if(armored)pieces.push(part(coif,mail,0,y+1.505,-.021,.107,.108,.098));
     return pieces;
   }
   function shieldPaint(role, alternate = false) {
@@ -150,34 +164,36 @@
     ];
   }
   function horse() {
-    const horse = 0x75513e;
-    const pieces = [
-      part(muscle, horse, 0, 1.18, -.08, .365, .425, .86),
-      part(muscle, horse, 0, 1.56, .54, .224, .57, .311, .49),
-      part(muscle, horse, 0, 1.94, .88, .153, .183, .306, .52),
-      part(muscle, leather, 0, 1.81, 1.107, .129, .107, .129, .31),
-      part(muscle, leather, 0, 1.545, -.09, .34, .103, .342),
-      part(muscle, 0x6c3a34, 0, 1.42, -.09, .39, .115, .371),
-      part(muscle, leather, 0, .9, -.956, .072, .50, .094, .31),
+    const coat=0x75513e, dark=0x493126;
+    const body=[
+      part(soft,coat,0,1.12,-.14,.344,.37,.76),
+      part(soft,coat,0,1.16,-.62,.325,.37,.35),
+      part(soft,coat,0,1.18,.45,.27,.39,.33),
+      part(soft,coat,0,1.54,.57,.207,.46,.26,-.48),
+      part(soft,coat,0,1.88,.82,.149,.269,.169,-.63),
+      part(cheapRound,dark,0,1.703,.965,.126,.147,.136,-.58),
+      part(soft,leather,0,1.488,-.073,.30,.095,.317),
+      part(soft,red,0,1.389,-.08,.336,.065,.346),
+      part(soft,dark,0,.88,-.91,.043,.40,.058,.25),
+      part(soft,dark,0,1.65,.40,.095,.40,.143,-.42),
+      part(bridle,leather,0,1.758,.955,.142,.138,.125,-.65,0,0),
     ];
-    for (const side of [-1, 1]) {
-      pieces.push(part(cone, horse, side * .10, 2.18, .85, .058, .19, .065));
-      for (const z of [-.59, .49]) {
-        pieces.push(part(tube, horse, side * .25, .69, z, .105, .85, .085, (z > 0 ? 1 : -1) * .15));
-        pieces.push(part(torso, leather, side * .25, .25, z+.026, .075, .36, .075, -.11));
-        pieces.push(part(muscle, leather, side * .25, .077, z + .067, .092, .082, .113));
+    const fore=[], hind=[];
+    for (const side of [-1,1]) {
+      body.push(part(cone,coat,side*.079,2.094,.744,.044,.159,.045,-.14,0,side*-.15));
+      body.push(part(cheapRound,leather,side*.126,1.941,.849,.018,.017,.022));
+      body.push(part(cheapRound,leather,side*.087,1.695,1.057,.021,.017,.013));
+      body.push(part(tube,leather,side*.143,1.59,.61,.012,.73,.012,1.12,0,side*.09));
+      body.push(part(tube,leather,side*.273,1.29,.016,.013,.44,.016,.05,0,side*.17));
+      body.push(part(ring,iron,side*.335,1.029,.038,.053,.065,.040,0,Math.PI/2));
+      for (const z of [-.60,.43]) {
+        const front=z>0, leg=front?fore:hind, x=side*(front?.192:.23);
+        leg.push(part(cheapRound,coat,x,.84,z,.108,.329,.115,front?-.09:-.34));
+        leg.push(part(cheapRound,dark,x,.41,z+(front?.02:-.078),.044,.235,.05,front?.04:.30));
+        leg.push(part(tube,leather,x,.103,z+.016,.065,.12,.076,-.13));
       }
     }
-    pieces.push(part(muscle, leather, 0, 1.80, .46, .076, .49, .185, .52));
-    pieces.push(part(muscle, linen, 0, 1.89, 1.059, .163, .024, .111, .52));
-    pieces.push(part(ball, leather, -.14, 2.00, .99, .036, .034, .029));
-    pieces.push(part(ball, leather, .14, 2.00, .99, .036, .034, .029));
-    for (const side of [-1,1]){
-      pieces.push(part(tube, leather, side*.158, 1.89, .66, .014, .83, .014, Math.PI/2));
-      pieces.push(part(tube, leather, side*.273, 1.29, .016, .022, .44, .018, .05, 0, side*.17));
-      pieces.push(part(ring, iron, side*.335, 1.029, .038, .066, .082, .048, 0, Math.PI/2));
-    }
-    return pieces;
+    return {body,fore,hind};
   }
   // Bake small original parts into one vertex-coloured geometry per unit type.
   function combine(pieces) {
@@ -185,13 +201,17 @@
     const transform = new T.Object3D(), color = new T.Color();
     for (const [source, ink, x, y, z, sx, sy, sz, rx, ry, rz] of pieces) {
       const geometry = source.index ? source.toNonIndexed() : source.clone();
+      const shade=geometry.getAttribute('shade');
       transform.position.set(x, y, z); transform.scale.set(sx, sy, sz);
       transform.rotation.set(rx, ry, rz); transform.updateMatrix();
       geometry.applyMatrix4(transform.matrix);
       for (const n of geometry.attributes.position.array) positions.push(n);
       for (const n of geometry.attributes.normal.array) normals.push(n);
       color.setHex(ink);
-      for (let i = 0; i < geometry.attributes.position.count; i++) colors.push(color.r, color.g, color.b);
+      for (let i = 0; i < geometry.attributes.position.count; i++) {
+        const light=shade?shade.getX(i):1;
+        colors.push(color.r*light,color.g*light,color.b*light);
+      }
       geometry.dispose();
     }
     return new T.BufferGeometry()
@@ -211,9 +231,7 @@
       vertexShader: 'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader: `uniform vec3 sunAt; varying vec3 v;
         void main(){vec3 d=normalize(v);float h=max(d.y,0.);
-        float altitude=d.y;
-        float air=1.-smoothstep(-.06,.51,altitude);
-        vec3 c=mix(vec3(.30,.49,.65),vec3(.85,.73,.59),air);
+        vec3 c=mix(vec3(.88,.76,.62),vec3(.30,.48,.66),pow(h,.44));
         float glow=max(dot(d,sunAt),0.);
         c+=vec3(.26,.12,.035)*pow(glow,22.);
         c+=vec3(.36,.22,.09)*pow(glow,690.);
@@ -260,40 +278,49 @@
 
     const puppet = new T.Object3D();
     const tunics = [0xe9d8bc,0xa9c0b2,0xe7bca0,0xddd8c1,0xa4a9ba,0xc6b495].map(ink => new T.Color(ink));
+    const kitTints=[0xe0c2ac,0xb5c7ba,0xe4d6bc,0xe0b3a4,0xbac4d8].map(ink=>new T.Color(ink));
     const groups = [
-      {role:'housecarl', n: 560, columns: 70, x: -59, z: 0, spread: 1.68, rows: -1.32, angle: 0, move: .10},
-      {role:'fyrd', n: 784, columns: 72, x: -64, z: -13, spread: 1.78, rows: -1.48, angle: 0, move: .12},
-      {role:'archer', n: 408, columns: 42, x: -69, z: 52, spread: 1.50, rows: 1.48, angle: Math.PI, move: -.93},
-      {role:'crossbow', n: 246, columns: 27, x: 13, z: 52, spread: 1.64, rows: 1.55, angle: Math.PI, move: -.94},
-      {role:'knight', n: 310, columns: 35, x: -48, z: 77, spread: 2.65, rows: 3.45, angle: Math.PI, move: -1.83},
+      {role:'housecarl', n: 560, columns: 56, x: -59, z: 0, spread: 2.12, rows: -1.43, angle: 0, move: .10},
+      {role:'fyrd', n: 784, columns: 56, x: -62, z: -16, spread: 2.22, rows: -1.76, angle: 0, move: .12},
+      {role:'archer', n: 408, columns: 34, x: -54, z: 50, spread: 1.56, rows: 1.60, angle: Math.PI, move: -.93},
+      {role:'crossbow', n: 246, columns: 21, x: 10, z: 50, spread: 1.99, rows: 1.61, angle: Math.PI, move: -.94},
+      {role:'knight', n: 310, columns: 31, x: -50, z: 76, spread: 3.27, rows: 3.45, angle: Math.PI, move: -1.83},
     ];
     for (const group of groups) {
       const mounted = group.role === 'knight';
       const ink = group.angle ? blue : red;
       // Distant representatives keep a readable human or horse silhouette at a fraction of the detail cost.
       const distant = [
-        part(box, ink, 0, mounted ? 2.1 : 1.01, 0, .46, .93, .34),
-        part(ball, iron, 0, mounted ? 2.56 : 1.65, 0, .15, .19, .15),
-        part(box, leather, 0, .35, 0, .36, .70, .23),
+        part(distantCloth, ink, 0, mounted ? 2.10 : 1.10, 0, .218, .75, .143),
+        part(ball, iron, 0, mounted ? 2.48 : 1.59, 0, .108, .168, .107),
       ];
-      if (mounted) distant.push(part(box, wood, 0, 1.04, 0, .66, .68, 1.65), part(ball, wood, 0, 1.64, .77, .22, .36, .44));
-      else distant.push(part(box, ink, -.18, .98, .19, .53, .61, .10));
+      const shielded=group.role==='housecarl'||group.role==='fyrd';
+      if (mounted) {
+        distant.push(part(ball, wood, 0, 1.12, 0, .44, .45, 1.19),
+          part(ball, wood, 0, 1.64, .73, .23, .49, .56));
+      } else if(shielded) {
+        distant.push(part(distantShield, ink, -.22, 1.16, .35, .354, .067, .354, Math.PI/2));
+      }
+      for(const side of [-1,1]){
+        distant.push(part(distantLeg, leather, side*(mounted?.23:.103), .39, 0, .069, .78, .074));
+        if(mounted)distant.push(part(distantLeg, wood, side*.23,.39,-.61,.076,.78,.075));
+      }
       const detailed = body(group.role, mounted ? .86 : 0);
       const limbs = detailed.splice(6 + (['housecarl','knight'].includes(group.role) ? 1 : 0), 8);
-      const count = group.role === 'housecarl' ? 5 : ['knight','fyrd'].includes(group.role) ? 4 : 3;
+      const count = group.role === 'housecarl' ? 6 : ['knight','fyrd'].includes(group.role) ? 4 : 3;
       const equipment = detailed.splice(-count);
       const make = (pieces, capacity) => {
         const mesh = new T.InstancedMesh(combine(pieces), material, capacity);
         mesh.instanceMatrix.setUsage(T.DynamicDrawUsage); mesh.count = 0;
         mesh.frustumCulled = false; scene.add(mesh); return mesh;
       };
-      const stallion=mounted?horse():[];
+      const stallion=mounted?horse():null;
       group.far=make(distant,group.n);group.far.castShadow=true;
-      group.near=make([...stallion.slice(0,7),...stallion.slice(21),...detailed,...fittings(group.role)],120);
+      group.near=make([...(stallion?.body ?? []),...detailed,...fittings(group.role)],120);
       for (const mesh of [group.near,group.far]) mesh.castShadow=true;
       if (mounted) {
-        group.fore=make([...stallion.slice(11,14),...stallion.slice(18,21)],120);
-        group.hind=make([...stallion.slice(8,11),...stallion.slice(15,18)],120);
+        group.fore=make(stallion.fore,120);
+        group.hind=make(stallion.hind,120);
       }
       group.left = make(limbs.slice(0,4),120);
       group.right = make(limbs.slice(4),120);
@@ -328,9 +355,9 @@
     let azimuth, elevation, radius, mode, quality;
     function preset(name) {
       mode = name;
-      const centre = name === 'general' ? 42 : 19;
+      const centre = name === 'general' ? 32 : 19;
       target.set(0, ground(0, centre) + 2, centre);
-      [azimuth, elevation, radius] = name === 'general' ? [-1.73, .32, 139] : [.5, .48, 110];
+      [azimuth, elevation, radius] = name === 'general' ? [-2.75, .54, 153] : [.5, .48, 110];
     }
     preset('general');
     function resize(next) {
@@ -344,8 +371,8 @@
     }
     function render(progress, time, still, stage = 0) {
       if (mode === 'front') {
-        camera.position.set(-4, ground(-4, 5.6) + 1.68, 5.6);
-        camera.lookAt(1, ground(1, -1) + 1.39, -1);
+        camera.position.set(-5, ground(-5, 4.2) + 1.57, 4.2);
+        camera.lookAt(2, ground(2, -5) + 1.32, -5);
       } else if (mode === 'dawn') {
         camera.position.set(-74,ground(-74,5)+4.3,5);
         camera.lookAt(-74+morning.x*42,camera.position.y+1.7,5+morning.z*42);
@@ -369,17 +396,16 @@
         for (const mesh of meshes) mesh.count = 0;
         for (let i = 0; i < group.n; i++) {
           const row = Math.floor(i / group.columns), column = i % group.columns;
-          if (lite && (column+row)%3!==0) continue;
-          const x = group.x + column * group.spread + Math.floor(column/18)*2.0
-            + (row%2)*.42 + .40*Math.sin(i*6.19);
+          if(lite && (column+row)%3!==0)continue;
+          const x = group.x + (column + (row%2)*.5) * group.spread + .42 * Math.sin(i * 6.19);
           const retreat = stage === 5 && group.angle === 0 ? Math.max(0, progress - 42) * (1 + .5 * Math.sin(i * 3.4)) : 0;
-          const z = group.z + row * group.rows + progress * group.move + Math.sin(x * .041) * 2.0 + .49*Math.cos(i*2.19) - retreat;
+          const z = group.z + row * group.rows + progress * group.move + Math.sin(x * .041) * 2.8 + .42*Math.cos(i*2.37) - retreat;
           const step = still ? 0 : Math.sin(time * (stage === 0 ? 2 : active ? 8 : 5) + i * .61);
           const y = ground(x,z) + step * (stage === 0 ? .018 : group.mounted ? .11 : .055);
           const close = Math.hypot(x-camera.position.x, z-camera.position.z, y-camera.position.y)
             < (lite ? 18 : 38) && group.near.count < (lite ? 32 : 120);
           puppet.scale.setScalar(.93 + (i % 9) * .017);
-          puppet.position.set(x,y,z); puppet.rotation.set(step * .032,group.angle,0); puppet.updateMatrix();
+          puppet.position.set(x,y,z); puppet.rotation.set(step*.032,group.angle+.13*Math.sin(i*4.7),0); puppet.updateMatrix();
           if (!close) {
             group.far.setMatrixAt(group.far.count++,puppet.matrix);
             continue;
@@ -387,13 +413,14 @@
           const dyes=tunics[(i + row*3)%tunics.length];
           group.near.setColorAt(group.near.count,dyes);
           group.near.setMatrixAt(group.near.count++,puppet.matrix);
-          const kit=group.alternate && i%7<3 ? group.alternate : group.kit;
+          const kit=group.alternate && i%7<3?group.alternate:group.kit;
+          kit.setColorAt(kit.count,kitTints[(i*7+row)%kitTints.length]);
           kit.setMatrixAt(kit.count++,puppet.matrix);
           if (group.mounted) {
             const gallop=stage===0?0:step*.19;
-            puppet.rotation.x=gallop;puppet.position.z=z+gallop*.42;puppet.updateMatrix();
+            puppet.rotation.x=gallop;puppet.position.z=z-Math.cos(group.angle)*gallop;puppet.updateMatrix();
             group.fore.setMatrixAt(group.fore.count++,puppet.matrix);
-            puppet.rotation.x=-gallop;puppet.position.z=z-gallop*.42;puppet.updateMatrix();
+            puppet.rotation.x=-gallop;puppet.position.z=z+Math.cos(group.angle)*gallop;puppet.updateMatrix();
             group.hind.setMatrixAt(group.hind.count++,puppet.matrix);
           }
           const swing = (stage === 0 ? .022 : active ? .23 : .17) * step;
@@ -408,8 +435,10 @@
             kit.setMatrixAt(kit.count-1,puppet.matrix);
           }
         }
-        for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
-        if(group.near.instanceColor) group.near.instanceColor.needsUpdate = true;
+        for (const mesh of meshes) {
+          mesh.instanceMatrix.needsUpdate = true;
+          if(mesh.instanceColor)mesh.instanceColor.needsUpdate = true;
+        }
       }
       puppet.scale.setScalar(1);
       effects(time, progress, stage, still, lite);

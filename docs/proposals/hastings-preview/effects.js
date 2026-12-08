@@ -3,52 +3,59 @@
     const marker = new T.Object3D();
     const color = new T.Color();
     const random = n => { const x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); };
-    // The two canopy silhouettes are baked from staggered crowns, with one instance per tree.
-    function crown(beech, lobes) {
+    // Branch tips carry overlapping flattened sprays and scattered broad leaves.
+    function crown(beech, detailed) {
       const positions=[], normals=[], shades=[];
-      const broadleaf = new T.Vector3();
-      const normal = new T.Vector3();
-      for(let i=0;i<lobes;i++){
-        const a=i*2.39996, fan=i/(lobes-1), radius=.16+random(i+21)*.62;
-        const y=beech ? -.21+fan*1.49 : -.21+random(i+4)*.94;
-        const width=(beech?.73:1.2)*(1-fan*.39);
-        const cx=Math.cos(a)*radius*width, cz=Math.sin(a)*radius*width;
-        const leaves=lobes>8?24:15;
-        for(let j=0;j<leaves;j++){
-          const seed=i*47+j, f=j/(leaves-1), turn=j*2.39996;
-          const arc=(.14+.36*random(seed+9))*Math.sqrt(f);
-          const x=cx+Math.cos(turn)*arc*width, z=cz+Math.sin(turn)*arc*width;
-          const top=y+(random(seed+3)-.43)*.49+arc*.42;
-          const size=(.092+.14*random(seed+19))*width;
-          const lean=.18+.50*random(seed+12);
-          broadleaf.set(size*Math.cos(turn),size*lean,size*Math.sin(turn));
-          normal.set(-broadleaf.z,.56*size,broadleaf.x).normalize();
-          const ax=broadleaf.x,az=broadleaf.z, bx=-az*.64,bz=ax*.64;
-          const leaf=[
-            [x-ax,top-.06,z-az],[x+bx,top+broadleaf.y,z+bz],[x+ax,top+.026,z+az],
-            [x-ax,top-.06,z-az],[x+ax,top+.026,z+az],[x-bx,top+.015,z-bz],
-          ];
-          const tint=.57+.38*random(seed+8)+Math.max(0,top)*.21;
-          for(const v of leaf){
-            positions.push(...v);normals.push(normal.x,normal.y,normal.z);
-            shades.push(tint,tint*.99,tint*.94);
-          }
+      const lobe=new T.IcosahedronGeometry(1,0);
+      const leaf=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([
+        0,-1,0, -.68,-.32,0, 0,0,.19, -.68,-.32,0,-.73,.33,0,0,0,.19,
+        -.73,.33,0,0,1,0,0,0,.19, 0,1,0,.73,.33,0,0,0,.19,
+        .73,.33,0,.68,-.32,0,0,0,.19, .68,-.32,0,0,-1,0,0,0,.19,
+      ],3));
+      leaf.computeVertexNormals();
+      function append(source,x,y,z,sx,sy,sz,rx,ry,rz,tint) {
+        const mesh=source.clone().scale(sx,sy,sz).rotateX(rx).rotateY(ry).rotateZ(rz).translate(x,y,z);
+        positions.push(...mesh.attributes.position.array);
+        normals.push(...mesh.attributes.normal.array);
+        for(let j=0;j<mesh.attributes.position.count;j++)shades.push(tint,tint*.95,tint*.84);
+        mesh.dispose();
+      }
+      const width=beech?.75:1.11;
+      for(let i=0;i<(detailed?16:8);i++){
+        const a=i*2.39996, r=i===0?0:.28+random(i+1)*.47;
+        const x=Math.cos(a)*r*width,z=Math.sin(a)*r*width;
+        const y=i===0?.63:(.58-r)+(random(i+9)-.5)*.45;
+        const size=.24+random(i+6)*.16;
+        const brightness=.65+random(i+4)*.27+Math.max(0,y)*.28;
+        append(lobe,x,y,z,size*width,size*(beech?.96:.62),size*width*.82,.18,a,.23,brightness);
+        if(!detailed)continue;
+        for(let j=0;j<10;j++){
+          const seed=i*23+j*3.7, angle=j*2.39996+a;
+          const dx=Math.cos(angle)*size, dz=Math.sin(angle)*size;
+          const spread=.68+random(seed)*.47;
+          const height=(random(seed+15)-.43)*size*1.6;
+          const leafSize=.078+random(seed+3)*.064;
+          append(leaf,x+dx*spread,y+height,z+dz*spread,leafSize*.72,leafSize,leafSize,
+            .53+random(seed+4)*3.2,angle,random(seed+9)*2,
+            brightness*(.70+random(seed+8)*.50));
         }
       }
+      lobe.dispose();leaf.dispose();
       return new T.BufferGeometry()
         .setAttribute('position',new T.Float32BufferAttribute(positions,3))
         .setAttribute('normal',new T.Float32BufferAttribute(normals,3))
         .setAttribute('color',new T.Float32BufferAttribute(shades,3));
     }
     const leafy=new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide});
-    const oakFull=crown(false,19), beechFull=crown(true,21);
-    const oakLite=crown(false,8), beechLite=crown(true,8);
+    const oakFull=crown(false,true), beechFull=crown(true,true);
+    const oakLite=crown(false,false), beechLite=crown(true,false);
     const oak=new T.InstancedMesh(oakFull,leafy,225);
     const beech=new T.InstancedMesh(beechFull,leafy,215);
     const bushes=new T.InstancedMesh(oakLite,leafy,194);
-    const trunks=new T.InstancedMesh(new T.CylinderGeometry(.19,.46,1,6),new T.MeshStandardMaterial({color:0x503a28}),1320);
+    const trunks=new T.InstancedMesh(new T.CylinderGeometry(.19,.46,1,6),new T.MeshStandardMaterial({color:0x503a28}),440*5);
     const shade=new T.InstancedMesh(new T.CircleGeometry(1,8),new T.MeshBasicMaterial({color:0x222a22,transparent:true,opacity:.19,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),440);
-    const palette=[0x35472b,0x46502a,0x697140,0x7f843a,0xa47c38,0xc38a44,0x935b39,0x915238];
+    const palette=[0x506339,0x777745,0x9b8d41,0xb78733,0xc98132,0xc56329,0xaa4e2e,0x894126];
+    const up=new T.Vector3(0,1,0);
     const woods=[[-150,4,32,112],[150,16,32,105],[-103,153,74,29],[78,-67,62,19],[179,133,43,52]];
     for (let i=0;i<440+bushes.count;i++) {
       const hedge=i>=440;
@@ -59,11 +66,17 @@
       const y=ground(x,z), h=hedge ? .66+random(i+3)*.74 : 5+random(i+3)*9;
       if (!hedge) {
         marker.position.set(x,y+h*.36,z);marker.rotation.set(.043,i,.041);marker.scale.set(1,h*.72,1);
-        marker.updateMatrix();trunks.setMatrixAt(3*i,marker.matrix);
-        marker.position.set(x+.5,y+h*.61,z);marker.rotation.set(.21,i,.60);marker.scale.set(.62,h*.44,.62);
-        marker.updateMatrix();trunks.setMatrixAt(3*i+1,marker.matrix);
-        marker.position.set(x-.61,y+h*.59,z-.29);marker.rotation.set(-.3,i+.8,-.65);marker.scale.set(.53,h*.41,.53);
-        marker.updateMatrix();trunks.setMatrixAt(3*i+2,marker.matrix);
+        marker.updateMatrix();trunks.setMatrixAt(i,marker.matrix);
+        for(let limb=0;limb<4;limb++){
+          const angle=i*2.39996+limb*Math.PI*.5;
+          const from=new T.Vector3(x,y+h*(.45+limb*.035),z);
+          const tip=new T.Vector3(x+Math.cos(angle)*h*.23,y+h*(.71+limb*.027),z+Math.sin(angle)*h*.23);
+          const direction=tip.sub(from);
+          marker.position.copy(from).addScaledVector(direction,.5);
+          marker.quaternion.setFromUnitVectors(up,direction.clone().normalize());
+          marker.scale.set(h*.067,direction.length(),h*.067);
+          marker.updateMatrix();trunks.setMatrixAt(440+i*4+limb,marker.matrix);
+        }
         marker.position.set(x-h*.66,y+.05,z-h*.18);marker.rotation.set(-Math.PI/2,0,.36);marker.scale.set(h*.94,2.4,1);
         marker.updateMatrix();shade.setMatrixAt(i,marker.matrix);
       }
@@ -138,6 +151,7 @@
       oak.geometry=lite?oakLite:oakFull;
       beech.geometry=lite?beechLite:beechFull;
       shade.visible=!lite;
+      trunks.count=lite?440:440*5;
       for(const [i,{flag,cloth,x,z,moving}] of flags.entries()){
         const pos=moving?z-advance*1.55:z;
         flag.position.set(x,ground(x,pos),pos);
@@ -156,7 +170,7 @@
         const x=smoke?24+(i-12)*12+drift%14:-117+i*22+Math.sin(drift*.15+i)*7;
         const z=smoke?74-advance*1.65:108+Math.sin(i)*17;
         cloud.position.set(x,ground(x,z)+(smoke?1.5+i*.19:3.6),z);
-        cloud.scale.set(smoke?16:49,smoke?8:8.5,1);
+        cloud.scale.set(smoke?16:39+i%3*9,smoke?8:12+i%4*2,1);
       }
       shafts.visible=!lite&&!still&&[1,2,4].includes(phase);
       if(shafts.visible){
