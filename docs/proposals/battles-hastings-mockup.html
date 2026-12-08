@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hastings 1066 · Chronos Earth battle concept</title>
+<style>
+:root{color-scheme:dark;--bg:#141813;--panel:#20271f;--line:#66725c;--ink:#f3ecd8;--muted:#cdd0bd;--gold:#f3ce86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:69rem;margin:auto;padding:clamp(1rem,3vw,2.5rem)}
+a{color:#ffe4a9}
+:focus-visible{outline:3px solid #ffe4a9;outline-offset:4px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.15rem,6vw,4rem)/1.08 Georgia,serif}
+h2{font:normal 1.45rem/1.25 Georgia,serif}
+header>p,.fine{color:var(--muted)}
+header>p{margin:.45rem 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:1rem;margin-top:1rem}
+figure{margin:0;background:var(--panel);border:1px solid var(--line)}
+.map{position:relative;display:grid;isolation:isolate;gap:.65rem;padding:1rem;min-height:20rem;align-content:center;overflow:hidden;background:linear-gradient(#353f27,#465230 43%,#292f20 76%,#1f271e)}
+.ridge{position:absolute;z-index:-1;inset:13% -9% auto;height:50%;border-radius:50%;transform:rotate(-8deg);background:repeating-radial-gradient(ellipse at 50% 0,#6c744b 0,#6c744b 4%,#5b6540 4.5%,#5b6540 9%);opacity:.66}
+.landmark{justify-self:center;padding:.18rem .55rem;background:#22291e}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.block{display:flex;min-width:0;min-height:3.6rem;align-items:center;justify-content:center;text-align:center;padding:.45rem .25rem;font-weight:bold;line-height:1.2;color:#1c2117;border:2px solid #241d14;box-shadow:0 5px 0 #231e17;overflow-wrap:anywhere}
+.english{background:repeating-linear-gradient(135deg,#ebcd87 0,#ebcd87 8px,#f4dc9f 8px,#f4dc9f 16px)}
+.norman{background:radial-gradient(#99bbbc 1px,transparent 2px) 0 0/9px 9px,#bbd6d4}
+.move{justify-self:center;text-align:center;padding:.3rem .65rem;background:#242b20;border:1px dashed var(--gold);font-weight:bold}
+figcaption{padding:.75rem 1rem;color:var(--muted)}
+.side{display:grid;gap:.7rem;align-content:start}
+.card,.phases{padding:.85rem 1rem;background:var(--panel);border:1px solid var(--line)}
+.card p{margin-top:.4rem}
+.evidence{font-weight:bold;color:var(--gold)}
+.fine{font-size:.94rem}
+.phases{margin-top:1rem}
+.phases ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin:.65rem 0 .25rem;padding-left:1.45rem}
+.phases li::marker{color:var(--gold);font-weight:bold}
+details{margin-top:1rem}
+summary{display:list-item;min-height:2.75rem;padding:.55rem 0;cursor:pointer;color:var(--gold)}
+@media(max-width:48rem){.layout,.phases ol{grid-template-columns:1fr}}
+@media(max-width:24rem){.map{padding:.55rem}.block{font-size:.92rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p>Chronos Earth · Battle presentation concept</p>
+<h1>Battle of Hastings</h1>
+<p>14 October 1066 · English and Norman forces · Static preview of phase 2 of 4</p>
+</header>
+<div class="layout">
+<figure aria-labelledby="map-caption">
+<div class="map" aria-hidden="true">
+<div class="ridge"></div>
+<span class="landmark">Ridge · English line</span>
+<div class="blocks">
+<span class="block english">E · Left line</span>
+<span class="block english">E · Shield wall</span>
+<span class="block english">E · Right line</span>
+</div>
+<span class="move">↑ Norman attack uphill</span>
+<div class="blocks">
+<span class="block norman">N · Infantry</span>
+<span class="block norman">N · Archers</span>
+<span class="block norman">N · Cavalry</span>
+</div>
+</div>
+<figcaption id="map-caption"><strong>Schematic battlefield.</strong> English formations hold the ridge above the Norman approach. The blocks show force types and relative positions. Formation footprints, spacing and paths are illustrative.</figcaption>
+</figure>
+<section class="side" aria-label="Phase and formation cards">
+<div class="card"><span class="evidence">Phase 2 · Attacks on the ridge</span><p>William’s forces attack uphill. Harold’s line holds during this part of the reconstruction.</p></div>
+<div class="card"><h2>E · English shield wall</h2><p>Harold Godwinson · Infantry</p><p class="fine">Formation strength unknown · Ridge position approximate</p></div>
+<div class="card"><h2>N · Norman attackers</h2><p>William of Normandy · Archers, infantry and cavalry</p><p class="fine">Formation strengths unknown · Routes schematic</p></div>
+</section>
+</div>
+<section class="phases" aria-labelledby="phases-title">
+<h2 id="phases-title">Battle phases</h2>
+<ol>
+<li><strong>Deployment.</strong> Harold’s forces hold higher ground. William’s army approaches below.</li>
+<li><strong>Attacks on the ridge · shown.</strong> Norman forces attack uphill against the English line.</li>
+<li><strong>Retreat and pursuit.</strong> Accounts describe a retreat and pursuit. The intent, timing and sequence remain uncertain.</li>
+<li><strong>English defeat.</strong> Harold is killed and William wins. The manner of Harold’s death is disputed.</li>
+</ol>
+</section>
+<details>
+<summary>Evidence and interpretation</summary>
+<p class="fine">The date and result are documented. This four-part sequence is an editorial summary. Each map block is an illustration. The scale and troop counts are unknown at formation level.</p>
+<p><a href="https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/">English Heritage battlefield guide</a> · <a href="https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/">Bayeux Museum tapestry guide</a></p>
+</details>
+</main>
+</body>
+</html>
