@@ -246,8 +246,8 @@ const BUILD_STAGES = [
   // retrochoir going up 1967 · '' today. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['derby-cathedral', 'Derby Cathedral', [10, 30, 50, 70, 85]],
   // Peveril Castle: b10 the Norman castle (by 1086) · b30 Henry II's keep 1176
-  // · b50 complete by 1300 · b70 the lead stripped 1374 · '' the ruin, 1609 to
-  // today. Dates in STAGE_TABLE (lib/stageTable.ts).
+  // · b50 complete by 1300 · b70 lead removal ordered 1374 (roofless: our
+  // interpretation) · '' the ruin recorded in 1609, shown by today's remains. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['peveril-castle', 'Peveril Castle', [10, 30, 50, 70]],
   // The Colossus of Rhodes (a representation): b30 being built c. 292 BCE ·
   // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the

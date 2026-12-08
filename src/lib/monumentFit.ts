@@ -8,6 +8,7 @@
 // until the harvest can fetch real dimensions from Wikidata.
 
 import MESO_TEMPLES from '../data/meso-temples.json';
+import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
 
 export interface MonumentFit {
   /** Real-world footprint width in metres. */
@@ -235,8 +236,8 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'derby-cathedral': { widthM: 71.85, facingDeg: 0 },
   // Peveril Castle (components/peverilCastle.ts), authored north-up in true
   // metres round the pin, on its crag's ground block (168 m square, the same in
-  // every stage: peverilFitWidthM()), so the facing is 0.
-  'peveril-castle': { widthM: 168, facingDeg: 0 },
+  // every stage: one shared constant, lib/peverilFit.ts), so the facing is 0.
+  'peveril-castle': { widthM: PEVERIL_FIT_WIDTH_M, facingDeg: 0 },
   'terracotta-army': { widthM: 266, facingDeg: 0 }, // Pit 1 (230 m) + its rim, authored north-up in true metres
   // 3D monuments batch 2, built in TRUE METRES (lib/landmarkMesh.ts): the
   // width is each model's own span (manifest footprint), so scale ×1.
@@ -287,6 +288,19 @@ export function fitFor(title: string, model: string): MonumentFit {
     }
   }
   return BY_MODEL[model] ?? DEFAULT;
+}
+
+/** The globe's default dive: the camera looks down at 38 degrees. */
+export const DEFAULT_VIEW_PITCH_DEG = 38;
+/** Models that read better from a little higher. Peveril Castle: from 50
+ * degrees the roofless keep's hollow and the low ruin round it show (Data's
+ * review of PR #212); from 38 the keep's wall hides its own inside. */
+const VIEW_PITCH_DEG: Record<string, number> = {
+  'peveril-castle': 50,
+};
+/** How steeply (degrees below level) the globe's dive looks down at a model. */
+export function viewPitchFor(model: string): number {
+  return VIEW_PITCH_DEG[model] ?? DEFAULT_VIEW_PITCH_DEG;
 }
 
 const EARTH_M = 40_075_016.686; // equatorial circumference

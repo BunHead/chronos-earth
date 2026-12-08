@@ -242,7 +242,7 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // Derby Cathedral's six stages (derbyCathedral.ts); the globe swaps the same ones by date.
   'derby-cathedral': { label: 'Through time — tower rising · tower done · rebuilding · Gibbs · retrochoir rising · today', max: 1, kind: 'build' },
   // Peveril Castle's five stages (peverilCastle.ts); the globe swaps the same ones by date.
-  'peveril-castle': { label: 'Through time — Norman castle · the keep · complete · lead stripped · ruin today', max: 1, kind: 'build' },
+  'peveril-castle': { label: 'Through time — Norman castle (reconstructed) · the keep · complete · lead removal ordered (roofless: interpreted) · the ruin (today’s remains)', max: 1, kind: 'build' },
   // The Royal Mile's six stages (royalMile.ts); the globe swaps the same ones by date.
   'royal-mile': { label: 'Through time — new burgh · walled burgh · 1647 · 1765 · bridges · today', max: 1, kind: 'build' },
   // The Canongate's seven stages (canongate.ts); the globe swaps the same ones by date.

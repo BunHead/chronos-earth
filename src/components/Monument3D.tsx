@@ -9,6 +9,7 @@ import SkyDial from './SkyDial';
 import { sunDirection, sunPosition, solsticesEquinoxes } from '../lib/sun';
 import { fitFor, computeFit } from '../lib/monumentFit';
 import { phasesFor, phaseIndexAt } from '../lib/monumentPhases';
+import PhaseBar, { type PhaseChip } from './PhaseBar';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildMesoTemple, type MesoTemple } from './mesoTemple';
 import { buildAtlantis } from './atlantisCity';
@@ -6070,6 +6071,13 @@ export function loadSatelliteGround(
  * Monument3D — a procedural 3D impression of an ancient site standing on real
  * satellite terrain, under a slow day/night cycle. Drag to orbit.
  */
+/** Stonehenge's three building phases (its phase bar; buildModel's `phase` 1-3). */
+const STONEHENGE_CHIPS: PhaseChip[] = [
+  { year: 'c. 3000 BCE', label: 'Earthwork' },
+  { year: 'c. 2500 BCE', label: 'Bluestones' },
+  { year: 'c. 2400 BCE', label: 'Sarsens' },
+];
+
 export default function Monument3D({ model, title, lat, lon, year, onClose }: Monument3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   // Stonehenge grew over ~1,500 years; this picks which construction phase to
@@ -6547,38 +6555,22 @@ export default function Monument3D({ model, title, lat, lon, year, onClose }: Mo
           </button>
         </header>
         {model === 'stonehenge' && (
-          <div className="bv-phase-bar" role="group" aria-label="Stonehenge construction phase">
-            {[
-              { p: 1, year: 'c. 3000 BCE', label: 'Earthwork' },
-              { p: 2, year: 'c. 2500 BCE', label: 'Bluestones' },
-              { p: 3, year: 'c. 2400 BCE', label: 'Sarsens' },
-            ].map((s) => (
-              <button
-                key={s.p}
-                className={`bv-phase${phase === s.p ? ' active' : ''}`}
-                onClick={() => setPhase(s.p)}
-              >
-                <strong>{s.year}</strong>
-                <span>{s.label}</span>
-              </button>
-            ))}
-          </div>
+          <PhaseBar
+            label="Stonehenge construction phase"
+            chips={STONEHENGE_CHIPS}
+            selected={phase - 1}
+            onSelect={(i) => setPhase(i + 1)}
+          />
         )}
         {phases && (
-          <div className="bv-phase-bar" role="group" aria-label={`${title} through time`}>
-            {phases.map((p, i) => (
-              <button
-                key={i}
-                className={`bv-phase${lifeIdx === i ? ' active' : ''}`}
-                onClick={() => setLifeIdx(i)}
-              >
-                <strong>{p.yearLabel}</strong>
-                <span>{p.label}</span>
-              </button>
-            ))}
-          </div>
+          <PhaseBar
+            label={`${title} through time`}
+            chips={phases.map((p) => ({ year: p.yearLabel, label: p.label }))}
+            selected={lifeIdx}
+            onSelect={setLifeIdx}
+          />
         )}
-        {phases?.[lifeIdx].note && <div className="bv-phase-note">{phases[lifeIdx].note}</div>}
+        {phases?.[lifeIdx].note && <div className="bv-phase-note" aria-live="polite">{phases[lifeIdx].note}</div>}
         <div className="bv-stage bv-stage-3d">
           <div className="battle3d" ref={containerRef} />
           <div className="bv-3d-hint">Drag to orbit · scroll to zoom · a stylised reconstruction, not exact</div>

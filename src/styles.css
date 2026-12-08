@@ -1345,6 +1345,10 @@ dialog.modal-overlay {
 
 .bv-window {
   width: min(980px, 96vw);
+  /* Never wider than the overlay's inside: at 320 px, 96vw plus the overlay's
+     padding ran 10 px off the screen (WCAG 1.4.10 Reflow). */
+  max-width: 100%;
+  min-width: 0;
   max-height: 94vh;
   display: flex;
   flex-direction: column;
@@ -1392,6 +1396,9 @@ dialog.modal-overlay {
 
 .bv-phase-bar {
   display: flex;
+  /* Wrap onto more lines in a narrow window (WCAG 1.4.10 Reflow, to 320 px):
+     six through-time phases no longer run off the side. */
+  flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
   padding: 8px 12px 10px;
@@ -1425,7 +1432,7 @@ dialog.modal-overlay {
 
 .bv-phase span {
   font-size: 10px;
-  opacity: 0.7;
+  /* Full-strength text (it used to be faded, below AA contrast in some skins). */
 }
 
 .bv-phase:hover:not(.active) {
@@ -1434,8 +1441,18 @@ dialog.modal-overlay {
 
 .bv-phase.active {
   background: #c2b280;
-  border-color: #c2b280;
+  /* The chosen phase is not shown by colour alone: a ring in the skin's own
+     text colour (always high contrast on its panel), and aria-current. */
+  border-color: var(--text, #e6edf3);
+  box-shadow: 0 0 0 1px var(--text, #e6edf3);
   color: #1a1408;
+}
+
+/* Keyboard focus: a ring in the skin's text colour, so it stands out on light
+   and dark skins alike (the global light-blue ring is too faint on Atlas). */
+.bv-phase:focus-visible {
+  outline: 3px solid var(--text, #e6edf3);
+  outline-offset: 2px;
 }
 
 .bv-stage-3d {

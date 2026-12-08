@@ -341,13 +341,14 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
   // Peveril Castle (components/peverilCastle.ts). Dates: Wikipedia 'Peveril
   // Castle' (citing Historic England and Eales's 2006 English Heritage guide).
   // Founded 1066-86 (Domesday, 1086); the keep 1175-77; complete by 1300; the
-  // lead stripped 1374; "very ruinous" 1609. All hedged in the phase notes.
+  // lead removal ordered 1374 (all roofs gone is our interpretation); "very
+  // ruinous" 1609 (shown with today's remains as a stand-in). All hedged in the phase notes.
   'peveril-castle': [
     { from: 1086, suffix: '-b10' }, // the Norman castle in Domesday (founded after 1066)
     { from: 1176, suffix: '-b30' }, // Henry II's keep (£184 spent 1175-77)
     { from: 1300, suffix: '-b50' }, // complete by 1300
-    { from: 1374, suffix: '-b70' }, // John of Gaunt strips the lead: roofless
-    { from: 1609, suffix: '' },     // "very ruinous": the ruin, as it stands today
+    { from: 1374, suffix: '-b70' }, // lead removal ordered; roofless is our interpretation
+    { from: 1609, suffix: '' },     // "very ruinous": represented by today's remains
   ],
   neuschwanstein: [
     { from: 1100, suffix: '-b15' }, // the twin castles of Vorder- and Hinterhohenschwangau

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Kit, rnd } from './wonderKit';
-import { BASE_M, PIN_M, GRID, HEIGHTS_DM } from '../data/peverilGround';
+import { GRID, HEIGHTS_DM } from '../data/peverilGround';
+import { PEVERIL_FIT_WIDTH_M } from '../lib/peverilFit';
 
 /**
  * Peveril Castle, Castleton (Derbyshire), on its limestone crag, through its
@@ -46,26 +47,44 @@ import { BASE_M, PIN_M, GRID, HEIGHTS_DM } from '../data/peverilGround';
  *    nearly straight, its small tower near the east end, the gate at the
  *    north-east corner, the west wall running down to the keep, the keep set
  *    corner-on in the southern angle, the south-east side the crag's edge.
- *  - PLAN AND PLACE: OpenStreetMap's outlines (via the Overture Maps copy on
- *    Amazon S3, release 2026-11-18.0): the keep (12 m square, walls about 2.3 m
- *    thick, its faces turned 47.6 degrees), the north and west walls with the
- *    north tower and the west wall's turret, the south curtain with the old
- *    hall's and the chapel's footings against it, and the walls of a yard by the
- *    gate. OSM's kissing gate marks the way in at the north-east corner. Laid
- *    over Esri World Imagery (z19, 0.18 m pixels) OSM sits 6 m south of the
- *    photo, so every OSM point is moved 6 m north and 0.5 m east (OSM_SHIFT),
- *    which lays the north wall (low, so it barely leans in the photo) on the
- *    photo's. The photo was taken from the south: the keep's top leans 5 to 8 m
- *    north of its feet there. Good to about 3 m.
+ *  - PLAN AND PLACE: OpenStreetMap's outlines, used AS PUBLISHED (read from the
+ *    Overture Maps copy on Amazon S3, release 2026-11-18.0): the keep (12 m
+ *    square, walls about 2.3 m thick, its faces turned 47.6 degrees), the north
+ *    and west walls with the north tower and the west wall's turret, the south
+ *    curtain with the old hall's and the chapel's footings against it, and the
+ *    walls of a yard by the gate. OSM's kissing gate marks the way in at the
+ *    north-east corner. Its position is OSM's own, good to a few metres; its
+ *    size and shape agree with Gotch's plan to about 2 m.
  *  - GROUND: AWS Terrain Tiles (Terrarium, zoom 15), baked into
- *    data/peverilGround.ts by scripts/fetch-peveril-ground.py. The bailey falls
- *    about 15 m from the keep to the north wall; the gorge floor is 70 m below.
+ *    data/peverilGround.ts by scripts/fetch-peveril-ground.py. In the UK these
+ *    tiles are built from the Environment Agency's LIDAR (2 m composite DTM,
+ *    Open Government Licence v3), with SRTM (U.S. Geological Survey) filling
+ *    any gaps; the tiles do not record which of the two covers this spot. The bailey falls about 15 m from the keep to the north wall; the
+ *    gorge floor is 70 m below.
  *  - Photographs in the Wikipedia article: from the north (the north wall and
  *    its tower, the keep behind), from inside the bailey, from Cave Dale.
  *
+ * CREDITS (shown to visitors in the info panel, lib/peverilNote.ts, and in
+ * About, Data sources):
+ *  - Plan: (c) OpenStreetMap contributors, Open Database Licence (ODbL),
+ *    https://www.openstreetmap.org/copyright
+ *  - Ground: AWS Terrain Tiles (Mapzen / Tilezen). United Kingdom terrain data
+ *    (c) Environment Agency copyright and/or database right 2015. All rights
+ *    reserved (released under the Open Government Licence v3). SRTM terrain
+ *    data courtesy of the U.S. Geological Survey.
+ *  - ESRI IMAGERY IS NOT A SOURCE OF THIS MODEL. Esri World Imagery ("Source:
+ *    Esri, Vantor, Earthstar Geographics, and the GIS User Community") was
+ *    looked at only in development review renders, which are not shipped. An
+ *    early draft moved OSM's plan 6 m to sit on that photo; that move was taken
+ *    out (Dec 2026) because Esri's terms of use could not be read from the
+ *    build machine to confirm it was allowed. Nothing here is traced, measured
+ *    or derived from Esri's imagery.
+ *
  * NOT SOURCED, so hedged (say so wherever this is shown):
- *  - What stood inside the walls in 1086 (only an "old hall" is drawn, on its
- *    footings), and whether there was an earlier tower where the keep stands.
+ *  - The 1086 stage is a reconstruction: the source says the castle "seems" to
+ *    have been built in stone from the outset. What stood inside the walls
+ *    (only an "old hall" is drawn, on its footings), and whether there was an
+ *    earlier tower where the keep stands, are not known.
  *  - The buildings' heights and roofs, the curtain's height away from the gate,
  *    and the battlements: judged. Roofs are lead (the lead was stripped in 1374).
  *  - The keep's windows (from the photographs), its roof (a low lead roof inside
@@ -73,9 +92,12 @@ import { BASE_M, PIN_M, GRID, HEIGHTS_DM } from '../data/peverilGround';
  *  - The new hall, kitchen and west range, and the two south towers: placed
  *    where the sources say, their outlines a best guess. The yard by the gate is
  *    drawn from OSM's footings; its use is not recorded.
- *  - How the castle fell between 1374 and 1609: the ruin is shown as it stands
- *    today. The west gate, its bridge and the enclosure beyond (unexcavated) are
- *    not drawn.
+ *  - 1374 records that the lead was ordered stripped. Showing every roof gone
+ *    from that year is an interpretation, not a record.
+ *  - How the castle fell between 1374 and 1609: the 1609 stage is a
+ *    representation of the ruin recorded then ("very ruinous"), using today's
+ *    remains as a stand-in; the last two phases share it. The west gate, its
+ *    bridge and the enclosure beyond (unexcavated) are not drawn.
  *
  * FRAME. Metres from the placement pin (53.34028, -1.77722, Wikipedia's point in
  * the bailey): x = EAST, z = SOUTH (north = -z), y = metres above BASE_M (190 m
@@ -85,18 +107,15 @@ import { BASE_M, PIN_M, GRID, HEIGHTS_DM } from '../data/peverilGround';
  * (the globe has the real ground there).
  *
  * THROUGH TIME (buildFrac, the phase bar and the globe's dated stages):
- *  1  < 0.2   1086: the Norman castle: a stone curtain, an old hall, no keep
+ *  1  < 0.2   1086: the Norman castle (reconstructed): a stone curtain, an old hall, no keep
  *  2  < 0.4   1176: Henry II's keep; the north wall's tower; the gatehouse
  *  3  < 0.6   by 1300: complete: the south towers, the chapel, the new hall
- *  4  < 0.85  1374: the lead stripped: roofless, the walls still standing
- *  5  >= 0.85 1609 to today: a ruin, as it stands now
+ *  4  < 0.85  1374: lead removal recorded; shown roofless (an interpretation)
+ *  5  >= 0.85 1609 to today: the ruin recorded in 1609, represented by today's remains
  */
 
 type Pt = readonly [number, number];
 
-/** OpenStreetMap's outlines sit 6 m south (and 0.5 m west) of Esri's photo. */
-export const OSM_SHIFT = { x: 0.5, z: -6 } as const;
-const S = (x: number, z: number): Pt => [x + OSM_SHIFT.x, z + OSM_SHIFT.z];
 
 /** The lead of the roofs (stripped in 1374): the tests look for it. */
 export const LEAD_ROOF = '#8b9297';
@@ -109,49 +128,46 @@ export const PEVERIL = {
   keepWallM: 2.3,
   /** Parapet above the keep's lowest foot ("15 m above the keep's base"). */
   keepParapetM: 15,
-  /** Compass bearing of the keep's north-east face (OSM 47.6, the photo 44). */
-  keepFaceDeg: 47,
+  /** Compass bearing of the keep's north-east face (OpenStreetMap's outline). */
+  keepFaceDeg: 47.6,
   /** The gatehouse's width and its passage. */
   gateWidthM: 7,
   gatePassageM: 2.5,
   /** The north wall's tower: how far it stands out (less than 2 m). */
   northTowerProjM: 1.65,
-  /** Metres above sea level at the pin, and of the model's y = 0. */
-  pinM: PIN_M,
-  baseM: BASE_M,
 } as const;
 
-/** Key points of the plan, in the model's frame (OSM, moved by OSM_SHIFT). */
+/** Key points of the plan, in the model's frame (OpenStreetMap, as published). */
 export const PLAN = {
   /** The keep's middle. */
-  keep: S(-11.1, 39.6),
+  keep: [-11.1, 39.6],
   /** The gate's middle (between the north wall's end and the yard's wall). */
-  gate: S(51.25, -4.65),
+  gate: [51.25, -4.65],
   /** The north wall's tower: west and east ends, its outer face. */
-  northTower: { x0: S(24.2, 0)[0], x1: S(32.0, 0)[0], zOut: S(0, -19.6)[1] },
+  northTower: { x0: 24.2, x1: 32.0, zOut: -19.6 },
 } as const;
 
 /** The curtain's runs (centre lines), in the model's frame. */
-const WEST: Pt[] = [S(-22.0, 35.5), S(-28.2, 24), S(-35.3, 5.5), S(-36.3, 3), S(-40.5, 0.2), S(-37, -2.5), S(-37, -15.8)];
+const WEST: Pt[] = [[-22.0, 35.5], [-28.2, 24], [-35.3, 5.5], [-36.3, 3], [-40.5, 0.2], [-37, -2.5], [-37, -15.8]];
 /** The last 10 m of the west wall, to the keep: gone today (OSM ends at its foot). */
 const WEST_GAP = 1;
-const NORTH: Pt[] = [S(-37, -15.8), S(-22, -16.0), S(-7, -17.0), S(10, -17.0), S(24.4, -16.8), S(32, -16.9), S(46.2, -12.9), S(49.3, -8.3)];
-const EAST: Pt[] = [S(53.2, -1.0), S(53.3, 5.5), S(50.8, 8.0), S(43.6, 10.2)];
-const SOUTH: Pt[] = [S(43.6, 10.2), S(42.6, 16.5), S(39.5, 20), S(34, 23.5), S(30, 27.5), S(24.8, 33.3), S(15.2, 39.1), S(9.5, 44.5), S(5, 46.5), S(-3.4, 48.8), S(-4.0, 44.0)];
+const NORTH: Pt[] = [[-37, -15.8], [-22, -16.0], [-7, -17.0], [10, -17.0], [24.4, -16.8], [32, -16.9], [46.2, -12.9], [49.3, -8.3]];
+const EAST: Pt[] = [[53.2, -1.0], [53.3, 5.5], [50.8, 8.0], [43.6, 10.2]];
+const SOUTH: Pt[] = [[43.6, 10.2], [42.6, 16.5], [39.5, 20], [34, 23.5], [30, 27.5], [24.8, 33.3], [15.2, 39.1], [9.5, 44.5], [5, 46.5], [-3.4, 48.8], [-4.0, 44.0]];
 /** The yard by the gate (OSM's footings): its west and south walls. */
-const YARD: Pt[] = [S(44.7, -3.1), S(27.2, 0.5), S(24.5, 4.0), S(23.7, 11.0), S(39.0, 12.6), S(40.0, 9.5), S(43.6, 10.2)];
+const YARD: Pt[] = [[44.7, -3.1], [27.2, 0.5], [24.5, 4.0], [23.7, 11.0], [39.0, 12.6], [40.0, 9.5], [43.6, 10.2]];
 /** The old hall's north wall (OSM), and the chapel's north wall (OSM). */
-const OLD_HALL: Pt[] = [S(5.6, 31.8), S(26.7, 24.6)];
-const CHAPEL = { x0: S(24.9, 0)[0], x1: S(37.0, 0)[0], zN: S(0, 16.5)[1], zS: S(0, 22.6)[1] };
+const OLD_HALL: Pt[] = [[5.6, 31.8], [26.7, 24.6]];
+const CHAPEL = { x0: 24.9, x1: 37.0, zN: 16.5, zS: 22.6 };
 /** The new hall at the west end of the north wall: OSM's footing marks its west end. */
-const NEW_HALL = { x0: S(-30.3, 0)[0], x1: S(-6.5, 0)[0], zN: S(0, -15.2)[1], zS: S(0, -6.8)[1] };
+const NEW_HALL = { x0: -30.3, x1: -6.5, zN: -15.2, zS: -6.8 };
 /** The south curtain's two half-round towers (at its two bends; their places judged). */
-const SOUTH_TOWERS: Pt[] = [S(30.5, 27.0), S(42.3, 17.6)];
+const SOUTH_TOWERS: Pt[] = [[30.5, 27.0], [42.3, 17.6]];
 
 /** The crag's top that goes to the globe: the bailey and a few metres round it. */
 const CRAG: Pt[] = [
-  [-48, -30], [36, -32], [53, -27], [63, -11], [63, 6], [53, 14], [41, 24], [23, 38], [9, 48], [-6, 52],
-  [-15, 48], [-23, 40], [-32, 26], [-41, 8], [-49, -4],
+  [-48.5, -24], [35.5, -26], [52.5, -21], [62.5, -5], [62.5, 12], [52.5, 20], [40.5, 30], [22.5, 44], [8.5, 54], [-6.5, 58],
+  [-15.5, 54], [-23.5, 46], [-32.5, 32], [-41.5, 14], [-49.5, 2],
 ];
 
 /** Height of the real ground (m above BASE_M) at x, z (bilinear). */
@@ -169,9 +185,10 @@ export function peverilStage(buildFrac: number | undefined): number {
   return f < 0.2 ? 1 : f < 0.4 ? 2 : f < 0.6 ? 3 : f < 0.85 ? 4 : 5;
 }
 
-/** The model's footprint (the ground block): the fit's width, the same in every stage. */
+/** The model's footprint (the ground block): the fit's width, the same in every
+ * stage. One constant (lib/peverilFit.ts) for the model, the fit table and the tests. */
 export function peverilFitWidthM(): number {
-  return (GRID.nx - 1) * GRID.step;
+  return PEVERIL_FIT_WIDTH_M;
 }
 
 /** The keep's frame: u toward its north-east face, v toward its south-east face. */
@@ -319,7 +336,7 @@ export function buildPeverilCastle(group: THREE.Group, buildFrac: number | undef
       root.add(m);
     }
     // The falls round it, and the block's sides down to the viewer's ground:
-    // viewer-only (the globe has the real ground and photo there).
+    // viewer-only (the globe has the real ground and its own imagery there).
     {
       const rest = mk((a, b, c, d) => !(IN[a] || IN[b] || IN[c] || IN[d]));
       const side = new THREE.Color('#857963'), sideDk = new THREE.Color('#766b57');
@@ -347,7 +364,7 @@ export function buildPeverilCastle(group: THREE.Group, buildFrac: number | undef
       m.userData.viewerOnly = true;
       root.add(m);
     }
-    // Trees in the gorge and on the slopes (the photo's woods): viewer-only.
+    // Trees in the gorge and on the slopes (rough areas, judged by eye): viewer-only.
     {
       const T = new Kit();
       let n = 0;
@@ -514,7 +531,7 @@ export function buildPeverilCastle(group: THREE.Group, buildFrac: number | undef
   // The north wall's tower (12th century): it stands out less than 2 m.
   const northTower = () => {
     const { x0, x1 } = PLAN.northTower;
-    const zOut = S(0, -16.9)[1] - 1.1 - PEVERIL.northTowerProjM, zIn = S(0, -16.9)[1] + 1.1 + 0.8;
+    const zOut = -16.9 - 1.1 - PEVERIL.northTowerProjM, zIn = -16.9 + 1.1 + 0.8;
     const lo = Math.min(g(x0, zOut), g(x1, zOut)) - 1.2;
     const gIn = Math.max(g(x0, zIn), g(x1, zIn));
     const top = P <= 4 ? gIn + WALK + 3.2 : gIn + WALK + 2.2;
@@ -524,7 +541,7 @@ export function buildPeverilCastle(group: THREE.Group, buildFrac: number | undef
       for (const x of [x0 + 0.35, x1 - 0.35]) K.box(0.7, 0.9, 1.6, x, top + 0.45, zOut + 1.2, LIME);
       K.put(arch(0.5, 1.4), DARK, 'matte', (x0 + x1) / 2, top - 3, zOut - 0.03, 0, Math.PI);
     } else {
-      // Broken back at one end (the photo from the north).
+      // Broken back at one end (Wikipedia's photograph from the north).
       K.masonry(2.4, zIn - zOut, x1 - 1.2, (zIn + zOut) / 2, top - 0.5, top + 0.8, LIME_DK, 0.55, 'matte', 33, 0, 0.11);
     }
   };
@@ -826,7 +843,8 @@ export function buildPeverilCastle(group: THREE.Group, buildFrac: number | undef
   for (const m of K.flush(root)) m.userData.peverilStage = P;
 }
 
-/** Where the photo shows woods: the gorge to the west and the slopes to the north-east. */
+/** Roughly where woods grow (judged by eye, decoration only: viewer-only, never on
+ * the globe): the gorge to the west and the slopes to the north-east. */
 function isWood(x: number, z: number): boolean {
   if (x < -40 && z < 52) return true;           // the Peak Cavern gorge's wooded side
   if (x < -30 && z > 40 && z < 70) return x < -36; // down to the cave mouth

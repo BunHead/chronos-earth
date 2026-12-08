@@ -4,6 +4,9 @@
 // (53.34028, -1.77722). Heights in decimetres above BASE_M, rows north to south,
 // west to east within a row. Terrain Tiles attribution:
 // https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+// United Kingdom terrain data (c) Environment Agency copyright and/or database
+// right 2015. All rights reserved (Open Government Licence v3). SRTM terrain
+// data courtesy of the U.S. Geological Survey.
 
 /** Metres above sea level of height 0. */
 export const BASE_M = 190;

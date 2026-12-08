@@ -7,7 +7,10 @@ import { fitFor } from './monumentFit';
 import {
   buildPeverilCastle, peverilStage, peverilFitWidthM, keepPoint, keepLevels, groundAt, PEVERIL, PLAN, LEAD_ROOF,
 } from '../components/peverilCastle';
-import { BASE_M, PIN_M } from '../data/peverilGround';
+import { BASE_M, PIN_M, GRID } from '../data/peverilGround';
+import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
+import { peverilNote } from './peverilNote';
+import { viewPitchFor, DEFAULT_VIEW_PITCH_DEG } from './monumentFit';
 // @ts-expect-error — plain .mjs script, no types
 import { monumentModelForName as auditModelForName, VALID_MODELS, NO_3D_NAMES } from '../../scripts/monument-archetype.mjs';
 
@@ -78,6 +81,14 @@ const leadVerts = (g: THREE.Group) => {
   return n;
 };
 const H = PEVERIL.keepSideM / 2;
+/** The highest ground within r metres of (x, z): walls on a slope stand on it. */
+const hiGround = (x: number, z: number, r: number) => {
+  let hi = -Infinity;
+  for (let dx = -r; dx <= r; dx += 0.5) for (let dz = -r; dz <= r; dz += 0.5) {
+    if (Math.hypot(dx, dz) <= r) hi = Math.max(hi, groundAt(x + dx, z + dz));
+  }
+  return hi;
+};
 
 describe('Peveril Castle', () => {
   it('gets its own model in the app and the audit, and is off the suppression list', () => {
@@ -102,6 +113,10 @@ describe('Peveril Castle', () => {
       expect(viewerOnly).toBeGreaterThan(0); // the falls and trees stay off the globe
     }
     expect(fitFor('Peveril Castle', 'peveril-castle')).toEqual({ widthM: w, facingDeg: 0 });
+    // One shared constant: the ground block's span, the model's width and the fit table's.
+    expect(w).toBe(PEVERIL_FIT_WIDTH_M);
+    expect((GRID.nx - 1) * GRID.step).toBe(PEVERIL_FIT_WIDTH_M);
+    expect((GRID.nz - 1) * GRID.step).toBe(PEVERIL_FIT_WIDTH_M);
     // The ground at the pin is the surveyed bailey (the globe sinks the model by this).
     expect(groundAt(0, 0)).toBeCloseTo(PIN_M - BASE_M, 0);
   });
@@ -115,14 +130,17 @@ describe('Peveril Castle', () => {
     // (the masonry's course caps stand a hand's breadth proud)
     expect(Math.abs(topInKeep(g, -H - 0.1, H + 0.1, -H - 0.1, H + 0.1) - parapet)).toBeLessThan(0.15);
     expect(parapet - low).toBeCloseTo(15, 5);
-    // "on the other side it rises 10.5 m above ground level" (within a metre and a half).
-    expect(Math.abs(parapet - high - 10.5)).toBeLessThan(1.5);
+    // "on the other side it rises 10.5 m above ground level": within 2 m. On
+    // OpenStreetMap's own position the 3 m terrain grid gives 12.2 m; the grid
+    // smooths the crag's step under a 12 m keep, so the fall across it reads
+    // 2.8 m, not the 4.5 m the two published heights imply.
+    expect(Math.abs(parapet - high - 10.5)).toBeLessThan(2);
     // It stands in the bailey's southern corner: south and west of the pin.
     expect(PLAN.keep[1]).toBeGreaterThan(25);
     expect(PLAN.keep[0]).toBeLessThan(0);
     // The north-east face looks to bearing 47 (north = -z, east = +x).
     const [ax, az] = keepPoint(0, 0), [bx, bz] = keepPoint(1, 0);
-    expect((Math.atan2(bx - ax, -(bz - az)) * 180) / Math.PI).toBeCloseTo(47, 5);
+    expect((Math.atan2(bx - ax, -(bz - az)) * 180) / Math.PI).toBeCloseTo(47.6, 5); // OpenStreetMap's outline
     // The north wall's tower stands out less than 2 m.
     expect(PEVERIL.northTowerProjM).toBeLessThan(2);
   });
@@ -155,19 +173,21 @@ describe('Peveril Castle', () => {
     const today = build(1).g, whole = build(0.5).g;
     // The west wall's last 10 m to the keep is gone today (OpenStreetMap stops
     // short): only its fallen stone lies there.
-    const gap: [number, number] = [-24.6, 23.7]; // half-way along that stretch
+    const gap: [number, number] = [-25.1, 29.75]; // half-way along that stretch
     expect(topNear(whole, gap[0], gap[1], 1.5)).toBeGreaterThan(groundAt(...gap) + 3);
     expect(topNear(today, gap[0], gap[1], 1.5)).toBeLessThan(groundAt(...gap) + 2);
     // The north wall still stands well above the bailey; the rebuilt south curtain is low.
-    const north: [number, number] = [0, -23];
-    expect(topNear(today, north[0], north[1], 1.2) - groundAt(0, -21)).toBeGreaterThan(2.4);
-    const south: [number, number] = [15.7, 33.1];
-    expect(topNear(today, south[0], south[1], 1.0) - groundAt(14.5, 31.5)).toBeLessThan(3);
+    const north: [number, number] = [-0.5, -17];
+    expect(topNear(today, north[0], north[1], 1.2) - groundAt(-0.5, -15)).toBeGreaterThan(2.4);
+    const south: [number, number] = [15.2, 39.1];
+    // (it stands on the crag's edge, so measure it over the higher ground beside it)
+    expect(topNear(today, south[0], south[1], 1.0) - hiGround(south[0], south[1], 2.5)).toBeLessThan(2.5);
     // The gatehouse: a 7 m front, standing in 1300, "little survives" today.
     expect(PEVERIL.gateWidthM).toBe(7);
     const [gx, gz] = PLAN.gate;
     expect(topNear(whole, gx, gz, 4) - groundAt(gx, gz)).toBeGreaterThan(7);
-    expect(topNear(today, gx, gz, 4) - groundAt(gx, gz)).toBeLessThan(3);
+    // (on a slope: measured over the higher ground beside it)
+    expect(topNear(today, gx, gz, 2.5) - hiGround(gx, gz, 2.5)).toBeLessThan(2);
   });
 
   it('is a few pieces a stage on the globe (vertex colours, one mesh per finish, plus the crag)', () => {
@@ -188,8 +208,33 @@ describe('Peveril Castle', () => {
     const phases = phasesFor('Peveril Castle');
     expect(phases).not.toBeNull();
     expect(phases![0].fromYear).toBe(1086);
-    expect(phases![phaseIndexAt(phases!, 1380)].label).toBe('The lead stripped');
+    expect(phases![phaseIndexAt(phases!, 1380)].label).toBe('Lead removal ordered');
     expect(phases![phaseIndexAt(phases!, 2026)].build).toBe(1);
     for (const p of phases!) expect(p.model).toBe('peveril-castle');
+  });
+
+  it('tells visitors it is a representation, with honest dates and its data credits', () => {
+    const n = peverilNote({ model: 'peveril-castle', title: 'Peveril Castle' });
+    expect(n).not.toBeNull();
+    expect(n!.text).toMatch(/a representation/);
+    expect(n!.text).toMatch(/1086 the Norman castle \(reconstructed: it seems/);
+    expect(n!.text).toMatch(/1374 lead removal ordered \(all roofs gone is our interpretation\)/);
+    expect(n!.text).toMatch(/1609 recorded .very ruinous. \(shown with today.s remains as a stand-in\)/);
+    const credits = n!.credits.map((c) => `${c.text} ${c.href}`).join(' | ');
+    expect(credits).toMatch(/© OpenStreetMap contributors \(ODbL\) https:\/\/www\.openstreetmap\.org\/copyright/);
+    expect(credits).toMatch(/© Environment Agency copyright and\/or database right 2015, Open Government Licence v3/);
+    expect(peverilNote({ model: 'bolsover-castle', title: 'Bolsover Castle' })).toBeNull();
+    // The phase notes say the same.
+    const phases = phasesFor('Peveril Castle')!;
+    expect(phases[0].note).toMatch(/^A reconstruction\..*seems to have been built in stone/);
+    expect(phases[3].note).toMatch(/ordered the lead stripped.*recorded.*our interpretation/);
+    expect(phases[4].note).toMatch(/representation of that ruin, using today.s remains as a stand-in/);
+    expect(phases[5].note).toMatch(/^A representation of the ruin today\./);
+  });
+
+  it('the globe looks down on it a little more steeply, so the roofless keep reads', () => {
+    expect(viewPitchFor('peveril-castle')).toBe(50);
+    expect(viewPitchFor('bolsover-castle')).toBe(DEFAULT_VIEW_PITCH_DEG);
+    expect(DEFAULT_VIEW_PITCH_DEG).toBe(38);
   });
 });

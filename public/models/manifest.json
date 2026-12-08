@@ -1274,22 +1274,22 @@
   },
   "peveril-castle": {
     "footprint": 16.8,
-    "kb": 72
+    "kb": 78
   },
   "peveril-castle-b10": {
     "footprint": 16.8,
-    "kb": 45
+    "kb": 48
   },
   "peveril-castle-b30": {
     "footprint": 16.8,
-    "kb": 57
+    "kb": 61
   },
   "peveril-castle-b50": {
     "footprint": 16.8,
-    "kb": 72
+    "kb": 76
   },
   "peveril-castle-b70": {
     "footprint": 16.8,
-    "kb": 71
+    "kb": 76
   }
 }
