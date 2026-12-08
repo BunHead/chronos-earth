@@ -14,7 +14,7 @@ h1,h2,p,figure{margin:0}h1{font:normal clamp(2.8rem,7vw,5.6rem)/1 Georgia,serif}
 .header p{margin-top:.4rem}.weather{padding:.6rem .85rem;background:var(--panel);border:1px solid var(--line)}
 small,figcaption,.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:1rem}
 figure,.panel,.transport{background:var(--panel);border:1px solid var(--line)}
-canvas{display:block;width:100%;aspect-ratio:1.8;background:#818c88;touch-action:pan-y}
+.viewport{position:relative;background:#252d24}.viewport svg{width:100%;display:block;aspect-ratio:1.8}#field-label{position:absolute;bottom:.8rem;left:.8rem;background:#20241eea;color:#fff1d8;padding:.35em .65em;font-size:.78rem;letter-spacing:.12em;pointer-events:none}canvas{display:block;width:100%;aspect-ratio:1.8;background:#818c88;touch-action:pan-y}
 figcaption,.panel,.transport{padding:.85rem 1rem}.panel p{margin-top:.45rem}
 .controls,.chips{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
 .controls{margin-top:.6rem}.controls label{display:flex;align-items:center;gap:.35rem}
@@ -23,7 +23,7 @@ button[aria-pressed=true],button[aria-current=step],#play{background:var(--gold)
 button:disabled{opacity:.65;cursor:default}:focus-visible{outline:3px solid #fff1b3;outline-offset:3px}
 .unit{border-top:1px solid var(--line);margin-top:.75rem;padding-top:.75rem}.unit strong{color:var(--gold)}
 .transport{margin-top:1rem}.scrub{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.55rem 0}.scrub input{flex:1;min-width:8rem}
-summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}details{margin-top:1rem}li+li{margin-top:.35rem}
+a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}details{margin-top:1rem}li+li{margin-top:.35rem}
 @media(max-width:52rem){.layout{grid-template-columns:1fr}canvas{aspect-ratio:1.3}}
 </style>
 </head>
@@ -35,10 +35,23 @@ summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}details{margin-top:1r
 </header>
 <div class="layout">
 <figure>
+<div class="viewport" id="viewport">
 <canvas id="field" aria-hidden="true"></canvas>
+<svg id="map" hidden viewBox="0 0 840 465" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Hastings schematic battle map</title>
+<desc id="map-desc">The English shield wall holds the northern ridge. Norman archers and cavalry start on lower ground to the south. The current stage and movements are described in the field report.</desc>
+<rect width="840" height="465" fill="#252d24"/>
+<path d="M0 155Q190 35 470 86T840 94M0 190Q190 70 470 121T840 129M0 225Q190 105 470 156T840 164M0 260Q190 140 470 191T840 199" fill="none" stroke="#9da483" stroke-width="2"/>
+<g fill="#ffefcf" font-family="system-ui" font-size="23">
+<text x="30" y="50">↑ N · Senlac ridge (schematic)</text>
+<rect x="120" y="130" width="600" height="8" fill="#e3ba67"/><text x="124" y="172">English shield wall and fyrd</text>
+<g id="map-normans"><path d="M250 310h330" stroke="#a7d5de" stroke-width="8" stroke-dasharray="14 9"/><text x="255" y="348">Norman archers and cavalry</text></g>
+</g></svg>
+<span id="field-label" aria-hidden="true">SENLAC RIDGE <b>·</b> OCTOBER MORNING</span>
+</div>
 <figcaption>
 <p id="view">General’s view · overlooking the ridge</p>
-<div class="controls" role="group" aria-label="Camera presets">
+<div class="controls" id="cameras" role="group" aria-label="Camera presets">
 <button type="button" data-camera="general" aria-pressed="true">General’s view</button>
 <button type="button" data-camera="front" aria-pressed="false">Front-line POV</button>
 <button type="button" data-camera="orbit" aria-pressed="false">Free orbit</button>
@@ -50,182 +63,44 @@ summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}details{margin-top:1r
 <button type="button" data-pan="0,-0.12">Lower view</button>
 <button type="button" data-zoom="-5">Zoom in</button>
 <button type="button" data-zoom="5">Zoom out</button>
+<button type="button" data-shift="-14,0">Pan left</button><button type="button" data-shift="14,0">Pan right</button>
+<button type="button" data-shift="0,-14">Pan forward</button><button type="button" data-shift="0,14">Pan back</button>
 </div>
-<small>Procedural terrain, silhouettes, banners and unit counts are placeholders. Free orbit supports drag or the buttons.</small>
+<div class="controls"><label for="quality">Rendering</label><select id="quality"><option value="lite" selected>WebGL Lite</option><option value="full">WebGL full</option><option value="map">2D map</option></select></div>
+<small>Modern OS Terrain 50 elevation. Original low-poly models and banners are illustrative. Positions and figure counts are schematic. In Free orbit, drag to rotate, Shift-drag to pan, or use the buttons.</small>
 </figcaption>
 </figure>
 <section class="panel" aria-labelledby="phase-name">
 <p class="kicker">Field report · <span id="phase-index">Stage 1 of 6</span></p>
 <h2 id="phase-name">Deployment</h2><p id="phase-note">The English line holds the ridge. Norman formations gather below.</p>
-<div class="unit"><strong>E · English line</strong><p>Shield-bearing infantry. Ridge position approximate. Formation strength unknown.</p></div>
-<div class="unit"><strong>N · Norman approach</strong><p>Infantry, archers and mounted silhouettes. Routes and group locations are schematic.</p></div>
+<div class="unit"><strong>E · English line</strong><p>Housecarls with round shields and fyrd in wool tunics. Ridge position approximate. Formation strength unknown.</p></div>
+<div class="unit"><strong>N · Norman approach</strong><p>Archers with bows and mounted knights with kite shields. Routes and group locations are schematic.</p></div>
 </section>
 </div>
 <section class="transport" aria-label="Battle playback">
 <div class="controls">
 <button id="play" type="button">Play</button><button id="pause" type="button">Pause</button>
-<label>Speed <select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<label>Speed <select id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="12">12×</option></select></label>
 <button id="mute" type="button" aria-pressed="true">Mute sound</button>
 <label>Volume <input id="volume" type="range" min="0" max="100" value="35"></label>
 <label><input id="still" type="checkbox"> Still frames</label>
 </div>
-<div class="scrub"><label for="scrub">Preview time</label><input id="scrub" type="range" min="0" max="36" value="0" step=".1"><output id="clock" for="scrub">0 / 36 s</output></div>
+<div class="scrub"><label for="scrub">Reconstruction clock</label><input id="scrub" type="range" min="0" max="93" value="0" step=".1"><output id="clock" for="scrub" aria-live="off">0:00 / 1:33</output></div>
 <p class="muted" id="cue">Sound cue: quiet field ambience. Sounds are illustrative.</p>
-<p id="status" role="status" class="muted">Paused. Six editorial beats for this preview. Playback is compressed.</p>
+<p id="status" role="status" class="muted">Paused. At 1×, each reconstruction second takes one real second. This excerpt has illustrative durations.</p>
+<div class="controls"><button id="sample" type="button">Play sound sample</button></div>
 <div class="chips" id="stages" role="group" aria-label="Jump to stage"></div>
 </section>
 <details open><summary>Full text account and evidence</summary>
 <ol id="summary"></ol>
+<p><a href="hastings-preview/README.md">Terrain, model, audio and renderer credits</a></p>
 <p>Harold is killed and William wins. The manner of Harold’s death, exact unit positions and strength are uncertain. These stage divisions are editorial placeholders, pending Worf’s review.</p>
 </details>
 </main>
 <style>[hidden]{display:none!important}</style>
-<script>
-const stages=[
-  ['Deployment','The English line holds the ridge. Norman formations gather below.','Quiet field ambience.',0],
-  ['Opening approach','Norman formations move towards higher ground. Exact starting locations are unknown.','Movement and equipment.',.23],
-  ['Assault on the ridge','William’s forces attack uphill. The English line holds during this portion of the reconstruction.','Illustrative shield and blade contact.',.48],
-  ['Retreat and pursuit','Accounts describe retreat and pursuit. The intent and sequence remain uncertain.','Movement down the slope.',.19],
-  ['Renewed fighting','Fighting continues around the ridge. The positions illustrated here are schematic.','Illustrative shield and blade contact.',.57],
-  ['English defeat','Harold is killed and William wins. The manner of Harold’s death is disputed.','Fighting subsides.',.74],
-];
-const $=id=>document.getElementById(id);
-const canvas=$('field'), ctx=canvas.getContext('2d');
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const beat=6, total=stages.length*beat;
-let time=0, stage=-1, playing=false, last=0, raf=0, audio, muted=true, dragging=null;
-let yaw=0, pitch=.72, distance=111, mode='general';
-$('scrub').max=total;
-$('still').checked=motion.matches;
-const isStill=()=>motion.matches || $('still').checked;
-
-const height=(x,z)=>8*Math.exp(-((z+14)**2)/220)*(0.86+0.14*Math.cos(x/20))+0.9*Math.sin(x/12+z/28);
-function project(x,y,z){
-  const xx=x*Math.cos(yaw)-z*Math.sin(yaw), zz=x*Math.sin(yaw)+z*Math.cos(yaw);
-  const depth=distance+zz*Math.cos(pitch)-y*Math.sin(pitch);
-  if(depth<5)return null;
-  const zoom=canvas.width*.95/depth;
-  return [canvas.width*.5+xx*zoom,canvas.height*.53+(zz*Math.sin(pitch)-y*Math.cos(pitch))*zoom,depth,zoom];
-}
-const terrain=[];
-for(let z=-70;z<71;z+=4)for(let x=-85;x<85;x+=4)terrain.push([x,z]);
-const units=[];
-for(let side=0;side<2;side++)for(let row=0;row<4;row++)for(let col=0;col<29;col++){
-  units.push({x:(col-14)*1.85+.34*Math.sin(row+col*7),z:side?25+row*2:-17+row*1.4,side,row,col});
-}
-function draw(){
-  const w=canvas.width,h=canvas.height;
-  const sky=ctx.createLinearGradient(0,0,0,h);
-  sky.addColorStop(0,'#68777a');sky.addColorStop(.52,'#a4aaa0');sky.addColorStop(1,'#7d8267');
-  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-  const shots=terrain.map(([x,z])=>{
-    const p=[[x,z],[x+4,z],[x+4,z+4],[x,z+4]].map(([a,b])=>project(a,height(a,b),b));
-    return {p,depth:p[0]?.[2]??0,x,z};
-  }).filter(({p})=>p.every(Boolean)).sort((a,b)=>b.depth-a.depth);
-  for(const {p,x,z,depth} of shots){
-    const v=48+Math.round((Math.sin(x*.67+z*.39)+Math.cos(z*.32))*5)+height(x,z)*1.5+Math.max(0,depth-90)*.39;
-    ctx.fillStyle=`rgb(${v+12} ${v+20} ${v-1})`;ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1;
-    ctx.beginPath();p.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();ctx.fill();ctx.stroke();
-  }
-  const i=Math.min(stages.length-1,Math.floor(time/beat)), u=time/beat-i;
-  const progress=stages[i][3]+(isStill()?0:(stages[i+1]?.[3]??stages[i][3])-stages[i][3])*u;
-  const sprites=units.map(({x,z,side,row,col})=>{
-    const advanced=z-(side?progress*35:0), y=height(x,advanced);
-    return {p:project(x,y,advanced),side,row,col};
-  }).filter(({p})=>p).sort((a,b)=>b.p[2]-a.p[2]);
-  for(const {p:[x,y,,s],side,row,col} of sprites){
-    const mounted=side&&row===3, tall=mounted?2.55:1.75;
-    ctx.fillStyle=mounted?'#382e28':'#363b31';
-    ctx.fillRect(x-s*.15,y-tall*s,s*.3,tall*s);
-    if(mounted){ctx.beginPath();ctx.ellipse(x,y-s*.7,s*.68,s*.4,0,0,Math.PI*2);ctx.fill();}
-    ctx.fillStyle=side?'#a9c2c3':'#e0ba70';
-    ctx.beginPath();ctx.ellipse(x-s*.18,y-s*(tall-.64),s*.39,s*.49,0,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#c1bbb1';ctx.beginPath();ctx.arc(x,y-s*tall,s*.22,0,Math.PI*2);ctx.fill();
-    if(row===0 && col%7===0){
-      ctx.fillStyle='#ece0c4';ctx.fillRect(x+s*.14,y-s*3.9,Math.max(1,s*.1),s*3.9);
-      ctx.fillStyle=side?'#bcd8d7':'#f2cb80';
-      ctx.fillRect(x+s*.22,y-s*3.9,s*1.65,s*.72);
-      ctx.fillStyle='#1a211e';ctx.font=`bold ${Math.max(5,s*.56)}px sans-serif`;ctx.fillText(side?'N':'E',x+s*.37,y-s*3.32);
-    }
-  }
-}
-function resize(){
-  canvas.width=Math.min(1400,Math.max(320,Math.round(canvas.clientWidth*devicePixelRatio)));
-  canvas.height=Math.round(canvas.width*canvas.clientHeight/canvas.clientWidth);
-  draw();
-}
-function cue(){
-  const volume=Number($('volume').value);
-  if(muted||!volume||!audio||audio.state!=='running')return;
-  const gain=audio.createGain(), tone=audio.createOscillator();
-  tone.type='triangle';tone.frequency.setValueAtTime(420,audio.currentTime);tone.frequency.exponentialRampToValueAtTime(110,audio.currentTime+.15);
-  gain.gain.setValueAtTime(.13*volume/100,audio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.2);
-  tone.connect(gain).connect(audio.destination);tone.start();tone.stop(audio.currentTime+.2);
-}
-function update(announce=true){
-  const i=Math.min(stages.length-1,Math.floor(time/beat));
-  $('scrub').value=time;$('clock').value=`${Math.floor(time)} / ${total} s`;
-  $('play').disabled=playing;$('pause').disabled=!playing;
-  if(i!==stage){
-    stage=i;const [name,text,sound]=stages[i];
-    $('phase-index').textContent=`Stage ${i+1} of ${stages.length}`;
-    $('phase-name').textContent=name;$('phase-note').textContent=text;$('cue').textContent='Sound cue: '+sound;
-    $('scrub').setAttribute('aria-valuetext',`Stage ${i+1}, ${name}`);
-    [...$('stages').children].forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
-    if(announce)$('status').textContent=`Stage ${i+1}: ${name}. ${sound}`;
-    if(playing)cue();
-  }
-  draw();
-}
-function tick(now){
-  if(!playing)return;
-  time=Math.min(total,time+Math.min(.12,(now-last)/1000)*Number($('speed').value));last=now;
-  const returnFocus=time>=total&&document.activeElement===$('pause');
-  if(time>=total){playing=false;$('status').textContent='Preview complete.';}
-  update();
-  if(returnFocus)$('play').focus();
-  if(playing)raf=requestAnimationFrame(tick);
-}
-function pause(message='Paused.'){playing=false;cancelAnimationFrame(raf);$('status').textContent=message;update(false);}
-$('play').addEventListener('click',()=>{
-  if(playing)return;if(time>=total)time=0;
-  playing=true;last=performance.now();update(false);$('pause').focus();$('status').textContent='Playing compressed preview.';raf=requestAnimationFrame(tick);
-});
-$('pause').addEventListener('click',()=>{pause();$('play').focus();});
-$('scrub').addEventListener('input',()=>{time=Number($('scrub').value);pause('Preview position changed.');$('status').textContent=`Stage ${stage+1}: ${stages[stage][0]}.`;});
-$('mute').addEventListener('click',async()=>{
-  muted=!muted;$('mute').setAttribute('aria-pressed',String(muted));
-  if(!muted){
-    try{audio??=new AudioContext();await audio.resume();cue();}
-    catch{muted=true;$('mute').setAttribute('aria-pressed','true');$('status').textContent='Audio is unavailable. Sound cues are shown in text.';}
-  }
-});
-$('still').addEventListener('change',()=>update(false));
-motion.addEventListener('change',()=>{$('still').checked=motion.matches;update(false);});
-stages.forEach(([name,text,sound],i)=>{
-  const b=document.createElement('button');b.type='button';b.textContent=`${i+1} · ${name}`;
-  b.addEventListener('click',()=>{time=beat*i;pause(`Stage ${i+1}: ${name}. ${sound}`);});
-  $('stages').append(b);
-  const li=document.createElement('li');li.textContent=`${name}. ${text} Sound cue: ${sound}`;$('summary').append(li);
-});
-function camera(name){
- mode=name;
- [yaw,pitch,distance]=name==='front'?[3.14,.13,63]:name==='orbit'?[.45,.62,107]:[0,.72,111];
- document.querySelectorAll('[data-camera]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.camera===name)));
- $('orbit').hidden=name!=='orbit';
- const labels={general:'General’s view · overlooking the ridge',front:'Front-line POV · looking upslope from the Norman approach',orbit:'Free orbit · schematic battlefield'};
- $('view').textContent=labels[name];$('status').textContent=labels[name];draw();
-}
-function pan(a,b){yaw+=a;pitch=Math.max(.1,Math.min(1.35,pitch+b));draw();}
-document.querySelectorAll('[data-camera]').forEach(b=>b.addEventListener('click',()=>camera(b.dataset.camera)));
-document.querySelectorAll('[data-pan]').forEach(b=>b.addEventListener('click',()=>pan(...b.dataset.pan.split(',').map(Number))));
-document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{distance=Math.max(70,Math.min(150,distance+Number(b.dataset.zoom)));draw();}));
-canvas.addEventListener('pointerdown',e=>{if(mode==='orbit'){dragging=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);}});
-canvas.addEventListener('pointermove',e=>{if(dragging){pan((e.clientX-dragging[0])*.012,(dragging[1]-e.clientY)*.008);dragging=[e.clientX,e.clientY];}});
-for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>{dragging=null;});
-new ResizeObserver(resize).observe(canvas);
-resize();update(false);
-</script>
+<script src="hastings-preview/three-0.169.0.js"></script>
+<script src="hastings-preview/terrain.js"></script>
+<script src="hastings-preview/scene.js"></script>
+<script src="hastings-preview/controls.js"></script>
 </body>
 </html>
