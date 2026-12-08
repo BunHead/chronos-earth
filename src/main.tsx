@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './styles.css';
-import { loadRejectedModels } from './lib/review';
+import { loadRejectedModels, removeLegacyMakerToken } from './lib/review';
 import { applySkin, loadSkin } from './lib/skin';
 import { applyToneClass, getTone } from './lib/tone';
 import { isPhone } from './lib/renderTier';
@@ -50,6 +50,7 @@ if (isPhone()) {
 // Resolve review decisions before the app becomes interactive. That makes a
 // Reject deterministic: there is no brief startup window in which a rejected
 // model can still be opened before its photo fallback is registered.
+removeLegacyMakerToken();
 void loadRejectedModels().finally(() => {
   ReactDOM.createRoot(document.getElementById('root')!).render(<App />);
 });

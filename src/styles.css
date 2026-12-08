@@ -2671,7 +2671,7 @@ textarea:focus-visible,
   }
 }
 
-/* ── The maker's reins on the info panel (key-gated, invisible to visitors) ── */
+/* ── Device-local maker controls ── */
 .maker-row {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   margin-top: 10px; padding: 7px 9px;
@@ -2684,15 +2684,22 @@ textarea:focus-visible,
 .maker-badge.rejected { background: #3a1717; color: #f0776b; }
 .maker-btns { display: flex; gap: 4px; }
 .maker-btns button {
-  width: 26px; height: 24px; border-radius: calc(6px * var(--r-scale)); border: 1px solid var(--border-strong);
-  background: var(--surface-2); color: var(--text-bright); cursor: pointer; font-size: 12px; line-height: 1;
+  width: 26px; height: 24px; border-radius: calc(6px * var(--r-scale));
+  cursor: pointer; font-size: 12px; line-height: 1;
 }
-.maker-btns button.on { border-color: var(--accent-bright); background: var(--accent-deep); }
+.maker-btns button, .maker-row .maker-note, .maker-row .maker-export {
+  border: 1px solid #869bb0; background: #1b2a3a; color: #eaf1f8;
+}
+.maker-btns button.on { border-color: #a9d6ff; background: #24466b; }
+.maker-row :is(.maker-btns button, .maker-note, .maker-export):focus-visible {
+  outline: 3px solid #a9d6ff; outline-offset: 2px;
+}
 .maker-note {
   flex: 1; min-width: 120px; padding: 4px 8px; border-radius: calc(6px * var(--r-scale));
-  border: 1px solid var(--border-strong); background: var(--surface-sunk); color: var(--text-bright); font-size: 11px;
+  font-size: 11px;
 }
-.maker-msg { color: var(--text-mute); font-size: 10px; }
+.maker-export { min-height: 28px; }
+.maker-msg { color: var(--text-bright); font-size: 11px; }
 .maker-adjust {
   width: 100%; display: flex; flex-direction: column; gap: 8px;
   padding: 8px 4px 2px; border-top: 1px dashed rgba(201, 162, 75, 0.35);

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Tour } from '../lib/types';
-import { getLocalMaker, setLocalMaker, getToken, validateMakerToken } from '../lib/review';
+import { getLocalMaker, setLocalMaker } from '../lib/review';
 import { DENSITY_MAX, DENSITY_MIN } from '../lib/battleMath';
 import { SKINS, type SkinId } from '../lib/skin';
 import { TONES, type ToneId } from '../lib/tone';
@@ -56,11 +56,7 @@ export default function AppMenu({ tours, onStartTour, onShare, onAbout, onManife
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<'root' | 'tours' | 'settings'>('root');
   const ref = useRef<HTMLDivElement>(null);
-  // Maker tools show only for makers. Same unlock as MakerRow: the device
-  // switch below, or a validated GitHub key. Note this is TIDINESS, not
-  // security — the switch is self-service and the Workshop is a public page.
-  // The real gate is publishing, which still needs the key (see saveReview).
-  const [maker, setMaker] = useState(getLocalMaker());
+  const [maker] = useState(getLocalMaker);
   // Read once for the Performance switches' initial state. Both settings are
   // consumed when the globe is constructed, so changing either reloads.
   const [litePref] = useState(readLitePref);
@@ -68,13 +64,6 @@ export default function AppMenu({ tours, onStartTour, onShare, onAbout, onManife
   const [onDemand] = useState(() => {
     try { return localStorage.getItem('chronos.ondemand') !== '0'; } catch { return true; }
   });
-  useEffect(() => {
-    if (maker || !getToken()) return;
-    let alive = true;
-    void validateMakerToken().then((r) => { if (alive && r.ok) setMaker(true); });
-    return () => { alive = false; };
-  }, [maker]);
-
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: MouseEvent) => {
@@ -157,9 +146,7 @@ export default function AppMenu({ tours, onStartTour, onShare, onAbout, onManife
               {/* ── Maker's Tools ────────────────────────────────────────
                   Browse every 3D model, and run the automated Wikidata
                   harvester on GitHub. Shown only once maker tools are on
-                  (Settings, below) or a GitHub key has been validated — until
-                  then they were on show to every visitor, which is clutter for
-                  them and confusion for us. Alphabetical: Model, Run. */}
+                  (Settings, below). */}
               {maker && (
                 <>
                   <div className="app-menu-heading">Maker&rsquo;s Tools</div>
@@ -335,7 +322,7 @@ export default function AppMenu({ tours, onStartTour, onShare, onAbout, onManife
               </label>
               <div className="app-menu-note">
                 Maker tools let you move, turn, scale and lift monuments on the globe. Saved on this
-                device; add your GitHub key in the Workshop to publish for everyone.
+                device. Download review drafts to submit them through a pull request.
               </div>
             </>
           )}
