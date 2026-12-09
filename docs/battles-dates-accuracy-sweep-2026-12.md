@@ -2,14 +2,16 @@
 
 Worf queue 2. A check of battle dates, places and pins, and of the start and end years of battles, events and periods.
 
+Revised 9 Dec 2026 after Mr Data's review: the Coral Sea pin is now described as approximate, and the Chatsworth wording is tightened.
+
 ## In short
 
-- **Coral Sea pin fixed.** It sat on a rough whole-degree point (14°S 155°E). It is now where USS *Lexington* sank on 8 May 1942 (15°15′S 155°35′E), in the main carrier fight. The harvested copy of the battle was 730 km away, on the spot where the US task forces met on 1 May. That is fixed too.
+- **Coral Sea pin fixed.** It sat on a rough whole-degree point (14°S 155°E). It is now an **approximate** marker for the main carrier fight of 8 May 1942, near where USS *Lexington* sank. Sources differ on her exact position (15°15′S 155°35′E or 15°20′S 155°30′E, about 13 km apart); the pin uses the first. The harvested copy of the battle was 730 km away, on the spot where the US task forces met on 1 May. That is fixed too. Both panels now say the pin is approximate and give both positions.
 - **17 wrong years fixed** in the harvested data. Three kinds of mistake:
   - Wikidata gave only a decade or century, and the harvest read it as a year (12 rows). For example, eight 2022 battles in Ukraine showed as 2020, the Siege of Sarajevo as 1990.
   - The calendar slip found in battles batch 1: a late-December date in the old (Julian) calendar became January of the next year. Four rows.
   - The Battle of the Alamo showed as 2001. It was 1836.
-- **Chatsworth Cascade:** the model had 24 steps; Chatsworth's own pages say 23. Fixed inside Chatsworth's own files.
+- **Chatsworth Cascade:** the model had 24 steps. Sources differ (24, 23 and 22); the model now follows Chatsworth's own count of 23. Their even spacing is a reconstruction. Fixed inside Chatsworth's own files.
 - **190 curated battles:** every year agrees with Wikidata. Every BCE sign is right. Every day and month was checked against the standard date. One day is disputed (Talikota). It is left as it is and listed below.
 - **No monument pin's start or end year was changed.**
 - Anything not certain is in the "Doubtful" table, not changed.
@@ -30,17 +32,17 @@ All are **facts** from the sources named, except where the row says **reconstruc
 
 | Item | Before → after | Source |
 |---|---|---|
-| Battle of the Coral Sea, `battles.json` pin | −14, 155 → −15.25, 155.5833 | Where *Lexington* sank, 19:52 on 8 May 1942, 15°15′S 155°35′E: Wikipedia, "Battle of the Coral Sea" (from US Navy records); Office of Naval Intelligence, *The Battle of the Coral Sea, Combat Narrative* (1943). The wreck was found in 2018 more than 800 km off Queensland, which fits. |
-| Battle of the Coral Sea, harvested copy (q207165) pin | −16.2667, 162.3333 → −15.25, 155.5833 | As above. Wikidata's point (16°16′S 162°20′E) is where the US carrier task forces met on 1 May, before the battle (Combat Narrative, as quoted in search results). |
+| Battle of the Coral Sea, `battles.json` pin | −14, 155 → −15.25, 155.5833 (**approximate**) | An approximate marker for the main carrier fight of 8 May 1942, near where *Lexington* sank. Her position differs by source: 15°15′S 155°35′E (Wikipedia, "Battle of the Coral Sea", from US Navy records) or 15°20′S 155°30′E (Wikipedia, "USS Lexington (CV-2)"; Pacific Wrecks), about 13 km apart. The pin uses the first. The panel's Outcome text now says the pin is approximate and gives both positions. |
+| Battle of the Coral Sea, harvested copy (q207165) pin | −16.2667, 162.3333 → −15.25, 155.5833 (**approximate**) | As above; its "Why it is shown here" note says the same. Wikidata's point (16°16′S 162°20′E) is where the US carrier task forces met on 1 May, before the battle (Office of Naval Intelligence, *Combat Narrative*, 1943, as quoted in search results). |
 | Battle of the Alamo (q235344) | 2001 → 1836 | Wikipedia; Britannica; Wikidata P580/P582 (23 Feb – 6 Mar 1836) |
 | Siege of Sarajevo (q175653) | 1990 → 1992 | Began 5 April 1992: Wikipedia; Britannica; Wikidata P580 |
 | Battle of Kreminna (q112206624) | 2020 → 2022 | Began 18 April 2022: Wikipedia; Wikidata P580 |
-| Battle of Marinka (q112245529) | 2020 → 2022 | 2022 to December 2023: Wikipedia; Wikidata P580 |
+| Battle of Marinka (q112245529) | 2020 → 2022 | Began in 2022 (to December 2023): Wikipedia; Wikidata P580 |
 | Battle of Vuhledar (q112842362) | 2020 → 2022 | Began 28 Oct 2022: Wikipedia; Wikidata P580 |
 | Battle of Soledar (q113464193) | 2020 → 2022 | Began 3 Aug 2022: Wikipedia; Wikidata P580 |
-| Shelling of Orikhiv (q113686822) | 2020 → 2022 | Wikipedia; Wikidata P580 |
+| Shelling of Orikhiv (q113686822) | 2020 → 2022 | Began in 2022: Wikipedia; Wikidata P580 |
 | Velyka Novosilka offensive (q113686825) | 2020 → 2022 | Began 14 March 2022: Wikipedia; Wikidata P580 |
-| Luhansk Oblast campaign (q114500533) | 2020 → 2022 | Began October 2022: Wikipedia; Wikidata P580 |
+| Luhansk Oblast campaign (q114500533) | 2020 → 2022 | Began in October 2022: Wikipedia; Wikidata P580 |
 | Battle of Svatove (q114566556) | 2020 → 2022 | Began 3 Oct 2022: Wikipedia; Wikidata P580 |
 | Battle of Garigliano (q1443091) | 1504 → 1503 | 28–29 Dec 1503: Wikipedia; Britannica (Gonzalo Fernández de Córdoba) |
 | Battle of Polesella (q3636579) | 1510 → 1509 | 22 Dec 1509: Wikipedia |
@@ -49,13 +51,13 @@ All are **facts** from the sources named, except where the row says **reconstruc
 | Battle of Thessalonica (q2890177) | 1000 → 995 | "995 at the latest": Wikipedia. The panel says some put it earlier. |
 | Battle of Carham (q2575960) | 1010 → 1018 | Most sources 1018; Britannica "1016/18". The panel says some say 1016. |
 | Siege of Dura-Europos (q1125035) | 250 → 256 | Wikipedia; Encyclopaedia Iranica. The panel says perhaps into 257. |
-| Chatsworth Cascade (`src/components/chatsworth.ts`, 4 GLBs) | 24 steps → 23 | chatsworth.org and cascade.chatsworth.org: "a water flight of 23 staircase-like steps". The count is a fact. The even spacing of the steps is a **reconstruction** (the real steps vary). |
+| Chatsworth Cascade (`src/components/chatsworth.ts`, 4 GLBs) | 24 steps → 23 | Sources differ: Chatsworth's own pages say "a water flight of 23 staircase-like steps"; Wikipedia 24; the listing text 22. 23 is the count the model follows. The even spacing and equal height of the steps is a **reconstruction** (the real steps vary). |
 
 The 18 harvested-data fixes are in `scripts/data/accuracy-fixes.json`, so the nightly harvest cannot put the mistakes back. The two moved pins (and two pins checked and kept, below) are explained in `scripts/data/wikidata-coord-exceptions.json`.
 
 ### Chatsworth Cascade, the sources
 
-- Chatsworth's own Cascade pages say 23 steps. This is the count used.
+- Chatsworth's own Cascade pages say 23 steps. This is the count the model follows.
 - Wikipedia's "Chatsworth House" says "24 cut steps" (what the model used before).
 - The listing text (Historic England, as quoted on Wikipedia's "Listed buildings in Chatsworth, Derbyshire") says "22 shallow steps".
 - Historic England's own site could not be reached from this session.
@@ -98,4 +100,4 @@ The fix stays inside Chatsworth's own files. Only `chatsworth.ts` and the four G
 
 ## Sources that could not be reached
 
-The session's network blocks English Wikipedia's API, the US Navy History and Heritage Command, ibiblio, govinfo, the Australian War Memorial, the Royal Australian Navy, stratigraphy.org and Historic England. Those sources were read through web search results instead, and quotes were checked against at least one more source where possible.
+The session's network blocks English Wikipedia's API, the US Navy History and Heritage Command, ibiblio, govinfo, the Australian War Memorial, the Royal Australian Navy, stratigraphy.org and Historic England. Those sources were read through web search results instead, and quotes were checked against at least one more source where possible. Pacific Wrecks was blocked too: its Lexington position (15°20′S 155°30′E) comes from Mr Data's review, which cites it and the Wikipedia article on the ship.

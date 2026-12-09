@@ -12847,9 +12847,9 @@
     "q207165": {
       "lat": -15.25,
       "lon": 155.5833,
-      "placeNote": "A carrier battle fought across hundreds of km of ocean. The pin is where USS Lexington sank on 8 May 1942 (15°15′S 155°35′E), in the main carrier fight.",
-      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): pin moved about 730 km. Wikidata P625 (16°16′S 162°20′E) is where the US carrier task forces met on 1 May 1942, three days before the battle began.",
-      "source": "https://en.wikipedia.org/wiki/Battle_of_the_Coral_Sea (Lexington sank at 19:52 on 8 May, 15°15′S 155°35′E, citing US Navy records); Office of Naval Intelligence, The Battle of the Coral Sea, Combat Narrative (1943), https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/b/battle-of-the-coral-sea-combat-narrative.html; https://www.wikidata.org/wiki/Q207165"
+      "placeNote": "A carrier battle fought across hundreds of km of ocean. The pin is approximate: it marks the main carrier fight of 8 May 1942, near where USS Lexington sank. Records give her position as 15°15′S 155°35′E or 15°20′S 155°30′E, about 13 km apart.",
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2), wording revised 09/12/2026 after review: pin moved about 730 km to an approximate point for the main carrier action of 8 May 1942. Wikidata P625 (16°16′S 162°20′E) is where the US carrier task forces met on 1 May, three days before the battle began. Sources differ on where Lexington sank (15°15′S 155°35′E; 15°20′S 155°30′E), so the pin is an approximate marker, not an exact sinking point.",
+      "source": "https://en.wikipedia.org/wiki/Battle_of_the_Coral_Sea (Lexington sank at 19:52 on 8 May, 15°15′S 155°35′E, citing US Navy records); https://en.wikipedia.org/wiki/USS_Lexington_(CV-2) and https://pacificwrecks.com/ship/usn/CV-2.html (15°20′S 155°30′E); Office of Naval Intelligence, The Battle of the Coral Sea, Combat Narrative (1943), https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/b/battle-of-the-coral-sea-combat-narrative.html; https://www.wikidata.org/wiki/Q207165"
     },
     "q235344": {
       "startYear": 1836,
@@ -12906,7 +12906,7 @@
     },
     "q112245529": {
       "startYear": 2022,
-      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 2022 (to December 2023), during the Russian invasion of Ukraine (Wikidata P580).",
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began in 2022 (to December 2023), during the Russian invasion of Ukraine (Wikidata P580).",
       "source": "https://en.wikipedia.org/wiki/Battle_of_Marinka_(2022%E2%80%932023); https://www.wikidata.org/wiki/Q112245529"
     },
     "q112842362": {
@@ -12921,7 +12921,7 @@
     },
     "q113686822": {
       "startYear": 2022,
-      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 2022, during the Russian invasion of Ukraine (Wikidata P580).",
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began in 2022, during the Russian invasion of Ukraine (Wikidata P580).",
       "source": "https://en.wikipedia.org/wiki/Shelling_of_Orikhiv; https://www.wikidata.org/wiki/Q113686822"
     },
     "q113686825": {
@@ -12931,7 +12931,7 @@
     },
     "q114500533": {
       "startYear": 2022,
-      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on October 2022, during the Russian invasion of Ukraine (Wikidata P580).",
+      "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began in October 2022, during the Russian invasion of Ukraine (Wikidata P580).",
       "source": "https://en.wikipedia.org/wiki/Luhansk_Oblast_campaign; https://www.wikidata.org/wiki/Q114500533"
     },
     "q114566556": {

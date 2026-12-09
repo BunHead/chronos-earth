@@ -70,10 +70,11 @@ import * as THREE from 'three';
  *    in 2024; repairs began in September 2026.
  *  - Chatsworth's own Cascade pages (chatsworth.org, cascade.chatsworth.org,
  *    read 8 Dec 2026): "a water flight of 23 staircase-like steps", each
- *    shaped differently so the water sounds different as it falls. The house's
- *    own count wins over Wikipedia's 24 and the listing text's 22, so 23 steps
- *    are drawn (24 until 8 Dec 2026). Their uneven heights and spacing are not
- *    sourced; the steps are drawn evenly.
+ *    shaped differently so the water sounds different as it falls. Sources
+ *    differ (Wikipedia 24, the listing text 22); 23, the house's own count, is
+ *    the count the model follows (it drew 24 until 8 Dec 2026). RECONSTRUCTION:
+ *    the steps are drawn evenly spaced and the same height; the real steps
+ *    vary, and their sizes are not sourced.
  *  - Wikipedia, "Listed buildings in Chatsworth, Derbyshire": the Emperor
  *    Fountain (1843–44, Paxton; 53.22503, −1.61170, on the house's axis 241 m
  *    south), "towards the north of the Canal Pond", "a metal jet surrounded by
