@@ -418,7 +418,7 @@ export default function InfoPanel({ content: rawContent, tone, onClose, onFly, o
                   {pv.credits.map((c, i) => (
                     <span key={c.href}>
                       {i > 0 && ' \u00b7 '}
-                      <a href={c.href} target="_blank" rel="noopener noreferrer">{c.text}</a>
+                      <a className="credit-link" href={c.href} target="_blank" rel="noopener noreferrer">{c.text}</a>
                     </span>
                   ))}
                   .

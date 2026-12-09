@@ -407,7 +407,8 @@ const PLACEMENTS: Placement[] = [
   { model: 'derby-cathedral', title: 'Derby Cathedral', lat: 52.9248, lon: -1.4773, builtYear: 1510, sinkM: 1 },
   // Peveril Castle carries its OWN crag (components/peverilCastle.ts), in true
   // metres round Wikipedia's point in the bailey (53.34028, -1.77722), with
-  // OpenStreetMap's walls moved 6 m north onto Esri's photo. Its y = 0 is 190 m
+  // OpenStreetMap's walls placed as published (ODbL; no shift onto any aerial
+  // photo, and no Esri imagery used: see its header). Its y = 0 is 190 m
   // above sea level and the bailey at the pin is 265.4 m (AWS Terrain Tiles),
   // so sinking it 75.4 m puts its ground on the real ground at the pin. Only
   // the crag's top goes to the globe: the falls round it are viewer-only.

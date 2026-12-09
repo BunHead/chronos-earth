@@ -43,4 +43,22 @@ describe('the phase bar', () => {
     expect(rule('.bv-phase.active')).toMatch(/box-shadow: 0 0 0 1px var\(--text/);
     expect(rule('.bv-phase span')).not.toContain('opacity');
   });
+
+  it('lets a short window scroll instead of clipping its phases and note (WCAG 1.4.10)', () => {
+    // Data's re-review of PR #212: at 320x256 the window clipped the lower rows
+    // and the note (Bolsover's eleven phases). Checked in Chromium at 320x256.
+    const css = readFileSync('src/styles.css', 'utf8');
+    const at = css.indexOf('max-height: min(94vh, 100%)');
+    expect(at).toBeGreaterThan(0);
+    const win = css.slice(css.lastIndexOf('.bv-window {', at), css.indexOf('}', at));
+    expect(win).toContain('min-height: min(280px, 100%)');
+    expect(win).toContain('overflow-y: auto');
+    expect(win).not.toMatch(/overflow: hidden/);
+    // Nothing squeezed; on a small screen the sky dial follows the 3D view
+    // instead of floating over the phase buttons.
+    expect(css).toMatch(/\.bv-window > \* \{\s*flex-shrink: 0;/);
+    const small = css.slice(css.indexOf('@media (max-width: 480px), (max-height: 480px) {'));
+    expect(small).toMatch(/\.bv-stage-3d \.sky-dial \{\s*position: relative;/);
+    expect(small).toMatch(/\.bv-stage-3d \.bv-3d-hint \{\s*position: static;/);
+  });
 });

@@ -1091,6 +1091,27 @@ dialog.modal-overlay {
   text-decoration: underline;
 }
 
+/* Data credit links (Peveril Castle's info-panel note and its About entry).
+   WCAG 2.2 AA: the skin's accent colour (4.5:1 or better on its panel in every
+   skin; the browser's own link blue was 2.1:1 on the Atlas paper) and an
+   underline that is always there, so a link never relies on colour alone
+   (1.4.1). Its focus ring is the skin's text colour, clear on light and dark. */
+a.credit-link,
+a.credit-link:visited,
+.about-body a.credit-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+a.credit-link:hover,
+.about-body a.credit-link:hover {
+  text-decoration-thickness: 2px;
+}
+a.credit-link:focus-visible {
+  outline-color: var(--text);
+}
+
 /* ------------------------------------------------------------------ *
  * Info panel (slides in from the right)
  * ------------------------------------------------------------------ */
@@ -1349,14 +1370,56 @@ dialog.modal-overlay {
      padding ran 10 px off the screen (WCAG 1.4.10 Reflow). */
   max-width: 100%;
   min-width: 0;
-  max-height: 94vh;
+  /* Never taller than the overlay's inside either, and no forced 280 px
+     minimum (the resize rule above): at 320x256 the window stood 278 px tall,
+     its top off the screen. */
+  max-height: min(94vh, 100%);
+  min-height: min(280px, 100%);
   display: flex;
   flex-direction: column;
   background: var(--panel-solid);
   border: 1px solid var(--border);
   border-radius: calc(14px * var(--r-scale));
-  overflow: hidden;
+  /* Scroll, never clip: when the window is short (a small or zoomed screen,
+     or the visitor drags it smaller), every phase button, the phase note and
+     the controls stay reachable (WCAG 1.4.10 Reflow). Arrow keys scroll it
+     from a focused button. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+/* In a scrolling window nothing is squeezed to fit: each part keeps its own
+   height (the 3D view would otherwise shrink to nothing). */
+.bv-window > * {
+  flex-shrink: 0;
+}
+/* Small screens: a thinner margin round the window, so more of it shows. */
+@media (max-width: 480px), (max-height: 480px) {
+  .bv-overlay {
+    padding: 8px;
+  }
+  /* The 3D view keeps a usable height, and the hint and the weather & sky
+     dial follow it in the scrolling window instead of floating over it: on a
+     short screen the dial stood taller than the view and covered the phase
+     buttons and note (WCAG 1.4.10, 2.4.11). */
+  .bv-stage-3d {
+    height: auto;
+  }
+  .bv-stage-3d .battle3d {
+    height: max(46vh, 160px);
+  }
+  .bv-stage-3d .bv-3d-hint {
+    position: static;
+    display: block;
+    margin: 6px 0 0;
+  }
+  .bv-stage-3d .sky-dial {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: 8px auto 0;
+  }
 }
 
 .bv-header {
@@ -1496,8 +1559,11 @@ dialog.modal-overlay {
   bottom: 10px;
   left: 12px;
   font-size: 11px;
-  color: var(--text-dim);
-  background: rgba(8, 12, 18, 0.6);
+  /* Always light on a dark chip, whatever the skin: the skin's dim text was
+     dark-on-dark in the light Atlas skin. The chip is dark enough for AA even
+     over a bright sky. */
+  color: #e6edf3;
+  background: rgba(8, 12, 18, 0.8);
   padding: 4px 8px;
   border-radius: calc(6px * var(--r-scale));
   pointer-events: none;

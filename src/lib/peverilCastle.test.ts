@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
+import { readFileSync } from 'fs';
 import { monumentModelForName } from './panel';
 import { phasesFor, phaseIndexAt } from './monumentPhases';
 import { STAGE_TABLE, stageFor } from './stageTable';
@@ -236,5 +237,27 @@ describe('Peveril Castle', () => {
     expect(viewPitchFor('peveril-castle')).toBe(50);
     expect(viewPitchFor('bolsover-castle')).toBe(DEFAULT_VIEW_PITCH_DEG);
     expect(DEFAULT_VIEW_PITCH_DEG).toBe(38);
+  });
+
+  it('credit links are AA: the skin accent and an underline always there (WCAG 1.4.3, 1.4.1)', () => {
+    // Data's re-review: the browser's link blue was 2.1:1 on the Atlas paper,
+    // and the About links relied on colour alone. Checked in every skin in the app.
+    const css = readFileSync('src/styles.css', 'utf8');
+    const at = css.indexOf('a.credit-link,');
+    const rule = css.slice(at, css.indexOf('}', at));
+    expect(rule).toContain('color: var(--accent)');
+    expect(rule).toContain('text-decoration: underline');
+    expect(rule).toContain('.about-body a.credit-link'); // beats About's "no underline" rule
+    const panel = readFileSync('src/components/InfoPanel.tsx', 'utf8');
+    expect(panel).toMatch(/<a className="credit-link" href=\{c\.href\}/);
+    const about = readFileSync('src/components/About.tsx', 'utf8');
+    const entry = about.slice(about.indexOf('Peveril Castle (Castleton) model'), about.indexOf('</li>', about.indexOf('Peveril Castle (Castleton) model')));
+    expect(entry.match(/<a className="credit-link"/g)).toHaveLength(4);
+    expect(entry).not.toMatch(/<a href=/);
+    // The placement comment no longer describes the removed Esri shift.
+    const globe = readFileSync('src/lib/globeModels.ts', 'utf8');
+    const block = globe.slice(globe.indexOf('Peveril Castle carries its OWN crag'), globe.indexOf("model: 'peveril-castle'"));
+    expect(block).not.toMatch(/onto Esri|6 m north/);
+    expect(block).toMatch(/as published/);
   });
 });

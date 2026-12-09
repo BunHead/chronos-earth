@@ -108,14 +108,14 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
             </li>
             <li>
               <b>Peveril Castle (Castleton) model:</b> a representation. Its plan is{' '}
-              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
               (ODbL), read from the{' '}
-              <a href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              <a className="credit-link" href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
               copy and used as published. Its crag is{' '}
-              <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Terrain Tiles</a>{' '}
+              <a className="credit-link" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Terrain Tiles</a>{' '}
               (Mapzen / Tilezen, on AWS Open Data): United Kingdom terrain data © Environment Agency
               copyright and/or database right 2015, all rights reserved, released under the{' '}
-              <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3</a>;
+              <a className="credit-link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3</a>;
               SRTM terrain data courtesy of the U.S. Geological Survey. Its history is from
               Wikipedia, citing Historic England and English Heritage. No aerial photo is used in
               the model.
