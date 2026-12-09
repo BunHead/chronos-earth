@@ -48,7 +48,7 @@ a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}detai
 <main>
 <header class="header">
 <div><p class="kicker">Chronos Earth · Battle viewer concept</p><h1>Hastings</h1><p>14 October 1066 · The fight for Senlac Ridge</p></div>
-<div class="weather"><strong>October morning · Valley mist</strong><br><small>Art direction for review · historical verification pending</small></div>
+<div class="weather"><strong>October morning</strong><br><small>Weather unrecorded. Valley mist is illustrative.</small></div>
 </header>
 <div class="layout">
 <figure id="battle-theatre">
@@ -56,13 +56,15 @@ a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}detai
 <canvas id="field" aria-hidden="true"></canvas>
 <svg id="map" hidden viewBox="0 0 840 465" role="img" aria-labelledby="map-title map-desc">
 <title id="map-title">Hastings schematic battle map</title>
-<desc id="map-desc">The English shield wall holds the northern ridge. Norman archers and cavalry start on lower ground to the south. The current stage and movements are described in the field report.</desc>
+<desc id="map-desc">The English shield wall holds the northern ridge. Norman missile troops, armoured infantry and cavalry start on lower ground to the south. The current stage and movements are described in the field report.</desc>
 <rect width="840" height="465" fill="#252d24"/>
 <path d="M0 155Q190 35 470 86T840 94M0 190Q190 70 470 121T840 129M0 225Q190 105 470 156T840 164M0 260Q190 140 470 191T840 199" fill="none" stroke="#9da483" stroke-width="2"/>
 <g fill="#ffefcf" font-family="system-ui" font-size="23">
 <text x="30" y="50">↑ N · Senlac ridge (schematic)</text>
-<rect x="120" y="130" width="600" height="8" fill="#e3ba67"/><text x="124" y="172">English shield wall and fyrd</text>
-<g id="map-normans"><path d="M250 310h330" stroke="#a7d5de" stroke-width="8" stroke-dasharray="14 9"/><text x="255" y="348">Norman archers and cavalry</text></g>
+<g id="map-english"><rect x="120" y="130" width="600" height="8" fill="#e3ba67"/><text x="124" y="172">E · English shield wall and fyrd</text></g>
+<g id="map-missile"><path d="M60 270h105m485 0h135" stroke="#a7d5de" stroke-width="8" stroke-dasharray="14 9"/><text x="48" y="307">N · Missile troops</text></g>
+<g id="map-foot"><path d="M235 320h175" stroke="#a7d5de" stroke-width="10"/><text x="225" y="358">N · Armoured foot</text></g>
+<g id="map-horse"><path d="M470 367h148" stroke="#a7d5de" stroke-width="15"/><text x="470" y="405">N · Cavalry</text></g>
 </g></svg>
 <span id="field-label" aria-hidden="true">SENLAC RIDGE <b>·</b> OCTOBER MORNING</span>
 <section class="transport" aria-label="Battle playback">
@@ -87,7 +89,7 @@ a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}detai
 <button type="button" data-camera="general" aria-pressed="true">General’s view</button>
 <button type="button" data-camera="front" aria-pressed="false">Front-line POV</button>
 <button type="button" data-camera="follow" aria-pressed="false">Follow the charge</button>
-<button type="button" data-camera="dawn" aria-pressed="false">Morning light</button>
+<button type="button" data-camera="dawn" aria-pressed="false">Morning light · c. 07:15</button>
 <button type="button" data-camera="orbit" aria-pressed="false">Free orbit</button>
 </div>
 <div class="controls" id="orbit" hidden role="group" aria-label="Orbit camera">
@@ -100,28 +102,29 @@ a{color:#f2ce88}summary{cursor:pointer;min-height:2.75rem;padding:.55rem 0}detai
 <button type="button" data-shift="-14,0">Pan left</button><button type="button" data-shift="14,0">Pan right</button>
 <button type="button" data-shift="0,-14">Pan forward</button><button type="button" data-shift="0,14">Pan back</button>
 </div>
-<div class="controls"><button type="button" id="expand" aria-pressed="false">Expand battlefield</button><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button><label for="quality">Rendering</label><select id="quality"><option value="full" selected>WebGL full</option><option value="lite">WebGL Lite</option><option value="map">2D map</option></select></div>
-<small>Modern OS Terrain 50 elevation. Original low-poly models and banners are illustrative. Positions and figure counts are schematic. In Free orbit, drag to rotate, Shift-drag to pan, or use the buttons.</small>
+<div class="controls"><button type="button" id="expand" aria-pressed="false">Expand battlefield</button><button type="button" id="fullscreen" aria-pressed="false">Fullscreen</button><label for="quality">Rendering</label><select id="quality"><option value="lite" selected>WebGL Lite</option><option value="full">WebGL Full</option><option value="map">2D map</option></select></div>
+<small>Modern OS Terrain 50 elevation. Original low-poly models and banners are illustrative. Positions and figure counts are schematic. The English frontage is compressed to about 120 m, with gaps between representative figures to keep individual units legible. In Free orbit, drag to rotate, Shift-drag to pan, or use the buttons.</small>
 </figcaption>
 </figure>
 <section class="panel" aria-labelledby="phase-name">
 <p class="kicker">Field report · <span id="phase-index">Stage 1 of 6</span></p>
 <h2 id="phase-name">Deployment</h2><p id="phase-note">The English line holds the ridge. Norman formations gather below.</p>
-<div class="unit"><strong>E · English line</strong><p>Housecarls with round shields and fyrd in wool tunics. Ridge position approximate. Formation strength unknown.</p></div>
-<div class="unit"><strong>N · Norman approach</strong><p>Bowmen, illustrative crossbowmen and mounted Norman knights with kite shields. Routes and group locations are schematic.</p></div>
+<div class="unit"><strong>E · English line</strong><p>Housecarls with round shields and fyrd in wool tunics. The placement of housecarls in front of the fyrd is a reconstruction. Formation strength and exact spacing are unknown.</p></div>
+<div class="unit"><strong>N · Norman approach</strong><p>William of Poitiers describes missile troops, armoured infantry and then cavalry. Crossbowmen are attested in Norman written sources; appearance and numbers unknown. Routes, firing distances and group locations are schematic.</p></div>
 </section>
 </div>
 
 <details open><summary>Full text account and evidence</summary>
 <ol id="summary"></ol>
 <p><a href="hastings-preview/README.md">Terrain, model, audio and renderer credits</a></p>
-<p>The dragon of Wessex, Fighting Man and papal standard are interpreted motifs. Crossbowmen, mist, tracks, hedges and marsh locations are design studies pending historical review.</p>
+<p>The dragon of Wessex, Fighting Man and papal standard are interpreted motifs. Crossbowmen are attested in Norman written sources. Their appearance and numbers are unknown. Weather is unrecorded. Mist, tracks, hedges and marsh locations are illustrative.</p>
 <p>Harold is killed and William wins. The manner of Harold’s death, exact unit positions and strength are uncertain. These stage divisions are editorial placeholders, pending Worf’s review.</p>
 </details>
 </main>
 <style>[hidden]{display:none!important}</style>
 <script src="hastings-preview/three-0.169.0.js"></script>
 <script src="hastings-preview/terrain.js"></script>
+<script src="hastings-preview/formations.js"></script>
 <script src="hastings-preview/effects.js"></script>
 <script src="hastings-preview/scene.js"></script>
 <script src="hastings-preview/controls.js"></script>

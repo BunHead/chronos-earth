@@ -1,11 +1,11 @@
 (() => {
   const stages = [
-    {name: 'Deployment', text: 'The English shield wall holds the ridge. Norman formations gather below.', seconds: 12, move: 0, sounds: ['shouts']},
-    {name: 'Opening approach', text: 'Norman archers and mounted formations begin the approach. Exact starting positions are unknown.', seconds: 18, move: 8, sounds: ['arrows', 'hooves']},
-    {name: 'Assault on the ridge', text: 'William’s forces attack uphill. The English line holds during this portion of the reconstruction.', seconds: 17, move: 38, sounds: ['swords', 'shouts']},
-    {name: 'Retreat and pursuit', text: 'Accounts describe retreat and pursuit. The intent and sequence remain uncertain.', seconds: 13, move: 10, sounds: ['shouts', 'hooves']},
-    {name: 'Renewed fighting', text: 'Fighting continues around the ridge. The positions illustrated here are schematic.', seconds: 19, move: 42, sounds: ['swords', 'arrows']},
-    {name: 'English defeat', text: 'Harold is killed and William wins. The manner of Harold’s death is disputed.', seconds: 14, move: 47, sounds: ['shouts']},
+    {name:'Deployment', text:'The English shield wall holds the ridge. William of Poitiers describes Norman missile troops first, armoured infantry second and mounted troops behind.', seconds:12, sounds:['shouts']},
+    {name:'Opening approach', text:'Norman archers and crossbowmen shoot from range. Armoured foot and horse prepare to advance. Exact starting positions are unknown.', seconds:18, sounds:['arrows','hooves']},
+    {name:'Assault on the ridge', text:'Norman armoured foot and horse attack uphill while missile troops stay at range. The English line holds during this portion of the reconstruction.', seconds:17, sounds:['swords','shouts']},
+    {name:'Retreat and pursuit', text:'Accounts describe retreat and pursuit. The intent and sequence remain uncertain.', seconds:13, sounds:['shouts','hooves']},
+    {name:'Renewed fighting', text:'Fighting continues around the ridge. The positions illustrated here are schematic.', seconds:19, sounds:['swords','arrows']},
+    {name:'English defeat', text:'Harold is killed and William wins. The manner of Harold’s death is disputed. The model shows the English withdrawing northward as a schematic end pose.', seconds:14, sounds:['shouts']},
   ];
   const names = {swords: 'clashing blades', shouts: 'distant shouts', hooves: 'galloping hooves', arrows: 'arrows in flight'};
   const $ = id => document.getElementById(id);
@@ -22,7 +22,7 @@
   const cameraNames = {
     general: 'General’s view · overlooking both armies',
     front: 'Front-line POV · at eye height beside the English shield wall',
-    dawn: 'Morning light · looking east across the ridge',
+    dawn: 'Morning light · c. 07:15, before battle',
     follow: 'Follow camera · Norman mounted formation',
     orbit: 'Free orbit · rotate, pan and zoom',
   };
@@ -42,18 +42,16 @@
   function render(now = performance.now()) {
     const stage = stages[selected];
     if (!stage) return;
-    const prior = stages[selected - 1]?.move ?? 0;
-    const offset = still() ? stage.move : interpolate(prior, stage.move, (time - stage.start) / stage.seconds);
+    const fraction = Math.max(0, Math.min(1, (time-stage.start)/stage.seconds));
+    const offsets = window.HastingsFormations.offsetsAt(selected, still()?0:fraction);
     if ($('quality').value === 'map') {
-      const mapOffset = Math.round(stage.move * -2.1);
-      $('map-normans').setAttribute('transform', `translate(0 ${mapOffset})`);
+      for (const lane of ['english','missile','foot','horse']) {
+        $(`map-${lane}`).setAttribute('transform', `translate(0 ${Math.round(offsets[lane]*2.1)})`);
+      }
     } else {
-      view.render(offset, time, still(), selected);
+      view.render(offsets, time, still(), selected);
     }
     lastDraw = now;
-  }
-  function interpolate(from, to, fraction) {
-    return from + (to - from) * fraction * fraction * (3 - 2 * fraction);
   }
   function quality() {
     const setting = $('quality').value;
@@ -313,6 +311,5 @@
       view.resize($('quality').value); render();
     }
   }).observe(canvas);
-  if (navigator.hardwareConcurrency <= 4 || navigator.deviceMemory && navigator.deviceMemory <= 4) $('quality').value = 'lite';
   update(); quality();
 })();

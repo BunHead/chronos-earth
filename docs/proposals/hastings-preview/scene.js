@@ -79,8 +79,10 @@
   const part = (mesh, color, x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0) =>
     [mesh, color, x, y, z, sx, sy, sz, rx, ry, rz];
 
+  const isArmoured = type => ['housecarl','knight','infantry'].includes(type);
+
   function body(type, offset = 0) {
-    const armored = type === 'housecarl' || type === 'knight';
+    const armored = isArmoured(type);
     const mounted = type === 'knight';
     const tunic = armored ? mail : ['archer','crossbow'].includes(type) ? blue : cloth;
     const pieces = [
@@ -98,11 +100,16 @@
       pieces.push(part(torso, tunic, side * .255, 1.25, .10, .078, .40, .074, -.58, 0, side * .17));
       pieces.push(part(cheapRound, skin, side * .299, 1.101, .226, .043, .057, .047));
     }
-    if (mounted) {
+    if (mounted || type === 'infantry') {
       pieces.push(part(kiteBoard, blue, -.28, 1.04, .31, 1, 1, 1, 0, -.16, .17));
       pieces.push(part(box, linen, -.29, 1.06, .365, .045, .62, .017, 0, -.16, .17));
-      pieces.push(part(tube, wood, .33, 1.48, .2, .026, 2.55, .026, -.45, 0, 0));
-      pieces.push(part(cone, iron, .33, 2.7, -.39, .066, .26, .066, -.45));
+      if (!mounted) {
+        pieces.push(part(tube,wood,.31,1.17,.245,.018,2.15,.018,-.10));
+        pieces.push(part(cone,iron,.31,2.29,.132,.047,.19,.044,-.10));
+      } else {
+        pieces.push(part(tube, wood, .33, 1.48, .2, .026, 2.55, .026, -.45, 0, 0));
+        pieces.push(part(cone, iron, .33, 2.7, -.39, .066, .26, .066, -.45));
+      }
     } else if (type === 'crossbow') {
       pieces.push(part(bow, wood, -.12, 1.14, .48, .77, .5, 1, Math.PI / 2, 0, .23));
       pieces.push(part(box, wood, -.12, 1.13, .46, .065, .07, .68));
@@ -128,7 +135,7 @@
     return pieces;
   }
   function fittings(role) {
-    const armored = role === 'housecarl' || role === 'knight';
+    const armored = isArmoured(role);
     const y = role === 'knight' ? .86 : 0;
     const pieces = [
       part(ring, gold, .04, y+1.07, .146, .029, .024, .04),
@@ -279,16 +286,12 @@
     const puppet = new T.Object3D();
     const tunics = [0xe9d8bc,0xa9c0b2,0xe7bca0,0xddd8c1,0xa4a9ba,0xc6b495].map(ink => new T.Color(ink));
     const kitTints=[0xe0c2ac,0xb5c7ba,0xe4d6bc,0xe0b3a4,0xbac4d8].map(ink=>new T.Color(ink));
-    const groups = [
-      {role:'housecarl', n: 560, columns: 56, x: -59, z: 0, spread: 2.12, rows: -1.43, angle: 0, move: .10},
-      {role:'fyrd', n: 784, columns: 56, x: -62, z: -16, spread: 2.22, rows: -1.76, angle: 0, move: .12},
-      {role:'archer', n: 408, columns: 34, x: -54, z: 50, spread: 1.56, rows: 1.60, angle: Math.PI, move: -.93},
-      {role:'crossbow', n: 246, columns: 21, x: 10, z: 50, spread: 1.99, rows: 1.61, angle: Math.PI, move: -.94},
-      {role:'knight', n: 310, columns: 31, x: -50, z: 76, spread: 3.27, rows: 3.45, angle: Math.PI, move: -1.83},
-    ];
+    const groups = window.HastingsFormations.groups.map(group=>({...group}));
+    const cavalry = groups.find(group=>group.role==='knight');
     for (const group of groups) {
       const mounted = group.role === 'knight';
-      const ink = group.angle ? blue : red;
+      group.angle=group.side==='norman'?Math.PI:0;
+      const ink = group.side==='norman' ? blue : red;
       // Distant representatives keep a readable human or horse silhouette at a fraction of the detail cost.
       const distant = [
         part(distantCloth, ink, 0, mounted ? 2.10 : 1.10, 0, .218, .75, .143),
@@ -298,6 +301,8 @@
       if (mounted) {
         distant.push(part(ball, wood, 0, 1.12, 0, .44, .45, 1.19),
           part(ball, wood, 0, 1.64, .73, .23, .49, .56));
+      } else if(group.role==='infantry') {
+        distant.push(part(kiteBoard,ink,-.22,1.13,.24,.75,.79,1));
       } else if(shielded) {
         distant.push(part(distantShield, ink, -.22, 1.16, .35, .354, .067, .354, Math.PI/2));
       }
@@ -306,8 +311,8 @@
         if(mounted)distant.push(part(distantLeg, wood, side*.23,.39,-.61,.076,.78,.075));
       }
       const detailed = body(group.role, mounted ? .86 : 0);
-      const limbs = detailed.splice(6 + (['housecarl','knight'].includes(group.role) ? 1 : 0), 8);
-      const count = group.role === 'housecarl' ? 6 : ['knight','fyrd'].includes(group.role) ? 4 : 3;
+      const limbs = detailed.splice(6 + (isArmoured(group.role) ? 1 : 0), 8);
+      const count = group.role === 'housecarl' ? 6 : ['knight','fyrd','infantry'].includes(group.role) ? 4 : 3;
       const equipment = detailed.splice(-count);
       const make = (pieces, capacity) => {
         const mesh = new T.InstancedMesh(combine(pieces), material, capacity);
@@ -369,7 +374,8 @@
       renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
       camera.aspect = canvas.clientWidth / canvas.clientHeight; camera.updateProjectionMatrix();
     }
-    function render(progress, time, still, stage = 0) {
+    function render(offsets, time, still, stage) {
+      const cavalryFront=cavalry.z+offsets.horse;
       if (mode === 'front') {
         camera.position.set(-5, ground(-5, 4.2) + 1.57, 4.2);
         camera.lookAt(2, ground(2, -5) + 1.32, -5);
@@ -377,9 +383,9 @@
         camera.position.set(-74,ground(-74,5)+4.3,5);
         camera.lookAt(-74+morning.x*42,camera.position.y+1.7,5+morning.z*42);
       } else if (mode === 'follow') {
-        const z = still ? 39 : 73 - progress * 1.8;
-        camera.position.set(16, ground(16, z + 17) + 8.5, z + 17);
-        camera.lookAt(-5, ground(-5, z - 12) + 3, z - 12);
+        const z = cavalryFront;
+        camera.position.set(34, ground(34, z + 18) + 8.5, z + 18);
+        camera.lookAt(15, ground(15, z - 9) + 3, z - 9);
       } else {
         camera.position.set(target.x + Math.sin(azimuth) * Math.cos(elevation) * radius,
           target.y + Math.sin(elevation) * radius, target.z + Math.cos(azimuth) * Math.cos(elevation) * radius);
@@ -396,10 +402,9 @@
         for (const mesh of meshes) mesh.count = 0;
         for (let i = 0; i < group.n; i++) {
           const row = Math.floor(i / group.columns), column = i % group.columns;
-          if(lite && (column+row)%3!==0)continue;
+          if(lite && !window.HastingsFormations.includedInLite(i,row))continue;
           const x = group.x + (column + (row%2)*.5) * group.spread + .42 * Math.sin(i * 6.19);
-          const retreat = stage === 5 && group.angle === 0 ? Math.max(0, progress - 42) * (1 + .5 * Math.sin(i * 3.4)) : 0;
-          const z = group.z + row * group.rows + progress * group.move + Math.sin(x * .041) * 2.8 + .42*Math.cos(i*2.37) - retreat;
+          const z = group.z + row * group.rows + offsets[group.lane] + Math.sin(x * .041) * 2.8 + .42*Math.cos(i*2.37);
           const step = still ? 0 : Math.sin(time * (stage === 0 ? 2 : active ? 8 : 5) + i * .61);
           const y = ground(x,z) + step * (stage === 0 ? .018 : group.mounted ? .11 : .055);
           const close = Math.hypot(x-camera.position.x, z-camera.position.z, y-camera.position.y)
@@ -441,13 +446,13 @@
         }
       }
       puppet.scale.setScalar(1);
-      effects(time, progress, stage, still, lite);
+      effects(time, offsets, cavalryFront, stage, still, lite);
       dust.visible = !still && quality === 'full' && stage > 0;
       fieldMarks.count = quality === 'lite' ? 420 : 920;
       if (dust.visible) {
         for (let i = 0; i < dustPositions.length; i += 3) {
-          const phase = (i * .021 + time * .16) % 1, x = 41 * Math.sin(i * 412.84) + phase * 7;
-          const z = 81 + 15 * Math.sin(i * 23.75) - progress * 1.8;
+          const phase = (i * .021 + time * .16) % 1, x = 23+19*Math.sin(i*412.84)+phase*5;
+          const z = cavalryFront+12+9*Math.sin(i*23.75);
           dustPositions.set([x, ground(x, z) + phase * 2.8, z], i);
         }
         dustGeometry.attributes.position.needsUpdate = true;

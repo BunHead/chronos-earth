@@ -144,16 +144,16 @@
     const flags=[
       standards('#822a27','dragon',-10,-3,false),
       standards('#3f3329','man',10,-1,false),
-      standards('#ddd2b1','cross',-24,65,true),
-      standards('#24454b','cross',37,73,true),
+      standards('#ddd2b1','cross',-24,65,'foot'),
+      standards('#24454b','cross',37,80,'horse'),
     ];
-    return (time,advance,phase,still,lite)=>{
+    return (time,offsets,cavalryFront,phase,still,lite)=>{
       oak.geometry=lite?oakLite:oakFull;
       beech.geometry=lite?beechLite:beechFull;
       shade.visible=!lite;
       trunks.count=lite?440:440*5;
       for(const [i,{flag,cloth,x,z,moving}] of flags.entries()){
-        const pos=moving?z-advance*1.55:z;
+        const pos=z+offsets[moving||'english'];
         flag.position.set(x,ground(x,pos),pos);
         flag.rotation.y=(moving?Math.PI:0)+.18;
         const vertices=cloth.geometry.attributes.position;
@@ -167,15 +167,18 @@
         const smoke=i>=12;
         cloud.visible=(!lite||i%3===0)&&(!smoke||(!lite&&!still&&phase>=2));
         const drift=still?0:time*.37;
-        const x=smoke?24+(i-12)*12+drift%14:-117+i*22+Math.sin(drift*.15+i)*7;
-        const z=smoke?74-advance*1.65:108+Math.sin(i)*17;
+        const x=smoke?8+(i-12)*9+drift%8:-117+i*22+Math.sin(drift*.15+i)*7;
+        const z=smoke?cavalryFront+12:108+Math.sin(i)*17;
         cloud.position.set(x,ground(x,z)+(smoke?1.5+i*.19:3.6),z);
         cloud.scale.set(smoke?16:39+i%3*9,smoke?8:12+i%4*2,1);
       }
       shafts.visible=!lite&&!still&&[1,2,4].includes(phase);
       if(shafts.visible){
         for(let i=0;i<tracks.length;i+=6){
-          const t=(time*.59+i*.027)%1,x=-94+183*random(i),z=55-advance*.55-t*56;
+          const t=(time*.59+i*.027)%1;
+          const fromX=(i%4===0?51:-79)+20*random(i), toX=-55+110*random(i+9);
+          const fromZ=47+offsets.missile, toZ=offsets.english+2;
+          const x=T.MathUtils.lerp(fromX,toX,t),z=T.MathUtils.lerp(fromZ,toZ,t);
           const y=ground(x,z)+1.8+16*Math.sin(Math.PI*t);
           tracks[i]=x;tracks[i+1]=y;tracks[i+2]=z;tracks[i+3]=x+.14;tracks[i+4]=y+Math.cos(t*Math.PI)*-.35;tracks[i+5]=z+1.45;
         }
