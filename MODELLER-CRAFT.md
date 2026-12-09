@@ -164,6 +164,26 @@ letter — every rule here was paid for with a real failure.
 - A test that probes the highest point in a rectangle only sees VERTICES: a
   rectangle inside a tall box's face finds nothing tall. Make the probe take
   in the whole part, corners and all (Hardwick Hall towers).
+- Peveril Castle (Dec 2026, cloud): Esri's photo tiles at
+  server.arcgisonline.com reached; Historic England and English Heritage did
+  not (DNS). Wikipedia's raw pages gave 429, but its page PDF
+  (`/api/rest_v1/page/pdf/...`) came through.
+- DATA LICENCES (Data's review of Peveril, PR #212). Do not move, trace or
+  measure a model from Esri World Imagery unless Esri's terms for that use
+  have been read and recorded; from a cloud session they cannot be (arcgis.com
+  and esri.com are blocked). Looking at it in a review render is fine. Use
+  OpenStreetMap as published (ODbL) and say so. Credit every dataset the
+  model uses where visitors can see it (the info panel note and About, Data
+  sources): "© OpenStreetMap contributors (ODbL)" with a link to
+  openstreetmap.org/copyright, and for Terrain Tiles the country's line from
+  tilezen/joerd docs/attribution.md (UK: Environment Agency, OGL v3).
+- The 3D pop-up (Monument3D's default export) is not shown in the app: the
+  globe is the viewer. Visitors read a model's notes in the info panel, so a
+  note that matters (what is judged, credits) goes there, not only in the
+  phase notes.
+- A model on a crag: the .glb carries the crag top plus a short skirt; the
+  cliffs, the block's sides and the trees are viewerOnly. Viewer-only parts
+  still count in the footprint, so keep tree crowns inside the ground block.
 
 ## Scene truths
 

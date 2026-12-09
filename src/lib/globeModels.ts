@@ -405,6 +405,16 @@ const PLACEMENTS: Placement[] = [
   // below the pin's ground (the street falls east to Full Street), so it is
   // sunk 1 m. Stages by date in STAGE_TABLE, from the tower going up (1510).
   { model: 'derby-cathedral', title: 'Derby Cathedral', lat: 52.9248, lon: -1.4773, builtYear: 1510, sinkM: 1 },
+  // Peveril Castle carries its OWN crag (components/peverilCastle.ts), in true
+  // metres round Wikipedia's point in the bailey (53.34028, -1.77722), with
+  // OpenStreetMap's walls placed as published (ODbL; no shift onto any aerial
+  // photo, and no Esri imagery used: see its header). Its y = 0 is 190 m
+  // above sea level and the bailey at the pin is 265.4 m (AWS Terrain Tiles),
+  // so sinking it 75.4 m puts its ground on the real ground at the pin. Only
+  // the crag's top goes to the globe: the falls round it are viewer-only.
+  // Attached to the existing pin (cur-peveril-castle, from 1086). Stages by
+  // date in STAGE_TABLE, from the Norman castle to today's ruin.
+  { model: 'peveril-castle', title: 'Peveril Castle', lat: 53.34028, lon: -1.77722, builtYear: 1086, sinkM: 75.4 },
   // THE TERRACOTTA ARMY, Pit 1 (the Captain, 8 Oct 2026). Shown painted and
   // complete, roof cut away, from c. 210 BCE; the pits were burned and caved
   // in by 206 BCE (traditionally blamed on Xiang Yu's rebels) and lay buried

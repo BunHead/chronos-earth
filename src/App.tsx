@@ -33,7 +33,7 @@ import { clampDensity, inferLoser } from './lib/battleMath';
 import { casualtyScale } from './lib/synthBattle';
 import { budgetTier, heavyThrottleMs, playFrameMs } from './lib/renderTier';
 import { parseBattleDate, seasonalTemperature } from './lib/battleSky';
-import { fitFor } from './lib/monumentFit';
+import { fitFor, viewPitchFor } from './lib/monumentFit';
 import { OLDEST_BP, ZOOM_SPANS, clampWindow, posToYearsBP, yearsBPToPos, yearsBPToYear, yearToYearsBP, type Era } from './lib/timeScale';
 import { useThrottledValue } from './lib/useThrottledValue';
 import { loadAncientSites, loadBattles, loadBattleViews, loadTours, loadEvents, loadFauna, mergeNewEvents } from './lib/data';
@@ -774,7 +774,7 @@ export default function App() {
     if (placedYear != null && yearsBP > yearToYearsBP(placedYear)) {
       setYearsBP(yearToYearsBP(placedYear));
     }
-    globeRef.current?.flyToMonument(m.lon, m.lat, fitFor(m.title, m.model).widthM);
+    globeRef.current?.flyToMonument(m.lon, m.lat, fitFor(m.title, m.model).widthM, viewPitchFor(m.model));
   };
 
   // PLATO'S ATLANTIS, IMAGINED (the Captain, 15 Oct 2026). A toggle in the

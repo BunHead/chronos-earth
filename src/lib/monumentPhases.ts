@@ -287,6 +287,25 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // Peveril Castle (components/peverilCastle.ts); the globe swaps the same
+    // stages by date (lib/stageTable.ts). Sources and hedges in the component.
+    match: 'peveril castle',
+    phases: [
+      { fromYear: 1086, yearLabel: 'by 1086', label: 'The Norman castle', model: 'peveril-castle', build: 0.1,
+        note: 'A reconstruction. William Peverel built a castle on this crag some time between 1066 and 1086, when the Domesday Book names it. It seems to have been built in stone from the start: the north wall has Norman herringbone stonework. What stood inside is not known. Only an old hall is shown, on its footings.' },
+      { fromYear: 1176, yearLabel: '1176', label: 'A stone keep', model: 'peveril-castle', build: 0.3,
+        note: 'King Henry II paid £184 for a square stone keep in 1175–77. It is under 12 m across and 15 m tall on its low side. A small tower on the north wall and the gatehouse are also of the 1100s. The keep’s roof and windows here are a best guess.' },
+      { fromYear: 1300, yearLabel: 'by 1300', label: 'The castle complete', model: 'peveril-castle', build: 0.5,
+        note: 'Building went on through the 1200s. By 1300 the castle was complete: a new hall by the north wall, a chapel (first named in 1246), rooms on the west wall and two round towers on the south wall. Their outlines here are a best guess.' },
+      { fromYear: 1374, yearLabel: '1374', label: 'Lead removal ordered', model: 'peveril-castle', build: 0.7,
+        note: 'In 1374 John of Gaunt ordered the lead stripped from the buildings, to reuse at Pontefract Castle. That order is recorded. Showing every roof gone from this year is our interpretation. A survey in 1561 found the castle decayed; local courts still met here until 1600.' },
+      { fromYear: 1609, yearLabel: '1609', label: 'Recorded ruinous', model: 'peveril-castle', build: 1,
+        note: 'A survey of 1609 called the castle “very ruinous and serveth for no use”. What stood then is not recorded, so this is a representation of that ruin, using today’s remains as a stand-in. Later, the keep’s smooth facing stones were taken from three sides.' },
+      { fromYear: 1932, yearLabel: 'today', label: 'Today', model: 'peveril-castle', build: 1,
+        note: 'A representation of the ruin today. The Office of Works took the castle into care in 1932; English Heritage looks after it now. The keep stands roofless; its south-east face keeps its smooth stone. The north wall stands. The south wall is a modern rebuild on the old line.' },
+    ],
+  },
+  {
     match: 'parthenon',
     phases: [
       { fromYear: -447, yearLabel: '447 BCE', label: 'Temple of Athena', model: 'greek-temple',

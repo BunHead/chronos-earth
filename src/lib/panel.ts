@@ -77,7 +77,8 @@ const NO_3D_NAMES = new Set([
   'malbork castle',
   'tournai cathedral',
   'konark sun temple',
-  'peveril castle',
+  // (Peveril Castle un-suppressed Dec 2026: it has its own model now, built as
+  // the fragmentary ruin it is, peverilCastle.ts. Mirrors scripts/monument-archetype.mjs.)
 ]);
 
 /** Pick a 3D model for an imported monument event from its name, so every
@@ -151,6 +152,10 @@ export function monumentModelForName(name: string): string | null {
   // Derby Cathedral (All Saints), through its history (derbyCathedral.ts): the
   // Perpendicular tower on James Gibbs's classical church, not a generic church box.
   if (/derby cathedral|cathedral church of all saints,? derby|all saints'? (church|cathedral),? derby/.test(n)) return 'derby-cathedral';
+  // Peveril Castle at Castleton, on its crag, through its history to today's
+  // fragmentary ruin (peverilCastle.ts). It was suppressed until it had one:
+  // the generic intact keep overstated it.
+  if (/peveril castle|castleton castle/.test(n)) return 'peveril-castle';
   // Neuschwanstein on its ridge, through its history (neuschwanstein.ts) —
   // before the generic castle bucket, which could only give it a square fort.
   if (/neuschwanstein/.test(n)) return 'neuschwanstein';

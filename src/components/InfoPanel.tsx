@@ -8,6 +8,7 @@ import { gizaCapNote } from '../lib/gizaCap';
 import { stonehengeNote } from '../lib/stonehengeNote';
 import { buckinghamNote } from '../lib/buckinghamNote';
 import { westminsterNote } from '../lib/westminsterNote';
+import { peverilNote } from '../lib/peverilNote';
 import { landmarkNote } from '../lib/landmarkMesh';
 import { applyTone, type ToneId } from '../lib/tone';
 import { onEnterOrSpace } from '../lib/keyboard';
@@ -407,6 +408,23 @@ export default function InfoPanel({ content: rawContent, tone, onClose, onFly, o
                 {landmarkNote(content.monument3d)}
               </p>
             )}
+            {(() => {
+              // Peveril Castle: what the model is, and its data credits as links.
+              // Full-strength text (no opacity), so it keeps AA contrast in every skin.
+              const pv = peverilNote(content.monument3d);
+              return pv && (
+                <p className="model-credit peveril-note" style={{ fontSize: '0.75em', margin: '4px 0' }}>
+                  {pv.text}{' '}Data:{' '}
+                  {pv.credits.map((c, i) => (
+                    <span key={c.href}>
+                      {i > 0 && ' \u00b7 '}
+                      <a className="credit-link" href={c.href} target="_blank" rel="noopener noreferrer">{c.text}</a>
+                    </span>
+                  ))}
+                  .
+                </p>
+              );
+            })()}
             {gizaCapNote(content.monument3d) && (
               <p className="model-credit giza-cap-note" style={{ fontSize: '0.75em', opacity: 0.85, margin: '4px 0' }}>
                 ✨ {gizaCapNote(content.monument3d)}

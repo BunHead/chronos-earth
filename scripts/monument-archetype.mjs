@@ -64,7 +64,8 @@ export const NO_3D_NAMES = new Set([
   'malbork castle', // the world's largest BRICK castle; a grey stone keep understates it
   'tournai cathedral', // Romanesque five-tower silhouette, not twin-tower Gothic
   'konark sun temple', // a stone chariot with wheels — too distinctive for a spired temple
-  'peveril castle', // a fragmentary Norman ruin; an intact keep overstates it
+  // (Peveril Castle un-suppressed Dec 2026: its own model now, built as the
+  // fragmentary ruin it is, peverilCastle.ts. Mirrors src/lib/panel.ts.)
 ]);
 
 /** Every 3D archetype buildModel() in Monument3D.tsx can actually render. */
@@ -82,7 +83,7 @@ export const VALID_MODELS = [
   // Scotland.
   'edinburgh-castle', 'royal-mile', 'canongate',
   // England.
-  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'hardwick-hall', 'wollaton-hall', 'derby-cathedral',
+  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'hardwick-hall', 'wollaton-hall', 'derby-cathedral', 'peveril-castle',
   // Bavaria.
   'neuschwanstein',
   // Sydney.
@@ -174,6 +175,7 @@ const KEYWORD_RULES = [
   { rule: 'Hardwick Hall keyword (the New Hall and the Old Hall, not the Durham country park)', model: 'hardwick-hall', re: /hardwick (old |new )?hall(?! country park)/ },
   { rule: 'Wollaton Hall keyword (Smythson\'s prospect house and its corner towers)', model: 'wollaton-hall', re: /wollaton hall/ },
   { rule: "Derby Cathedral keyword (All Saints: the 16th-century tower and Gibbs's church)", model: 'derby-cathedral', re: /derby cathedral|cathedral church of all saints,? derby|all saints'? (church|cathedral),? derby/ },
+  { rule: 'Peveril Castle keyword (the crag at Castleton and its fragmentary ruin, not an intact keep)', model: 'peveril-castle', re: /peveril castle|castleton castle/ },
   { rule: 'Neuschwanstein keyword (its ridge and the Palas, before the castle bucket)', model: 'neuschwanstein', re: /neuschwanstein/ },
   { rule: 'The Shard keyword', model: 'shard', re: /the shard|shard london/ },
   { rule: 'Gherkin / 30 St Mary Axe keyword', model: 'gherkin', re: /gherkin|30 st mary axe/ },

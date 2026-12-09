@@ -234,7 +234,8 @@ export interface GlobeHandle {
   flyToEvent: (lon: number, lat: number) => void;
   /** Dive to a monument standing on the globe: oblique approach from the
    * south, framed by the monument's real width in metres. */
-  flyToMonument: (lon: number, lat: number, widthM: number) => void;
+  /** pitchDeg: how steeply to look down (default 38, see monumentFit viewPitchFor). */
+  flyToMonument: (lon: number, lat: number, widthM: number, pitchDeg?: number) => void;
   /** Weather & Sky dial: light the globe by the real sun at this solar time
    * (solar time at lonRef converts to UTC), or switch real lighting off. */
   setSunTime: (date: Date, solarHours: number, lonRef: number) => void;
@@ -732,7 +733,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     if (cameraLocked && eventFlightActive.current) viewerRef.current?.camera.cancelFlight();
   }, [cameraLocked]);
 
-  const flyToMonument = (lon: number, lat: number, widthM: number) => {
+  const flyToMonument = (lon: number, lat: number, widthM: number, pitchDeg = 38) => {
     const viewer = viewerRef.current;
     if (cameraLockedRef.current || !viewer) return;
     // Dress the ground as early as possible: preload neighbouring tiles and
@@ -742,7 +743,15 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     // Stand off to the south and look north-down at the site, close enough
     // that the model fills the view but stays inside its reveal distance.
     const dist = Math.min(60_000, Math.max(600, widthM * 5));
-    const offsetLat = lat - (dist * 0.9) / 111_000;
+    // The default 38-degree dive stands dist * 0.9 south, dist * 0.75 up. A
+    // steeper pitch keeps the same slant distance and swings the camera up
+    // over the site, so it looks down into it (Peveril Castle's roofless keep).
+    const steep = pitchDeg !== 38;
+    const slant = Math.hypot(0.9, 0.75) * dist;
+    const pitch = Cesium.Math.toRadians(pitchDeg);
+    const south = steep ? slant * Math.cos(pitch) : dist * 0.9;
+    const up = steep ? slant * Math.sin(pitch) : dist * 0.75;
+    const offsetLat = lat - south / 111_000;
     // TWO-STAGE DIVE: sprint to a spot high above the target first — the
     // camera is over the destination within a second, so its imagery starts
     // streaming immediately — then make the slow oblique descent onto
@@ -752,8 +761,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       duration: flightSeconds(1.3),
       complete: () => {
         viewer.camera.flyTo({
-          destination: Cesium.Cartesian3.fromDegrees(lon, offsetLat, dist * 0.75),
-          orientation: { heading: 0, pitch: Cesium.Math.toRadians(-38), roll: 0 },
+          destination: Cesium.Cartesian3.fromDegrees(lon, offsetLat, up),
+          orientation: { heading: 0, pitch: -pitch, roll: 0 },
           duration: flightSeconds(2.4),
         });
       },
