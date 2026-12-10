@@ -25,7 +25,7 @@
  * read smooth and subdividing them only costs time. */
 export const CR_MIN_SEG_DEG = 0.35;
 /** Never add more than this many samples to one segment. */
-export const CR_MAX_SAMPLES = 6;
+const CR_MAX_SAMPLES = 6;
 /** Rings denser than this are left alone: they don't look faceted, and they are
  * where the subdivision cost would actually bite. */
 export const CR_MAX_RING = 2000;
@@ -38,7 +38,7 @@ export const CR_MAX_RING = 2000;
  *     straight lines meeting at genuine angles. Rounding them would be a lie.
  * So we smooth faceted CURVES (chains of gentle turns — coastlines, rivers,
  * rolling frontiers) and leave true corners crisp. */
-export const CR_MAX_TURN = Math.PI / 3;
+const CR_MAX_TURN = Math.PI / 3;
 
 /** Centripetal Catmull-Rom samples strictly BETWEEN p1 and p2 (exclusive), with
  * p0/p3 as the tangent neighbours. Returns [] if the knots are degenerate. */

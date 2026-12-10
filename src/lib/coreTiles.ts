@@ -59,7 +59,7 @@ export async function loadHeadline(baseUrl: string): Promise<TimelineEvent[]> {
 }
 
 /** A tile's on-disk name — MIRRORED from tileFileName in build-core-index.mjs. */
-export function tileFileName(cell: string, bucket: number): string {
+function tileFileName(cell: string, bucket: number): string {
   return `${cell.replace('|', '_')}__b${bucket}.json`;
 }
 
