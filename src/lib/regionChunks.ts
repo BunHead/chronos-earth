@@ -1,3 +1,4 @@
+import { fetchData } from './fetchData';
 /**
  * regionChunks.ts — the world's long-tail history, served by the slice.
  *
@@ -49,7 +50,7 @@ export interface RegionIndex {
 /** Fetch the region index (null = not harvested/deployed yet — feature off). */
 export async function loadRegionIndex(baseUrl: string): Promise<RegionIndex | null> {
   try {
-    const res = await fetch(`${baseUrl}data/regions/index.json`);
+    const res = await fetchData(`${baseUrl}data/regions/index.json`);
     if (!res.ok) return null;
     return (await res.json()) as RegionIndex;
   } catch {
@@ -58,13 +59,14 @@ export async function loadRegionIndex(baseUrl: string): Promise<RegionIndex | nu
 }
 
 /** Fetch one region chunk's events ([] on any failure — never breaks the app). */
-export async function loadRegionChunk(baseUrl: string, key: string): Promise<TimelineEvent[]> {
+export async function loadRegionChunk(baseUrl: string, key: string, onFailure?: () => void): Promise<TimelineEvent[]> {
   try {
-    const res = await fetch(`${baseUrl}data/regions/${key}.json`);
-    if (!res.ok) return [];
+    const res = await fetchData(`${baseUrl}data/regions/${key}.json`);
+    if (!res.ok) { onFailure?.(); return []; }
     const json = (await res.json()) as { events?: TimelineEvent[] };
     return json.events ?? [];
   } catch {
+    onFailure?.();
     return [];
   }
 }

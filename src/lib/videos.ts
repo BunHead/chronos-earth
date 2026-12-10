@@ -1,3 +1,4 @@
+import { fetchData } from './fetchData';
 /**
  * videos.ts — the curated video layer.
  *
@@ -66,7 +67,7 @@ export function timestampLabel(seconds: number): string {
 
 export async function loadVideos(baseUrl: string): Promise<VideoPin[]> {
   try {
-    const res = await fetch(`${baseUrl}data/videos.json`);
+    const res = await fetchData(`${baseUrl}data/videos.json`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const doc = (await res.json()) as { videos?: VideoPin[] };
     return doc.videos ?? [];

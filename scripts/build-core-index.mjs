@@ -230,8 +230,9 @@ export function buildCoreIndex(events) {
       if (k === 'capitalOf' && Array.isArray(v) && v.length === 0) continue;
       detail[k] = v;
     }
+    // Emit an empty detail file for occupied cells with only skeleton fields.
+    if (!detailByCell.has(cell)) detailByCell.set(cell, {});
     if (Object.keys(detail).length > 0) {
-      if (!detailByCell.has(cell)) detailByCell.set(cell, {});
       detailByCell.get(cell)[e.id] = detail;
     }
   }

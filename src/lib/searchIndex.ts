@@ -1,3 +1,4 @@
+import { fetchData } from './fetchData';
 /**
  * searchIndex.ts — the "find anything" index.
  *
@@ -110,7 +111,7 @@ export function loadSearchTop(baseUrl: string): Promise<SearchRow[]> {
   if (topCache) return topCache;
   topCache = (async () => {
     try {
-      const res = await fetch(`${baseUrl}data/core-index/search-top.json`);
+      const res = await fetchData(`${baseUrl}data/core-index/search-top.json`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return rowsFromColumns((await res.json()) as SearchColumns);
     } catch {
@@ -135,7 +136,7 @@ export function loadSearchIndex(baseUrl: string): Promise<SearchRow[]> {
   if (cache) return cache;
   cache = (async () => {
     try {
-      const res = await fetch(`${baseUrl}data/core-index/search.json`);
+      const res = await fetchData(`${baseUrl}data/core-index/search.json`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return rowsFromColumns((await res.json()) as SearchColumns);
     } catch (err) {

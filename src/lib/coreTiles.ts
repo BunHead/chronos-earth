@@ -1,3 +1,4 @@
+import { fetchData } from './fetchData';
 /**
  * coreTiles.ts — the tiled skeleton loader (docs/plan-spatial-tiling.md).
  *
@@ -38,7 +39,7 @@ function tilesUrl(baseUrl: string, file: string): string {
 /** The manifest — null means the tiled layout isn't built/deployed (flag no-ops). */
 export async function loadTileManifest(baseUrl: string): Promise<TileManifest | null> {
   try {
-    const res = await fetch(tilesUrl(baseUrl, 'manifest.json'));
+    const res = await fetchData(tilesUrl(baseUrl, 'manifest.json'));
     if (!res.ok) return null;
     return (await res.json()) as TileManifest;
   } catch {
@@ -49,7 +50,7 @@ export async function loadTileManifest(baseUrl: string): Promise<TileManifest | 
 /** The always-loaded headline LOD tier ([] on any failure — never breaks boot). */
 export async function loadHeadline(baseUrl: string): Promise<TimelineEvent[]> {
   try {
-    const res = await fetch(tilesUrl(baseUrl, 'headline.json'));
+    const res = await fetchData(tilesUrl(baseUrl, 'headline.json'));
     if (!res.ok) return [];
     return eventsFromColumns((await res.json()) as CoreColumns);
   } catch {
@@ -63,12 +64,13 @@ export function tileFileName(cell: string, bucket: number): string {
 }
 
 /** One (cell, bucket) tile's events ([] on any failure — never breaks the app). */
-export async function loadTile(baseUrl: string, cell: string, bucket: number): Promise<TimelineEvent[]> {
+export async function loadTile(baseUrl: string, cell: string, bucket: number, onFailure?: () => void): Promise<TimelineEvent[]> {
   try {
-    const res = await fetch(tilesUrl(baseUrl, tileFileName(cell, bucket)));
-    if (!res.ok) return [];
+    const res = await fetchData(tilesUrl(baseUrl, tileFileName(cell, bucket)));
+    if (!res.ok) { onFailure?.(); return []; }
     return eventsFromColumns((await res.json()) as CoreColumns);
   } catch {
+    onFailure?.();
     return [];
   }
 }

@@ -1,3 +1,4 @@
+import { fetchData } from './fetchData';
 /**
  * detail.ts — the "flesh" half of the skeleton/flesh split.
  *
@@ -24,9 +25,13 @@ const hydratedIds = new Set<string>();
 function fetchCell(cell: string): Promise<Record<string, EventDetail>> {
   let p = cellCache.get(cell);
   if (!p) {
-    p = fetch(`${import.meta.env.BASE_URL}data/detail/${cell.replace('|', '_')}.json`)
-      .then((res) => (res.ok ? (res.json() as Promise<Record<string, EventDetail>>) : {}))
-      .catch(() => ({}));
+    p = fetchData(`${import.meta.env.BASE_URL}data/detail/${cell.replace('|', '_')}.json`)
+      .then((res) => {
+        if (res.status === 404) return {};
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<Record<string, EventDetail>>;
+      })
+      .catch(() => { cellCache.delete(cell); return {}; });
     cellCache.set(cell, p);
   }
   return p;
@@ -46,8 +51,8 @@ export async function getDetail(id: string, cell: string): Promise<EventDetail |
 export async function hydrateEvent(e: TimelineEvent): Promise<boolean> {
   if (!e.cell || hydratedIds.has(e.id)) return false; // no cell = loaded whole
   const detail = await getDetail(e.id, e.cell);
-  hydratedIds.add(e.id);
   if (!detail) return false;
+  hydratedIds.add(e.id);
   Object.assign(e, detail);
   return true;
 }

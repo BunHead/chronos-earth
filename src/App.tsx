@@ -1,4 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { GlobeBoundary, TextHistory, StartupStatus } from './components/StartupFallback';
+import { DATA_FAILURE_EVENT } from './lib/fetchData';
 import Globe, { type GlobeHandle } from './components/Globe';
 import { livingGlobeEnabled } from './lib/motion';
 import { altitudeFor, placeIn, yearToShow, type CountryRow } from './lib/countryIndex';
@@ -121,6 +123,43 @@ export default function App() {
   const [sites, setSites] = useState<AncientSite[]>([]);
   const [battles, setBattles] = useState<Battle[]>([]);
   const [events, setEvents] = useState<TimelineEvent[]>([]);
+  const [offline, setOffline] = useState(() => !navigator.onLine);
+  const [dataUnavailable, setDataUnavailable] = useState(false);
+  const [globeFailed, setGlobeFailed] = useState(false);
+  const textViewButton = useRef<HTMLButtonElement>(null);
+  const returningToGlobe = useRef(false);
+  const [textMode, setTextMode] = useState(() => new URLSearchParams(window.location.search).get('text') === '1');
+  useEffect(() => {
+    const connectivity = () => setOffline(!navigator.onLine);
+    const unavailable = () => setDataUnavailable(true);
+    window.addEventListener('online', connectivity);
+    window.addEventListener('offline', connectivity);
+    window.addEventListener(DATA_FAILURE_EVENT, unavailable);
+    return () => {
+      window.removeEventListener('online', connectivity);
+      window.removeEventListener('offline', connectivity);
+      window.removeEventListener(DATA_FAILURE_EVENT, unavailable);
+    };
+  }, []);
+  useEffect(() => {
+    if (textMode || globeFailed || !returningToGlobe.current) return;
+    returningToGlobe.current = false;
+    textViewButton.current?.focus();
+  }, [textMode, globeFailed]);
+  const dismissDataNotice = () => {
+    setDataUnavailable(false);
+    if (textMode || globeFailed) document.getElementById('text-history-heading')?.focus();
+    else textViewButton.current?.focus();
+  };
+  const openText = () => {
+    setIsPlaying(false);
+    setTextMode(true);
+    setViewRegion(null);
+  };
+  const failGlobe = () => {
+    setGlobeFailed(true);
+    openText();
+  };
   const [fauna, setFauna] = useState<Fauna[]>([]);
   const [videos, setVideos] = useState<VideoPin[]>([]);
   const [showSites, setShowSites] = useState(layerStartsOn('sites'));
@@ -225,7 +264,7 @@ export default function App() {
       if (keys.length === 0) return;
       for (const k of keys) loadedCellsRef.current.add(k);
       const fresh = (
-        await Promise.all(keys.map((k) => loadRegionChunk(import.meta.env.BASE_URL, k)))
+        await Promise.all(keys.map((k) => loadRegionChunk(import.meta.env.BASE_URL, k, () => loadedCellsRef.current.delete(k))))
       ).flat();
       // Merged even if the view has moved on since: these keys are already
       // marked loaded, so dropping the result would lose them for the visit.
@@ -242,12 +281,14 @@ export default function App() {
       const manifest = await tileManifestRef.current;
       if (!manifest) return;
       const cells = cellsForRect(viewRegion, 10, 10); // one-cell margin, seamless pan
-      const window = clampWindow({ centerBP: heavyYearsBP, span: ZOOM_SPANS[zoomIdx] });
-      const buckets = bucketsForWindow(window);
+      const timeWindow = clampWindow({ centerBP: heavyYearsBP, span: ZOOM_SPANS[zoomIdx] });
+      const buckets = bucketsForWindow(timeWindow);
       const need = tilesToLoad(manifest, cells, buckets, loadedTilesRef.current);
       if (need.length === 0) return;
       const fresh = (
-        await Promise.all(need.map((t) => loadTile(import.meta.env.BASE_URL, t.cell, t.bucket)))
+        await Promise.all(need.map((t) => loadTile(import.meta.env.BASE_URL, t.cell, t.bucket, () => {
+          window.setTimeout(() => loadedTilesRef.current.delete(`${t.cell}#${t.bucket}`), 10_000);
+        })))
       ).flat();
       // Merged even if the view has moved on since: these keys are already
       // marked loaded, so dropping the result would lose them for the visit.
@@ -588,9 +629,9 @@ export default function App() {
     // Fold in any places you found live on earlier visits.
     const foldCache = (evs: TimelineEvent[]) => {
       const cached = loadLiveCache();
-      if (!cached.length) return setEvents(evs);
+      if (!cached.length) return setEvents((prev) => mergeNewEvents(prev, evs));
       const ids = new Set(evs.map((e) => e.id));
-      setEvents([...evs, ...cached.filter((e) => !ids.has(e.id))]);
+      setEvents((prev) => mergeNewEvents(prev, [...evs, ...cached.filter((e) => !ids.has(e.id))]));
     };
     // The headline LOD tier loads first + fast so the globe is never empty;
     // per-cell/era tiles then stream via the viewRegion effect. The full
@@ -1127,9 +1168,20 @@ export default function App() {
     setIsPlaying((p) => !p);
   };
 
+  if (textMode || globeFailed) {
+    return <TextHistory yearsBP={yearsBP} onChange={setYearsBP} events={events} fauna={fauna}
+      offline={offline} dataUnavailable={dataUnavailable} globeFailed={globeFailed}
+      onDismissDataNotice={dismissDataNotice}
+      onGlobe={globeFailed ? undefined : () => {
+        returningToGlobe.current = true;
+        setTextMode(false);
+      }} />;
+  }
+
   return (
     <div className={`app${timeRift ? ' compare-active' : ''}`}>
       <a className="skip-link" href="#chronos-search">Skip to search</a>
+      <GlobeBoundary onFailure={failGlobe}>
       <Globe
         ref={globeRef}
         currentYearsBP={heavyYearsBP}
@@ -1180,6 +1232,7 @@ export default function App() {
           if (m) ensurePlacement(m);
         }}
       />
+      </GlobeBoundary>
 
       {timeRift && (
         <Suspense fallback={null}><CompareMode
@@ -1207,25 +1260,30 @@ export default function App() {
           off there is no red on the globe, so the key was describing something
           the viewer could not see — it now goes away with the layer it belongs
           to. */}
-      {showBorders && showCampaigns && (
-        <div className="border-legend">
-          <span>
-            <i className="bl-swatch bl-peace" /> Peace
-          </span>
-          <span>
-            <i className="bl-swatch bl-soon" /> Changing soon
-          </span>
-          <span>
-            <i className="bl-swatch bl-war" /> War
-          </span>
-        </div>
-      )}
+      <div className="map-notices">
+        <StartupStatus offline={offline} dataUnavailable={dataUnavailable} globeFailed={false}
+          onDismissDataNotice={dismissDataNotice} />
+        {showBorders && showCampaigns && (
+          <div className="border-legend">
+            <span>
+              <i className="bl-swatch bl-peace" /> Peace
+            </span>
+            <span>
+              <i className="bl-swatch bl-soon" /> Changing soon
+            </span>
+            <span>
+              <i className="bl-swatch bl-war" /> War
+            </span>
+          </div>
+        )}
+      </div>
 
       <div className="brand" role="banner" ref={brandRef}>
         <div className="brand-text">
           <h1>Chronos Earth</h1>
           <p>540 million years of history · drag the timeline to travel</p>
         </div>
+        <button ref={textViewButton} className="text-route-button" type="button" onClick={openText}>Text view</button>
         <AppMenu
           tours={tours}
           onStartTour={(tour) => { setActiveTour(tour); setTourStep(0); }}
@@ -1483,24 +1541,26 @@ export default function App() {
       )}
 
       {toast && <div className="app-toast">{toast}</div>}
-      {gpuLost && (
-        <div className="gpu-reset" role="alert">
-          <strong>Your graphics card reset.</strong>
-          {gpuLost.auto ? (
-            <span>Bringing the globe back where you were…</span>
-          ) : (
-            <>
-              <span>
-                It has happened a few times in a row. Switching on <b>Light graphics</b> in ⋯ → Settings
-                usually stops it.
-              </span>
-              <button type="button" onClick={() => window.location.replace(gpuLost.url)}>
-                Reload here
-              </button>
-            </>
-          )}
-        </div>
-      )}
+      <div role="alert">
+        {gpuLost && (
+          <div className="gpu-reset">
+            <strong>Your graphics card reset.</strong>
+            {gpuLost.auto ? (
+              <span>Bringing the globe back where you were…</span>
+            ) : (
+              <>
+                <span>
+                  It has happened a few times in a row. Switching on <b>Light graphics</b> in ⋯ → Settings
+                  usually stops it.
+                </span>
+                <button type="button" onClick={() => window.location.replace(gpuLost.url)}>
+                  Reload here
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
 
       <Tours
         active={activeTour}
