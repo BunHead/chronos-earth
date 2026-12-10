@@ -27,6 +27,7 @@ function fetchCell(cell: string): Promise<Record<string, EventDetail>> {
   if (!p) {
     p = fetchData(`${import.meta.env.BASE_URL}data/detail/${cell.replace('|', '_')}.json`)
       .then((res) => {
+        if (res.status === 404) return {};
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<Record<string, EventDetail>>;
       })

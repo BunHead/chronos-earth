@@ -798,12 +798,22 @@ dialog.modal-overlay {
 }
 
 /* Colour legend for the war & peace border line map (bottom-left). */
-.border-legend {
+.map-notices {
   position: absolute;
   left: 14px;
+  right: 14px;
   bottom: calc(var(--timeline-height) + 14px);
   z-index: 14;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.border-legend {
+  display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   align-items: center;
   padding: 8px 14px;
@@ -816,7 +826,7 @@ dialog.modal-overlay {
   pointer-events: none;
 }
 /* The zoomed-in mural timeline is taller than the CSS variable — stay above it. */
-.app:has(.timeline.zoomed) .border-legend {
+.app:has(.timeline.zoomed) .map-notices {
   bottom: 334px;
 }
 .border-legend span {
@@ -2760,9 +2770,13 @@ a.credit-link:focus-visible {
     font-size: 12px;
   }
 
-  .border-legend {
+  .map-notices {
     left: 8px;
+    right: 8px;
     bottom: calc(var(--timeline-height) + 46px); /* clear of the mobile banner */
+  }
+
+  .border-legend {
     gap: 10px;
     padding: 6px 10px;
     font-size: 11px;
@@ -3578,7 +3592,7 @@ a.credit-link:focus-visible {
   position: fixed; left: 50%; top: 30%; transform: translateX(-50%); z-index: 10000;
   max-width: min(440px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 8px;
   padding: 16px 20px; border-radius: 12px; text-align: center;
-  background: rgba(14, 18, 26, 0.95); color: var(--text, #eee);
+  background: var(--panel-solid); color: var(--text);
   border: 1px solid var(--gold, #c9a24b); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
 }
 .gpu-reset button {
@@ -3714,13 +3728,27 @@ a.credit-link:focus-visible {
   border-radius: 6px;
   font: inherit;
 }
-.text-history a { color: var(--accent-bright); text-decoration: underline; }
+.text-history a { color: var(--accent); text-decoration: underline; }
 .text-date-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .text-date-row input { flex: 1; min-width: 0; }
 .text-route-button { pointer-events: auto; font-size: 13px; cursor: pointer; }
-.startup-notice { position: absolute; left: 12px; right: 12px; bottom: calc(var(--timeline-height) + 12px); z-index: 12; pointer-events: none; }
 .startup-status p { margin: 4px 0; padding: 8px 12px; background: var(--panel-solid); color: var(--text); border: 1px solid var(--border-strong); }
-.startup-notice .startup-status { max-width: 420px; }
+#text-date-error:empty { margin: 0; }
+.text-history input:not([type='range']) { border-color: var(--text-dim); }
+.map-notices .startup-status { max-width: min(420px, 100%); overflow-wrap: anywhere; }
+.map-notices .startup-status:has([role="status"]:empty) { position: absolute; }
+.startup-status button {
+  pointer-events: auto;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: var(--panel-solid);
+  color: var(--text);
+  border: 1px solid var(--text-dim);
+  border-radius: 6px;
+  font: inherit;
+}
+.startup-status button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 @media (max-width: 500px) { .text-route-button { padding: 4px 6px; font-size: 12px; } }
-.text-history :focus-visible, .text-route-button:focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 2px; }
+.text-history :focus-visible, .text-route-button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }

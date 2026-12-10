@@ -126,6 +126,8 @@ export default function App() {
   const [offline, setOffline] = useState(() => !navigator.onLine);
   const [dataUnavailable, setDataUnavailable] = useState(false);
   const [globeFailed, setGlobeFailed] = useState(false);
+  const textViewButton = useRef<HTMLButtonElement>(null);
+  const returningToGlobe = useRef(false);
   const [textMode, setTextMode] = useState(() => new URLSearchParams(window.location.search).get('text') === '1');
   useEffect(() => {
     const connectivity = () => setOffline(!navigator.onLine);
@@ -139,6 +141,16 @@ export default function App() {
       window.removeEventListener(DATA_FAILURE_EVENT, unavailable);
     };
   }, []);
+  useEffect(() => {
+    if (textMode || globeFailed || !returningToGlobe.current) return;
+    returningToGlobe.current = false;
+    textViewButton.current?.focus();
+  }, [textMode, globeFailed]);
+  const dismissDataNotice = () => {
+    setDataUnavailable(false);
+    if (textMode || globeFailed) document.getElementById('text-history-heading')?.focus();
+    else textViewButton.current?.focus();
+  };
   const openText = () => {
     setIsPlaying(false);
     setTextMode(true);
@@ -570,7 +582,6 @@ export default function App() {
     setIsPlaying(false);
     setGpuLost({ url, auto });
     if (auto) window.setTimeout(() => window.location.replace(url), 1500);
-    else failGlobe();
   };
 
   const yearsBPRef = useRef(yearsBP);
@@ -1160,7 +1171,11 @@ export default function App() {
   if (textMode || globeFailed) {
     return <TextHistory yearsBP={yearsBP} onChange={setYearsBP} events={events} fauna={fauna}
       offline={offline} dataUnavailable={dataUnavailable} globeFailed={globeFailed}
-      onGlobe={globeFailed ? undefined : () => setTextMode(false)} />;
+      onDismissDataNotice={dismissDataNotice}
+      onGlobe={globeFailed ? undefined : () => {
+        returningToGlobe.current = true;
+        setTextMode(false);
+      }} />;
   }
 
   return (
@@ -1218,7 +1233,6 @@ export default function App() {
         }}
       />
       </GlobeBoundary>
-      <div className="startup-notice"><StartupStatus offline={offline} dataUnavailable={dataUnavailable} globeFailed={false} /></div>
 
       {timeRift && (
         <Suspense fallback={null}><CompareMode
@@ -1246,26 +1260,30 @@ export default function App() {
           off there is no red on the globe, so the key was describing something
           the viewer could not see — it now goes away with the layer it belongs
           to. */}
-      {showBorders && showCampaigns && (
-        <div className="border-legend">
-          <span>
-            <i className="bl-swatch bl-peace" /> Peace
-          </span>
-          <span>
-            <i className="bl-swatch bl-soon" /> Changing soon
-          </span>
-          <span>
-            <i className="bl-swatch bl-war" /> War
-          </span>
-        </div>
-      )}
+      <div className="map-notices">
+        <StartupStatus offline={offline} dataUnavailable={dataUnavailable} globeFailed={false}
+          onDismissDataNotice={dismissDataNotice} />
+        {showBorders && showCampaigns && (
+          <div className="border-legend">
+            <span>
+              <i className="bl-swatch bl-peace" /> Peace
+            </span>
+            <span>
+              <i className="bl-swatch bl-soon" /> Changing soon
+            </span>
+            <span>
+              <i className="bl-swatch bl-war" /> War
+            </span>
+          </div>
+        )}
+      </div>
 
       <div className="brand" role="banner" ref={brandRef}>
         <div className="brand-text">
           <h1>Chronos Earth</h1>
           <p>540 million years of history · drag the timeline to travel</p>
         </div>
-        <button className="text-route-button" type="button" onClick={openText}>Text view</button>
+        <button ref={textViewButton} className="text-route-button" type="button" onClick={openText}>Text view</button>
         <AppMenu
           tours={tours}
           onStartTour={(tour) => { setActiveTour(tour); setTourStep(0); }}
@@ -1523,24 +1541,26 @@ export default function App() {
       )}
 
       {toast && <div className="app-toast">{toast}</div>}
-      {gpuLost && (
-        <div className="gpu-reset" role="alert">
-          <strong>Your graphics card reset.</strong>
-          {gpuLost.auto ? (
-            <span>Bringing the globe back where you were…</span>
-          ) : (
-            <>
-              <span>
-                It has happened a few times in a row. Switching on <b>Light graphics</b> in ⋯ → Settings
-                usually stops it.
-              </span>
-              <button type="button" onClick={() => window.location.replace(gpuLost.url)}>
-                Reload here
-              </button>
-            </>
-          )}
-        </div>
-      )}
+      <div role="alert">
+        {gpuLost && (
+          <div className="gpu-reset">
+            <strong>Your graphics card reset.</strong>
+            {gpuLost.auto ? (
+              <span>Bringing the globe back where you were…</span>
+            ) : (
+              <>
+                <span>
+                  It has happened a few times in a row. Switching on <b>Light graphics</b> in ⋯ → Settings
+                  usually stops it.
+                </span>
+                <button type="button" onClick={() => window.location.replace(gpuLost.url)}>
+                  Reload here
+                </button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
 
       <Tours
         active={activeTour}

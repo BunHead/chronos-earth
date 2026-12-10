@@ -51,6 +51,20 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Register the lifetime promise during dispatch. The response can stream
+// while storage writes finish under waitUntil.
+function respondWithCaching(event, handle) {
+  let write;
+  const response = handle((cache, request, result) => {
+    if (result.ok) {
+      const copy = result.clone();
+      write = Promise.resolve(cache).then((store) => store.put(request, copy)).catch(() => {});
+    }
+  });
+  event.respondWith(response);
+  event.waitUntil(response.then(() => write, () => write));
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -59,20 +73,16 @@ self.addEventListener('fetch', (event) => {
 
   // App shell / page navigations — NETWORK-FIRST so a fresh deploy always wins.
   if (req.mode === 'navigate') {
-    event.respondWith(
-      (async () => {
-        try {
-          const res = await fetch(req, { cache: 'no-store' });
-          if (res.ok) {
-            try { await (await caches.open(SHELL_CACHE)).put(req, res.clone()); } catch { /* storage unavailable */ }
-          }
-          return res;
-        } catch {
-          const cache = await caches.open(SHELL_CACHE);
-          return (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true })) || fetch(req);
-        }
-      })(),
-    );
+    respondWithCaching(event, async (save) => {
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        if (res.ok) save(caches.open(SHELL_CACHE), req, res);
+        return res;
+      } catch {
+        const cache = await caches.open(SHELL_CACHE);
+        return (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true })) || fetch(req);
+      }
+    });
     return;
   }
 
@@ -82,16 +92,14 @@ self.addEventListener('fetch', (event) => {
   // Cesium's separate, non-hashed startup script/style are also needed
   // before React can render the text route. The build-stamped cache versions them.
   if (HASHED_ASSET.test(url.pathname) || /\/cesium\/(?:Cesium\.js|Widgets\/widgets\.css)$/.test(url.pathname)) {
-    event.respondWith(
-      (async () => {
-        const cache = await caches.open(ASSET_CACHE);
-        const hit = await cache.match(req);
-        if (hit) return hit;
-        const res = await fetch(req);
-        if (res.ok) await cache.put(req, res.clone()).catch(() => {});
-        return res;
-      })(),
-    );
+    respondWithCaching(event, async (save) => {
+      const cache = await caches.open(ASSET_CACHE);
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      save(cache, req, res);
+      return res;
+    });
     return;
   }
 
@@ -102,17 +110,15 @@ self.addEventListener('fetch', (event) => {
   // the Byzantine Empire never surfaced. Freshness beats shaving a small fetch on
   // an online history app.)
   if (url.pathname.startsWith(DATA_PATH) && CACHEABLE.test(url.pathname)) {
-    event.respondWith(
-      (async () => {
-        const cache = await caches.open(DATA_CACHE);
-        try {
-          const res = await fetch(req, { cache: 'reload' });
-          if (res.ok) await cache.put(req, res.clone()).catch(() => {});
-          return res;
-        } catch {
-          return (await cache.match(req)) || Response.error();
-        }
-      })(),
-    );
+    respondWithCaching(event, async (save) => {
+      const cache = await caches.open(DATA_CACHE);
+      try {
+        const res = await fetch(req, { cache: 'reload' });
+        save(cache, req, res);
+        return res;
+      } catch {
+        return (await cache.match(req)) || Response.error();
+      }
+    });
   }
 });

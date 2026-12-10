@@ -16,13 +16,19 @@ interface StatusProps {
   offline: boolean;
   dataUnavailable: boolean;
   globeFailed: boolean;
+  onDismissDataNotice: () => void;
 }
 
-export function StartupStatus({ offline, dataUnavailable, globeFailed }: StatusProps) {
-  return <div role="status" aria-live="polite" className="startup-status">
-    {offline && <p>You're offline. Showing saved content where available.</p>}
-    {dataUnavailable && <p>Some history data couldn't load. Showing what's available.</p>}
-    {globeFailed && <p>The 3D globe can't start on this device. You can still explore history below.</p>}
+export function StartupStatus({ offline, dataUnavailable, globeFailed, onDismissDataNotice }: StatusProps) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
+  return <div className="startup-status">
+    <div role="status" aria-live="polite">
+      {ready && offline && <p>You're offline. Showing saved content where available.</p>}
+      {ready && dataUnavailable && <p>Some history data couldn't load. Showing what's available.</p>}
+      {ready && globeFailed && <p>The 3D globe can't start on this device. You can still explore history below.</p>}
+    </div>
+    {ready && dataUnavailable && <button type="button" onClick={onDismissDataNotice}>Dismiss data notice</button>}
   </div>;
 }
 
@@ -49,7 +55,7 @@ export function TextHistory({ yearsBP, onChange, events, fauna, onGlobe, ...stat
   const change = (bp: number) => { setLimit(50); onChange(bp); };
 
   return <main className="text-history">
-    <h1 ref={heading} tabIndex={-1}>Chronos Earth — text view</h1>
+    <h1 id="text-history-heading" ref={heading} tabIndex={-1}>Chronos Earth — text view</h1>
     <StartupStatus {...status} />
     {onGlobe && <button type="button" onClick={onGlobe}>Return to globe</button>}
     <h2>Explore a time</h2>
@@ -70,7 +76,7 @@ export function TextHistory({ yearsBP, onChange, events, fauna, onGlobe, ...stat
           aria-invalid={dateError} aria-describedby={dateError ? 'text-date-error' : undefined} />
         <button type="submit">Go</button>
       </div>
-      {dateError && <p id="text-date-error" role="status">Enter a valid year within the timeline.</p>}
+      <p id="text-date-error" role="status">{dateError ? "Enter a valid year within the timeline." : ""}</p>
     </form>
     <h2>Events around {formatTime(yearsBP)}</h2>
     <p>Available records worldwide, within {margin.toLocaleString()} years of the selected time (including overlapping date ranges). This is a selection, not the complete archive.</p>

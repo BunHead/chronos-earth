@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchData } from './fetchData';
+import { DATA_FAILURE_EVENT, fetchData } from './fetchData';
+import { getDetail } from './detail';
 import { loadTile } from './coreTiles';
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -26,8 +27,34 @@ describe('bounded data requests', () => {
   it('does not retry a 404', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 404 });
     vi.stubGlobal('fetch', fetchMock);
+    const dispatch = vi.fn();
+    vi.stubGlobal('window', { dispatchEvent: dispatch });
     expect((await fetchData('/data/test.json')).status).toBe(404);
+    expect(dispatch).not.toHaveBeenCalled();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('caches a missing detail cell without announcing a failure', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 404 }));
+    const dispatch = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('window', { dispatchEvent: dispatch });
+    expect(await getDetail('first', 'missing|detail')).toBeNull();
+    expect(await getDetail('second', 'missing|detail')).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('announces an offline network failure without waiting to retry', async () => {
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError('offline'));
+    const dispatch = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal('navigator', { onLine: false });
+    vi.stubGlobal('window', { dispatchEvent: dispatch });
+    await expect(fetchData('/data/test.json')).rejects.toThrow('offline');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(dispatch).toHaveBeenCalledTimes(1);
+    expect(dispatch.mock.calls[0][0].type).toBe(DATA_FAILURE_EVENT);
   });
 
   it('reports a failed tile separately from an empty tile', async () => {

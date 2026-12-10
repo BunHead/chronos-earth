@@ -35,6 +35,15 @@ try {
     return response.ok;
   });
   assert.equal(warmRead, true);
+  // The worker writes in the background, so fetching can finish first.
+  await page.waitForFunction(async () => {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith('chronos-data-')) continue;
+      const urls = await (await caches.open(name)).keys();
+      if (urls.some(request => request.url.endsWith('/data/core-index/headline.json'))) return true;
+    }
+    return false;
+  });
   const cached = await page.evaluate(async () => {
     const result = {};
     for (const name of await caches.keys()) {

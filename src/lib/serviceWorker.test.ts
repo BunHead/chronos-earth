@@ -15,13 +15,19 @@ it('keeps the last successful navigation on 404, 503 and offline', async () => {
       addEventListener: (name: string, fn: (event: unknown) => void) => handlers.set(name, fn) },
     caches: { open: async () => ({ put, match: async () => saved?.clone() }) },
   });
+  let writes!: Promise<unknown>;
   const navigate = () => {
     let result!: Promise<Response>;
-    handlers.get('fetch')!({ request, respondWith: (p: Promise<Response>) => { result = p; } });
+    handlers.get('fetch')!({
+      request,
+      respondWith: (p: Promise<Response>) => { result = p; },
+      waitUntil: (p: Promise<unknown>) => { writes = p; },
+    });
     return result;
   };
   fetch.mockResolvedValueOnce(new Response('good', { status: 200 }));
   expect(await (await navigate()).text()).toBe('good');
+  await writes;
   for (const status of [404, 503]) {
     fetch.mockResolvedValueOnce(new Response('bad', { status }));
     expect((await navigate()).status).toBe(status);
