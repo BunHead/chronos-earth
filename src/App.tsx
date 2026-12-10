@@ -274,7 +274,7 @@ export default function App() {
       const need = tilesToLoad(manifest, cells, buckets, loadedTilesRef.current);
       if (need.length === 0) return;
       const fresh = (
-        await Promise.all(need.map((t) => loadTile(import.meta.env.BASE_URL, t.cell, t.bucket, () => { window.setTimeout(() => loadedTilesRef.current.delete(`${t.cell}#${t.bucket}`), 10_000); })))
+        await Promise.all(need.map((t) => loadTile(import.meta.env.BASE_URL, t.cell, t.bucket, () => { globalThis.setTimeout(() => loadedTilesRef.current.delete(`${t.cell}#${t.bucket}`), 10_000); })))
       ).flat();
       // Merged even if the view has moved on since: these keys are already
       // marked loaded, so dropping the result would lose them for the visit.
