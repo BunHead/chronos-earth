@@ -33,3 +33,11 @@ jobs:
         run: npm test
       - name: Lint the data
         run: npm run lint:data
+      - name: Resilient startup browser smoke
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/chronos-preview.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          CHROME_PATH="$(command -v google-chrome || command -v chromium)" node scripts/verify-resilient-startup.mjs

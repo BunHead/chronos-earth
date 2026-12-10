@@ -63,11 +63,13 @@ self.addEventListener('fetch', (event) => {
       (async () => {
         try {
           const res = await fetch(req, { cache: 'no-store' });
-          (await caches.open(SHELL_CACHE)).put(req, res.clone());
+          if (res.ok) {
+            try { await (await caches.open(SHELL_CACHE)).put(req, res.clone()); } catch { /* storage unavailable */ }
+          }
           return res;
         } catch {
           const cache = await caches.open(SHELL_CACHE);
-          return (await cache.match(req)) || fetch(req);
+          return (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true })) || fetch(req);
         }
       })(),
     );
@@ -77,14 +79,16 @@ self.addEventListener('fetch', (event) => {
   // Content-hashed bundles — CACHE-FIRST: the hash in the name guarantees the
   // content can never change for a given URL, so a cached copy is always right.
   // Repeat visits skip the network entirely for JS/CSS.
-  if (HASHED_ASSET.test(url.pathname)) {
+  // Cesium's separate, non-hashed startup script/style are also needed
+  // before React can render the text route. The build-stamped cache versions them.
+  if (HASHED_ASSET.test(url.pathname) || /\/cesium\/(?:Cesium\.js|Widgets\/widgets\.css)$/.test(url.pathname)) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(ASSET_CACHE);
         const hit = await cache.match(req);
         if (hit) return hit;
         const res = await fetch(req);
-        if (res.ok) cache.put(req, res.clone());
+        if (res.ok) await cache.put(req, res.clone()).catch(() => {});
         return res;
       })(),
     );
@@ -103,7 +107,7 @@ self.addEventListener('fetch', (event) => {
         const cache = await caches.open(DATA_CACHE);
         try {
           const res = await fetch(req, { cache: 'reload' });
-          if (res.ok) cache.put(req, res.clone());
+          if (res.ok) await cache.put(req, res.clone()).catch(() => {});
           return res;
         } catch {
           return (await cache.match(req)) || Response.error();

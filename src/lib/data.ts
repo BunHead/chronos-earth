@@ -1,3 +1,4 @@
+import { fetchData } from './fetchData';
 /**
  * data.ts — loads JSON content from /public/data at runtime.
  *
@@ -27,7 +28,7 @@ export function mergeNewEvents(prev: TimelineEvent[], fresh: TimelineEvent[]): T
 }
 
 export async function loadAncientSites(): Promise<AncientSite[]> {
-  const res = await fetch(dataUrl('ancient-sites.json'));
+  const res = await fetchData(dataUrl('ancient-sites.json'));
   if (!res.ok) {
     throw new Error(`Failed to load ancient-sites.json (HTTP ${res.status})`);
   }
@@ -36,7 +37,7 @@ export async function loadAncientSites(): Promise<AncientSite[]> {
 }
 
 export async function loadBattles(): Promise<Battle[]> {
-  const res = await fetch(dataUrl('battles.json'));
+  const res = await fetchData(dataUrl('battles.json'));
   if (!res.ok) {
     throw new Error(`Failed to load battles.json (HTTP ${res.status})`);
   }
@@ -45,7 +46,7 @@ export async function loadBattles(): Promise<Battle[]> {
 }
 
 export async function loadBattleViews(): Promise<Record<string, BattleView>> {
-  const res = await fetch(dataUrl('battle-views.json'));
+  const res = await fetchData(dataUrl('battle-views.json'));
   if (!res.ok) {
     throw new Error(`Failed to load battle-views.json (HTTP ${res.status})`);
   }
@@ -58,7 +59,7 @@ export async function loadBattleViews(): Promise<Record<string, BattleView>> {
 }
 
 export async function loadTours(): Promise<Tour[]> {
-  const res = await fetch(dataUrl('tours.json'));
+  const res = await fetchData(dataUrl('tours.json'));
   if (!res.ok) {
     throw new Error(`Failed to load tours.json (HTTP ${res.status})`);
   }
@@ -76,7 +77,7 @@ export async function loadTours(): Promise<Tour[]> {
  */
 export async function loadEvents(): Promise<TimelineEvent[]> {
   try {
-    const res = await fetch(dataUrl('core-index.json'));
+    const res = await fetchData(dataUrl('core-index.json'));
     if (res.ok) {
       const events = eventsFromColumns((await res.json()) as CoreColumns);
       if (events.length > 0) return events;
@@ -85,7 +86,7 @@ export async function loadEvents(): Promise<TimelineEvent[]> {
     // fall through to the legacy single file
   }
   try {
-    const res = await fetch(dataUrl('imported/events.json'));
+    const res = await fetchData(dataUrl('imported/events.json'));
     if (!res.ok) return [];
     const json = (await res.json()) as { events: TimelineEvent[] };
     return json.events ?? [];
@@ -97,7 +98,7 @@ export async function loadEvents(): Promise<TimelineEvent[]> {
 /** Prehistoric creatures (public/data/fauna.json) — also fed to the timeline mural. */
 export async function loadFauna(): Promise<Fauna[]> {
   try {
-    const res = await fetch(dataUrl('fauna.json'));
+    const res = await fetchData(dataUrl('fauna.json'));
     if (!res.ok) return [];
     const json = (await res.json()) as { fauna: Fauna[] };
     return json.fauna ?? [];
