@@ -28,11 +28,24 @@ try {
   const warm = base + '?text=1&time=960';
   await page.goto(warm, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.text-history li');
-  await page.waitForFunction(async () => {
-    const names = await caches.keys();
-    const data = names.find(n => n.startsWith('chronos-data-'));
-    return !!data && !!(await (await caches.open(data)).match(new URL('data/core-index/headline.json', location.href)));
+  // Request the headline through the controlling worker rather than relying on
+  // Chromium's speculative preload cache (which can reuse the first visit's read).
+  const warmRead = await page.evaluate(async () => {
+    const response = await fetch(new URL('data/core-index/headline.json', location.href).href, { cache: 'reload' });
+    return response.ok;
   });
+  assert.equal(warmRead, true);
+  const cached = await page.evaluate(async () => {
+    const result = {};
+    for (const name of await caches.keys()) {
+      result[name] = (await (await caches.open(name)).keys()).map(r => r.url);
+    }
+    return result;
+  });
+  console.log('Warm cache entries:', JSON.stringify(cached));
+  assert.ok(Object.entries(cached).some(([name, urls]) =>
+    name.startsWith('chronos-data-') && urls.some(url => url.endsWith('/data/core-index/headline.json'))));
+  console.log('Warm visit cached; testing offline reload.');
   await page.setOfflineMode(true);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.text-history li');
