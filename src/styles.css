@@ -370,7 +370,9 @@ select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible,
 [role='button']:focus-visible {
-  outline: 3px solid #7fd0ff;
+  /* Per skin: the sky-blue ring is 1.5:1 on Atlas's paper, so Atlas sets its
+     own (WCAG 2.2 AA 1.4.11 asks 3:1; focusRing.test.ts checks every skin). */
+  outline: 3px solid var(--focus-ring, #7fd0ff);
   outline-offset: 2px;
   border-radius: calc(4px * var(--r-scale));
 }
@@ -2985,6 +2987,7 @@ a.credit-link:focus-visible {
   --text-bright: #14110c;
   --text-soft: #3a352a;
   --text-mute: #6e6756;  /* AA 4.5:1 on the paper panel */
+  --focus-ring: #26221a;                    /* ink: 14:1 on the paper panel (sky blue was 1.5:1) */
 
   --accent: #9c3f2f;                        /* madder red, the plate's spot colour */
   --accent-bright: #b8503c;
