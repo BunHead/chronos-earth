@@ -350,6 +350,26 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1374, suffix: '-b70' }, // lead removal ordered; roofless is our interpretation
     { from: 1609, suffix: '' },     // "very ruinous": represented by today's remains
   ],
+  // The White House (components/whiteHouse.ts). Dates: Wikipedia 'White House'
+  // and 'White House State Ballroom' (read 11 Dec 2026) and the reports they
+  // cite; the whitewash (1798) from the White House Historical Association as
+  // quoted in search results. Hedges are in the phase notes. Each stage is one
+  // .glb piece. The 1927 third floor and the 1934 West Wing are shown from 1942.
+  'white-house': [
+    { from: 1792, suffix: '-b10' }, // the cornerstone, 13 October 1792: the walls rising
+    { from: 1800, suffix: '-b20' }, // John Adams moves in, 1 November 1800
+    { from: 1814, suffix: '-b30' }, // burned by British forces, 24 August 1814
+    { from: 1817, suffix: '-b20' }, // rebuilt 1815-17 (Monroe moves in, October 1817)
+    { from: 1824, suffix: '-b40' }, // the South Portico
+    { from: 1830, suffix: '-b50' }, // the North Portico (1829-30)
+    { from: 1902, suffix: '-b60' }, // the West Wing, the East entrance, the colonnades
+    { from: 1942, suffix: '-b70' }, // the East Wing's second storey (third floor 1927, West Wing 1934)
+    { from: 1948, suffix: '-b90' }, // the Truman Balcony
+    { from: 1949, suffix: '-b80' }, // the Truman reconstruction, 1949-52
+    { from: 1952, suffix: '-b90' }, // the house as rebuilt (the Trumans back 27 March 1952)
+    { from: 2025, suffix: '-b95' }, // the East Wing pulled down from 20 October 2025
+    { from: 2026, suffix: '' },     // the new wing's steel frame (topped out 4 Nov 2026)
+  ],
   neuschwanstein: [
     { from: 1100, suffix: '-b15' }, // the twin castles of Vorder- and Hinterhohenschwangau
     { from: 1800, suffix: '-b30' }, // their ruins

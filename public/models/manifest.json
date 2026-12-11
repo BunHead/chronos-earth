@@ -1291,5 +1291,49 @@
   "peveril-castle-b70": {
     "footprint": 16.8,
     "kb": 76
+  },
+  "white-house": {
+    "footprint": 22.3,
+    "kb": 47
+  },
+  "white-house-b10": {
+    "footprint": 22.3,
+    "kb": 8
+  },
+  "white-house-b20": {
+    "footprint": 22.3,
+    "kb": 21
+  },
+  "white-house-b30": {
+    "footprint": 22.3,
+    "kb": 29
+  },
+  "white-house-b40": {
+    "footprint": 22.3,
+    "kb": 28
+  },
+  "white-house-b50": {
+    "footprint": 22.3,
+    "kb": 30
+  },
+  "white-house-b60": {
+    "footprint": 22.3,
+    "kb": 36
+  },
+  "white-house-b70": {
+    "footprint": 22.3,
+    "kb": 43
+  },
+  "white-house-b80": {
+    "footprint": 22.3,
+    "kb": 47
+  },
+  "white-house-b90": {
+    "footprint": 22.3,
+    "kb": 46
+  },
+  "white-house-b95": {
+    "footprint": 22.3,
+    "kb": 43
   }
 }
