@@ -141,6 +141,12 @@ jobs:
         # Roden Crater and the like: too few sitelinks for any query to reach,
         # and no "founded" date to find. Re-run nightly so edits take effect.
         run: node scripts/add-curated-places.mjs
+      - name: Add the Great Wall dynasty pins (idempotent)
+        if: '!cancelled()'
+        # Qi, Wei, Yan, Qin, Northern Qi, Jin and Hushan, and the "was it ever
+        # finished?" notes. Runs AFTER add-curated-places.mjs, which re-writes
+        # the Chu and Badaling rows those notes sit on.
+        run: node scripts/add-great-wall-dynasties-2026-12.mjs
       - name: Add the famous fossil sites (idempotent)
         if: '!cancelled()'
         # Hand-checked Lagerstätten, dinosaur quarries and early-human sites,
