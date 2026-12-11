@@ -129,7 +129,8 @@ export const CASTLES = [
       'A royal château on a spur above the Loire, on a site fortified since a Gallic oppidum. The crown seized the ' +
       'older castle on 4 September 1434, and it became a favourite royal home and was largely rebuilt in Gothic and ' +
       'early Renaissance style. Charles VIII died here in 1498 after hitting his head on a door lintel. Leonardo da ' +
-      'Vinci came here as the guest of Francis I in 1515 and is believed to be buried in its Chapel of Saint Hubert. ' +
+      'Vinci came to Amboise as the guest of Francis I in 1516 (the Wikipedia article says December 1515), lived at ' +
+      'the nearby Clos Lucé, and is believed to be buried in the château\'s Chapel of Saint Hubert. ' +
       'Most of the inner buildings were pulled down after the 16th century; what survives, with the outer walls and ' +
       'towers, has been restored. A monument historique since 1840.',
     sourceUrl: W("Château d'Amboise"),
