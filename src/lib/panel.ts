@@ -77,6 +77,15 @@ const NO_3D_NAMES = new Set([
   'malbork castle',
   'tournai cathedral',
   'konark sun temple',
+  // Castles B, Dec 2026 (scripts/add-castles-2026-12b.mjs): forms the square
+  // curtain-and-keep archetype would misdraw. Mirrors scripts/monument-archetype.mjs.
+  'warkworth castle',
+  'tintagel castle',
+  'restormel castle',
+  'raglan castle',
+  'kidwelly castle',
+  'criccieth castle',
+  'dolbadarn castle',
   // (Peveril Castle un-suppressed Dec 2026: it has its own model now, built as
   // the fragmentary ruin it is, peverilCastle.ts. Mirrors scripts/monument-archetype.mjs.)
 ]);
