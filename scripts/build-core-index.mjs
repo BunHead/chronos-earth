@@ -116,7 +116,10 @@ export const tileFileName = (cell, bucket) => `${cell.replace('|', '_')}__b${buc
 // 4,500 → 4,400 on 2 Nov 2026: fossil batches 6–9 added ~60 curated rows (~33 gzipped bytes each)
 // and tipped the headline tier over its 120 KB wire budget (headlineTier.test.ts). The cap is
 // bounded by that budget, so the ~100 lowest-ranked harvested rows give way; they stay in the full index.
-const HEADLINE_COUNT = 4400;
+// 4,400 → 4,300 on 11 Dec 2026, the same way: main sat 180 bytes under the budget, and the ten
+// Washington, D.C. landmarks (add-us-landmarks-dc-2026-12.mjs) tipped it over. The extra ~100 rows
+// of headroom leave room for the next curated batches; the rows that give way stay in search.json.
+const HEADLINE_COUNT = 4300;
 
 /** The app derives wikidataId from the id ("q243", "q-af-Q182059") so the
  * skeleton needn't ship the column. Where that fails — curated rows such as
