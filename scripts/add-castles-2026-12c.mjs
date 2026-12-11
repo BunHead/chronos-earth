@@ -123,14 +123,20 @@ export const NEW_PINS = [
     'Walter built the great stone castle over about 30 years, finishing in the 1220s, most likely 1224. ' +
     'A great hall and other buildings were added around 1300. Cared for by the Office of Public Works, ' +
     'which put a protective roof on the keep.'),
-  // 1260: "the first stone castle on the site was completed in 1260".
-  pin('cur-kilkenny-castle', 'Kilkenny Castle', 1260, 52.65028, -7.24917, 'Q2453267',
+  // 1192: William Marshal's seneschal "began a major phase of development in Kilkenny,
+  // including the development of Kilkenny Castle" (Wikipedia). The first stone castle is dated
+  // differently by its sources: about 1195-1213 under Marshal in the castle's own history
+  // (kilkennycastle.ie, as the review reported it; not reachable from the sandbox), and
+  // "completed in 1260" in Wikipedia. The pin keeps to the 1192 start both accounts share.
+  pin('cur-kilkenny-castle', 'Kilkenny Castle', 1192, 52.65028, -7.24917, 'Q2453267',
     'A castle by a ford on the River Nore in Kilkenny. Strongbow built the first castle here, probably of ' +
-    'wood, in the 1100s. The first stone castle, square with four round corner towers, was finished in ' +
-    '1260; three of those towers still stand. The Butler family, Earls of Ormond, bought ' +
-    'it in 1391 and lived here for almost 600 years, restoring it to a medieval look in the 1800s. In ' +
-    '1967 the 6th Marquess of Ormonde sold it for £50 to a local committee for the people of Kilkenny. ' +
-    'Cared for by the Office of Public Works.'),
+    'wood, in the 1100s. William Marshal, who married Strongbow\'s heir Isabel in 1189, began a major ' +
+    'phase of building in Kilkenny in 1192, including the castle. Its sources date the first stone castle ' +
+    'differently: the castle\'s own history puts it under Marshal, about 1195-1213; Wikipedia says it was ' +
+    'finished in 1260. It was square, with four round corner towers; three still stand. The Butler ' +
+    'family, Earls of Ormond, bought it in 1391 and lived here for almost 600 years, restoring it to a ' +
+    'medieval look in the 1800s. In 1967 the 6th Marquess of Ormonde sold it for £50 to a local committee ' +
+    'for the people of Kilkenny. Cared for by the Office of Public Works.'),
   // 1177: built by John de Courcy as his headquarters.
   pin('cur-carrickfergus-castle', 'Carrickfergus Castle', 1177, 54.7133, -5.80645, 'Q2368960',
     'A Norman castle on the shore of Belfast Lough, built by John de Courcy in 1177 after he took eastern ' +

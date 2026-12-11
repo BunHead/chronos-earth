@@ -47,6 +47,13 @@ describe('Castles C: Scotland and Ireland (Dec 2026)', () => {
     expect(note).toMatch(/1932/);
   });
 
+  it('dates Kilkenny to the 1192 start both its accounts share, and names both stone-castle dates', () => {
+    const row = byId.get('cur-kilkenny-castle')!;
+    expect(row.startYear).toBe(1192);
+    expect(row.dateNote).toMatch(/1195-1213/);
+    expect(row.dateNote).toMatch(/1260/);
+  });
+
   it('leaves the castles already on the globe alone', () => {
     for (const [id, year] of [['q212065', 1200], ['q746983', 1400], ['q1529151', 1372], ['q881739', 1446]] as const) {
       expect(byId.get(id)!.startYear, id).toBe(year);
