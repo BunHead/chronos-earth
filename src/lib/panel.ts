@@ -69,6 +69,13 @@ const NO_3D_NAMES = new Set([
   'cusco cathedral',
   'newstead abbey',
   'castel del monte',
+  // Castles A, Dec 2026 (scripts/add-castles-2026-12a.mjs): forms the square
+  // curtain-and-keep archetype would misdraw.
+  'lewes castle', // two mottes with shell keeps
+  'conisbrough castle', // a round keep with six buttresses
+  'orford castle', // a round keep clasped by three square towers
+  'framlingham castle', // a curtain wall with 13 towers and no keep
+  'pontefract castle', // levelled in 1649; low ruins only
   // (Neuschwanstein un-suppressed Nov 2026: it has its own model now, neuschwanstein.ts.)
   'cahokia',
   'borobudur',

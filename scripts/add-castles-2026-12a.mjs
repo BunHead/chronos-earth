@@ -124,6 +124,152 @@ export const CASTLES = [
       'conscientious objectors were held here, among them the "Richmond Sixteen". In the care of English Heritage.',
     sourceUrl: W('Richmond Castle'),
   },
+  {
+    // Historic England list entries 1013268 (scheduled), 1043894 (listed).
+    id: 'cur-lewes-castle',
+    name: 'Lewes Castle',
+    category: 'monument',
+    // The first motte was finished "shortly after" 1066; the exact year is
+    // not known, so 1067 is an approximation, said so in the note.
+    startYear: 1067,
+    lat: 50.8728,
+    lon: 0.0072,
+    wikidataId: 'Q386703',
+    wikiTitle: 'Lewes Castle',
+    notability: 90, // Hand-set weight: enough to hold its own in Sussex.
+    dateNote:
+      'Built by William de Warenne, who took part in the Norman Conquest of 1066 (see the Battle of Hastings). ' +
+      'The first mound, Brack Mount, was finished soon after 1066 (the exact year is not known; 1067 here is an ' +
+      'approximation) and a second mound, the Keep, in the late 11th century. Lewes is unusual in having two ' +
+      'mottes: the only other castle in England built that way is Lincoln. Stone shell keeps replaced the timber ' +
+      'palisades in the early 12th century; a barbican gate was added in the 14th. In 1264 its soldiers went out ' +
+      'to fight Simon de Montfort at the Battle of Lewes. Partly ruined; looked after by the Sussex Archaeological ' +
+      'Society since 1850 (gifted to it in 1922).',
+    sourceUrl: W('Lewes Castle'),
+  },
+  {
+    // Cadw listed building 2475 (Wikidata P1459).
+    id: 'cur-chepstow-castle',
+    name: 'Chepstow Castle',
+    category: 'monument',
+    // William fitzOsbern began it in 1067 "or shortly afterwards".
+    startYear: 1067,
+    lat: 51.6439,
+    lon: -2.6757,
+    wikidataId: 'Q1070187',
+    wikiTitle: 'Chepstow Castle',
+    notability: 90, // Hand-set weight: enough to hold its own in south-east Wales.
+    dateNote:
+      'Begun in 1067 or soon after by William fitzOsbern, who had commanded the right wing of William\'s army at ' +
+      'the Battle of Hastings in 1066. It stands on cliffs above the River Wye, on the border of England and Wales, ' +
+      'and was first called Striguil. It is the oldest surviving post-Roman stone fortification in Britain: the ' +
+      'Great Tower, probably finished by about 1090, was built of stone from the start, partly with Roman stone ' +
+      'from Caerwent. The wooden doors of the gatehouse have been tree-ring dated to 1159-89. Four baileys show ' +
+      'how it grew. Mostly intact as a ruin; in the care of Cadw.',
+    sourceUrl: W('Chepstow Castle'),
+  },
+  {
+    // Historic England list entries 1010828 (scheduled), 1192747 (listed).
+    id: 'cur-conisbrough-castle',
+    name: 'Conisbrough Castle',
+    category: 'monument',
+    // Founded by William de Warenne after 1066 and before 1088 (his son held
+    // it from 1088). The sources give only "11th century": 1070 is an
+    // approximation inside that range, said so in the note.
+    startYear: 1070,
+    lat: 53.4843,
+    lon: -1.2261,
+    wikidataId: 'Q3662579',
+    wikiTitle: 'Conisbrough Castle',
+    notability: 90, // Hand-set weight: enough to hold its own in South Yorkshire.
+    dateNote:
+      'Founded by William de Warenne, who took part in the Norman Conquest of 1066 (see the Battle of Hastings), on a ' +
+      'manor that had belonged to King Harold. The first castle, of earth and timber, dates from the late 11th ' +
+      'century (the exact year is not known; 1070 here is an approximation). Hamelin de Warenne and his son rebuilt ' +
+      'it in stone in the late 12th century. Its 28 m keep, a round tower with six huge buttresses, is unique in ' +
+      'England. Walter Scott used the castle in his novel Ivanhoe (1819). A ruin; the keep was re-roofed and ' +
+      're-floored in the 1990s. In the care of English Heritage.',
+    sourceUrl: W('Conisbrough Castle'),
+  },
+  {
+    // Scheduled monument (no list entry number on Wikidata).
+    id: 'cur-castle-rising-castle',
+    name: 'Castle Rising Castle',
+    category: 'monument',
+    // Built "soon after 1138" by William d'Aubigny.
+    startYear: 1138,
+    lat: 52.793,
+    lon: 0.469,
+    wikidataId: 'Q1049485',
+    wikiTitle: 'Castle Rising Castle',
+    notability: 90, // Hand-set weight: enough to hold its own in Norfolk.
+    dateNote:
+      'Built soon after 1138 by William d\'Aubigny, who that year married Adeliza, widow of King Henry I, and became ' +
+      'Earl of Arundel in 1139. Three baileys with huge earthworks surround a great keep, probably modelled on ' +
+      'Norwich Castle and called "one of the finest of all Norman keeps". Queen Isabella, mother of Edward III, ' +
+      'lived here after her fall from power in 1330. Ruined by the mid-16th century; the keep stands. Owned by ' +
+      'Lord Howard of Rising and open to visitors.',
+    sourceUrl: W('Castle Rising Castle'),
+  },
+  {
+    // Historic England list entry 1030873.
+    id: 'cur-orford-castle',
+    name: 'Orford Castle',
+    category: 'monument',
+    // Built 1165-1173 by Henry II.
+    startYear: 1165,
+    lat: 52.0942,
+    lon: 1.5307,
+    wikidataId: 'Q1964047',
+    wikiTitle: 'Orford Castle',
+    notability: 90, // Hand-set weight: enough to hold its own in Suffolk.
+    dateNote:
+      'Built between 1165 and 1173 by King Henry II to strengthen royal power in Suffolk. The keep is unlike any ' +
+      'other: a 90-foot round tower with three square towers clasping it, perhaps inspired by Byzantine buildings. ' +
+      'The castle, with its ditch, palisade and stone bridge, cost £1,413. The curtain wall has gone; the keep is ' +
+      'well preserved and stands within the earthworks. In the care of English Heritage.',
+    sourceUrl: W('Orford Castle'),
+  },
+  {
+    // Historic England list entry 1030383.
+    id: 'cur-framlingham-castle',
+    name: 'Framlingham Castle',
+    category: 'monument',
+    // First recorded in 1148; when the first castle was built is uncertain.
+    startYear: 1148,
+    lat: 52.2246,
+    lon: 1.3466,
+    wikidataId: 'Q2524183',
+    wikiTitle: 'Framlingham Castle',
+    notability: 90, // Hand-set weight: enough to hold its own in Suffolk.
+    dateNote:
+      'A castle here is first recorded in 1148; it may be older (late 11th century) or from the 1140s, and ' +
+      'historians disagree. Henry II had that castle slighted after the revolt of 1173-74. Roger Bigod, Earl of ' +
+      'Norfolk, then built the castle that stands today, unusual for its time: no keep, but a curtain wall with ' +
+      'thirteen towers. Mary Tudor gathered her forces here and was proclaimed Queen on 19 July 1553. The walls ' +
+      'are largely intact; the buildings inside have gone. In the care of English Heritage.',
+    sourceUrl: W('Framlingham Castle'),
+  },
+  {
+    // Historic England list entry 1010127.
+    id: 'cur-pontefract-castle',
+    name: 'Pontefract Castle',
+    category: 'monument',
+    // Built "in approximately 1070" by Ilbert de Lacy.
+    startYear: 1070,
+    lat: 53.6955,
+    lon: -1.3039,
+    wikidataId: 'Q1949590',
+    wikiTitle: 'Pontefract Castle',
+    notability: 90, // Hand-set weight: enough to hold its own in West Yorkshire.
+    dateNote:
+      'Built in about 1070 by Ilbert de Lacy on land William the Conqueror gave him for his support in the Norman ' +
+      'Conquest of 1066 (see the Battle of Hastings). Domesday Book (1086) records "Ilbert\'s Castle", probably this ' +
+      'one. First of timber, later stone. King Richard II is thought to have died here. It was besieged ' +
+      'several times in the Civil War, and in 1649 Parliament ordered it "totally demolished & levelled to the ' +
+      'ground". Only ruins remain. Owned by the Duchy of Lancaster; run by Wakefield Council.',
+    sourceUrl: W('Pontefract Castle'),
+  },
   // CASTLES_START
 ];
 
