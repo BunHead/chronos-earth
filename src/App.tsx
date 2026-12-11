@@ -95,8 +95,6 @@ interface TimeRiftState {
   snapshot: string;
   leftYearsBP: number;
   split: number;
-  /** Optional names for the two sides (Time Rift usually uses dates). */
-  labels?: { left: string; right: string };
 }
 
 export default function App() {
@@ -1243,7 +1241,6 @@ export default function App() {
           onSplitChange={(split) => setTimeRift((current) => current && { ...current, split })}
           onCaptureLeft={captureRiftLeft}
           onClose={closeTimeRift}
-          labels={timeRift.labels}
         /></Suspense>
       )}
 

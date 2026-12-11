@@ -1,6 +1,6 @@
 import { OLDEST_BP, ZOOM_SPANS, clamp } from './timeScale';
 
-export const SCENE_LAYER_KEYS = [
+const SCENE_LAYER_KEYS = [
   'sites',
   'borders',
   'flags',

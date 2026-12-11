@@ -24,21 +24,6 @@ describe('the Colosseum panel', () => {
 });
 
 describe('CompareMode', () => {
-  it('can still name the two sides instead of dates, and hides "Set left"', () => {
-    const html = renderToStaticMarkup(
-      createElement(CompareMode, {
-        snapshot: 'data:,', leftYearsBP: 0, rightYearsBP: 0, split: 50,
-        onSplitChange: noop, onCaptureLeft: noop, onClose: noop,
-        labels: { left: 'Then', right: 'Now' },
-      }),
-    );
-    expect(html).toContain('Then');
-    expect(html).toContain('Now');
-    expect(html).toContain('Compare models');
-    expect(html).not.toContain('Set left');
-    expect(html).toContain('aria-label="Close Time Rift"');
-  });
-
   it('the ordinary Time Rift is unchanged', () => {
     const html = renderToStaticMarkup(
       createElement(CompareMode, {
