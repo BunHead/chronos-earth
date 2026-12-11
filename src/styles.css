@@ -1027,6 +1027,13 @@ a.credit-link:hover,
 a.credit-link:focus-visible {
   outline-color: var(--text);
 }
+/* Source and place-data links in the info panel: the same skin-aware ring.
+   The global #7fd0ff ring is 1.5:1 on the Atlas paper; the skin's text colour is
+   well over 3:1 on its panel in every skin (WCAG 2.2 AA 1.4.11; checked in
+   infoSourceFocus.test.ts). */
+.info-source a:focus-visible {
+  outline-color: var(--text);
+}
 
 /* ------------------------------------------------------------------ *
  * Info panel (slides in from the right)
