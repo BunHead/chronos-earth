@@ -270,7 +270,29 @@ export const CASTLES = [
       'ground". Only ruins remain. Owned by the Duchy of Lancaster; run by Wakefield Council.',
     sourceUrl: W('Pontefract Castle'),
   },
-  // CASTLES_START
+  {
+    // Historic England list entries 1015698 (scheduled), 1229190 (listed).
+    // Inside the Roman fort already pinned as pl79645 ("Portus 'Adurni'?").
+    id: 'cur-portchester-castle',
+    name: 'Portchester Castle',
+    category: 'monument',
+    // "Probably late 11th century": 1100 (as Wikidata) is an approximation,
+    // said so in the note.
+    startYear: 1100,
+    lat: 50.8375,
+    lon: -1.115,
+    wikidataId: 'Q732249',
+    wikiTitle: 'Portchester Castle',
+    notability: 90, // Hand-set weight: enough to hold its own in Hampshire.
+    dateNote:
+      'A Norman castle built inside the walls of a Roman fort of about AD 285-290, the best preserved Roman fort ' +
+      'north of the Alps. After the Norman Conquest of 1066 (see the Battle of Hastings) the manor went to William ' +
+      'Mauduit, who probably built the keep in the late 11th century (the exact date is not known; 1100 here is an ' +
+      'approximation). A royal castle from 1154, it was a favourite hunting lodge of King John and was taken by the ' +
+      'French in 1216. The plot against Henry V that Shakespeare puts in his play Henry V was uncovered here. Later a ' +
+      'prison. The keep and Roman walls stand; in the care of English Heritage.',
+    sourceUrl: W('Portchester Castle'),
+  },
 ];
 
 /** Add or refresh the castles in `events` (in place). */
