@@ -306,6 +306,40 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // The White House (components/whiteHouse.ts); the globe swaps the same
+    // stages by date (lib/stageTable.ts). Sources and hedges in the component.
+    // Neutral, plain words; every new-wing fact is "reported" with its date.
+    match: 'the white house',
+    phases: [
+      { fromYear: 1792, yearLabel: '1792', label: 'The walls rising', model: 'white-house', build: 0.1,
+        note: 'The cornerstone was laid on 13 October 1792. James Hoban, an Irish-born architect, designed the house. Its walls are sandstone, most likely from Aquia Creek in Virginia. Enslaved African Americans quarried stone; Scottish masons built the walls. The scaffolding is a best guess.' },
+      { fromYear: 1800, yearLabel: '1800', label: 'Hoban’s house', model: 'white-house', build: 0.2,
+        note: 'John Adams moved in on 1 November 1800, before the house was finished. It had two main floors over a ground floor. The stone was whitewashed in 1798 to protect it, and the name “White House” was in use by 1811. There were no porticoes yet. The roof’s shape is a best guess.' },
+      { fromYear: 1814, yearLabel: '1814', label: 'Burned', model: 'white-house', build: 0.3,
+        note: 'On 24 August 1814, in the War of 1812, British forces set the house on fire. Only the outer walls were left, and most of them later had to be taken down and rebuilt (parts of the south wall were kept). The story that it was first painted white to hide the burns is a myth.' },
+      { fromYear: 1817, yearLabel: '1817', label: 'Rebuilt', model: 'white-house', build: 0.2,
+        note: 'Hoban and Benjamin Latrobe oversaw the rebuilding, from 1815 to 1817. President James Monroe moved in in October 1817. The house looked much as before, so this stage shows the 1800 house again.' },
+      { fromYear: 1824, yearLabel: '1824', label: 'The South Portico', model: 'white-house', build: 0.4,
+        note: 'The curved South Portico, with its columns and two curving stairs, was built in 1824, to Hoban’s design. The number of columns here is a best guess.' },
+      { fromYear: 1830, yearLabel: '1829–30', label: 'The North Portico', model: 'white-house', build: 0.5,
+        note: 'The North Portico, over the main door, was built in 1829–30 (sources give either year). Carriages could drive under it. The north lawn is higher than the south lawn, so the ground floor is hidden on this side.' },
+      { fromYear: 1902, yearLabel: '1902', label: 'New wings', model: 'white-house', build: 0.6,
+        note: 'In 1902 Theodore Roosevelt had the architects McKim, Mead & White move the offices out into a new West Wing and build an entrance on the east. The low colonnades on each side were rebuilt. The first Oval Office followed in 1909. The sizes of the 1902 wings here are a best guess.' },
+      { fromYear: 1942, yearLabel: '1942', label: 'The East Wing', model: 'white-house', build: 0.7,
+        note: 'In 1942 the East Wing gained a second storey, with a bunker built under it. This stage also shows two earlier changes: the third floor in the roof (1927) and the larger West Wing with today’s Oval Office (1934). The East Wing’s outline is judged from photographs.' },
+      { fromYear: 1948, yearLabel: '1948', label: 'The Truman Balcony', model: 'white-house', build: 0.9,
+        note: 'A balcony was built inside the South Portico, at the second floor, for President Harry S. Truman. It was finished in 1948 (one source says 1946).' },
+      { fromYear: 1949, yearLabel: '1949–52', label: 'Rebuilt inside', model: 'white-house', build: 0.8,
+        note: 'By 1948 the house was found to be close to collapse. From 1949 to 1952 all of the inside was taken out and rebuilt on a new steel frame, inside the old outer walls. Two basement levels were added. The roof is left off here so the frame shows; the sources read do not say whether it was kept.' },
+      { fromYear: 1952, yearLabel: '1952', label: 'As rebuilt', model: 'white-house', build: 0.9,
+        note: 'The Trumans moved back on 27 March 1952. From outside, the house then looked much as it does now. The porticoes were repaired and repainted in 2026.' },
+      { fromYear: 2025, yearLabel: '2025', label: 'The East Wing pulled down', model: 'white-house', build: 0.95,
+        note: 'The White House announced a new ballroom on 31 July 2025. Ground work began in September 2025. From 20 October 2025 the East Wing and the East Colonnade were pulled down, for a new and larger East Wing. The bunker under it was taken out too. The dug-out site is drawn simply.' },
+      { fromYear: 2026, yearLabel: 'today', label: 'The new East Wing rising', model: 'white-house', build: 1,
+        note: 'Under construction as of 11 December 2026. The last steel beam went in on 4 November 2026 (reported); the first stone columns went up in early December. Shown as a simple massing of the frame on its mapped outline, as tall as the house (as the plans say): not the finished design.' },
+    ],
+  },
+  {
     match: 'parthenon',
     phases: [
       { fromYear: -447, yearLabel: '447 BCE', label: 'Temple of Athena', model: 'greek-temple',
