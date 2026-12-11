@@ -3463,3 +3463,21 @@ a.credit-link:focus-visible {
 
 @media (max-width: 500px) { .text-route-button { padding: 4px 6px; font-size: 12px; } }
 .text-history :focus-visible, .text-route-button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* Lite keeps the timeline's markers readable without scaling or pulsing them. */
+.app[data-lite] .mural-circle { animation: lite-marker-fade 120ms ease-out; }
+@keyframes lite-marker-fade {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+.app[data-lite] .battle-pin.hot,
+.app[data-lite] .playhead.playing,
+.app[data-lite] .bl-war { animation: none; }
+.app[data-lite] .backdrop-scene {
+  transition-duration: 180ms;
+  filter: none;
+}
+:root[data-reduce-motion] .app[data-lite] .mural-circle { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .app[data-lite] .mural-circle { animation: none; }
+}

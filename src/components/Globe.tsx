@@ -159,6 +159,8 @@ const PIN = isPhone() ? 1.4 * zoomOut : 1;
 function applyLite(viewer: Cesium.Viewer): void {
   const g = globeSettings(true);
   viewer.resolutionScale = g.resolutionScale;
+  viewer.targetFrameRate = 30;
+  viewer.container.closest('.app')?.setAttribute('data-lite', '');
   viewer.scene.globe.maximumScreenSpaceError = g.maximumScreenSpaceError;
   viewer.scene.globe.showGroundAtmosphere = g.groundAtmosphere;
   viewer.shadows = g.shadows;
@@ -558,8 +560,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     }
   }, [videos, showVideos, currentYearsBP]);
 
-  // Markers mid-pop (grow-in animation) and the timer driving them.
-  const popAnimsRef = useRef<Map<Cesium.Entity, { t0: number; base: number }>>(new Map());
+  // Marker arrivals share one timer, which stops when the last marker settles.
+  const popAnimsRef = useRef<Map<Cesium.Entity, { t0: number; base: number; fade: boolean }>>(new Map());
   const popTimerRef = useRef<number | null>(null);
   /** Capitals mid-handover. They breathe until the playhead moves on. */
   const pulsingRef = useRef<Set<Cesium.Entity>>(new Set());
@@ -577,9 +579,9 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
    * Skipped entirely when the machine has asked for reduced motion.
    */
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (LITE || typeof window === 'undefined') return;
     pulseTimerRef.current = window.setInterval(() => {
+      const quiet = reducedMotion();
       const t = performance.now() / 900;
       for (const ent of pulsingRef.current) {
         const bb = ent.billboard as unknown as { scale: number } | undefined;
@@ -587,7 +589,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
         if (!bb || base === undefined || !ent.show) continue;
         // popIn owns the scale while a marker is arriving; leave it alone.
         if (popAnimsRef.current.has(ent)) continue;
-        bb.scale = base * (1 + 0.16 * Math.sin(t));
+        const scale = base * (quiet ? 1 : 1 + 0.16 * Math.sin(t));
+        if (ent.billboard?.scale?.getValue() !== scale) bb.scale = scale;
       }
     }, 90);
     return () => {
@@ -596,39 +599,52 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     };
   }, []);
 
-  /** Animate a marker's billboard from tiny to its full size with a bounce.
-   * `delay` staggers a batch into a cascade instead of a simultaneous blink. */
+  /** Lite fades the icon at its final size, with no stagger or scale bounce. */
   const popIn = (entity: Cesium.Entity, delay = 0) => {
+    const bb = entity.billboard;
+    if (!bb) return;
     const base = (entity as Cesium.Entity & { chronosScale?: number }).chronosScale ?? 0.4;
-    const bb0 = entity.billboard as unknown as { scale: number } | undefined;
-    if (bb0) bb0.scale = 0.01; // invisible until its turn in the cascade
-    popAnimsRef.current.set(entity, { t0: performance.now() + delay, base });
+    const fade = LITE || liteLiveRef.current;
+    const still = reducedMotion();
+    bb.scale = new Cesium.ConstantProperty(fade || still ? base : 0.01);
+    if (fade) bb.color = new Cesium.ConstantProperty(Cesium.Color.WHITE.withAlpha(still ? 1 : 0.55));
+    if (still) {
+      requestFrame();
+      return;
+    }
+    popAnimsRef.current.set(entity, { t0: performance.now() + (fade ? 0 : delay), base, fade });
+    requestFrame();
     if (popTimerRef.current !== null) return;
     popTimerRef.current = window.setInterval(() => {
       const now = performance.now();
+      const skipMotion = reducedMotion();
+      let changed = false;
       for (const [ent, a] of popAnimsRef.current) {
-        const t = (now - a.t0) / 340;
-        const bb = ent.billboard as unknown as { scale: number } | undefined;
-        if (!bb) {
+        const billboard = ent.billboard;
+        if (!billboard || !ent.show) {
           popAnimsRef.current.delete(ent);
           continue;
         }
-        if (t < 0) continue; // still waiting for its cascade slot
-        if (t >= 1) {
-          bb.scale = a.base;
-          popAnimsRef.current.delete(ent);
+        const t = skipMotion ? 1 : (now - a.t0) / (a.fade ? 120 : 340);
+        if (t < 0) continue;
+        if (a.fade) {
+          (billboard.color as Cesium.ConstantProperty).setValue(
+            Cesium.Color.WHITE.withAlpha(0.55 + 0.45 * globeEase(t)),
+          );
         } else {
-          bb.scale = Math.max(0.01, a.base * easeOutBack(t));
+          (billboard.scale as Cesium.ConstantProperty).setValue(
+            t >= 1 ? a.base : Math.max(0.01, a.base * easeOutBack(t)),
+          );
         }
+        changed = true;
+        if (t >= 1) popAnimsRef.current.delete(ent);
       }
-      // The scale above was mutated directly, so under render-on-demand it
-      // would never be drawn — the markers would simply appear at full size.
-      requestFrame();
+      if (changed) requestFrame();
       if (popAnimsRef.current.size === 0 && popTimerRef.current !== null) {
         window.clearInterval(popTimerRef.current);
         popTimerRef.current = null;
       }
-    }, 33);
+    }, fade ? 40 : 33);
   };
 
   /** Live-fetched finds become globe markers in the house style — category
@@ -1089,6 +1105,16 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
           markSlowDevice();
           applyLite(viewer);
           liteLiveRef.current = true;
+          useRenderDrivenCameraChecks();
+          if (pulseTimerRef.current !== null) {
+            window.clearInterval(pulseTimerRef.current);
+            pulseTimerRef.current = null;
+          }
+          for (const entity of pulsingRef.current) {
+            const base = (entity as Cesium.Entity & { chronosScale?: number }).chronosScale;
+            if (entity.billboard && base !== undefined) entity.billboard.scale = new Cesium.ConstantProperty(base);
+          }
+          pulsingRef.current.clear();
           setGlobeLighting.current(solarLighting);
           paleoRef.current?.setLite();
           riversRef.current?.update(0, false);
@@ -1280,8 +1306,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     }
 
     // Descending reveals more history: watch the camera height and bucket it
-    // into tiers that widen the event caps. Polled — Cesium's camera.changed
-    // event does not fire reliably in this build.
+    // into tiers that widen the event caps. Camera.changed does not fire
+    // reliably in this build, so Lite schedules checks from rendered frames.
     // Tiny always-on probe so live deployments stay diagnosable (the full dev
     // handles are stripped from production builds).
     (window as unknown as { __chronosCam?: () => { height: number; lon: number; lat: number } }).__chronosCam =
@@ -1294,7 +1320,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
         };
       };
 
-    const tierTimer = window.setInterval(() => {
+    const updateCameraState = () => {
       if (viewer.isDestroyed()) return;
       const carto = viewer.camera.positionCartographic;
       setZoomTier(zoomTierFor(carto.height));
@@ -1400,7 +1426,24 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
           onViewCentreRef.current({ lon: clon, lat: clat });
         }
       }
-    }, 500);
+    };
+    let tierTimer: number | undefined;
+    let pendingCameraCheck: number | undefined;
+    let removeCameraCheck: (() => void) | undefined;
+    function useRenderDrivenCameraChecks() {
+      window.clearInterval(tierTimer);
+      const schedule = () => {
+        if (pendingCameraCheck !== undefined) return;
+        pendingCameraCheck = window.setTimeout(() => {
+          pendingCameraCheck = undefined;
+          updateCameraState();
+        }, 500);
+      };
+      removeCameraCheck = viewer.scene.postRender.addEventListener(schedule);
+      schedule();
+    }
+    if (LITE) useRenderDrivenCameraChecks();
+    else tierTimer = window.setInterval(updateCameraState, 500);
 
     // Keep Cesium's render buffer in sync with the container (avoids a 0x0 canvas).
     const resizeObserver = new ResizeObserver(() => {
@@ -1604,6 +1647,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       window.clearTimeout(resizeTimer);
       resizeObserver.disconnect();
       window.clearInterval(tierTimer);
+      window.clearTimeout(pendingCameraCheck);
+      removeCameraCheck?.();
       if (popTimerRef.current !== null) {
         window.clearInterval(popTimerRef.current);
         popTimerRef.current = null;
@@ -1643,6 +1688,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       eventPoolRef.current = [];
       eventAssignRef.current.clear();
       liveEntitiesRef.current.clear();
+      pulsingRef.current.clear();
     };
   }, []);
 
@@ -2030,6 +2076,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     for (const [id, ent] of [...assign]) {
       if (!want.has(id)) {
         ent.show = false;
+        popAnimsRef.current.delete(ent);
+        pulsingRef.current.delete(ent);
         (ent as Cesium.Entity & { chronosEvent?: TimelineEvent }).chronosEvent = undefined;
         assign.delete(id);
       }
@@ -2064,7 +2112,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       tagged.chronosEvent = ev;
       tagged.chronosScale = scale * PIN;
       tagged.chronosPulse = pulsing;
-      if (tagged.chronosPulse) pulsingRef.current.add(ent);
+      if (tagged.chronosPulse && !LITE && !liteLiveRef.current) pulsingRef.current.add(ent);
       else pulsingRef.current.delete(ent);
       // A capital label has to survive further out than an ordinary city's,
       // or the gold badge appears with nothing to say who it is.
