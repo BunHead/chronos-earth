@@ -50,6 +50,14 @@ const NO_3D_NAMES = new Set([
   'potala palace',
   'agra fort',
   'himeji castle',
+  // Castles D, Dec 2026 (scripts/add-castles-2026-12d.mjs): palaces and Renaissance
+  // châteaux that a square keep would misdraw (Peyrepertuse has no castle
+  // keyword, so it already shows none; Chenonceau keeps the castle model, as
+  // panel.test.ts asks).
+  'palais des papes', // a Gothic papal palace
+  'palace of fontainebleau', // a royal palace
+  'château of blois', // four wings in four styles round a courtyard
+  "château d'amboise", // a royal residence on a rampart above the Loire
   'fort de loncin',
   'mosque-cathedral of cordoba',
   "saint basil's cathedral",

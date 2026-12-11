@@ -17,6 +17,11 @@
  * the Wikipedia article and the Merimee reference (from Wikidata P380, CC0) is
  * kept in a comment on each row.
  *
+ * HEADLINE BUDGET. Every cur- row rides in core-index/headline.json, whose gzip
+ * size is capped (src/lib/headlineTier.test.ts). To keep this batch inside it, ids
+ * are short, points are rounded to 3 decimals (about 100 m), names match the
+ * Wikipedia title where they can, and Fougeres (thinnest source) was left out.
+ *
  * `notability` is NOT a sitelink count. It is a hand-set weight, as in every
  * curated row: enough for the pin to hold its own in its region.
  *
@@ -39,15 +44,15 @@ const W = (title) => `https://en.wikipedia.org/wiki/${title.replace(/ /g, '_')}`
 export const CASTLES = [
   {
     // Merimee PA00102588. UNESCO World Heritage Site 345 (1997).
-    id: 'cur-cite-de-carcassonne',
+    id: 'cur-carcassonne',
     name: 'Cité de Carcassonne',
     category: 'monument',
     // 1130: Bernard Aton V began his palace and rebuilt the old walls, and the
     // Cite was "surrounded by a complete fortification for the first time".
     // The Roman town on the hill is already pinned (Pleiades "Carcas(s)o").
     startYear: 1130,
-    lat: 43.2064,
-    lon: 2.3638,
+    lat: 43.206,
+    lon: 2.364,
     wikidataId: 'Q389269',
     wikiTitle: 'Cité de Carcassonne',
     // Hand-set weight (Wikidata: 38 sitelinks): a UNESCO walled town that
@@ -66,14 +71,14 @@ export const CASTLES = [
   },
   {
     // Merimee PA00097661.
-    id: 'cur-chateau-de-chinon',
+    id: 'cur-chinon',
     name: 'Château de Chinon',
     category: 'monument',
     // Theobald I, Count of Blois, built the first known castle here in the 10th
     // century; 950 is an approximation inside that century, said so in the note.
     startYear: 950,
-    lat: 47.1681,
-    lon: 0.2361,
+    lat: 47.168,
+    lon: 0.236,
     wikidataId: 'Q912447',
     wikiTitle: 'Château de Chinon',
     notability: 90, // Hand-set weight: enough to hold its own in the Loire valley.
@@ -88,7 +93,7 @@ export const CASTLES = [
   },
   {
     // Merimee PA00108871.
-    id: 'cur-chateau-d-angers',
+    id: 'cur-angers',
     name: "Château d'Angers",
     category: 'monument',
     // The castle seen today: Louis IX's rebuild, begun in 1234. An earlier
@@ -109,13 +114,13 @@ export const CASTLES = [
   },
   {
     // Merimee PA00097503.
-    id: 'cur-chateau-d-amboise',
+    id: 'cur-amboise',
     name: "Château d'Amboise",
     category: 'monument',
     // A castle stood here long before; 1434 is when the crown took it and it
     // became a royal residence, rebuilt in the following decades.
     startYear: 1434,
-    lat: 47.4137,
+    lat: 47.414,
     lon: 0.986,
     wikidataId: 'Q389908',
     wikiTitle: "Château d'Amboise",
@@ -131,13 +136,13 @@ export const CASTLES = [
   },
   {
     // Merimee PA00097654 (and related entries).
-    id: 'cur-chateau-de-chenonceau',
+    id: 'cur-chenonceau',
     name: 'Château de Chenonceau',
     category: 'monument',
     // The present château: built 1514-1522 (Bohier's residence 1515-1521).
     startYear: 1514,
     lat: 47.325,
-    lon: 1.0706,
+    lon: 1.071,
     wikidataId: 'Q193215',
     wikiTitle: 'Château de Chenonceau',
     notability: 110, // Hand-set weight: one of the most visited châteaux in France.
@@ -152,14 +157,14 @@ export const CASTLES = [
   },
   {
     // Merimee PA00111309.
-    id: 'cur-chateau-de-falaise',
+    id: 'cur-falaise',
     name: 'Château de Falaise',
     category: 'monument',
     // The castle seen today was begun in 1123 by Henry I on the site of an
     // earlier castle, where William the Conqueror was born in about 1028.
     startYear: 1123,
-    lat: 48.8932,
-    lon: -0.2039,
+    lat: 48.893,
+    lon: -0.204,
     wikidataId: 'Q1011692',
     wikiTitle: 'Château de Falaise',
     notability: 100, // Hand-set weight: William the Conqueror's birthplace.
@@ -172,28 +177,112 @@ export const CASTLES = [
     sourceUrl: W('Château de Falaise'),
   },
   {
-    // Merimee PA00090557.
-    id: 'cur-chateau-de-fougeres',
-    name: 'Château de Fougères',
+    // Merimee PA00081941. UNESCO World Heritage Site 228 (1995).
+    id: 'cur-papes',
+    name: 'Palais des Papes',
     category: 'monument',
-    // The castle was rebuilt from 1166 after Henry II of England destroyed the
-    // 11th-century wooden fort; Wikidata gives 1200.
-    startYear: 1166,
-    lat: 48.3536,
-    lon: -1.2094,
-    wikidataId: 'Q724929',
-    wikiTitle: 'Château de Fougères',
-    notability: 90, // Hand-set weight: enough to hold its own in Brittany.
+    // Rebuilt "in earnest" under Benedict XII (pope 1334-42) on the old
+    // bishops' palace; 1334 is the start of his reign, said so in the note.
+    startYear: 1334,
+    lat: 43.951,
+    lon: 4.808,
+    wikidataId: 'Q143463',
+    wikiTitle: 'Palais des Papes',
+    notability: 120, // Hand-set weight (Wikidata: 46 sitelinks): a UNESCO landmark of Avignon.
     dateNote:
-      'A castle on a rock in a marsh, wrapped in a loop of the River Nançon that served as a moat. The first, wooden ' +
-      'fort was built in the 11th century. King Henry II of England besieged and destroyed it in 1166, and Raoul II, ' +
-      'Baron of Fougères, rebuilt it straight away (the stone castle seen today grew over the following centuries; ' +
-      'exact dates are not in the sources used). It has three enclosures and 13 towers, and is counted among the ' +
-      'largest medieval fortresses in Europe. An English mercenary took it by surprise in 1449; French troops won it ' +
-      'back after a siege in 1488. Owned by the town.',
-    sourceUrl: W('Château de Fougères'),
+      'The Palace of the Popes in Avignon, where the popes lived in the 14th century. Pope Benedict XII (1334-42) ' +
+      'pulled down the old bishops\' palace on the rock of Doms and began a fortified palace (the Old Palace); ' +
+      'Clement VI and his successors added the New Palace, up to 1364. Together they form the largest Gothic ' +
+      'building of the Middle Ages, about 11,000 m2. Six conclaves were held here. Later a barracks and prison; ' +
+      'it became a museum in 1906 and has been under restoration ever since. Intact. A UNESCO World Heritage Site ' +
+      '(Historic Centre of Avignon) since 1995. A palace, not a castle, so no castle model is shown.',
+    sourceUrl: W('Palais des Papes'),
   },
-  // CASTLES_START
+  {
+    // Merimee PA00086975. UNESCO World Heritage Site 160 (1981).
+    id: 'cur-fontainebleau',
+    name: 'Palace of Fontainebleau',
+    category: 'monument',
+    // First recorded as a royal residence in 1137 (Louis VII); probably older.
+    startYear: 1137,
+    lat: 48.402,
+    lon: 2.701,
+    wikidataId: 'Q201428',
+    wikiTitle: 'Palace of Fontainebleau',
+    notability: 120, // Hand-set weight (Wikidata: 56 sitelinks): a major royal palace near Paris.
+    dateNote:
+      'A royal residence is first recorded here in 1137, under Louis VII, though it was probably built earlier: a ' +
+      'square keep inside a wall, used as a hunting lodge. Its old tower, rebuilt in later styles, still stands. From ' +
+      '1528 Francis I turned the castle into a Renaissance palace, and later kings added to it. Napoleon signed his ' +
+      'abdication here on 4 April 1814 and said farewell to his Old Guard in the courtyard on 20 April. Intact; a ' +
+      'national museum since 1927 and a UNESCO World Heritage Site since 1981. A palace, so no castle model is shown.',
+    sourceUrl: W('Palace of Fontainebleau'),
+  },
+  {
+    // Merimee PA00102942 (ramparts and Tour de Constance).
+    id: 'cur-aigues-mortes',
+    name: 'Ramparts of Aigues-Mortes',
+    category: 'monument',
+    // Philip III ordered the full circuit of walls in 1272; finished about 30
+    // years later. Louis IX's Tour de Constance came first.
+    startYear: 1272,
+    lat: 43.569,
+    lon: 4.19,
+    wikidataId: 'Q3424607',
+    wikiTitle: 'Ramparts of Aigues-Mortes',
+    notability: 90, // Hand-set weight: enough to hold its own in the Camargue.
+    dateNote:
+      'A town still ringed by its medieval walls, in the salt marshes of the Camargue. From 1240 King Louis IX built ' +
+      'a port here, so his crusaders need not rely on Italian ships, and the round Tour de Constance. He ' +
+      'sailed from here on crusade in 1248 and again in 1270. In 1272 his son Philip III ordered walls right round ' +
+      'the town; they took about 30 years to finish. The walls are well preserved. From 1686 the Tour de Constance ' +
+      'was a prison for Huguenots: Marie Durand, held there for 38 years, carved "résister" (resist) by the well.',
+    // Facts from the town's article (the walls' own article was not read).
+    sourceUrl: W('Aigues-Mortes'),
+  },
+  {
+    // Merimee PA00098337.
+    id: 'cur-blois',
+    name: 'Château of Blois',
+    category: 'monument',
+    // The buildings seen today were begun in the 13th century (the Estates
+    // General Room, early 13th century); 1200 is an approximation, said so.
+    startYear: 1200,
+    lat: 47.586,
+    lon: 1.331,
+    wikidataId: 'Q4055',
+    wikiTitle: 'Château of Blois',
+    notability: 100, // Hand-set weight: a royal château of the Loire valley.
+    dateNote:
+      'A royal château in the centre of Blois. The counts of Blois had a fortress here long before (Vikings attacked ' +
+      'it in 854). The buildings seen today were begun in the 13th century (1200 here is an approximation) and ' +
+      'finished in the 17th, in four styles: the 13th-century Estates General Room (the largest surviving Gothic hall ' +
+      'in France that is not a military or church building), the Gothic wing of Louis XII, the Renaissance wing of ' +
+      'Francis I with its famous open spiral staircase, and the Classical wing of Gaston of Orléans. On 23 December ' +
+      '1588 Henry III had the Duke of Guise killed here. Listed in 1840 and restored by Félix Duban. Intact; owned by ' +
+      'the town and a museum.',
+    sourceUrl: W('Château of Blois'),
+  },
+  {
+    // Merimee PA00102673.
+    id: 'cur-peyrepertuse',
+    name: 'Peyrepertuse',
+    category: 'monument',
+    // The castle is first recorded in 806.
+    startYear: 806,
+    lat: 42.871,
+    lon: 2.555,
+    wikidataId: 'Q944597',
+    wikiTitle: 'Peyrepertuse',
+    notability: 90, // Hand-set weight: enough to hold its own in the Corbières.
+    dateNote:
+      'A ruined fortress along a limestone ridge about 800 m high in the Corbières, above a 30-40 m cliff. The castle ' +
+      'is first recorded in 806, when the area was Catalan. It is one of the so-called "Cathar castles" and one of the ' +
+      '"Five Sons of Carcassonne"; it is nicknamed "Celestial Carcassonne" because it is the biggest of the five. Its ' +
+      'lord submitted in 1240 and it became French. Louis IX strengthened it and built the upper keep of Sant Jordi in ' +
+      '1250-51. The Treaty of Corbeil (1258) put the French-Catalan border just south of it. A ruin.',
+    sourceUrl: W('Peyrepertuse'),
+  },
 ];
 
 /** Add or refresh the castles in `events` (in place). */
