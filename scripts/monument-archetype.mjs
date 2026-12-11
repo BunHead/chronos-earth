@@ -71,6 +71,10 @@ export const NO_3D_NAMES = new Set([
   'summer palace', // a park of lakes, halls and pavilions, not one keep
   'osaka castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
   'matsumoto castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  // Castles G (Dec 2026, scripts/add-castles-2026-12g.mjs): the generic square
+  // keep would misrepresent these two.
+  'fort st angelo', // a low bastioned fort of the Knights on a harbour point, not a keep
+  'rozafa castle', // a ruined hilltop enclosure, not an intact keep
 ]);
 
 /** Every 3D archetype buildModel() in Monument3D.tsx can actually render. */
