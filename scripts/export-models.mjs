@@ -118,6 +118,7 @@ const FLEET = [
   ['derby-cathedral', 'Derby Cathedral'],
   ['peveril-castle', 'Peveril Castle'],
   ['haddon-hall', 'Haddon Hall'],
+  ['white-house', 'The White House'],
 ];
 
 // Ruin variants — only for monuments that genuinely stand as ruins today,
@@ -254,6 +255,13 @@ const BUILD_STAGES = [
   // tower and the ranges round both courtyards, late 1400s · '' the long gallery
   // and the terraces c. 1600, as today. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['haddon-hall', 'Haddon Hall', [20, 45]],
+  // The White House: b10 the walls rising 1792 · b20 Hoban's house 1800 (and
+  // rebuilt, 1817) · b30 burned 1814 · b40 the South Portico 1824 · b50 the
+  // North Portico 1830 · b60 the wings 1902 · b70 1942 · b80 the Truman
+  // reconstruction 1949 · b90 1952 (the Truman Balcony, 1948) · b95 the East
+  // Wing pulled down 2025 · '' the new wing's frame, 2026. Each stage is ONE
+  // piece. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['white-house', 'The White House', [10, 20, 30, 40, 50, 60, 70, 80, 90, 95]],
   // The Colossus of Rhodes (a representation): b30 being built c. 292 BCE ·
   // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
   // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).

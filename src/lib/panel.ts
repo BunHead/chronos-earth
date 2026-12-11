@@ -164,6 +164,10 @@ export function monumentModelForName(name: string): string | null {
   // Haddon Hall near Bakewell: a medieval and Tudor manor house round two
   // courtyards, not a castle (haddonHall.ts). Only its own name routes here.
   if (/haddon hall/.test(n)) return 'haddon-hall';
+  // The White House, Washington, D.C., through its history (whiteHouse.ts).
+  // Narrow on purpose: the town of White House, Tennessee (q2787872), is named
+  // plain "White House" and must never borrow it.
+  if (/^\s*the white house\s*$|white house,? washington|white house state ballroom/.test(n)) return 'white-house';
   // Neuschwanstein on its ridge, through its history (neuschwanstein.ts) —
   // before the generic castle bucket, which could only give it a square fort.
   if (/neuschwanstein/.test(n)) return 'neuschwanstein';
