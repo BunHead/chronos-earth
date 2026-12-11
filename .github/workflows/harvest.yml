@@ -166,6 +166,12 @@ jobs:
         # quote kept in dateNote. Nine more are deliberately still missing: there
         # was nothing to cite. See the script header before adding any.
         run: node scripts/add-curated-capitals.mjs
+      - name: Add the US landmarks, part C (idempotent)
+        if: '!cancelled()'
+        # The Alamo mission, Mount Vernon, Monticello, Hoover Dam, Launch
+        # Complex 39A and the rest, and dated notes on Independence Hall, Mount
+        # Rushmore and others. Re-run nightly so the notes stay on their rows.
+        run: node scripts/add-us-landmarks-west-2026-12.mjs
       - name: Mark which cities were capitals, and when
         if: '!cancelled()'
         # Attaches capitalOf to city rows already on the globe; never creates a
