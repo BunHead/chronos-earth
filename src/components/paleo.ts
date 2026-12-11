@@ -256,8 +256,10 @@ export class PaleoController {
 
     const fallback = this.arrival?.fallback;
     const showModern = this.legacy ? !active : opacity < 1 || !hasTarget || (fade < 1 && fallback === undefined);
+    let changed = false;
     const count = modernLayers?.length ?? 0;
     if (showModern !== this.showModern || count !== this.lastModernCount) {
+      changed = true;
       this.showModern = showModern;
       this.lastModernCount = count;
       for (const [index, layer] of (modernLayers ?? []).entries()) {
@@ -297,17 +299,25 @@ export class PaleoController {
     for (const [time, layer] of this.layers) {
       // Keep an invisible target attached to warm its Cesium imagery tiles.
       const show = order.includes(layer);
-      if (layer.show !== show) layer.show = show;
+      if (layer.show !== show) {
+        layer.show = show;
+        changed = true;
+      }
       if (show) {
-        layer.alpha = time === fallback ? 1 : time === upper ? upperAlpha : time === lower ? lowerAlpha : 0;
+        const alpha = time === fallback ? 1 : time === upper ? upperAlpha : time === lower ? lowerAlpha : 0;
+        if (layer.alpha !== alpha) {
+          layer.alpha = alpha;
+          changed = true;
+        }
       }
     }
 
     const imagery = this.viewer.imageryLayers;
     if (order.some((layer, index) => imagery.indexOf(layer) !== imagery.length - order.length + index)) {
       for (const layer of order) imagery.raiseToTop(layer);
+      changed = true;
     }
-    requestFrame();
+    if (changed) requestFrame();
   }
 
   dispose() {

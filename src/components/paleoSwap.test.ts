@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import * as Cesium from 'cesium';
+import * as renderLease from '../lib/renderLease';
 
 vi.mock('../lib/renderTier', async (original) => ({
   ...await original<typeof import('../lib/renderTier')>(),
@@ -65,6 +66,7 @@ describe('deep-time imagery swap', () => {
   });
 
   it('swaps only when the 4 Mya threshold is crossed', async () => {
+    const frames = vi.spyOn(renderLease, 'requestFrame');
     const { viewer, writes } = fakeViewer();
     const paleo = new PaleoController(viewer, '/', false);
     await flush();
@@ -75,6 +77,7 @@ describe('deep-time imagery swap', () => {
     for (let ma = 3.0; ma > 0.01; ma -= 0.01) paleo.update(ma, modern);
     expect(writes()).toBe(1);
     expect(layer.writes()).toBe(1);
+    expect(frames).toHaveBeenCalledTimes(1);
     expect(layer.show).toBe(true);
 
     // Scrub back into deep time and play there: one more swap.
@@ -87,6 +90,7 @@ describe('deep-time imagery swap', () => {
     paleo.update(2.5, modern);
     expect(writes()).toBe(3);
     expect(layer.show).toBe(true);
+    expect(frames).toHaveBeenCalledTimes(3);
   });
 
   it('keeps modern satellite visible while the first paleo map loads', async () => {
