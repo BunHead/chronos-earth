@@ -46,6 +46,17 @@ export const NO_3D_NAMES = new Set([
   'church of saint george',
   'church of our lady mary of zion',
   'church of cristo obrero y nuestra señora de lourdes',
+  // Castles E, Dec 2026 (scripts/add-castles-2026-12e.mjs): palaces, Romantic
+  // rebuilds and tower clusters the square curtain-and-keep archetype would misdraw.
+  'hohenzollern castle', // a many-towered Gothic Revival castle (1846-1867)
+  'heidelberg castle', // a Renaissance palace, now a ruin
+  'eltz castle', // a tall cluster of family towers, no single keep
+  'lichtenstein castle', // a slender Gothic Revival castle on a cliff (1840-1842)
+  'nuremberg castle', // a group of buildings along a ridge, with a round tower
+  'colditz castle', // a Renaissance palace round courtyards
+  'burghausen castle', // a chain of courtyards over a kilometre long
+  'hluboká castle', // a Neo-Gothic chateau in the style of Windsor
+  'bojnice castle', // a Romantic chateau in the style of the Loire
   // (Colosseum un-suppressed 2026-07-10: the amphitheatre model now has real
   // see-through arches and builds its own broken-ring ruin form.)
   // From the overnight cheap-AI (Haiku) verify pass, 2026-07-07 — WRONG-FAMILY
