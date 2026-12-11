@@ -343,7 +343,7 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
   const pleiades = /^pl\d+$/.test(e.id) ? `https://pleiades.stoa.org/places/${e.id.slice(2)}` : null;
   const wiki = wikiTitle
     ? `https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle.replace(/ /g, '_'))}`
-    : pleiades ?? `https://www.wikidata.org/wiki/${e.wikidataId}`;
+    : pleiades ?? (e.wikidataId ? `https://www.wikidata.org/wiki/${e.wikidataId}` : undefined);
   const date =
     e.endYear !== undefined ? `${yearLabel(e.startYear)} – ${yearLabel(e.endYear)}` : yearLabel(e.startYear);
   // Battles enriched from Wikidata get the full who-fought treatment.
@@ -424,7 +424,7 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
     // The licence condition, as a small credit line rather than the panel's body.
     ...(pleiades ? { credit: { label: 'Pleiades gazetteer', url: pleiades, licence: 'CC-BY 3.0' } } : {}),
     ...(sections.length > 0 ? { sections } : {}),
-    links: [{ label: wikiTitle ? `Read about ${e.name} on Wikipedia` : pleiades ? `${e.name} on Pleiades` : 'View on Wikidata', url: wiki }],
+    links: wiki ? [{ label: wikiTitle ? `Read about ${e.name} on Wikipedia` : pleiades ? `${e.name} on Pleiades` : 'View on Wikidata', url: wiki }] : [],
     fly: { lon: e.lon, lat: e.lat, altitude: 600_000 },
     event: e,
     ...(e.merged && e.merged.length ? { records: e.merged } : {}),
