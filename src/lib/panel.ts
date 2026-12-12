@@ -61,6 +61,17 @@ const NO_3D_NAMES = new Set([
   'church of saint george',
   'church of our lady mary of zion',
   'church of cristo obrero y nuestra señora de lourdes',
+  // Castles E, Dec 2026 (scripts/add-castles-2026-12e.mjs): palaces, Romantic
+  // rebuilds and tower clusters. Mirrors scripts/monument-archetype.mjs.
+  'hohenzollern castle',
+  'heidelberg castle',
+  'eltz castle',
+  'lichtenstein castle',
+  'nuremberg castle',
+  'colditz castle',
+  'burghausen castle',
+  'hluboká castle',
+  'bojnice castle',
   // (Colosseum un-suppressed 2026-07-10: the amphitheatre model now has real
   // see-through arches and builds its own broken-ring ruin form.)
   // Overnight cheap-AI (Haiku) verify pass, 2026-07-07 — wrong-family cases.

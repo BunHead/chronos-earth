@@ -1028,6 +1028,26 @@ a.credit-link:focus-visible {
   outline-color: var(--text);
 }
 
+/* Source links in the info panel ("Source:" and "Place data:" under a pin's
+   summary). WCAG 2.2 AA, as for the credit links above: the skin's accent
+   colour (5.4:1 or better on the panel in every skin; with no colour set, the
+   browser's link blue was 1.9:1 on the dark skins), an underline that is always
+   there (1.4.1), and a focus ring in the skin's text colour (11:1 or better,
+   1.4.11). The global sky-blue ring was 1.51:1 on the Atlas paper. */
+.info-source a,
+.info-source a:visited {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.info-source a:hover {
+  text-decoration-thickness: 2px;
+}
+.info-source a:focus-visible {
+  outline-color: var(--text);
+}
+
 /* ------------------------------------------------------------------ *
  * Info panel (slides in from the right)
  * ------------------------------------------------------------------ */
