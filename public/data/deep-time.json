@@ -1,0 +1,333 @@
+{
+  "about": "Deep-time anchors from the formation of the Solar System to the start of the Cambrian. Research data for the timeline and opening scene; see docs/research/deep-time-milestones.md for notes and full citations.",
+  "checked": "2026-12-11",
+  "chart": "ICS International Chronostratigraphic Chart v2024/12 (check stratigraphy.org/chart for v2026/06 before use)",
+  "units": "Years before present. startBP is the older edge, endBP the younger edge. precision \"about\": the window is the published uncertainty and its midpoint is the best estimate. precision \"range\": a span, or the spread of published dates.",
+  "certainty": "established = widely accepted; probable = well supported, details argued; debated = published claims conflict.",
+  "eons": [
+    {
+      "id": "hadean",
+      "label": "Hadean",
+      "startBP": 4567300000,
+      "endBP": 4031000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "The first eon of Earth history, from the oldest Solar System solids to the oldest dated rocks. Its base (4,567.30 ± 0.16 Ma) was ratified by the ICS in 2022.",
+      "sourceUrl": "https://doi.org/10.18814/epiiugs/2024/024002"
+    },
+    {
+      "id": "archean",
+      "label": "Archean",
+      "startBP": 4031000000,
+      "endBP": 2500000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "The eon of the oldest surviving rocks and the first clear signs of life. It starts at 4,031 ± 3 Ma on the ICS chart.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    },
+    {
+      "id": "proterozoic",
+      "label": "Proterozoic",
+      "startBP": 2500000000,
+      "endBP": 538800000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "The eon in which oxygen built up, complex cells appeared and Snowball Earth ice ages came and went. It ends at the start of the Cambrian, 538.8 ± 0.2 Ma.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    }
+  ],
+  "eras": [
+    {
+      "id": "eoarchean",
+      "label": "Eoarchean",
+      "startBP": 4031000000,
+      "endBP": 3600000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "An era of the Archean eon, 4,031 to 3,600 million years ago. Its boundaries are fixed ages on the ICS chart, not events in the rocks.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    },
+    {
+      "id": "paleoarchean",
+      "label": "Paleoarchean",
+      "startBP": 3600000000,
+      "endBP": 3200000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "An era of the Archean eon, 3,600 to 3,200 million years ago. Its boundaries are fixed ages on the ICS chart, not events in the rocks.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    },
+    {
+      "id": "mesoarchean",
+      "label": "Mesoarchean",
+      "startBP": 3200000000,
+      "endBP": 2800000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "An era of the Archean eon, 3,200 to 2,800 million years ago. Its boundaries are fixed ages on the ICS chart, not events in the rocks.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    },
+    {
+      "id": "neoarchean",
+      "label": "Neoarchean",
+      "startBP": 2800000000,
+      "endBP": 2500000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "An era of the Archean eon, 2,800 to 2,500 million years ago. Its boundaries are fixed ages on the ICS chart, not events in the rocks.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    },
+    {
+      "id": "paleoproterozoic",
+      "label": "Paleoproterozoic",
+      "startBP": 2500000000,
+      "endBP": 1600000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "An era of the Proterozoic eon, 2,500 to 1,600 million years ago. Its boundaries are fixed ages on the ICS chart, not events in the rocks.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    },
+    {
+      "id": "mesoproterozoic",
+      "label": "Mesoproterozoic",
+      "startBP": 1600000000,
+      "endBP": 1000000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "An era of the Proterozoic eon, 1,600 to 1,000 million years ago. Its boundaries are fixed ages on the ICS chart, not events in the rocks.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    },
+    {
+      "id": "neoproterozoic",
+      "label": "Neoproterozoic",
+      "startBP": 1000000000,
+      "endBP": 538800000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "An era of the Proterozoic eon, 1,000 to 538.8 million years ago. Its boundaries are fixed ages on the ICS chart, not events in the rocks.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "solar-system-forms",
+      "label": "Solar System forms",
+      "startBP": 4567460000,
+      "endBP": 4567140000,
+      "precision": "about",
+      "certainty": "established",
+      "summary": "The oldest solids in meteorites formed 4,567.30 ± 0.16 million years ago. This marks the start of the Solar System and the base of the geological time scale.",
+      "sourceUrl": "https://doi.org/10.1126/science.1226919"
+    },
+    {
+      "id": "age-of-earth",
+      "label": "Age of the Earth",
+      "startBP": 4590000000,
+      "endBP": 4490000000,
+      "precision": "about",
+      "certainty": "established",
+      "summary": "The Earth is about 4.54 billion years old, give or take about 50 million years. The age comes from lead isotopes in meteorites and old lead ores.",
+      "sourceUrl": "https://pubs.usgs.gov/gip/geotime/age.html"
+    },
+    {
+      "id": "earth-accretion",
+      "label": "Earth grows from colliding bodies",
+      "startBP": 4567000000,
+      "endBP": 4470000000,
+      "precision": "range",
+      "certainty": "probable",
+      "summary": "Dust, then small bodies, then larger ones collided and built the Earth over tens of millions of years. Most of the growth was probably done within about 30 to 100 million years.",
+      "sourceUrl": "https://doi.org/10.1038/nature00982"
+    },
+    {
+      "id": "core-formation",
+      "label": "Iron core forms",
+      "startBP": 4537000000,
+      "endBP": 4470000000,
+      "precision": "range",
+      "certainty": "probable",
+      "summary": "Heavy iron sank to the centre while the planet was still growing. Hafnium–tungsten dating puts the main core formation about 30 million years after the Solar System began, or later under other assumptions.",
+      "sourceUrl": "https://doi.org/10.1038/nature00982"
+    },
+    {
+      "id": "moon-forming-impact",
+      "label": "Moon-forming giant impact (Theia)",
+      "startBP": 4510000000,
+      "endBP": 4350000000,
+      "precision": "range",
+      "certainty": "debated",
+      "summary": "A Mars-sized body probably hit the young Earth, and the debris formed the Moon. Published dates run from about 4.51 to 4.35 billion years ago, and recent work leans towards the older end.",
+      "sourceUrl": "https://doi.org/10.1038/s41586-024-08231-0"
+    },
+    {
+      "id": "magma-ocean",
+      "label": "Molten surface, then a cooling crust",
+      "startBP": 4510000000,
+      "endBP": 4400000000,
+      "precision": "range",
+      "certainty": "probable",
+      "summary": "Giant impacts melted much of the surface into a magma ocean, which then cooled and hardened. Zircon crystals show solid crust existed by about 4.4 billion years ago.",
+      "sourceUrl": "https://doi.org/10.1073/pnas.071045698"
+    },
+    {
+      "id": "oldest-mineral",
+      "label": "Oldest known mineral (Jack Hills zircon)",
+      "startBP": 4412000000,
+      "endBP": 4396000000,
+      "precision": "about",
+      "certainty": "established",
+      "summary": "A zircon grain from the Jack Hills, Western Australia, is 4,404 ± 8 million years old. It is the oldest known piece of the Earth.",
+      "sourceUrl": "https://doi.org/10.1038/35051550"
+    },
+    {
+      "id": "earliest-oceans",
+      "label": "First oceans (hedged)",
+      "startBP": 4400000000,
+      "endBP": 4300000000,
+      "precision": "range",
+      "certainty": "probable",
+      "summary": "Oxygen isotopes in the oldest zircons suggest liquid water at the surface by about 4.4 to 4.3 billion years ago. How much water there was is not known.",
+      "sourceUrl": "https://doi.org/10.1038/35051557"
+    },
+    {
+      "id": "late-heavy-bombardment",
+      "label": "Late Heavy Bombardment (debated)",
+      "startBP": 4100000000,
+      "endBP": 3800000000,
+      "precision": "range",
+      "certainty": "debated",
+      "summary": "Some scientists think large impacts on the Moon and Earth spiked about 4.1 to 3.8 billion years ago. Others argue the spike is an artefact of how lunar rock dates were read.",
+      "sourceUrl": "https://doi.org/10.1146/annurev-earth-063016-020131"
+    },
+    {
+      "id": "oldest-rocks-acasta",
+      "label": "Oldest dated rock (Acasta Gneiss)",
+      "startBP": 4034000000,
+      "endBP": 4028000000,
+      "precision": "about",
+      "certainty": "established",
+      "summary": "The Acasta Gneiss in northern Canada is about 4.03 billion years old. It is the oldest widely accepted intact rock and marks the end of the Hadean on the ICS chart.",
+      "sourceUrl": "https://doi.org/10.1007/s004100050465"
+    },
+    {
+      "id": "nuvvuagittuq-rocks",
+      "label": "Nuvvuagittuq rocks (age contested)",
+      "startBP": 4280000000,
+      "endBP": 3770000000,
+      "precision": "range",
+      "certainty": "debated",
+      "summary": "Rocks in the Nuvvuagittuq belt, Quebec, may be older than Acasta: claims run from about 4.28 to 4.16 billion years. Other scientists read them as younger, older than about 3.77 billion years.",
+      "sourceUrl": "https://doi.org/10.1126/science.ads8461"
+    },
+    {
+      "id": "luca-estimate",
+      "label": "Last universal common ancestor (model estimate)",
+      "startBP": 4330000000,
+      "endBP": 4090000000,
+      "precision": "range",
+      "certainty": "debated",
+      "summary": "A molecular-clock study puts the last common ancestor of all life at about 4.2 billion years ago. It is a model estimate, not a fossil.",
+      "sourceUrl": "https://doi.org/10.1038/s41559-024-02461-1"
+    },
+    {
+      "id": "earliest-life-claims",
+      "label": "Oldest claimed signs of life (debated)",
+      "startBP": 4100000000,
+      "endBP": 3700000000,
+      "precision": "range",
+      "certainty": "debated",
+      "summary": "Possible traces of life have been reported in rocks and crystals from about 4.1 to 3.7 billion years old. Each of these claims has been challenged.",
+      "sourceUrl": "https://doi.org/10.1038/s41586-018-0610-4"
+    },
+    {
+      "id": "pilbara-stromatolites",
+      "label": "Oldest widely accepted stromatolites",
+      "startBP": 3480000000,
+      "endBP": 3430000000,
+      "precision": "range",
+      "certainty": "probable",
+      "summary": "Layered mounds built by microbes in the Pilbara, Western Australia, are about 3.48 to 3.43 billion years old. They are the oldest widely accepted evidence of life.",
+      "sourceUrl": "https://doi.org/10.1038/nature04764"
+    },
+    {
+      "id": "great-oxidation-event",
+      "label": "Great Oxidation Event",
+      "startBP": 2430000000,
+      "endBP": 2220000000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "Oxygen first built up in the air from about 2.43 billion years ago. It rose and fell until it became permanent about 2.22 billion years ago.",
+      "sourceUrl": "https://doi.org/10.1038/s41586-021-03393-7"
+    },
+    {
+      "id": "paleoproterozoic-glaciations",
+      "label": "Huronian (Paleoproterozoic) ice ages",
+      "startBP": 2430000000,
+      "endBP": 2120000000,
+      "precision": "range",
+      "certainty": "debated",
+      "summary": "Several ice ages happened while oxygen was rising, about 2.43 to 2.12 billion years ago. Whether any of them covered the whole planet is debated.",
+      "sourceUrl": "https://doi.org/10.1038/s41586-021-03393-7"
+    },
+    {
+      "id": "first-eukaryotes",
+      "label": "First clear complex (eukaryotic) cells",
+      "startBP": 1650000000,
+      "endBP": 1600000000,
+      "precision": "range",
+      "certainty": "probable",
+      "summary": "The oldest clear fossils of cells with a nucleus are about 1.63 billion years old, from North China. Chemical fossils show early eukaryotes were widespread from about 1.6 billion years ago.",
+      "sourceUrl": "https://doi.org/10.1126/sciadv.adk3208"
+    },
+    {
+      "id": "sturtian-snowball",
+      "label": "Sturtian Snowball Earth",
+      "startBP": 717000000,
+      "endBP": 660000000,
+      "precision": "range",
+      "certainty": "probable",
+      "summary": "A long ice age, about 717 to 660 million years ago, with ice reaching the tropics. How completely the oceans froze is still argued.",
+      "sourceUrl": "https://doi.org/10.1130/G36511.1"
+    },
+    {
+      "id": "marinoan-snowball",
+      "label": "Marinoan Snowball Earth",
+      "startBP": 645000000,
+      "endBP": 635000000,
+      "precision": "range",
+      "certainty": "probable",
+      "summary": "A second global-scale ice age ended about 635 million years ago. Its end marks the start of the Ediacaran Period.",
+      "sourceUrl": "https://doi.org/10.1130/G36511.1"
+    },
+    {
+      "id": "ediacaran-period",
+      "label": "Ediacaran Period",
+      "startBP": 635000000,
+      "endBP": 538800000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "The last period before the Cambrian, from about 635 to 538.8 million years ago. It follows the Snowball Earth ice ages.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    },
+    {
+      "id": "ediacaran-biota",
+      "label": "Ediacaran biota",
+      "startBP": 575000000,
+      "endBP": 538800000,
+      "precision": "range",
+      "certainty": "established",
+      "summary": "The first large, complex living things appear about 575 to 570 million years ago. Many are hard to place on the tree of life.",
+      "sourceUrl": "https://doi.org/10.1130/G38284.1"
+    },
+    {
+      "id": "cambrian-begins",
+      "label": "Cambrian begins",
+      "startBP": 539000000,
+      "endBP": 538600000,
+      "precision": "about",
+      "certainty": "established",
+      "summary": "The Cambrian Period starts 538.8 ± 0.2 million years ago. This is the oldest edge of the Chronos Earth timeline today.",
+      "sourceUrl": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+    }
+  ]
+}
