@@ -56,6 +56,13 @@ export const NO_3D_NAMES = new Set([
   'cusco cathedral', // Andean Baroque colonial, not Gothic
   'newstead abbey', // a ruined priory turned country house, not an intact cathedral
   'castel del monte', // a unique octagonal castle, not a square keep
+  // Castles A, Dec 2026 (scripts/add-castles-2026-12a.mjs): forms the square
+  // curtain-and-keep archetype would misdraw.
+  'lewes castle', // two mottes with shell keeps
+  'conisbrough castle', // a round keep with six buttresses
+  'orford castle', // a round keep clasped by three square towers
+  'framlingham castle', // a curtain wall with 13 towers and no keep
+  'pontefract castle', // levelled in 1649; low ruins only
   // (Neuschwanstein un-suppressed Nov 2026: its own model now. Mirrors src/lib/panel.ts.)
   'cahokia', // great earthen mounds, not a stone stepped-pyramid
   'borobudur', // a Buddhist stupa-mandala, not a Mesoamerican stepped-pyramid
