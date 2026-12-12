@@ -29,6 +29,11 @@ export const NO_3D_NAMES = new Set([
   'palace of versailles',
   'drottningholm palace',
   'blenheim palace',
+  // Iberia and Italy (Dec 2026): palaces and a Roman rotunda, not a keep.
+  'alcázar of seville',
+  'pena palace',
+  "doge's palace",
+  "castel sant'angelo",
   'stoclet palace',
   'château de chambord',
   'alhambra',
