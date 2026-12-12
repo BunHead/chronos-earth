@@ -34,6 +34,9 @@ export const NO_3D_NAMES = new Set([
   'alhambra',
   'potala palace',
   'agra fort',
+  // US coastal forts (Dec 2026): low pentagonal masonry forts, not a square keep.
+  'fort mchenry', // pentagonal star fort, Baltimore
+  'fort sumter', // pentagonal sea fort, Charleston
   'himeji castle',
   'fort de loncin',
   'mosque-cathedral of cordoba',
