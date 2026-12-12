@@ -66,6 +66,11 @@ export const NO_3D_NAMES = new Set([
   'konark sun temple', // a stone chariot with wheels — too distinctive for a spired temple
   // (Peveril Castle un-suppressed Dec 2026: its own model now, built as the
   // fragmentary ruin it is, peverilCastle.ts. Mirrors src/lib/panel.ts.)
+  // Hastings 1066 sites, Dec 2026: both are ruins. The generic archetypes
+  // would show an intact Gothic cathedral and an intact keep. Photo only
+  // until an own model exists (scripts/add-hastings-1066-sites.mjs).
+  'battle abbey', // the abbey church is gone; gatehouse and monks' ranges remain
+  'hastings castle', // cliff-top fragments on West Hill; the keep is lost
 ]);
 
 /** Every 3D archetype buildModel() in Monument3D.tsx can actually render. */
