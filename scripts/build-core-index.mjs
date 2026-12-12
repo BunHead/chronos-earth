@@ -116,7 +116,10 @@ export const tileFileName = (cell, bucket) => `${cell.replace('|', '_')}__b${buc
 // 4,500 → 4,400 on 2 Nov 2026: fossil batches 6–9 added ~60 curated rows (~33 gzipped bytes each)
 // and tipped the headline tier over its 120 KB wire budget (headlineTier.test.ts). The cap is
 // bounded by that budget, so the ~100 lowest-ranked harvested rows give way; they stay in the full index.
-const HEADLINE_COUNT = 4400;
+// 4,400 → 4,350 on 11 Dec 2026: Castles G (13 curated rows, ~22 gzipped bytes each) tipped the
+// tier 99 bytes over the same budget, with Castles A-C (36 more curated rows) open behind it. Same
+// rule as above: the 50 lowest-ranked harvested rows give way; they stay in the full index.
+const HEADLINE_COUNT = 4350;
 
 /** The app derives wikidataId from the id ("q243", "q-af-Q182059") so the
  * skeleton needn't ship the column. Where that fails — curated rows such as
