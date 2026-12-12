@@ -64,6 +64,15 @@ export const NO_3D_NAMES = new Set([
   'malbork castle', // the world's largest BRICK castle; a grey stone keep understates it
   'tournai cathedral', // Romanesque five-tower silhouette, not twin-tower Gothic
   'konark sun temple', // a stone chariot with wheels — too distinctive for a spired temple
+  // Castles B, Dec 2026 (scripts/add-castles-2026-12b.mjs): forms the square
+  // curtain-and-keep archetype would misdraw. Prefer no 3D to a wrong one.
+  'warkworth castle', // a keep shaped like a cross, on a motte
+  'tintagel castle', // scattered ruins on a cliff and an island, no keep
+  'restormel castle', // a round shell keep
+  'raglan castle', // a late fortified palace with a six-sided Great Tower
+  'kidwelly castle', // concentric walls and a great gatehouse, no keep
+  'criccieth castle', // a twin-towered gatehouse on a headland, no keep
+  'dolbadarn castle', // a round Welsh tower
   // (Peveril Castle un-suppressed Dec 2026: its own model now, built as the
   // fragmentary ruin it is, peverilCastle.ts. Mirrors src/lib/panel.ts.)
 ]);
