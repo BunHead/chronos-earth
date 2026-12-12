@@ -121,6 +121,18 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               the model.
             </li>
             <li>
+              <b>The White House (Washington, D.C.) model:</b> a representation. Its plan is{' '}
+              <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              (ODbL), read from the{' '}
+              <a className="credit-link" href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              copy and used as published. Its ground heights are from{' '}
+              <a className="credit-link" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Terrain Tiles</a>{' '}
+              (Mapzen / Tilezen, on AWS Open Data): United States 3DEP (formerly NED) terrain data
+              courtesy of the U.S. Geological Survey (public domain). Its history is from Wikipedia and the reports it cites. The new East Wing,
+              under construction as of 11 December 2026, is a massing of its reported frame, not
+              the finished design. No aerial photo is used in the model.
+            </li>
+            <li>
               <b>Globe imagery:</b> Natural Earth II, bundled with{' '}
               <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener noreferrer">CesiumJS</a>{' '}
               (used here with no account or token).

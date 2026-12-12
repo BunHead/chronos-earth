@@ -415,6 +415,14 @@ const PLACEMENTS: Placement[] = [
   // Attached to the existing pin (cur-peveril-castle, from 1086). Stages by
   // date in STAGE_TABLE, from the Norman castle to today's ruin.
   { model: 'peveril-castle', title: 'Peveril Castle', lat: 53.34028, lon: -1.77722, builtYear: 1086, sinkM: 75.4 },
+  // The White House (components/whiteHouse.ts), in true metres round the main
+  // block's centroid in OpenStreetMap (ODbL; no aerial photo used to place it).
+  // Its y = 0 is the lowest ground, at the new East Wing's south end (about
+  // 14.2 m above sea level, AWS Terrain Tiles); the ground at the pin is about
+  // 18.1 m (the south lawn at the house 16.2 m, the north lawn 18.5-19 m), so
+  // it is sunk 4 m and the house's foundations go into the ground. New pin
+  // cur-white-house (scripts/add-white-house.mjs). Stages by date in STAGE_TABLE.
+  { model: 'white-house', title: 'The White House', lat: 38.897674, lon: -77.036553, builtYear: 1792, sinkM: 4 },
   // THE TERRACOTTA ARMY, Pit 1 (the Captain, 8 Oct 2026). Shown painted and
   // complete, roof cut away, from c. 210 BCE; the pits were burned and caved
   // in by 206 BCE (traditionally blamed on Xiang Yu's rebels) and lay buried
