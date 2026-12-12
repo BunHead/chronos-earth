@@ -44,6 +44,7 @@ const NO_3D_NAMES = new Set([
   'palace of versailles',
   'drottningholm palace',
   'blenheim palace',
+  'linlithgow palace', // roofless courtyard palace (Dec 2026), not a keep
   'stoclet palace',
   'château de chambord',
   'alhambra',
