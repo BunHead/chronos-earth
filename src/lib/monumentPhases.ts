@@ -306,6 +306,21 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // Haddon Hall (components/haddonHall.ts); the globe swaps the same stages
+    // by date (lib/stageTable.ts). Sources and hedges in the component.
+    match: 'haddon hall',
+    phases: [
+      { fromYear: 1370, yearLabel: 'c. 1370', label: 'The medieval house', model: 'haddon-hall', build: 0.2,
+        note: 'A reconstruction. The manor is in the Domesday survey (1086–87), held by William Peverel, and the Vernons had it from about 1170. What stood here before about 1370 is not known, so nothing is shown before then. The great hall, kitchens and parlour date from about 1370. The Peveril Tower is older. A wall is shown round the rest. The chapel is shown whole, but it was finished in 1427.' },
+      { fromYear: 1480, yearLabel: 'late 1400s', label: 'The gate tower and courtyards', model: 'haddon-hall', build: 0.45,
+        note: 'The house was enlarged in the 1400s, mostly by the Vernons. The four-storey gate tower on the north-west front is late 1400s. Ranges of rooms now ring both courtyards. Which range was built when is our best reading of a 1909 plan, not a record. Heights and windows are a best guess.' },
+      { fromYear: 1600, yearLabel: 'c. 1600', label: 'The long gallery and terraces', model: 'haddon-hall', build: 1,
+        note: 'The long gallery (about 33 m) was built on the south-east side around 1600; sources differ on whether it is late 1500s or early 1600s. Below it the garden was laid out in terraces; the top terrace wall, with its balustrade and ball finials, is early 1600s. Dorothy Vernon married John Manners in 1563 and the hall passed to the Manners family.' },
+      { fromYear: 1920, yearLabel: 'today', label: 'Restored', model: 'haddon-hall', build: 1,
+        note: 'The Manners family (Dukes of Rutland from 1703) lived mostly elsewhere, so the hall was left almost as it was. From the 1920s the 9th Duke restored it. It is shown as it stands today, from OpenStreetMap’s plan. This stage and the one before share one model.' },
+    ],
+  },
+  {
     match: 'parthenon',
     phases: [
       { fromYear: -447, yearLabel: '447 BCE', label: 'Temple of Athena', model: 'greek-temple',

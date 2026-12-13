@@ -287,6 +287,21 @@ letter — every rule here was paid for with a real failure.
 - "Prefer no 3D to a wrong one": if an archetype would misrepresent a site,
   suppress the site (NO_3D_NAMES, mirrored in both files) or build it right.
 
+- A house of many ranges round courtyards (Haddon Hall, Dec 2026): take
+  OpenStreetMap's ONE outline (with the courtyards as holes) and cut it into
+  ranges along the house's own long axis in a script (shapely), not by hand in
+  the model. Give each cut a key; the bits the cut lines miss go to the range
+  they share the longest wall with. Store each range's ring, a ring 0.55 m in
+  (for the parapet and the lead roof), and its outward faces, so windows and
+  merlons go only on walls that face out or onto a courtyard.
+- A tall wall made as one extruded prism is two triangles a face: shading by
+  course splits each face on its diagonal. Give a prism one flat tone.
+- A period plan with a key of dates by wall (Gotch, 1909) says which range is
+  oldest. Note its north arrow first: Haddon's is drawn south-up.
+- Wikipedia answered 429 to the API, but `index.php?title=...&action=raw` and
+  the page PDF came through after a short wait. Wikidata's query service with
+  an `EntitySearch` mwapi call finds a place's point when the plain search fails.
+
 ## Review gates (all must pass before ship)
 
 `npx tsc --noEmit` · `npx vitest run` (167+) · `npm run build` · renders read

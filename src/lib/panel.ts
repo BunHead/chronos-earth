@@ -156,6 +156,9 @@ export function monumentModelForName(name: string): string | null {
   // fragmentary ruin (peverilCastle.ts). It was suppressed until it had one:
   // the generic intact keep overstated it.
   if (/peveril castle|castleton castle/.test(n)) return 'peveril-castle';
+  // Haddon Hall near Bakewell: a medieval and Tudor manor house round two
+  // courtyards, not a castle (haddonHall.ts). Only its own name routes here.
+  if (/haddon hall/.test(n)) return 'haddon-hall';
   // Neuschwanstein on its ridge, through its history (neuschwanstein.ts) —
   // before the generic castle bucket, which could only give it a square fort.
   if (/neuschwanstein/.test(n)) return 'neuschwanstein';
