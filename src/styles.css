@@ -1104,6 +1104,79 @@ a.credit-link:focus-visible {
   margin-bottom: 14px;
 }
 
+/* Evidence label under a record's date (components/EvidenceLabel.tsx,
+   lib/evidence.ts): Fact / Well supported / Debated / Theory / Legend. Text
+   plus a shape and a solid or dashed border, never colour alone; skin
+   colours only, so it keeps the skin's AA contrast. Native <details>. */
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: -8px 0 14px;
+  font-size: 13px;
+}
+.evidence-details[open] {
+  flex-basis: 100%;
+}
+.evidence-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px; /* WCAG 2.2 AA 2.5.8 target size */
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+}
+.evidence-summary::-webkit-details-marker {
+  display: none;
+}
+.evidence-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: calc(10px * var(--r-scale));
+  font-weight: 600;
+}
+/* The less certain levels get a dashed border as well as their own shape. */
+.evidence--debated .evidence-chip,
+.evidence--theory .evidence-chip,
+.evidence--legend .evidence-chip {
+  border-style: dashed;
+}
+.evidence-why {
+  color: var(--text-dim);
+  text-decoration: underline;
+}
+.evidence-body {
+  margin: 6px 0 2px;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+.evidence-body p {
+  margin: 0 0 4px;
+}
+.evidence-key {
+  color: var(--text);
+  font-weight: 600;
+}
+.evidence-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+/* The skin-aware focus ring, as for the panel's other source links: the global
+   #7fd0ff ring is 1.5:1 on the Atlas paper (WCAG 2.2 AA 1.4.11;
+   evidenceLabel.test.ts checks it). */
+.evidence-summary:focus-visible,
+.evidence-source:focus-visible {
+  outline-color: var(--text);
+}
+
 .info-actions {
   display: flex;
   gap: 8px;

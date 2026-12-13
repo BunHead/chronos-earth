@@ -385,6 +385,10 @@ export interface PanelContent {
   summaryChecked?: boolean;
   /** Where the hand-checked text came from, shown as "Source" under it. */
   sourceUrl?: string;
+  /** How sure the record is (Fact / Well supported / Debated / Theory /
+   * Legend), why, how exact its date and point are, and a source to check
+   * (lib/evidence.ts). Shown under the date as a small label. */
+  evidence?: import('./evidence').Evidence;
   /** A licensed source credited in a small line under the text (a Pleiades
    * place: "Pleiades gazetteer · CC-BY 3.0"), not in the panel's body. */
   credit?: { label: string; url: string; licence: string };
