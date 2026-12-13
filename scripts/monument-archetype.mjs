@@ -66,6 +66,11 @@ export const NO_3D_NAMES = new Set([
   'konark sun temple', // a stone chariot with wheels — too distinctive for a spired temple
   // (Peveril Castle un-suppressed Dec 2026: its own model now, built as the
   // fragmentary ruin it is, peverilCastle.ts. Mirrors src/lib/panel.ts.)
+  // Gaps H1 (Dec 2026, scripts/add-gaps-world-2026-12.mjs): the generic square
+  // keep would misrepresent these (as it would Himeji Castle, above).
+  'summer palace', // a park of lakes, halls and pavilions, not one keep
+  'osaka castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  'matsumoto castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
 ]);
 
 /** Every 3D archetype buildModel() in Monument3D.tsx can actually render. */

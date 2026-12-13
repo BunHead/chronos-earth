@@ -79,6 +79,11 @@ const NO_3D_NAMES = new Set([
   'konark sun temple',
   // (Peveril Castle un-suppressed Dec 2026: it has its own model now, built as
   // the fragmentary ruin it is, peverilCastle.ts. Mirrors scripts/monument-archetype.mjs.)
+  // Gaps H1 (Dec 2026, scripts/add-gaps-world-2026-12.mjs): the generic square
+  // keep would misrepresent these (as it would Himeji Castle, above).
+  'summer palace', // a park of lakes, halls and pavilions, not one keep
+  'osaka castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  'matsumoto castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
 ]);
 
 /** Pick a 3D model for an imported monument event from its name, so every
