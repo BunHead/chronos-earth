@@ -117,6 +117,7 @@ const FLEET = [
   ['wollaton-hall', 'Wollaton Hall'],
   ['derby-cathedral', 'Derby Cathedral'],
   ['peveril-castle', 'Peveril Castle'],
+  ['haddon-hall', 'Haddon Hall'],
 ];
 
 // Ruin variants — only for monuments that genuinely stand as ruins today,
@@ -249,6 +250,10 @@ const BUILD_STAGES = [
   // · b50 complete by 1300 · b70 lead removal ordered 1374 (roofless: our
   // interpretation) · '' the ruin recorded in 1609, shown by today's remains. Dates in STAGE_TABLE (lib/stageTable.ts).
   ['peveril-castle', 'Peveril Castle', [10, 30, 50, 70]],
+  // Haddon Hall: b20 the medieval house c. 1370 (reconstructed) · b45 the gate
+  // tower and the ranges round both courtyards, late 1400s · '' the long gallery
+  // and the terraces c. 1600, as today. Dates in STAGE_TABLE (lib/stageTable.ts).
+  ['haddon-hall', 'Haddon Hall', [20, 45]],
   // The Colossus of Rhodes (a representation): b30 being built c. 292 BCE ·
   // '' standing c. 280 BCE · b60 thrown down c. 226 BCE · -ruin (above) the
   // weathered remains. Dates in STAGE_TABLE (lib/stageTable.ts).

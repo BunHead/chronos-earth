@@ -9,6 +9,7 @@
 
 import MESO_TEMPLES from '../data/meso-temples.json';
 import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
+import { HADDON_FIT_WIDTH_M } from './haddonFit';
 
 export interface MonumentFit {
   /** Real-world footprint width in metres. */
@@ -238,6 +239,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // metres round the pin, on its crag's ground block (168 m square, the same in
   // every stage: one shared constant, lib/peverilFit.ts), so the facing is 0.
   'peveril-castle': { widthM: PEVERIL_FIT_WIDTH_M, facingDeg: 0 },
+  // Haddon Hall (components/haddonHall.ts), authored north-up in true metres
+  // round the pin on its ground block (165 m east to west, the same in every
+  // stage: one shared constant, lib/haddonFit.ts), so the facing is 0.
+  'haddon-hall': { widthM: HADDON_FIT_WIDTH_M, facingDeg: 0 },
   'terracotta-army': { widthM: 266, facingDeg: 0 }, // Pit 1 (230 m) + its rim, authored north-up in true metres
   // 3D monuments batch 2, built in TRUE METRES (lib/landmarkMesh.ts): the
   // width is each model's own span (manifest footprint), so scale ×1.

@@ -40,6 +40,7 @@ import { buildHardwickHall } from './hardwickHall';
 import { buildWollatonHall } from './wollatonHall';
 import { buildDerbyCathedral } from './derbyCathedral';
 import { buildPeverilCastle } from './peverilCastle';
+import { buildHaddonHall } from './haddonHall';
 import { buildRoyalMile } from './royalMile';
 import { buildGreatWallSection, isGwSectionModel, SPECS as GW_SPECS, GW_SECTION_MODELS } from './greatWallSections';
 import { buildCanongate } from './canongate';
@@ -5859,6 +5860,13 @@ export function buildModel(
     ground = '#6f8a49';
     buildPeverilCastle(group, buildFrac);
     // It builds its own ruin (the last stage): never the generic collapse.
+    group.userData.selfRuined = true;
+  } else if (model === 'haddon-hall') {
+    // Haddon Hall on its slope above the Wye, from the medieval house to the
+    // long gallery and terraced garden (haddonHall.ts). A representation. It
+    // stands roofed today: it never builds a ruin.
+    ground = '#6d8d48';
+    buildHaddonHall(group, buildFrac);
     group.userData.selfRuined = true;
   } else if (model.startsWith('meso-')) {
     // A whole-site temple measured off OpenStreetMap (scripts/build-meso-site.mjs).

@@ -1291,5 +1291,17 @@
   "peveril-castle-b70": {
     "footprint": 16.8,
     "kb": 76
+  },
+  "haddon-hall": {
+    "footprint": 16.5,
+    "kb": 80
+  },
+  "haddon-hall-b20": {
+    "footprint": 16.5,
+    "kb": 47
+  },
+  "haddon-hall-b45": {
+    "footprint": 16.5,
+    "kb": 58
   }
 }
