@@ -52,6 +52,13 @@ describe('guided journeys: the data', () => {
     }
   });
 
+  it('calls the Asia years milestones (not all building dates) and names Samarkand as the UNESCO property', () => {
+    const t = tours.find((x) => x.id === 'palaces-temples-asia')!;
+    expect(t.steps[0].text).toMatch(/milestone/);
+    expect(t.steps[0].text).not.toMatch(/were built between/);
+    expect(t.steps.find((s) => s.title === 'The Registan, Samarkand')!.text).toMatch(/Part of the UNESCO World Heritage Site of Samarkand \(2001\)/);
+  });
+
   it('flies each Asia stop to its pin, at a year when the pin is on the globe', () => {
     const PINS: Record<string, string> = {
       'Hampi, India': 'cur-hampi',
@@ -93,6 +100,18 @@ describe('guided journeys: the tour card (WCAG 2.2 AA)', () => {
     const html = renderToStaticMarkup(createElement(Tours, { active: silk, step: silk.steps.length - 1, onStep: noop, onExit: noop }));
     expect(html).toContain('<h4>Sources for this journey</h4>');
     for (const s of silk.sources!) expect(html).toContain(`href="${s.url}"`);
+  });
+
+  it('keeps the card on screen at any size: it scrolls, and goes to the top on short screens (1.4.10, 2.4.11)', () => {
+    const css = readFileSync('src/styles.css', 'utf8');
+    const card = css.slice(css.indexOf('.tour-card {'), css.indexOf('}', css.indexOf('.tour-card {')));
+    expect(card).toMatch(/max-height: calc\(100dvh - var\(--timeline-height\) - 88px\)/);
+    expect(card).toMatch(/overflow-y: auto/);
+    const short = css.indexOf('@media (max-height: 520px) {\n  .tour-card {');
+    expect(short).toBeGreaterThan(-1);
+    expect(css.slice(short, css.indexOf('}', short))).toMatch(/top: 8px;\s+bottom: auto;\s+max-height: calc\(100vh - 16px\)/);
+    const html = renderToStaticMarkup(createElement(Tours, { active: silk, step: 0, onStep: noop, onExit: noop }));
+    expect(html).toContain('<div class="tour-card" role="region" aria-label="Tour: The Silk Road">');
   });
 
   it('gives the source links the skin-aware focus ring and a 24 px target', () => {

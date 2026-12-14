@@ -926,15 +926,15 @@
    "id": "palaces-temples-asia",
    "emoji": "🏯",
    "title": "Palaces and Temples of Asia",
-   "description": "Seven great buildings of Asia, oldest first: when each was built, and what happened to it.",
+   "description": "Seven great sites of Asia, in date order: a milestone at each, and what happened next.",
    "steps": [
     {
      "year": 1336,
      "lon": 100,
      "lat": 30,
      "altitude": 9000000,
-     "title": "Great buildings of Asia",
-     "text": "This journey visits seven great buildings of Asia, oldest first, from India to Japan. They were built between 1336 and 1796. Each stop says what has happened to the building since."
+     "title": "Great sites of Asia",
+     "text": "This journey visits seven great sites of Asia, from India to Japan. Each stop is dated by a milestone there, from 1336 to 1796: a rise to power, a founding or a building. Each says what has happened since."
     },
     {
      "year": 1336,
@@ -981,7 +981,7 @@
      "lat": 39.6547,
      "altitude": 1500,
      "title": "The Registan, Samarkand",
-     "text": "Three madrasas: Ulugh Beg's, built in 1417-1420, then the Sherdar Madrasa (1619-1636) and the Tillakori Madrasa (1646-1660). A UNESCO World Heritage Site (2001).",
+     "text": "Three madrasas: Ulugh Beg's, built in 1417-1420, then the Sherdar Madrasa (1619-1636) and the Tillakori Madrasa (1646-1660). Part of the UNESCO World Heritage Site of Samarkand (2001).",
      "source": {
       "label": "Wikipedia: Registan",
       "url": "https://en.wikipedia.org/wiki/Registan",

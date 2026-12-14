@@ -33,7 +33,7 @@ export default function Tours({ active, step, onStep, onExit }: ToursProps) {
   const last = step >= active.steps.length - 1;
 
   return (
-    <div className="tour-card">
+    <div className="tour-card" role="region" aria-label={`Tour: ${active.title}`}>
       <div className="tour-head">
         <span className="tour-kicker">
           {active.emoji} {active.title} · stop {step + 1} of {active.steps.length}
