@@ -39,6 +39,12 @@ const MODEL_BY_ID: Record<string, string> = {
 const NO_3D_NAMES = new Set([
   'elmina castle',
   'riber castle',
+  // Gaps H2 Britain, Dec 2026 (scripts/add-gaps-britain-2026-12.mjs): "abbey"
+  // calls up the intact-cathedral model, which suits none of these.
+  'calke abbey', // a Baroque country house, never an abbey
+  'whitby abbey', // a roofless ruin on a cliff
+  'rievaulx abbey', // a roofless Cistercian ruin
+  'tintern abbey', // a roofless Cistercian ruin
   'brimstone hill fortress national park',
   'forth bridge',
   'palace of versailles',
