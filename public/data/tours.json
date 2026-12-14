@@ -921,6 +921,256 @@
      "text": "The brick and stone wall most people know was built by the Ming. This part near Beijing dates from 1505. Take the Great Wall tour to fly along the whole wall."
     }
    ]
+  },
+  {
+   "id": "palaces-temples-asia",
+   "emoji": "🏯",
+   "title": "Palaces and Temples of Asia",
+   "description": "Seven great buildings of Asia, oldest first: when each was built, and what happened to it.",
+   "steps": [
+    {
+     "year": 1336,
+     "lon": 100,
+     "lat": 30,
+     "altitude": 9000000,
+     "title": "Great buildings of Asia",
+     "text": "This journey visits seven great buildings of Asia, oldest first, from India to Japan. They were built between 1336 and 1796. Each stop says what has happened to the building since."
+    },
+    {
+     "year": 1336,
+     "lon": 76.4622,
+     "lat": 15.3345,
+     "altitude": 8000,
+     "title": "Hampi, India",
+     "text": "The Vijayanagara Empire arose here in 1336; temples stood here even earlier. Its city was conquered, pillaged and destroyed in 1565, and has been in ruins since. A UNESCO World Heritage Site (1986).",
+     "source": {
+      "label": "Wikipedia: Hampi",
+      "url": "https://en.wikipedia.org/wiki/Hampi",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1395,
+     "lon": 126.9768,
+     "lat": 37.5799,
+     "altitude": 2500,
+     "title": "Gyeongbokgung, Seoul",
+     "text": "Built in 1395 as the first royal palace of the Joseon dynasty. It burned down in 1592, in the Imjin War, and was rebuilt by 1888. Dozens of its buildings have been recreated since 1990.",
+     "source": {
+      "label": "Wikipedia: Gyeongbokgung",
+      "url": "https://en.wikipedia.org/wiki/Gyeongbokgung",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1397,
+     "lon": 135.7285,
+     "lat": 35.0395,
+     "altitude": 1500,
+     "title": "Kinkaku-ji, Kyoto",
+     "text": "The Temple of the Golden Pavilion. Its history dates to 1397, when the shōgun Ashikaga Yoshimitsu bought the estate. A young monk burned the pavilion down on 2 July 1950; today's is a close copy, rebuilt in 1955.",
+     "source": {
+      "label": "Wikipedia: Kinkaku-ji",
+      "url": "https://en.wikipedia.org/wiki/Kinkaku-ji",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1420,
+     "lon": 66.9756,
+     "lat": 39.6547,
+     "altitude": 1500,
+     "title": "The Registan, Samarkand",
+     "text": "Three madrasas: Ulugh Beg's, built in 1417-1420, then the Sherdar Madrasa (1619-1636) and the Tillakori Madrasa (1646-1660). A UNESCO World Heritage Site (2001).",
+     "source": {
+      "label": "Wikipedia: Registan",
+      "url": "https://en.wikipedia.org/wiki/Registan",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1694,
+     "lon": 91.1169,
+     "lat": 29.6578,
+     "altitude": 2500,
+     "title": "Potala Palace, Lhasa",
+     "text": "The present palace was begun in 1645 for the 5th Dalai Lama, and work went on until 1694. It is now a museum, and a UNESCO World Heritage Site (1994).",
+     "source": {
+      "label": "Wikipedia: Potala Palace",
+      "url": "https://en.wikipedia.org/wiki/Potala_Palace",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1764,
+     "lon": 116.2689,
+     "lat": 39.9975,
+     "altitude": 4000,
+     "title": "The Summer Palace, Beijing",
+     "text": "The Qianlong Emperor began it around 1749 and it was finished in 1764. British and French forces sacked and burned it in 1860; it was damaged again in 1900 and restored. A UNESCO World Heritage Site (1998).",
+     "source": {
+      "label": "Wikipedia: Summer Palace",
+      "url": "https://en.wikipedia.org/wiki/Summer_Palace",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1796,
+     "lon": 127.0102,
+     "lat": 37.2807,
+     "altitude": 3000,
+     "title": "Hwaseong Fortress, Suwon",
+     "text": "King Jeongjo built it from 1794 to 1796, to honour his father. Badly damaged in the Korean War, it was restored from the 1970s using the book that records how it was built. A UNESCO World Heritage Site (1997).",
+     "source": {
+      "label": "Wikipedia: Hwaseong Fortress",
+      "url": "https://en.wikipedia.org/wiki/Hwaseong_Fortress",
+      "licence": "CC BY-SA 4.0"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia articles on each building (read 13 Dec 2026)",
+     "url": "https://en.wikipedia.org/wiki/Hampi",
+     "licence": "CC BY-SA 4.0"
+    },
+    {
+     "label": "Wikidata: each building's location",
+     "url": "https://www.wikidata.org/wiki/Q26732",
+     "licence": "CC0"
+    }
+   ]
+  },
+  {
+   "id": "silk-road",
+   "emoji": "🐫",
+   "title": "The Silk Road",
+   "description": "The land routes that joined China to the West for 1,500 years: who opened them, the cities on the way, and how they faded.",
+   "steps": [
+    {
+     "year": -138,
+     "lon": 75,
+     "lat": 38,
+     "altitude": 9000000,
+     "title": "Roads across Asia",
+     "text": "The Silk Road was a web of land routes, over 6,400 km long, used from about 114 BCE to the mid-1400s. Silk went west; horses, wine and gold went east. So did religions, ideas, and disease.",
+     "source": {
+      "label": "Wikipedia: Silk Road",
+      "url": "https://en.wikipedia.org/wiki/Silk_Road",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": -138,
+     "lon": 108.85833,
+     "lat": 34.30833,
+     "altitude": 60000,
+     "title": "Chang'an: the eastern end",
+     "text": "Chang'an, the Han capital, was the eastern end of the Silk Road. In 138 BCE the Han court sent the envoy Zhang Qian west with 99 men. He came back in 125 BCE, and his journeys opened the road.",
+     "source": {
+      "label": "Wikipedia: Zhang Qian",
+      "url": "https://en.wikipedia.org/wiki/Zhang_Qian",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 100,
+     "lon": 75.9938,
+     "lat": 39.4681,
+     "altitude": 60000,
+     "title": "Kashgar: an oasis on the road",
+     "text": "Kashgar has been an important oasis on the Silk Road for thousands of years. It is one of the oldest cities in the world still lived in.",
+     "source": {
+      "label": "Wikipedia: Kashgar",
+      "url": "https://en.wikipedia.org/wiki/Kashgar",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1200,
+     "lon": 62.1925,
+     "lat": 37.66278,
+     "altitude": 60000,
+     "title": "Merv: a great oasis city",
+     "text": "Merv is the oldest and best-preserved of the Silk Road's oasis cities in Central Asia. In the 1100s and 1200s it may have been the largest city in the world. In 1221 it opened its gates to a Mongol army and was largely destroyed.",
+     "source": {
+      "label": "Wikipedia: Merv",
+      "url": "https://en.wikipedia.org/wiki/Merv",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1271,
+     "lon": 75,
+     "lat": 38,
+     "altitude": 6000000,
+     "title": "Marco Polo's journey",
+     "text": "Marco Polo travelled through Asia along the Silk Road between 1271 and 1295, and got home after 24 years.",
+     "source": {
+      "label": "Wikipedia: Marco Polo",
+      "url": "https://en.wikipedia.org/wiki/Marco_Polo",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 1453,
+     "lon": 60,
+     "lat": 38,
+     "altitude": 9000000,
+     "title": "The roads fade",
+     "text": "The land routes were busy until the mid-1400s. From 1453 the Ottoman Empire began competing with other gunpowder empires. Plague also travelled the Silk Road, possibly helping to spread the Black Death.",
+     "source": {
+      "label": "Wikipedia: Silk Road",
+      "url": "https://en.wikipedia.org/wiki/Silk_Road",
+      "licence": "CC BY-SA 4.0"
+     }
+    },
+    {
+     "year": 2014,
+     "lon": 90,
+     "lat": 40,
+     "altitude": 5000000,
+     "title": "A name, and a World Heritage Site",
+     "text": "The name 'Silk Road' was made popular in 1877 by Ferdinand von Richthofen. In 2014 UNESCO made the Chang'an-Tianshan corridor of the Silk Road a World Heritage Site.",
+     "source": {
+      "label": "Wikipedia: Silk Road",
+      "url": "https://en.wikipedia.org/wiki/Silk_Road",
+      "licence": "CC BY-SA 4.0"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "label": "Wikipedia: Silk Road",
+     "url": "https://en.wikipedia.org/wiki/Silk_Road",
+     "licence": "CC BY-SA 4.0"
+    },
+    {
+     "label": "Wikipedia: Zhang Qian",
+     "url": "https://en.wikipedia.org/wiki/Zhang_Qian",
+     "licence": "CC BY-SA 4.0"
+    },
+    {
+     "label": "Wikipedia: Chang'an (its position)",
+     "url": "https://en.wikipedia.org/wiki/Chang%27an",
+     "licence": "CC BY-SA 4.0"
+    },
+    {
+     "label": "Wikipedia: Kashgar",
+     "url": "https://en.wikipedia.org/wiki/Kashgar",
+     "licence": "CC BY-SA 4.0"
+    },
+    {
+     "label": "Wikipedia: Merv",
+     "url": "https://en.wikipedia.org/wiki/Merv",
+     "licence": "CC BY-SA 4.0"
+    },
+    {
+     "label": "Wikipedia: Marco Polo",
+     "url": "https://en.wikipedia.org/wiki/Marco_Polo",
+     "licence": "CC BY-SA 4.0"
+    }
+   ]
   }
  ]
 }

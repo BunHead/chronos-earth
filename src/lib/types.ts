@@ -205,6 +205,16 @@ export interface TourStep {
   text: string;
   /** Optionally open this battle's info panel at this stop. */
   battleId?: string;
+  /** Where this stop's facts come from, shown as a link under its text. */
+  source?: TourSource;
+}
+
+/** A source for a tour or a stop: what it is, where, and its licence. */
+export interface TourSource {
+  label: string;
+  url: string;
+  /** e.g. "CC BY-SA 4.0". */
+  licence?: string;
 }
 
 export interface Tour {
@@ -213,6 +223,8 @@ export interface Tour {
   title: string;
   description: string;
   steps: TourStep[];
+  /** The journey's sources, listed on its last stop. */
+  sources?: TourSource[];
 }
 
 /* ------------------------------------------------------------------ *

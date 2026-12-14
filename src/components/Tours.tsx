@@ -44,6 +44,32 @@ export default function Tours({ active, step, onStep, onExit }: ToursProps) {
       </div>
       <h3>{current.title}</h3>
       <p>{current.text}</p>
+      {current.source && (
+        <p className="tour-source">
+          Source:{' '}
+          <a href={current.source.url} target="_blank" rel="noopener noreferrer">
+            {current.source.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          {current.source.licence && <> · {current.source.licence}</>}
+        </p>
+      )}
+      {last && active.sources && active.sources.length > 0 && (
+        <div className="tour-sources">
+          <h4>Sources for this journey</h4>
+          <ul>
+            {active.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                {s.licence && <> · {s.licence}</>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="tour-controls">
         {speechAvailable() && (
           <button
