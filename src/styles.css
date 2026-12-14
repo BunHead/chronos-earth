@@ -441,40 +441,6 @@ dialog.modal-overlay {
   }
 }
 
-/* Painted-wall scenes behind the minimap — each age's picture, fading into
-   its neighbours over the era colours. */
-.backdrop-scene {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 17%;
-  transform: translateX(-50%);
-  background-size: cover;
-  background-position: center 30%;
-  opacity: 0;
-  transition: opacity 0.9s ease;
-  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-  filter: saturate(0.75) contrast(0.95);
-  pointer-events: none;
-  z-index: 1;
-}
-.backdrop-scene.loaded {
-  opacity: 0.48;
-}
-/* Detail-rail variant: wider scenes, kept soft under ticks and pins. */
-.backdrop-scene.detail {
-  width: 26%;
-}
-.backdrop-scene.detail.loaded {
-  opacity: 0.3;
-}
-/* When zoomed in, the minimap is a thin strip — keep its scenes subtle so the
-   detail rail below stays the star. */
-.timeline.zoomed .backdrop-scene.loaded {
-  opacity: 0.3;
-}
-
 /* Region mode: the mural's own photos wash across the frame as a backdrop —
    reaching the TOP of the timeline however tall it is dragged. */
 .mural-collage {
@@ -1620,17 +1586,17 @@ a.credit-link:focus-visible {
 /* Grab the timeline's top edge to grow or shrink it (globe reflows too). */
 .timeline-grip {
   position: absolute;
-  top: -5px;
+  top: -14px;
   left: 0;
   right: 0;
-  height: 12px;
+  height: 24px;
   cursor: ns-resize;
   z-index: 25;
 }
 .timeline-grip::after {
   content: '';
   position: absolute;
-  top: 4px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
   width: 56px;
@@ -1903,67 +1869,61 @@ a.credit-link:focus-visible {
 .timeline.zoomed .track.minimap { height: 28px; }
 .track.detail { height: 58px; overflow: hidden; }
 
-/* The rails: one continuous band of era colours (gradient set inline by
-   Timeline.tsx) under a plaster-light "wall of time" texture. */
+/* Continuous, calibrated age bands. Keep the colour visible beneath labels. */
 .rail,
 .detail-rail {
   position: absolute;
   inset: 0;
-  background: #2a3445; /* fallback under the inline era gradient */
-  border-radius: calc(12px * var(--r-scale));
+  border-radius: calc(8px * var(--r-scale));
   overflow: hidden;
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.06);
+  outline: 1px solid var(--text);
+  box-shadow: inset 0 1px 0 #ffffff70, inset 0 -1px 0 #0008;
 }
 
-/* Mural texture: soft top light, deepening shade below, faint brush strokes. */
 .rail::before,
 .detail-rail::before {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.03) 38%, rgba(0, 0, 0, 0.16) 78%, rgba(0, 0, 0, 0.34)),
-    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 7px),
-    repeating-linear-gradient(245deg, rgba(0, 0, 0, 0.05) 0 3px, transparent 3px 9px);
+  background: linear-gradient(#fff2, transparent 35%, #0f12234d);
   pointer-events: none;
 }
 
-/* A faint reading line through the middle of the overview mural. */
-.rail::after {
-  content: '';
+.era-label,
+.detail-age-label {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 2px;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
-  pointer-events: none;
-}
-
-/* Era names written onto the mural like frieze captions (overview only). */
-.era-label {
-  position: absolute;
-  top: 50%;
-  /* `left` + `width` ARE the label's own box (lib/eraLabels.ts): centre the
-     text inside it, and ellipsise what will not fit. This used to translate
-     -50% horizontally as if `left` were the centre, which shifted every era
-     name half a label to the left of its band (found 11 Oct 2026). */
-  transform: translateY(-50%);
   text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75), 0 0 12px rgba(0, 0, 0, 0.4);
+  line-height: 1.35;
   white-space: nowrap;
   pointer-events: none;
-  user-select: none;
-  z-index: 1;
+  z-index: 2;
+}
+
+.era-label {
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: .04em;
+}
+
+.detail-age-label { top: 4px; }
+
+.era-label span,
+.detail-age-label span,
+.tick-label {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #fff;
+  background: #1a1c28;
+}
+
+.era-label span,
+.detail-age-label span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .timeline.zoomed .era-label { display: none; }
@@ -1997,10 +1957,10 @@ a.credit-link:focus-visible {
   left: 4px;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
   white-space: nowrap;
 }
+
+.tick-mark.trailing .tick-label { left: auto; right: 4px; }
 
 /* Battle event pins sitting at the top of a rail. */
 .battle-pin {
@@ -2008,17 +1968,17 @@ a.credit-link:focus-visible {
   top: 0;
   transform: translateX(-50%);
   z-index: 4;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: none;
-  background: transparent;
-  color: #ff6b6b;
+  border-radius: 50%;
+  background: #27202c;
+  color: #ffe7c5;
   font-size: 12px;
   line-height: 1;
   cursor: pointer;
-  opacity: 0.78;
-  transition: opacity 0.12s, transform 0.12s;
+  transition: transform 0.12s;
 }
 
 .battle-pin:hover {
@@ -2034,8 +1994,9 @@ a.credit-link:focus-visible {
 /* A battle that is happening "now" flares red on the timeline, in step with
    the red war borders on the globe. */
 .battle-pin.hot {
-  color: #ff2d2d;
-  text-shadow: 0 0 6px rgba(255, 45, 45, 0.9);
+  color: #fff;
+  background: #792b43;
+  border: 2px solid #fff;
   animation: pin-flare 1.1s ease-in-out infinite;
   z-index: 5;
 }
@@ -2055,9 +2016,9 @@ a.credit-link:focus-visible {
 .playhead {
   position: absolute;
   top: 50%;
-  width: 18px;
-  height: 18px;
-  margin-left: -9px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
   transform: translateY(-50%);
   background: var(--accent);
   border: 2px solid #eaf3ff;
@@ -2629,9 +2590,9 @@ a.credit-link:focus-visible {
   }
 
   .playhead {
-    width: 22px;
-    height: 22px;
-    margin-left: -11px;
+    width: 24px;
+    height: 24px;
+    margin-left: -12px;
   }
 
   .track.minimap { height: 50px; }
@@ -3625,11 +3586,16 @@ a.credit-link:focus-visible {
 .app[data-lite] .battle-pin.hot,
 .app[data-lite] .playhead.playing,
 .app[data-lite] .bl-war { animation: none; }
-.app[data-lite] .backdrop-scene {
-  transition-duration: 180ms;
-  filter: none;
-}
 :root[data-reduce-motion] .app[data-lite] .mural-circle { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .app[data-lite] .mural-circle { animation: none; }
+}
+
+/* Two-tone rings stay visible on either pale or dark age bands. */
+.timeline .playhead:focus-visible,
+.timeline .battle-pin:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px #1a1c28;
+  z-index: 6;
 }
