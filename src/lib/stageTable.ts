@@ -359,23 +359,22 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1370, suffix: '-b20' }, // the medieval house (reconstructed)
     { from: 1480, suffix: '-b45' }, // the gate tower and the ranges round both courtyards
     { from: 1600, suffix: '' },     // the long gallery and the terraces: today's plan
+  ],
   // The White House (components/whiteHouse.ts). Dates: Wikipedia 'White House'
   // and 'White House State Ballroom' (read 11 Dec 2026) and the reports they
   // cite; the whitewash (1798) from the White House Historical Association as
-  // quoted in search results. Hedges are in the phase notes. Each stage is one
-  // .glb piece. The 1927 third floor and the 1934 West Wing are shown from 1942.
+  // quoted in search results. Hedges are in the phase notes.
+  // SEVEN files, one piece each, so the fleet stays under its 1,800-piece budget
+  // (modelFiles.test.ts: main had 1,792 after Haddon Hall). The builder keeps all
+  // eleven stages; the globe never shows a part before it was built, so a change
+  // between two files appears at the next one (the phase notes say so).
   'white-house': [
-    { from: 1792, suffix: '-b10' }, // the cornerstone, 13 October 1792: the walls rising
-    { from: 1800, suffix: '-b20' }, // John Adams moves in, 1 November 1800
+    { from: 1792, suffix: '-b20' }, // the cornerstone, 13 October 1792 (Hoban's house, built 1792-1800)
     { from: 1814, suffix: '-b30' }, // burned by British forces, 24 August 1814
     { from: 1817, suffix: '-b20' }, // rebuilt 1815-17 (Monroe moves in, October 1817)
-    { from: 1824, suffix: '-b40' }, // the South Portico
-    { from: 1830, suffix: '-b50' }, // the North Portico (1829-30)
+    { from: 1830, suffix: '-b50' }, // both porticoes: the South (1824) and the North (1829-30)
     { from: 1902, suffix: '-b60' }, // the West Wing, the East entrance, the colonnades
-    { from: 1942, suffix: '-b70' }, // the East Wing's second storey (third floor 1927, West Wing 1934)
-    { from: 1948, suffix: '-b90' }, // the Truman Balcony
-    { from: 1949, suffix: '-b80' }, // the Truman reconstruction, 1949-52
-    { from: 1952, suffix: '-b90' }, // the house as rebuilt (the Trumans back 27 March 1952)
+    { from: 1948, suffix: '-b90' }, // the Truman Balcony; with the 1927 roof, 1934 West Wing, 1942 East Wing
     { from: 2025, suffix: '-b95' }, // the East Wing pulled down from 20 October 2025
     { from: 2026, suffix: '' },     // the new wing's steel frame (topped out 4 Nov 2026)
   ],

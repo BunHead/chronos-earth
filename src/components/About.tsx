@@ -133,6 +133,8 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               SRTM terrain data courtesy of the U.S. Geological Survey. Which range is which follows
               J. A. Gotch's 1909 plan; its history is from Wikipedia, citing Historic England. No
               aerial photo is used in the model.
+            </li>
+            <li>
               <b>The White House (Washington, D.C.) model:</b> a representation. Its plan is{' '}
               <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
               (ODbL), read from the{' '}

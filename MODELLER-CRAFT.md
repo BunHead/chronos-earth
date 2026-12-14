@@ -196,9 +196,12 @@ letter — every rule here was paid for with a real failure.
 - A hollow shell (rising, burned, gutted) must not carry a full-plan belt
   course or entablature: a solid slab at that height reads as a roof. Draw
   bands round a shell as four strips.
-- The fleet budget was 1,785 of 1,800 pieces when the White House joined, so
-  its eleven stages are ONE piece each (every colour in vertex colours, all
-  'matte', glass as a dark colour), taking the fleet to 1,796.
+- The fleet budget was tight when the White House joined, so each of its
+  stages is ONE piece (every colour in vertex colours, all 'matte', glass as a
+  dark colour). After Haddon Hall took main to 1,792 of 1,800, only seven of
+  its eleven builder stages are exported (1,799): STAGE_TABLE never shows a
+  part before it was built, and the phase notes say when a change waits for
+  the next file.
 
 ## Scene truths
 

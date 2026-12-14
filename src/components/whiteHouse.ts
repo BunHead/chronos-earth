@@ -69,7 +69,9 @@ import { Kit, rnd } from './wonderKit';
  * end); the south lawn at the house is G, the north lawn NG. The house stands
  * on a hidden foundation from y = 0 (the globe's ground covers it).
  *
- * THROUGH TIME (buildFrac, the phase bar and the globe's dated stages):
+ * THROUGH TIME (buildFrac). The globe ships SEVEN of these as .glb files
+ * (stages 2, 3, 5, 6, 9, 10 and 11: the fleet's piece budget); the others stay
+ * in the builder for the workshop. Dates in lib/stageTable.ts:
  *   1  < 0.15   1792: the walls rising
  *   2  < 0.25   1800: Hoban's house (and again from 1817, rebuilt)
  *   3  < 0.35   1814: burned, a roofless shell

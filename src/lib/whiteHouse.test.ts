@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import * as THREE from 'three';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { monumentModelForName } from './panel';
 import { phasesFor, phaseIndexAt } from './monumentPhases';
 import { STAGE_TABLE, stageFor } from './stageTable';
@@ -16,9 +16,10 @@ import { PIN, applyWhiteHouse } from '../../scripts/add-white-house.mjs';
 const U = 0.1; // the model's metres → units
 /** The build fraction of each exported stage, in order (scripts/export-models.mjs). */
 const STAGES: Array<[string, number]> = [
-  ['-b10', 0.1], ['-b20', 0.2], ['-b30', 0.3], ['-b40', 0.4], ['-b50', 0.5], ['-b60', 0.6],
-  ['-b70', 0.7], ['-b80', 0.8], ['-b90', 0.9], ['-b95', 0.95], ['', 1],
+  ['-b20', 0.2], ['-b30', 0.3], ['-b50', 0.5], ['-b60', 0.6], ['-b90', 0.9], ['-b95', 0.95], ['', 1],
 ];
+/** Every stage the builder can draw (the workshop's slider); only STAGES are exported. */
+const BUILDER = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1];
 const build = (f: number) => {
   const g = new THREE.Group();
   buildWhiteHouse(g, f);
@@ -78,7 +79,7 @@ describe('The White House', () => {
 
   it('keeps one footprint through every stage, true-sized, north-up', () => {
     const w = whFitWidthM();
-    for (const [, f] of STAGES) {
+    for (const f of BUILDER) {
       const { box } = build(f);
       expect(Math.max(box.max.x - box.min.x, box.max.z - box.min.z)).toBeCloseTo(w * U, 3);
       expect(box.min.y).toBeCloseTo(-0.01, 3); // the invisible pad; everything drawn starts at 0
@@ -87,7 +88,7 @@ describe('The White House', () => {
   });
 
   it('ships every stage as ONE piece, small enough for Lite', () => {
-    for (const [, f] of STAGES) {
+    for (const f of BUILDER) {
       const { meshes, tris } = build(f);
       expect(meshes).toHaveLength(1);
       expect(tris).toBeLessThan(30_000);
@@ -96,19 +97,16 @@ describe('The White House', () => {
 
   it('dates its stages: the table, the phase bar and the build fractions agree', () => {
     const stage = (y: number) => stageFor('white-house', 1792, y).suffix;
-    expect(stage(1792)).toBe('-b10');
-    expect(stage(1800)).toBe('-b20');
+    // Seven files (the fleet's piece budget): never a part before it was built.
+    expect(stage(1792)).toBe('-b20');
     expect(stage(1814)).toBe('-b30');
     expect(stage(1816)).toBe('-b30');
     expect(stage(1817)).toBe('-b20');
-    expect(stage(1824)).toBe('-b40');
-    expect(stage(1829)).toBe('-b40');
+    expect(stage(1829)).toBe('-b20'); // the South Portico (1824) waits for the North (1829-30)
     expect(stage(1830)).toBe('-b50');
     expect(stage(1902)).toBe('-b60');
-    expect(stage(1942)).toBe('-b70');
+    expect(stage(1947)).toBe('-b60'); // the 1927 roof and 1942 storey wait for the balcony (1948)
     expect(stage(1948)).toBe('-b90');
-    expect(stage(1950)).toBe('-b80');
-    expect(stage(1952)).toBe('-b90');
     expect(stage(2024)).toBe('-b90');
     expect(stage(2025)).toBe('-b95');
     expect(stage(2026)).toBe('');
@@ -116,9 +114,12 @@ describe('The White House', () => {
     expect(new Set(STAGES.map(([, f]) => whStage(f))).size).toBe(STAGES.length);
     const bySuffix = new Map(STAGES.map(([s, f]) => [s, whStage(f)]));
     for (const st of STAGE_TABLE['white-house']) expect(bySuffix.has(st.suffix)).toBe(true);
+    // Exactly the exported files are on disk, and the fleet budget holds (modelFiles.test.ts).
+    const onDisk = readdirSync('public/models').filter((f) => /^white-house(-b\d+)?\.glb$/.test(f)).sort();
+    expect(onDisk).toEqual(STAGES.map(([s]) => `white-house${s}.glb`).sort());
     // The phase bar builds the same stage the globe shows at each phase's year.
     const phases = phasesFor('The White House')!;
-    expect(phases.length).toBeGreaterThan(8);
+    expect(phases.length).toBe(8);
     for (const p of phases) expect(whStage(p.build)).toBe(bySuffix.get(stage(p.fromYear)));
     expect(phases[phaseIndexAt(phases, 2026)].note).toMatch(/Under construction as of 11 December 2026/);
     // The Tennessee town gets no phases.
