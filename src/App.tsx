@@ -12,13 +12,10 @@ import {
 } from './lib/regionChunks';
 import Timeline from './components/Timeline';
 import InfoPanel from './components/InfoPanel';
-import HastingsPilot from './components/HastingsPilot';
-import { isLite } from './lib/liteMode';
 import LayersPanel from './components/LayersPanel';
 import BattleHud from './components/BattleHud';
 import SearchBox from './components/SearchBox';
-import Welcome from './components/Welcome';
-import { hasSeenWelcome, markWelcomeSeen } from './lib/welcomeSeen';
+import Welcome, { hasSeenWelcome, markWelcomeSeen } from './components/Welcome';
 import Tours from './components/Tours';
 import AppMenu from './components/AppMenu';
 import CompassFrame from './components/CompassFrame';
@@ -316,7 +313,6 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 3600);
   };
-  const [showHastings, setShowHastings] = useState(false);
   const [battleViews, setBattleViews] = useState<Record<string, BattleViewData>>({});
   // A battle currently staged ON the globe (armies standing at the real site).
   const [globeBattle, setGlobeBattle] = useState<{ id: string; view: BattleViewData; phase: number } | null>(null);
@@ -1188,8 +1184,7 @@ export default function App() {
         ref={globeRef}
         currentYearsBP={heavyYearsBP}
         timelinePlaying={isPlaying}
-        cameraLocked={Boolean(timeRift) || showHastings}
-        pauseRendering={showHastings}
+        cameraLocked={Boolean(timeRift)}
         sites={sites}
         battles={battles}
         showSites={showSites}
@@ -1582,10 +1577,6 @@ export default function App() {
           globeRef.current?.flyTo(c.fly.lon, c.fly.lat, c.fly.altitude);
         }}
         onZoomToBattle={visitBattle}
-        onHastingsPreview={() => {
-          setIsPlaying(false);
-          setShowHastings(true);
-        }}
         onViewMonument={visitMonument}
         atlantis={{ on: atlantisOn, onToggle: (m) => (atlantisOn ? stopAtlantis() : startAtlantis(m)) }}
         // Only the panel for the battle actually on the field gets the map.
@@ -1600,8 +1591,6 @@ export default function App() {
         }
         onPopOutMap={() => setBattleMapPopped(true)}
       />
-
-      {showHastings && <HastingsPilot onClose={() => setShowHastings(false)} lite={isLite()} reduceMotion={reduceMotion} />}
 
       {globeBattle && battleMapOpen && battleMapPopped && (
         <BattleMapFrame
