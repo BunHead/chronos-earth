@@ -416,7 +416,11 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
     kicker: e.attestation === 'legendary' ? 'Legend' : EVENT_KICKER[e.category],
     title: e.name,
     date,
-    evidence: evidenceForEvent(e),
+    // How sure the record is: no label until its notes have loaded (lib/evidence.ts).
+    ...(() => {
+      const evidence = evidenceForEvent(e);
+      return evidence ? { evidence } : {};
+    })(),
     // With a Wikipedia title we fetch the real summary + photo live on click;
     // otherwise fall back to a one-line note.
     ...(wikiTitle ? { wikiTitle } : { summary: `${EVENT_KICKER[e.category]} · ${date}.` }),

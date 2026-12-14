@@ -1146,6 +1146,10 @@ a.credit-link:focus-visible {
 .evidence--legend .evidence-chip {
   border-style: dashed;
 }
+/* Not yet checked: a dotted border, as well as its own shape (○). */
+.evidence--unrated .evidence-chip {
+  border-style: dotted;
+}
 .evidence-why {
   color: var(--text-dim);
   text-decoration: underline;
