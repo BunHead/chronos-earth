@@ -99,3 +99,29 @@
 }
 .btn.hastings-launch:hover { text-decoration: underline; }
 .hastings-launch:focus-visible { outline-color: var(--text); }
+
+.hastings-map-cards { max-width: 620px; }
+.hastings-map-cards::backdrop { background: #07091459; }
+.hastings-map-cards img { display: block; width: 100%; max-height: 41dvh; object-fit: contain; }
+.battle-hud.hastings-map-hud {
+  inset: max(92px, 13dvh) auto auto 10px;
+  transform: none;
+  width: min(330px, calc(100vw - 20px));
+  max-height: min(48dvh, 375px);
+  overflow: auto;
+  background: #111a27;
+  color: #fff;
+  border-color: #c4d5e8;
+}
+.hastings-map-hud :is(.bh-sub, .bh-sides, .bh-narration, .bh-title, a) { color: #fff; }
+.hastings-map-hud button {
+  min-width: 26px; min-height: 26px;
+  border: 1px solid #c4d5e8; border-radius: 4px;
+  background: #182634; color: #fff;
+}
+.hastings-map-hud :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.bh-extras { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 12px; margin-top: 8px; }
+.bh-extras a { display: inline-block; padding: 4px 0; min-height: 24px; text-decoration: underline; }
+@media (max-height: 450px) {
+  .battle-hud.hastings-map-hud { top: 6px; max-height: calc(100dvh - 12px); }
+}

@@ -1,12 +1,29 @@
-// Run the small canvas entry while the deferred Cesium script downloads.
+// Start the opening while the deferred Cesium script downloads.
 import './opening';
 
+let started = false;
+const start = () => {
+  if (started) return;
+  started = true;
+  void import('./main').catch(() => import('./startupText'));
+};
 const cesium = document.querySelector<HTMLScriptElement>('script[src$="/Cesium.js"]');
 if (cesium && !('Cesium' in window) && document.readyState !== 'complete') {
-  // The production plugin externalises Cesium. The development build imports
-  // it normally. DOMContentLoaded also releases us if the script fails.
-  document.addEventListener('DOMContentLoaded', () => { void import('./main'); }, { once: true });
-  window.addEventListener('load', () => { void import('./main'); }, { once: true });
+  const timeout = window.setTimeout(() => {
+    // Cesium is external in production. If it cannot load, the app's
+    // existing text history route still has a usable startup entry.
+    if (!('Cesium' in window)) {
+      started = true;
+      void import('./startupText');
+    } else start();
+  }, 12_000);
+  const ready = () => {
+    if (!('Cesium' in window)) return;
+    clearTimeout(timeout);
+    start();
+  };
+  cesium.addEventListener('load', ready, { once: true });
+  document.addEventListener('DOMContentLoaded', ready, { once: true });
 } else {
-  void import('./main');
+  start();
 }

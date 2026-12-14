@@ -3,7 +3,7 @@ import { hasSeenWelcome } from './lib/welcomeSeen';
 const motionQuery = '(prefers-reduced-motion: reduce)';
 const seenKey = 'ce_seen_opening';
 
-function openingDuration(): number {
+function openingLite(): boolean {
   const perf = new URLSearchParams(location.search).get('perf');
   let saved: string | null = null;
   try { saved = localStorage.getItem('chronos.perf'); } catch { /* storage blocked */ }
@@ -12,7 +12,7 @@ function openingDuration(): number {
     (saved !== 'high' || perf === 'auto') &&
       (matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4)
   ));
-  return lite ? 2800 : 4600;
+  return lite;
 }
 
 function makeScene(ctx: CanvasRenderingContext2D, lite: boolean) {
@@ -39,7 +39,8 @@ function makeScene(ctx: CanvasRenderingContext2D, lite: boolean) {
     ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
 
-  return (w: number, h: number, t: number) => {
+  return (w: number, h: number, t: number, calm: boolean) => {
+    const spin = calm ? 0 : t;
     const unit = Math.min(w, h);
     const formation = ease((t - .16) / .52);
     const cooling = ease((t - .64) / .31);
@@ -49,7 +50,7 @@ function makeScene(ctx: CanvasRenderingContext2D, lite: boolean) {
     const solar = unit * mix(.145, .092, formation);
     const px = w * .64;
     const py = h * .49;
-    const planet = unit * mix(.014, .225, formation);
+    const planet = unit * mix(.014, .315, formation);
 
     ctx.fillStyle = '#070913';
     ctx.fillRect(0, 0, w, h);
@@ -77,7 +78,7 @@ function makeScene(ctx: CanvasRenderingContext2D, lite: boolean) {
     sphere(sunX, sunY, solar, [[0, '#fffef1'], [.45, '#fff4b7'], [.77, '#ffd164'], [.97, '#f29238'], [1, '#ea743800']]);
 
     for (const [a, d, light] of granules) {
-      const angle = a * Math.PI * 2 + t * .16;
+      const angle = a * Math.PI * 2 + spin * .16;
       const distance = solar * Math.sqrt(d) * .96;
       const size = solar * (.012 + light * .027);
       ctx.fillStyle = light > .46 ? '#ffffe319' : '#b64c2416';
@@ -87,7 +88,7 @@ function makeScene(ctx: CanvasRenderingContext2D, lite: boolean) {
     }
 
     for (const [a, d, light] of dust) {
-      const angle = a * Math.PI * 2 + t * (1.3 + light);
+      const angle = a * Math.PI * 2 + spin * (1.3 + light);
       const r = orbit * (.28 + .94 * d);
       const x = Math.cos(angle) * r;
       const y = Math.sin(angle) * r * .29;
@@ -115,7 +116,7 @@ function makeScene(ctx: CanvasRenderingContext2D, lite: boolean) {
       ctx.arc(px, py, planet * .98, 0, Math.PI * 2);
       ctx.clip();
       for (const [x, y, shape] of cracks) {
-        const sx = px + ((x + t * .22) % 1 - .5) * planet * 1.9;
+        const sx = px + ((x + spin * .22) % 1 - .5) * planet * 1.9;
         const sy = py + (y - .5) * planet * 1.9;
         const length = planet * (.09 + shape * .24);
         ctx.strokeStyle = cooling > .55 ? '#b9d3cc58' : '#ffd485a9';
@@ -133,63 +134,92 @@ function makeScene(ctx: CanvasRenderingContext2D, lite: boolean) {
   };
 }
 
-function startOpening(): Promise<void> {
+export const forceOpening = new URLSearchParams(location.search).get('intro') === '1';
+
+function startOpening(): Promise<boolean> {
   const motion = matchMedia(motionQuery);
   const query = new URLSearchParams(location.search);
   let seen = false;
   try { seen = localStorage.getItem(seenKey) === '1'; } catch { /* storage blocked */ }
-  if (seen || hasSeenWelcome() || motion.matches || document.hidden || location.hash ||
-      ['text', 'time', 'zoom', 'layers', 'cam', 'show'].some((key) => query.has(key))) return Promise.resolve();
+  if (!forceOpening && (seen || hasSeenWelcome() || location.hash ||
+      ['text', 'time', 'zoom', 'layers', 'cam', 'show'].some((key) => query.has(key)))) return Promise.resolve(false);
 
   const dialog = document.querySelector<HTMLDialogElement>('#opening');
   const canvas = dialog?.querySelector('canvas');
-  const skip = dialog?.querySelector<HTMLButtonElement>('button');
+  const skip = dialog?.querySelector<HTMLButtonElement>('#opening-skip');
+  const pause = dialog?.querySelector<HTMLButtonElement>('#opening-pause');
   const caption = dialog?.querySelector('p');
   const ctx = canvas?.getContext('2d', { alpha: false });
-  if (!dialog || !canvas || !skip || !caption || !ctx) return Promise.resolve();
+  if (!dialog || !canvas || !skip || !pause || !caption || !ctx) return Promise.resolve(false);
 
-  const duration = openingDuration();
-  const lite = duration < 3000;
+  const lite = openingLite();
   const paint = makeScene(ctx, lite);
   return new Promise((resolve) => {
     let frame = 0;
-    let lastFrame = -Infinity;
-    const start = performance.now();
+    let timer = 0;
+    let elapsed = 0;
+    let lastFrame = 0;
+    let paused = false;
+    let finished = false;
     const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
       cancelAnimationFrame(frame);
-      motion.removeEventListener('change', motionChange);
-      document.removeEventListener('visibilitychange', visibilityChange);
       dialog.remove();
       try { localStorage.setItem(seenKey, '1'); } catch { /* storage blocked */ }
-      resolve();
+      resolve(true);
     };
-    const motionChange = () => { if (motion.matches) finish(); };
-    const visibilityChange = () => { if (document.hidden) finish(); };
+    const watch = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(finish, 13_000 - elapsed);
+    };
     const draw = (now: number) => {
-      const t = (now - start) / duration;
-      if (t >= 1) { finish(); return; }
-      if (now - lastFrame >= (lite ? 52 : 30)) {
-        const ratio = Math.min(1, (lite ? 520 : 960) / Math.max(innerWidth, innerHeight));
+      const interval = motion.matches || lite ? 52 : 30;
+      if (now - lastFrame >= interval) {
+        if (lastFrame) elapsed += now - lastFrame;
+        lastFrame = now;
+        const t = Math.min(1, elapsed / 11_200);
+        if (t >= 1) { finish(); return; }
+        const ratio = Math.min(1, (lite ? 680 : 1440) / Math.max(innerWidth, innerHeight));
         const w = Math.max(1, Math.round(innerWidth * ratio));
         const h = Math.max(1, Math.round(innerHeight * ratio));
         if (canvas.width !== w) canvas.width = w;
         if (canvas.height !== h) canvas.height = h;
-        paint(w, h, t);
-        const message = t < .28 ? 'Dust and gas orbit the young Sun.' :
-          t < .7 ? 'Material comes together to form Earth.' : 'The young Earth begins to cool.';
+        paint(w, h, t, motion.matches);
+        const reveal = Math.max(0, Math.min(1, (t - .79) / .20));
+        if (document.querySelector('.globe canvas')) {
+          canvas.style.opacity = String(1 - reveal);
+          dialog.style.backgroundColor = 'transparent';
+        }
+        const message = t < .27 ? 'Dust and gas orbit the young Sun.' :
+          t < .65 ? 'Material comes together to form a molten Earth.' :
+          t < .82 ? 'The young Earth begins to cool.' :
+          query.has('time') ? 'The globe is ready to explore.' :
+          'Now travel forward to the Cambrian, about 539 million years ago.';
         if (caption.textContent !== message) caption.textContent = message;
-        lastFrame = now;
       }
       frame = requestAnimationFrame(draw);
     };
 
     dialog.addEventListener('cancel', (event) => { event.preventDefault(); finish(); });
     skip.addEventListener('click', finish);
-    motion.addEventListener('change', motionChange);
-    document.addEventListener('visibilitychange', visibilityChange);
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      pause.textContent = paused ? 'Resume' : 'Pause';
+      if (paused) {
+        clearTimeout(timer);
+        cancelAnimationFrame(frame);
+      } else {
+        lastFrame = 0;
+        watch();
+        draw(performance.now());
+      }
+    });
     dialog.showModal();
     skip.focus();
-    draw(start);
+    watch();
+    draw(performance.now());
   });
 }
 

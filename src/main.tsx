@@ -1,4 +1,3 @@
-import { openingFinished } from './opening';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './styles.css';
@@ -52,7 +51,8 @@ if (isPhone()) {
 // Reject deterministic: there is no brief startup window in which a rejected
 // model can still be opened before its photo fallback is registered.
 removeLegacyMakerToken();
-void Promise.allSettled([openingFinished, loadRejectedModels()]).then(() => {
+const reviewTimeout = new Promise<void>((resolve) => window.setTimeout(resolve, 3000));
+void Promise.race([reviewTimeout, loadRejectedModels().catch(() => {})]).then(() => {
   ReactDOM.createRoot(document.getElementById('root')!).render(<App />);
 });
 

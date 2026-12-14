@@ -3599,3 +3599,68 @@ a.credit-link:focus-visible {
   box-shadow: 0 0 0 5px #1a1c28;
   z-index: 6;
 }
+
+/* The artwork belongs above the ruler, leaving the calibrated bands intact. */
+.age-backdrop {
+  position: absolute;
+  inset: 0 0 77px;
+  overflow: hidden;
+  border-radius: 8px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 68% 28%, #fff4cbb2 0%, transparent 34%),
+    radial-gradient(ellipse at 15% 110%, #172942 0%, #172942 31%, transparent 32%),
+    radial-gradient(ellipse at 85% 110%, #29443f 0%, #29443f 36%, transparent 37%),
+    radial-gradient(ellipse at 55% 120%, #596957 35%, transparent 36%),
+    linear-gradient(155deg, #273b57, var(--age-paint) 64%, #21352f);
+}
+.age-backdrop img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 38%;
+  opacity: .64;
+  mask-image: linear-gradient(transparent, #000 20%, #000 71%, transparent);
+}
+.timeline-overview-index {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--panel-solid);
+  color: var(--text);
+  font-size: 12px;
+}
+.timeline-overview-index label { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; max-width: 100%; }
+.timeline-overview-index select { min-height: 26px; max-width: min(60vw, 270px); background: var(--panel-solid); color: var(--text); border: 1px solid currentColor; }
+.timeline-overview-index select:focus-visible { outline-color: var(--text); }
+.overview-battle-pins {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 26px;
+  pointer-events: none;
+}
+.overview-battle-pins button {
+  position: absolute;
+  top: 0;
+  z-index: 4;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: #242134;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.overview-battle-pins button:focus-visible { z-index: 7; outline: 3px solid #fff; box-shadow: 0 0 0 6px #161923; }
+.timeline:not(.zoomed) .playhead { top: 72%; }
+.detail-age-label span { white-space: normal; overflow-wrap: anywhere; }

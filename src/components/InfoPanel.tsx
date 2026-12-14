@@ -349,7 +349,7 @@ export default function InfoPanel({ content: rawContent, tone, onClose, onFly, o
           <div className="info-actions">
             {content.battleId === 'hastings' && (
               <button className="btn hastings-launch" onClick={onHastingsPreview}>
-                Open Hastings presentation
+                Play Hastings on the map
               </button>
             )}
             {content.battleId && (

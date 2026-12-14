@@ -61,21 +61,29 @@
         font: 16px system-ui, sans-serif;
       }
       #opening canvas { display: block; width: 100%; height: 100%; }
-      #opening-skip {
+      #opening::backdrop { background: transparent; }
+      .opening-actions {
         position: absolute;
-        top: max(16px, env(safe-area-inset-top));
-        right: max(16px, env(safe-area-inset-right));
+        top: 0;
+        right: 0;
+        display: flex;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 0 0 0 24px;
+        background: rgb(7 9 19 / 66%);
+      }
+      .opening-actions button {
         min-width: 72px;
         min-height: 44px;
         padding: 6px 14px;
-        background: rgb(7 9 19 / 88%);
+        background: rgb(7 9 19 / 45%);
         border: 2px solid #fff;
         border-radius: 18px;
         color: #fff;
         font: inherit;
         cursor: pointer;
       }
-      #opening-skip:focus-visible {
+      .opening-actions button:focus-visible {
         outline: 3px solid #fff;
         outline-offset: 4px;
         box-shadow: 0 0 0 9px #070913;
@@ -99,8 +107,11 @@
     <div id="root"><div class="boot-field"><noscript><p>Chronos Earth needs JavaScript.</p></noscript></div></div>
     <dialog id="opening" aria-label="Earth’s formation" aria-describedby="opening-caption">
       <canvas aria-hidden="true"></canvas>
-      <button id="opening-skip" aria-label="Skip opening animation" autofocus>Skip</button>
-      <p id="opening-caption">Dust and gas orbit the young Sun.</p>
+      <div class="opening-actions">
+        <button id="opening-pause" type="button">Pause</button>
+        <button id="opening-skip" type="button" aria-label="Skip opening animation" autofocus>Skip</button>
+      </div>
+      <p id="opening-caption" role="status" aria-atomic="true"></p>
     </dialog>
     <script type="module" async src="/src/startup.ts"></script>
   </body>

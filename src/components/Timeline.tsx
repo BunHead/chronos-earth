@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ERAS,
   OLDEST_BP,
   ZOOM_SPANS,
   formatTime,
@@ -13,7 +14,6 @@ import {
   windowPosToBP,
   niceTicks,
 } from '../lib/timeScale';
-import { eraLabelBoxes } from '../lib/eraLabels';
 import { eraRibbon } from '../lib/eraRibbon';
 import type { Battle, Fauna, PanelContent, TimelineEvent } from '../lib/types';
 import { eventToPanel, faunaToPanel } from '../lib/panel';
@@ -86,31 +86,6 @@ const CAT_COLOR: Record<string, string> = {
 };
 const FAUNA_COLOR = '#9ad36b';
 
-/**
- * Where each era's name sits on the log minimap, and how much room it may use.
- *
- * The old layout centred every label on its band's midpoint with
- * `white-space: nowrap` and nothing else, and guarded only on the BAND's width
- * (`right - left < 0.04`). But the guard measured the band while the TEXT ran
- * to whatever width it liked, so a long name in a narrow band simply spilled
- * over its neighbour: measured in the live DOM at 11px of overlap between
- * CRETACEOUS and PALEOGENE, and 12px between MEDIEVAL and EARLY MODERN.
- *
- * Clipping each label to its own band fixes the overlap but is too harsh — it
- * truncates STONE AGE, whose band is narrow but whose neighbours are far away
- * and leave plenty of empty rail either side.
- *
- * So each label gets a box CENTRED on its own era and half as wide as the
- * distance to the nearer neighbouring label's midpoint. Because every box is
- * symmetric about its centre and stops short of the midpoint between two
- * centres, no two boxes can ever intersect — while each still claims all the
- * space actually going spare. Anything that still will not fit ellipsises, and
- * `title` keeps the full name a hover away.
- *
- * ERAS and the log scale are both constants, so this is computed ONCE at module
- * load rather than on every timeline render.
- */
-const ERA_LABEL_BOXES = eraLabelBoxes();
 const OVERVIEW_RIBBON = eraRibbon(yearsBPToPos);
 
 /** A datable thing that can sit on the mural — built from an event or a creature. */
@@ -150,6 +125,27 @@ function loadThumb(title: string): Promise<string | null> {
     });
   thumbCache.set(title, p);
   return p;
+}
+
+const ageArtwork = [
+  'Cambrian explosion', 'Ordovician', 'Silurian', 'Dunkleosteus', 'Carboniferous rainforest collapse',
+  'Dimetrodon', 'Triassic', 'Stegosaurus', 'Tyrannosaurus', 'Eocene', 'Megalodon', 'Woolly mammoth',
+  'Lascaux', 'Bronze Age', 'Hillfort', 'Parthenon', 'Carcassonne', 'Age of Sail', 'Apollo 11',
+];
+
+function AgeBackdrop({ age }: { age: NonNullable<ReturnType<typeof getEra>> }) {
+  const [photo, setPhoto] = useState<{ name: string; url: string }>();
+  const title = ageArtwork[ERAS.indexOf(age)];
+  useEffect(() => {
+    let active = true;
+    if (title) void loadThumb(title).then((url) => {
+      if (active && url) setPhoto({ name: title, url });
+    });
+    return () => { active = false; };
+  }, [title]);
+  return <div className="age-backdrop" aria-hidden="true" style={{ '--age-paint': age.color } as React.CSSProperties}>
+    {photo?.name === title && <img src={photo.url} alt="" />}
+  </div>;
 }
 
 const LANE_COLORS = ['#f2c74a', '#7fd0f2', '#9be07f', '#f29bd0', '#c9a2ff'];
@@ -307,6 +303,29 @@ export default function Timeline({
 
   const span = ZOOM_SPANS[zoomIdx];
   const zoomedIn = zoomIdx < LAST_ZOOM;
+
+  const [railWidth, setRailWidth] = useState(0);
+  const [battleCluster, setBattleCluster] = useState<Battle[] | null>(null);
+  const clusterSelect = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    const rail = minimapRef.current;
+    if (!rail) return;
+    const observer = new ResizeObserver(() => setRailWidth(rail.clientWidth));
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, [collapsed]);
+  useEffect(() => { if (battleCluster) clusterSelect.current?.focus(); }, [battleCluster]);
+  const slotCount = Math.max(1, Math.floor(railWidth / 36));
+  const battleSlots = useMemo(() => {
+    const slots = new Map<number, Battle[]>();
+    for (const battle of battles) {
+      const index = Math.min(slotCount - 1, Math.floor(yearsBPToPos(yearToYearsBP(battle.year)) * slotCount));
+      const records = slots.get(index);
+      if (records) records.push(battle);
+      else slots.set(index, [battle]);
+    }
+    return Array.from(slots, ([index, records]) => ({ index, records })).sort((a, b) => a.index - b.index);
+  }, [battles, slotCount]);
 
   // The linear detail window. Its centre normally tracks the playhead, but is
   // its own state so a drag/play can move the playhead within a steady window.
@@ -710,6 +729,31 @@ export default function Timeline({
       </div>
 
       <div className="track-wrap" onWheel={onWheel}>
+        {zoomedIn && era && <AgeBackdrop age={era} />}
+        <div className="timeline-overview-index">
+          <label>Timeline ages <select value={era?.name ?? ''} onChange={(event) => {
+            const selected = ERAS.find((entry) => entry.name === event.target.value);
+            if (selected) onChange((selected.startBP + selected.endBP) / 2);
+          }}>
+            {([
+              ['Palaeozoic', ERAS.slice(0, 6)],
+              ['Mesozoic', ERAS.slice(6, 9)],
+              ['Cenozoic', ERAS.slice(9, 12)],
+              ['Human history', ERAS.slice(12)],
+            ] as const).map(([name, ages]) => (
+              <optgroup key={name} label={name}>
+                {ages.map((age) => <option key={age.name}>{age.name}</option>)}
+              </optgroup>
+            ))}
+          </select></label>
+          {!!battleCluster && <label>Battle group <select ref={clusterSelect} value="" onChange={(event) => {
+            const battle = battleCluster.find((entry) => entry.id === event.target.value);
+            if (battle) onJumpToBattle(battle);
+          }}>
+            <option value="">Choose a battle</option>
+            {battleCluster.map((battle) => <option key={battle.id} value={battle.id}>{battle.name} · {battle.dateLabel}</option>)}
+          </select></label>}
+        </div>
         {/* --- Overview "minimap": the whole 250-My log mural --- */}
         <div
           className="track minimap"
@@ -721,40 +765,22 @@ export default function Timeline({
         >
           <div className="rail" style={{ background: OVERVIEW_RIBBON.background }} aria-hidden="true" />
 
-          {ERA_LABEL_BOXES.map((b) => (
-            <div
-              key={b.name}
-              className="era-label"
-              style={{ left: `${b.left * 100}%`, width: `${b.width * 100}%` }}
-              title={b.name}
-            >
-              <span>{b.name}</span>
+          {!zoomedIn && enabledEventCats.has('battle') && (
+            <div className="overview-battle-pins">
+              {battleSlots.map(({ index, records }) => (
+                <button key={index} type="button"
+                  style={{ left: `${(index + .5) / slotCount * 100}%` }}
+                  data-cluster-size={records.length}
+                  aria-label={records.length === 1 ? records[0].name : `${records.length} battles. Choose a battle`}
+                  onPointerDown={(event) => event.stopPropagation()}
+                  onClick={() => {
+                    if (records.length === 1) onJumpToBattle(records[0]);
+                    else setBattleCluster(records);
+                  }}
+                >{records.length === 1 ? '⚔' : records.length}</button>
+              ))}
             </div>
-          ))}
-
-          {enabledEventCats.has('battle') &&
-            battles.map((battle) => {
-              const bpos = yearsBPToPos(yearToYearsBP(battle.year));
-              // Flare red while this battle is "current" (matches the globe's window).
-              const hot =
-                yearsBP <= yearToYearsBP(battle.year) && yearsBP >= yearToYearsBP(battle.year + 3);
-            return (
-              <button
-                key={battle.id}
-                className={hot ? 'battle-pin hot' : 'battle-pin'}
-                style={{ left: `${bpos * 100}%` }}
-                title={`${battle.name} (${battle.dateLabel})`}
-                aria-label={`${battle.name} (${battle.dateLabel})`}
-                onPointerDown={(e) => {
-                  e.stopPropagation();
-                  onJumpToBattle(battle);
-                }}
-                onClick={keyboardClick(() => onJumpToBattle(battle))}
-              >
-                ⚔
-              </button>
-            );
-          })}
+          )}
 
           {/* The slice the detail rail is showing. */}
           {zoomedIn && (
@@ -806,7 +832,7 @@ export default function Timeline({
           >
             {collageStyle && <div className="mural-collage" style={collageStyle} aria-hidden="true" />}
             <div className="detail-rail" style={{ background: detailRibbon.background }} aria-hidden="true" />
-            {detailRibbon.bands.filter((band) => band.right - band.left >= .12).map((band) => (
+            {detailRibbon.bands.filter((band) => band.right - band.left >= .19).map((band) => (
               <div
                 key={band.name}
                 className="detail-age-label"
