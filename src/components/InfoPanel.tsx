@@ -24,6 +24,7 @@ interface InfoPanelProps {
   onClose: () => void;
   onFly: (content: PanelContent) => void;
   onZoomToBattle: (battleId: string) => void;
+  onHastingsPreview: () => void;
   onViewMonument: (monument: NonNullable<PanelContent['monument3d']>) => void;
   /** The Richat's "Plato's Atlantis, imagined" switch. */
   atlantis?: { on: boolean; onToggle: (monument: NonNullable<PanelContent['monument3d']>) => void };
@@ -135,7 +136,7 @@ function MergedRecords({ records, onZoom }: { records: MergedRecord[]; onZoom: (
   );
 }
 
-export default function InfoPanel({ content: rawContent, tone, onClose, onFly, onZoomToBattle, onViewMonument, atlantis, battleMap, onPopOutMap }: InfoPanelProps) {
+export default function InfoPanel({ content: rawContent, tone, onClose, onFly, onZoomToBattle, onHastingsPreview, onViewMonument, atlantis, battleMap, onPopOutMap }: InfoPanelProps) {
   // Skeleton-loaded events arrive without their heavy fields (sides, deaths,
   // the war they belong to…). `content.hydrate` carries the source event; we
   // fetch its per-cell detail lazily and rebuild the panel when it lands. The
@@ -346,6 +347,11 @@ export default function InfoPanel({ content: rawContent, tone, onClose, onFly, o
             })()}
 
           <div className="info-actions">
+            {content.battleId === 'hastings' && (
+              <button className="btn hastings-launch" onClick={onHastingsPreview}>
+                Open Hastings presentation
+              </button>
+            )}
             {content.battleId && (
               <button className="btn primary" onClick={() => onZoomToBattle(content.battleId!)}>
                 ⚔ Zoom to battle
