@@ -1,0 +1,101 @@
+.hastings-dialog {
+  box-sizing: border-box;
+  width: min(1040px, calc(100% - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  padding: clamp(8px, 2vw, 18px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--text);
+  border-radius: calc(14px * var(--r-scale));
+  background: var(--panel-solid);
+  color: var(--text);
+  color-scheme: inherit;
+}
+
+.hastings-dialog::backdrop { background: #070914cf; }
+.hastings-dialog :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.hastings-dialog button,
+.hastings-dialog select {
+  min-height: 32px;
+  min-width: 24px;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  border-radius: calc(6px * var(--r-scale));
+  background: var(--panel-solid);
+  color: var(--text);
+  font: inherit;
+}
+.hastings-dialog button:not(:disabled),
+.hastings-options summary { cursor: pointer; }
+.hastings-dialog button:disabled { opacity: .55; }
+.hastings-dialog h2, .hastings-dialog h3, .hastings-dialog p { margin: 0; }
+.hastings-header, .hastings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.hastings-header { justify-content: space-between; margin-bottom: 10px; }
+.hastings-card img {
+  display: block;
+  width: 100%;
+  max-height: min(52dvh, 470px);
+  object-fit: contain;
+  background: #181c25;
+}
+.hastings-card-copy, .hastings-caption { display: grid; gap: 6px; padding: 8px 0; }
+.hastings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(174px, 22%);
+  grid-template-areas: "view controls" "caption controls";
+  gap: 10px;
+}
+.hastings-view {
+  grid-area: view;
+  position: relative;
+  min-width: 0;
+  height: clamp(180px, 51dvh, 500px);
+  background: #181c25;
+}
+.hastings-canvas, .hastings-field-still { display: block; width: 100%; height: 100%; }
+.hastings-field-still { object-fit: contain; }
+.hastings-side-label, .hastings-asset-status {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #fff;
+  background: #161923;
+}
+.hastings-asset-status { top: 8px; bottom: auto; }
+.hastings-options { grid-area: controls; display: grid; align-content: start; gap: 7px; }
+.hastings-options details { border: 1px solid var(--text); border-radius: 6px; padding: 4px 8px; }
+.hastings-options summary { min-height: 28px; padding: 3px 0; }
+.hastings-options label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 32px; }
+.hastings-options select { width: 100%; margin-bottom: 6px; }
+.hastings-options input[type="checkbox"] { width: 24px; height: 24px; margin: 0 4px 0 0; }
+.hastings-options p, .hastings-credit { font-size: .875em; }
+.hastings-evidence { margin-bottom: 6px; }
+.hastings-evidence summary { min-height: 28px; cursor: pointer; }
+.hastings-evidence a { display: inline-flex; align-items: center; min-height: 24px; }
+.hastings-evidence a, .hastings-credit a { color: var(--text); text-decoration: underline; }
+.hastings-credit a:focus-visible { outline-offset: 1px; }
+.hastings-caption { grid-area: caption; border-bottom: 1px solid var(--text); margin-bottom: 6px; }
+@media (max-width: 620px) {
+  .hastings-layout { grid-template-columns: 1fr; grid-template-areas: "view" "caption" "controls"; }
+  .hastings-view { height: clamp(130px, 42dvh, 360px); }
+}
+.btn.hastings-launch, .btn.hastings-launch:hover {
+  min-height: 28px;
+  border-color: var(--text);
+  background: var(--panel-solid);
+  color: var(--text);
+}
+.btn.hastings-launch:hover { text-decoration: underline; }
+.hastings-launch:focus-visible { outline-color: var(--text); }
