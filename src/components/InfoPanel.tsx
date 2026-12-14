@@ -11,6 +11,7 @@ import { westminsterNote } from '../lib/westminsterNote';
 import { peverilNote } from '../lib/peverilNote';
 import { haddonNote } from '../lib/haddonNote';
 import { whiteHouseNote } from '../lib/whiteHouseNote';
+import EvidenceLabel from './EvidenceLabel';
 import { landmarkNote } from '../lib/landmarkMesh';
 import { applyTone, type ToneId } from '../lib/tone';
 import { onEnterOrSpace } from '../lib/keyboard';
@@ -297,6 +298,9 @@ export default function InfoPanel({ content: rawContent, tone, onClose, onFly, o
           <span className="info-kicker">{content.kicker}</span>
           <h2 className="info-title">{content.title}</h2>
           {content.date && <div className="info-date">{content.date}</div>}
+          {/* How sure this is, and where to check it (lib/evidence.ts). */}
+          {/* Keyed to the record, so its "Why?" starts closed on each new one. */}
+          {content.evidence && <EvidenceLabel key={`${content.title}|${content.date ?? ''}`} evidence={content.evidence} />}
 
           {content.flag &&
             (() => {

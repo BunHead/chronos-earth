@@ -3,6 +3,7 @@
  * PanelContent shape the InfoPanel renders.
  */
 import type { AncientSite, Battle, EventCategory, Fauna, PanelContent, PanelSection, TimelineEvent } from './types';
+import { evidenceForBattle, evidenceForEvent, evidenceForSite } from './evidence';
 import { isBattleRejected, isModelRejected } from './review';
 
 const SITE_KICKER: Record<AncientSite['category'], string> = {
@@ -259,6 +260,7 @@ export function siteToPanel(site: AncientSite): PanelContent {
     kicker: SITE_KICKER[site.category],
     title: site.name,
     date: site.builtYearLabel,
+    evidence: evidenceForSite(site),
     summary: site.consensusSummary,
     sections: [
       { heading: 'Why it matters', body: site.significance },
@@ -304,6 +306,7 @@ export function battleToPanel(battle: Battle): PanelContent {
     kicker: BATTLE_KICKER[battle.kind ?? 'battle'],
     title: battle.name,
     date: battle.dateLabel,
+    evidence: evidenceForBattle(battle),
     summary: battle.significance,
     commanders: battle.commanders,
     sideNames: [battle.belligerents.side1, battle.belligerents.side2],
@@ -423,6 +426,11 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
     kicker: e.attestation === 'legendary' ? 'Legend' : EVENT_KICKER[e.category],
     title: e.name,
     date,
+    // How sure the record is: no label until its notes have loaded (lib/evidence.ts).
+    ...(() => {
+      const evidence = evidenceForEvent(e);
+      return evidence ? { evidence } : {};
+    })(),
     // With a Wikipedia title we fetch the real summary + photo live on click;
     // otherwise fall back to a one-line note.
     ...(wikiTitle ? { wikiTitle } : { summary: `${EVENT_KICKER[e.category]} · ${date}.` }),
