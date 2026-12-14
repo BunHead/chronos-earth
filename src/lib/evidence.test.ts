@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { evidenceForEvent, evidenceForSite, evidenceForBattle, hoverEvidence, pointResolution, EVIDENCE_LABEL } from './evidence';
+import { evidenceForEvent, evidenceForSite, evidenceForBattle, hoverEvidence, pointResolution, hedgedForYear, EVIDENCE_LABEL } from './evidence';
 import { eventToPanel, siteToPanel, battleToPanel } from './panel';
 import { hydrateEvent } from './detail';
 import type { AncientSite, Battle, TimelineEvent } from './types';
@@ -24,8 +24,8 @@ describe('evidence labels: a label says only what the record itself says', () =>
   });
 
   it('Well supported needs the record to date it approximately, or to be a Pleiades place', () => {
-    expect(evidenceForEvent(ev({ dateNote: 'Built in about 1250.' }))!.level).toBe('supported');
-    expect(evidenceForEvent(ev({ dateNote: 'Founded c. 1200 by monks.' }))!.level).toBe('supported');
+    expect(evidenceForEvent(ev({ dateNote: 'Built in about 1250.', startYear: 1250 }))!.level).toBe('supported');
+    expect(evidenceForEvent(ev({ dateNote: 'Founded c. 1200 by monks.', startYear: 1200 }))!.level).toBe('supported');
     expect(evidenceForEvent(ev({ id: 'pl123', startYear: 300, category: 'city' }))!.level).toBe('supported');
   });
 
@@ -100,6 +100,33 @@ describe('evidence labels: the records named in Data\'s review', () => {
     expect(evidenceForBattle(battle('c. 1274 BCE')).level).toBe('supported');
     expect(evidenceForBattle(battle('14 October 1066')).level).toBe('fact');
     expect(evidenceForBattle(battle('1415')).level).toBe('unrated');
+  });
+});
+
+describe('evidence labels: the records named in Data\'s second review', () => {
+  const { events } = JSON.parse(readFileSync('public/data/imported/events.json', 'utf8')) as { events: TimelineEvent[] };
+  const row = (id: string) => events.find((e) => e.id === id)!;
+
+  it('a date its own note says is disputed is never Fact (Isabella I of Armenia, Carlo Fontana)', () => {
+    // "Born 25 January 1216 or 1217; sources differ."
+    expect(evidenceForEvent(row('q4924'))!.level).toBe('debated');
+    // "Born 22 April 1638 (some say 1634)."
+    expect(evidenceForEvent(row('q704356'))!.level).toBe('debated');
+    expect(evidenceForEvent(ev({ dateNote: 'Born 3 May 1500 or 1501.', startYear: 1500 }))!.level).toBe('debated');
+    expect(evidenceForEvent(ev({ category: 'person', born: '3 May 1500 or 1501, Pisa', startYear: 1500 }))!.level).toBe('debated');
+  });
+
+  it('a hedge about something else in the note says nothing about the pin\'s date (Troy)', () => {
+    // "... a bone flute about 2,800 years old ... an idol head about 4,500 years old": not the start, -3000.
+    expect(evidenceForEvent(row('q22647'))!.level).toBe('unrated');
+  });
+
+  it('a hedge tied to the pin\'s year still counts', () => {
+    expect(hedgedForYear('Built in about 1250.', 1250)).toBe(true);
+    expect(hedgedForYear('Founded c. 2,700 BC by the king.', -2700)).toBe(true);
+    expect(hedgedForYear('Its first tunnels may be Phrygian (8th-7th century BC; the year here is approximate).', -700)).toBe(true);
+    expect(hedgedForYear('A flute about 2,800 years old was found.', -3000)).toBe(false);
+    expect(hedgedForYear('Rebuilt in 1250, about a mile away.', 1250)).toBe(false);
   });
 });
 

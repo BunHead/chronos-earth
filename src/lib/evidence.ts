@@ -64,13 +64,38 @@ export const EVIDENCE_MARK: Record<EvidenceLevel, string> = {
 
 /** The record's own words saying sources disagree, or that it may not be real or where it is said to be. */
 const DISPUTED =
-  /\b(disputed|debated|contested|controvers\w*|scholars disagree|sources disagree|no consensus|uncertain whether|may never have|nobody is sure|no one is sure|least certain|most uncertain|no trace has been found)\b/i;
+  /\b(disputed|debated|contested|controvers\w*|scholars disagree|sources disagree|sources differ|some say|others say|no consensus|uncertain whether|may never have|nobody is sure|no one is sure|least certain|most uncertain|no trace has been found)\b|\b\d{3,4} or \d{3,4}\b/i;
 /** The record's own words saying a date is approximate. */
 const HEDGED =
   /\b(about|around|approximately|approximate|probably|possibly|perhaps|estimated|uncertain|unknown|traditionally|some sources|may have|circa|roughly|or later|or earlier|not known)\b|\bc\.\s?\d/i;
 /** The record's own words saying the map point is approximate or not exact. */
 const PLACE_APPROX =
   /\b(the pin is approximate|pin is only|approximate(ly)? (location|position|site|place)|exact (site|location|place|position|spot) (is |was )?(not known|unknown|uncertain|lost)|(site|location|position) is (uncertain|unknown|disputed)|somewhere (in|near))\b/i;
+/** Hedge words that, placed just before the pin's year, say that year is approximate. */
+const HEDGE_BEFORE = /\b(about|around|approximately|probably|possibly|perhaps|estimated|traditionally|roughly|circa|c\.|in or about)\s*$/i;
+/** The note saying outright that the year it gives the pin is approximate. */
+const YEAR_HEDGED = /\b(the|this) (year|date)( here| shown)? is (approximate|uncertain|a guess|not certain)\b/i;
+
+/**
+ * Does the record's own note say THE PIN'S YEAR is approximate? Only a hedge
+ * tied to that year counts ("about 1250", "c. 2,700 BC", "the year here is
+ * approximate"): an "about" for something else in the note (Troy: a flute
+ * "about 2,800 years old") says nothing about the date shown (Data, PR #235).
+ */
+export function hedgedForYear(note: string | undefined, startYear: number): boolean {
+  if (!note) return false;
+  if (YEAR_HEDGED.test(note)) return true;
+  const y = String(Math.abs(startYear));
+  const forms = [y, y.length >= 4 ? Number(y).toLocaleString('en-GB') : y];
+  for (const f of new Set(forms)) {
+    const re = new RegExp(`(?<![\\d,])${f.replace(',', '\\,')}(?![\\d,])`, 'g');
+    for (let m = re.exec(note); m; m = re.exec(note)) {
+      if (HEDGE_BEFORE.test(note.slice(Math.max(0, m.index - 24), m.index))) return true;
+    }
+  }
+  return false;
+}
+
 /** The record's own words saying the date is recorded firmly. */
 const RECORDED = /\brecorded to the (day|year)\b/i;
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
@@ -136,7 +161,8 @@ const unstatedPlace = (lat: number, lon: number, from: string) =>
 export function evidenceForEvent(e: TimelineEvent): Evidence | null {
   if (!detailLoaded(e)) return null;
   const pleiades = /^pl\d+$/.test(e.id);
-  const notes = [e.dateNote, e.placeNote].filter(Boolean).join(' ');
+  // A person's birth string can carry alternatives too ("1216 or 1217").
+  const notes = [e.dateNote, e.placeNote, e.category === 'person' ? e.born : undefined].filter(Boolean).join(' ');
   const wikiTitle = e.wikiTitle ?? e.wikiArticle;
   const source = e.sourceUrl
     ? src(e.sourceUrl)
@@ -147,7 +173,8 @@ export function evidenceForEvent(e: TimelineEvent): Evidence | null {
         : e.wikidataId
           ? src(`https://www.wikidata.org/wiki/${e.wikidataId}`)
           : undefined;
-  const hedged = HEDGED.test(e.dateNote ?? '');
+  // A hedge counts only when it is about the year the pin shows.
+  const hedged = hedgedForYear(e.dateNote, e.startYear);
   // An exact date in the record itself, for the year the pin stands at.
   const exact = [e.dateNote, e.category === 'person' ? e.born : undefined].some((t) => exactYear(t) === e.startYear);
 
