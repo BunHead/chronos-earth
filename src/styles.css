@@ -2343,6 +2343,26 @@ a.credit-link:focus-visible {
   padding: 14px 16px 10px;
   backdrop-filter: blur(6px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  /* Never taller than the room above the timeline (below the top bar): a long
+     stop, or a last stop with its sources, scrolls inside the card, and the
+     browser scrolls each focused link or button into view (WCAG 2.2 AA 1.4.10,
+     2.4.11; tourSources.test.ts and the 320 x 256 check in the PR). */
+  max-height: calc(100vh - var(--timeline-height) - 88px);
+  max-height: calc(100dvh - var(--timeline-height) - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Short screens (a phone on its side, 320 x 256 zoom): the timeline alone takes
+   most of the height, so the card sits at the top instead, over the timeline
+   while a tour runs, and scrolls within the screen. */
+@media (max-height: 520px) {
+  .tour-card {
+    top: 8px;
+    bottom: auto;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
 }
 
 .tour-head {
@@ -2381,6 +2401,40 @@ a.credit-link:focus-visible {
 .tour-nav {
   display: flex;
   gap: 8px;
+}
+
+/* A stop's source, and the journey's sources on its last stop. Skin colours
+   only (AA in every skin) and the skin-aware focus ring, as for the info
+   panel's source links (WCAG 2.2 AA 1.4.11; tourSources.test.ts). */
+.tour-card p.tour-source {
+  margin: -6px 0 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.tour-sources {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.tour-sources h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--text);
+}
+.tour-sources ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.tour-source a,
+.tour-sources a {
+  display: inline-block;
+  min-height: 24px; /* WCAG 2.2 AA 2.5.8 target size */
+  line-height: 24px;
+  color: var(--text);
+}
+.tour-source a:focus-visible,
+.tour-sources a:focus-visible {
+  outline-color: var(--text);
 }
 
 /* ------------------------------------------------------------------ *
