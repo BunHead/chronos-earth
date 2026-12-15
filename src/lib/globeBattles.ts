@@ -21,9 +21,6 @@ import type { BattleUnit, BattleView } from './types';
 import { getViewer } from './globeModels';
 import { clampDensity, headgearForYear, keepFraction, unitFigures } from './battleMath';
 import type { Helmet } from './types';
-import type { BattleTerrainGrid } from './battleScene';
-import type { Formation } from './hastings/presentation';
-import { addHastingsTerrain, HASTINGS_FIELD_M, hastingsHeight, hastingsPosition } from './hastings/mapScene';
 
 /** Real ground the 100-wide choreography grid spans (metres). */
 const FIELD_M = 3000;
@@ -569,8 +566,6 @@ interface UnitTrack {
   from: Cesium.Cartesian3;
   to: Cesium.Cartesian3;
   t0: number; // performance.now() when the current move started
-  fromGrid: [number, number];
-  toGrid: [number, number];
 }
 
 let units = new Map<string, UnitTrack>();
@@ -578,35 +573,8 @@ let arrows: Cesium.Entity[] = [];
 let fires: Cesium.Entity[] = [];
 let site: { lat: number; lon: number } | null = null;
 let renderTick = 0;
-let terrainPatch: Cesium.Primitive | undefined;
-interface HastingsField {
-  terrain: BattleTerrainGrid;
-  formations: Formation[];
-  still: () => boolean;
-  lite: boolean;
-}
-let hastingsField: HastingsField | undefined;
-
-function localPosition(gx: number, gy: number, lift = 0.8): Cesium.Cartesian3 {
-  const east = (gx - 50) * HASTINGS_FIELD_M / 100;
-  const south = (gy - 35) * HASTINGS_FIELD_M / 100;
-  return hastingsPosition(east, south, hastingsHeight(hastingsField!.terrain, east, south) + lift);
-}
-
-function trackPosition(track: UnitTrack, ox = 0, oy = 0): Cesium.Cartesian3 {
-  const p = moveProgress(track);
-  return localPosition(
-    Cesium.Math.lerp(track.fromGrid[0], track.toGrid[0], p) + ox,
-    Cesium.Math.lerp(track.fromGrid[1], track.toGrid[1], p) + oy,
-  );
-}
-
-function groundReference() {
-  return hastingsField ? Cesium.HeightReference.NONE : Cesium.HeightReference.CLAMP_TO_GROUND;
-}
 
 function gridToPosition(gx: number, gy: number): Cesium.Cartesian3 {
-  if (hastingsField) return localPosition(gx, gy);
   const { lat, lon } = site!;
   const mPerDeg = 111_320;
   const eastM = (gx - 50) * (FIELD_M / 100);
@@ -618,8 +586,7 @@ function gridToPosition(gx: number, gy: number): Cesium.Cartesian3 {
 }
 
 function moveProgress(t: UnitTrack): number {
-  if (hastingsField?.still()) return 1;
-  const k = Math.min(1, (performance.now() - t.t0) / (hastingsField ? 3200 : ANIM_MS));
+  const k = Math.min(1, (performance.now() - t.t0) / ANIM_MS);
   return k * k * (3 - 2 * k); // smoothstep — accelerate, then settle
 }
 
@@ -629,13 +596,8 @@ function pumpFrames(): void {
   const viewer = getViewer();
   if (!viewer) return;
   cancelAnimationFrame(renderTick);
-  const deadline = performance.now() + 3450;
-  let last = -Infinity;
-  const step = (now: number) => {
+  const step = () => {
     if (!site) return;
-    if (hastingsField && now > deadline) { viewer.scene.requestRender(); return; }
-    if (hastingsField && now - last < 42) { renderTick = requestAnimationFrame(step); return; }
-    last = now;
     viewer.scene.requestRender();
     renderTick = requestAnimationFrame(step);
   };
@@ -643,13 +605,11 @@ function pumpFrames(): void {
 }
 
 /** Raise the armies at the real battlefield, standing in phase 0. */
-export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, year = 0, field?: HastingsField): void {
+export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, year = 0): void {
   const viewer = getViewer();
   if (!viewer) return;
   endGlobeBattle();
   site = { lat, lon };
-  hastingsField = field;
-  if (field) terrainPatch = addHastingsTerrain(viewer, field.terrain);
 
   // One allocation for the whole battle: where the view gives real strengths,
   // the blocks are shared out in proportion to them.
@@ -659,8 +619,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
   for (const u of view.units) {
     const colour = view.sides[u.side].color;
     const start = gridToPosition(u.pos[0][0], u.pos[0][1]);
-    const formation = field?.formations.find((group) => group.id === u.id);
-    const count = formation ? Math.ceil(formation.n / (field?.lite ? 16 : 5)) : (fielded.get(u.id) ?? 1);
+    const count = fielded.get(u.id) ?? 1;
     const helmet: Helmet = u.helmet ?? eraHelmet;
     const track: UnitTrack = {
       entity: null as unknown as Cesium.Entity,
@@ -673,11 +632,9 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
       from: start,
       to: start,
       t0: 0,
-      fromGrid: u.pos[0],
-      toGrid: u.pos[0],
     };
     const position = new Cesium.CallbackPositionProperty(
-      () => field ? trackPosition(track) : Cesium.Cartesian3.lerp(track.from, track.to, moveProgress(track), new Cesium.Cartesian3()),
+      () => Cesium.Cartesian3.lerp(track.from, track.to, moveProgress(track), new Cesium.Cartesian3()),
       false,
     );
 
@@ -685,11 +642,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     // ranks as the whole formation marches. Billboards only — the one
     // primitive this Cesium build renders reliably.
     const figImage = figureIcon(u.shape, colour, helmet);
-    const offsets = formation ? Array.from({ length: count }, (_, i) => {
-      const n = Math.floor(i * formation.n / count);
-      return [(n % formation.columns) * formation.spread / 8, Math.floor(n / formation.columns) * formation.rows / 8];
-    }) : formationOffsets(u.shape, count);
-    for (const [ox, oy] of offsets) {
+    for (const [ox, oy] of formationOffsets(u.shape, count)) {
       const fig: FigureTrack = {
         entity: null as unknown as Cesium.Entity,
         ox,
@@ -700,16 +653,16 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
       };
       fig.entity = viewer.entities.add({
         position: new Cesium.CallbackPositionProperty(
-          () => field ? trackPosition(track, fig.ox, fig.oy) : Cesium.Cartesian3.lerp(fig.from, fig.to, moveProgress(track), new Cesium.Cartesian3()),
+          () => Cesium.Cartesian3.lerp(fig.from, fig.to, moveProgress(track), new Cesium.Cartesian3()),
           false,
         ),
         billboard: {
           image: figImage,
-          heightReference: groundReference(),
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           // The sprite is drawn oversized for detail; show it at its real size.
-          scale: (field ? .45 : 1) / FIGURE_SS,
+          scale: 1 / FIGURE_SS,
           scaleByDistance: new Cesium.NearFarScalar(2_000, 1, 25_000, 0.5),
         },
       });
@@ -727,7 +680,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
         fillColor: Cesium.Color.WHITE,
         ...readableLabel(),
         pixelOffset: new Cesium.Cartesian2(0, 12),
-        heightReference: groundReference(),
+        heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
         distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 25_000),
       },
@@ -749,13 +702,13 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
       position: trail,
       billboard: {
         image: sprite(u.shape === 'ship' ? 'wake' : u.shape === 'plane' ? 'smoke' : 'dust'),
-        heightReference: groundReference(),
+        heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
         scaleByDistance: fxScaleByDistance(),
         translucencyByDistance: fxFadeByDistance(),
         scale: new Cesium.CallbackProperty(() => {
           const p = moveProgress(track);
-          return p >= 1 || field?.lite ? 0 : 0.45 + p * 0.7;
+          return p >= 1 ? 0 : 0.45 + p * 0.7;
         }, false) as unknown as Cesium.Property,
         color: new Cesium.CallbackProperty(() => {
           const p = moveProgress(track);
@@ -766,15 +719,10 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     units.set(u.id, track);
   }
   setGlobeBattlePhase(view, 0);
-  if (!field) pumpFrames();
+  pumpFrames();
   if (import.meta.env.DEV) {
     (window as unknown as { __gb?: object }).__gb = {
       density: () => figureDensity,
-      locations: () => Object.fromEntries([...units].map(([id, track]) => {
-        const point = track.entity.position?.getValue(Cesium.JulianDate.now());
-        const location = point && Cesium.Cartographic.fromCartesian(point);
-        return [id, location && { lon: location.longitude, lat: location.latitude, height: location.height }];
-      })),
       /** The drawn figure sprites, for checking they read as men not dots. */
       sprites: () => [...icons.entries()].map(([k, c]) => [k, c.toDataURL()]),
       /** [figures standing, figures fielded] per unit — the field, countable. */
@@ -801,11 +749,6 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
     const held = moveProgress(track);
     track.from = Cesium.Cartesian3.lerp(track.from, track.to, held, new Cesium.Cartesian3());
     track.to = gridToPosition(p[0], p[1]);
-    track.fromGrid = [
-      Cesium.Math.lerp(track.fromGrid[0], track.toGrid[0], held),
-      Cesium.Math.lerp(track.fromGrid[1], track.toGrid[1], held),
-    ];
-    track.toGrid = p;
     track.t0 = now;
 
     // BATTLES COST MEN. The living march on to the new position; the fallen
@@ -819,7 +762,7 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
       const fig = track.figures[i];
       if (fig.dead) continue; // he is where he fell, and stays there
       const here = Cesium.Cartesian3.lerp(fig.from, fig.to, held, new Cesium.Cartesian3());
-      if (!hastingsField && i >= standing) {
+      if (i >= standing) {
         fig.dead = true;
         fig.from = here;
         fig.to = here;
@@ -838,27 +781,6 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
   const phaseArrows = view.phases[idx]?.arrows ?? [];
   for (const a of phaseArrows) {
     const colour = a.side ? Cesium.Color.fromCssColorString(view.sides[a.side].color) : Cesium.Color.WHITE;
-    if (hastingsField) {
-      const path = (p: number) => localPosition(
-        Cesium.Math.lerp(a.from[0], a.to[0], p),
-        Cesium.Math.lerp(a.from[1], a.to[1], p),
-        2 + Math.sin(p * Math.PI) * 13,
-      );
-      arrows.push(viewer.entities.add({
-        polyline: { positions: Array.from({ length: 13 }, (_, j) => path(j / 12)), width: 2,
-          material: Cesium.Color.fromCssColorString('#fff0bd').withAlpha(.65),
-          arcType: Cesium.ArcType.NONE },
-      }));
-      if (!hastingsField.still()) for (let i = 0; i < 4; i++) {
-        const progress = () => Math.max(0, Math.min(1, (performance.now() - now - i * 230) / 1050));
-        arrows.push(viewer.entities.add({
-          position: new Cesium.CallbackPositionProperty(() => path(progress()), false),
-          point: { pixelSize: 5, color: Cesium.Color.fromCssColorString('#fff4b8'),
-            show: new Cesium.CallbackProperty(() => progress() > 0 && progress() < 1, false) },
-        }));
-      }
-      continue;
-    }
     arrows.push(
       viewer.entities.add({
         polyline: {
@@ -878,7 +800,7 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
         position: at,
         billboard: {
           image: sprite('fire'),
-          heightReference: groundReference(),
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           scaleByDistance: fxScaleByDistance(),
           translucencyByDistance: fxFadeByDistance(),
@@ -896,7 +818,7 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
         position: at,
         billboard: {
           image: sprite('smoke'),
-          heightReference: groundReference(),
+          heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           pixelOffset: new Cesium.Cartesian2(5, -12),
           scaleByDistance: fxScaleByDistance(),
@@ -913,8 +835,6 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
       }),
     );
   }
-  if (hastingsField && !hastingsField.still()) pumpFrames();
-  else if (hastingsField) viewer.scene.requestRender();
 }
 
 /** The field falls silent — remove every unit, arrow, dust cloud and fire. */
@@ -922,7 +842,6 @@ export function endGlobeBattle(): void {
   const viewer = getViewer();
   cancelAnimationFrame(renderTick);
   if (viewer) {
-    if (terrainPatch) viewer.scene.primitives.remove(terrainPatch);
     for (const t of units.values()) {
       viewer.entities.remove(t.entity);
       viewer.entities.remove(t.dust);
@@ -936,6 +855,4 @@ export function endGlobeBattle(): void {
   arrows = [];
   fires = [];
   site = null;
-  terrainPatch = undefined;
-  hastingsField = undefined;
 }

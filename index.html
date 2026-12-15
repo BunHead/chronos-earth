@@ -44,81 +44,50 @@
     <title>Chronos Earth</title>
   </head>
   <body>
-    <style>
-      #opening {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        max-height: none;
-        padding: 0;
-        margin: 0;
-        border: 0;
-        overflow: hidden;
-        background: #070913;
-        color: #fff;
-        font: 16px system-ui, sans-serif;
-      }
-      #opening canvas { display: block; width: 100%; height: 100%; }
-      #opening canvas[hidden] { display: none; }
-      .opening-poster {
-        position: absolute; inset: 0;
-        background: #070913 url('./opening/molten-earth.webp') center / cover no-repeat;
-      }
-      #opening::backdrop { background: transparent; }
-      .opening-actions {
-        position: absolute;
-        top: 0;
-        right: 0;
-        display: flex;
-        gap: 12px;
-        padding: 16px;
-        border-radius: 0 0 0 24px;
-        background: rgb(7 9 19 / 66%);
-      }
-      .opening-actions button {
-        min-width: 72px;
-        min-height: 44px;
-        padding: 6px 14px;
-        background: rgb(7 9 19 / 45%);
-        border: 2px solid #fff;
-        border-radius: 18px;
-        color: #fff;
-        font: inherit;
-        cursor: pointer;
-      }
-      .opening-actions button:focus-visible {
-        outline: 3px solid #fff;
-        outline-offset: 4px;
-        box-shadow: 0 0 0 9px #070913;
-      }
-      #opening-caption {
-        position: absolute;
-        bottom: max(16px, env(safe-area-inset-bottom));
-        left: 50%;
-        transform: translateX(-50%);
-        width: max-content;
-        max-width: calc(100% - 32px);
-        margin: 0;
-        padding: 6px 12px;
-        background: rgb(7 9 19 / 88%);
-        border-radius: 8px;
-        text-align: center;
-      }
-      .boot-field { position: fixed; inset: 0; background: #070913; color: white; }
-      .boot-field p { margin: 1rem; padding: 1rem; font: 16px system-ui, sans-serif; }
-    </style>
-    <div id="root"><div class="boot-field"><noscript><p>Chronos Earth needs JavaScript.</p></noscript></div></div>
-    <dialog id="opening" aria-label="Earth’s formation" aria-describedby="opening-caption">
-      <canvas aria-hidden="true"></canvas>
-      <div class="opening-poster" aria-hidden="true" hidden></div>
-      <div class="opening-actions">
-        <button id="opening-pause" type="button">Pause</button>
-        <button id="opening-skip" type="button" aria-label="Skip opening animation" autofocus>Skip</button>
+    <div id="root">
+      <!-- Static splash: shown instantly, replaced the moment the app mounts. -->
+      <style>
+        .boot-splash {
+          position: fixed;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 14px;
+          background: radial-gradient(ellipse at 50% 40%, #14202e 0%, #090d13 70%);
+          color: #eaf3ff;
+          font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        .boot-splash h1 {
+          margin: 0;
+          font-size: 34px;
+          letter-spacing: 2px;
+          font-weight: 600;
+        }
+        .boot-splash p {
+          margin: 0;
+          font-size: 13px;
+          color: #8ba3bf;
+        }
+        .boot-globe {
+          width: 54px;
+          height: 54px;
+          border-radius: 50%;
+          background: conic-gradient(from 0deg, #2c6aa0, #3f8e5a, #b98b46, #2c6aa0);
+          box-shadow: 0 0 30px rgba(74, 163, 255, 0.35), inset -8px -8px 16px rgba(0, 0, 0, 0.5);
+          animation: boot-spin 2.4s linear infinite;
+        }
+        @keyframes boot-spin {
+          to { transform: rotate(360deg); }
+        }
+      </style>
+      <div class="boot-splash">
+        <div class="boot-globe"></div>
+        <h1>Chronos Earth</h1>
+        <p>Winding back 250 million years…</p>
       </div>
-      <p id="opening-caption" role="status" aria-atomic="true"></p>
-    </dialog>
-    <script type="module" async src="/src/startup.ts"></script>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
