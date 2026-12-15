@@ -104,3 +104,15 @@ automatically). Skeleton‑only columnar ≈ 60–70 B/event raw → **~1.5–2 
 Static hosting (GitHub Pages), free endpoints (Wikidata SPARQL, Wikipedia REST),
 all client‑side, IndexedDB cache. **No backend, no database, no paid API — ever.**
 Live fetches need a timeout + a Wikipedia‑search fallback (WDQS can 429/504).
+
+## Battle scene records
+
+The Hastings pilot keeps the scene record and terrain under
+[`public/data/battle-scenes/`](../public/data/battle-scenes/). The scene points
+to a catalogue battle ID and gives each editorial stage a stable ID, dated
+evidence, group positions, camera presets and captions. Keep drawing counts
+separate from historical strength, and record unresolved claims explicitly as
+unknown. Research dossiers can replace the evidence and values while
+preserving stage IDs. Run `npm run lint:scenes` for schema, catalogue and
+terrain checks. The files are intended for lazy loading once a renderer is
+connected.
