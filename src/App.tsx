@@ -36,13 +36,14 @@ import { casualtyScale } from './lib/synthBattle';
 import { budgetTier, heavyThrottleMs, playFrameMs } from './lib/renderTier';
 import { parseBattleDate, seasonalTemperature } from './lib/battleSky';
 import { fitFor, viewPitchFor } from './lib/monumentFit';
-import { OLDEST_BP, ZOOM_SPANS, clampWindow, posToYearsBP, yearsBPToPos, yearsBPToYear, yearToYearsBP, type Era } from './lib/timeScale';
+import { OLDEST_BP, ZOOM_SPANS, posToYearsBP, yearsBPToPos, yearsBPToYear, yearToYearsBP, type Era } from './lib/timeScale';
 import { useThrottledValue } from './lib/useThrottledValue';
 import { loadAncientSites, loadBattles, loadBattleViews, loadTours, loadEvents, loadFauna, mergeNewEvents } from './lib/data';
 import { loadVideos, relatedFor, watchUrl, timestampLabel, type VideoPin } from './lib/videos';
 import { loadSearchIndex, rowToEvent } from './lib/searchIndex';
 import { cellsForRect } from './lib/eventIndex';
-import { bucketsForWindow } from './lib/buckets';
+import { bucketsForWindow, bucketFor } from './lib/buckets';
+import { createTileScheduler, sortTilesByDistance, type TileScheduler } from './lib/tileQueue';
 import { loadTileManifest, loadHeadline, loadTile, tilesToLoad, type TileManifest } from './lib/coreTiles';
 import { useEscape } from './lib/escapeStack';
 import { fetchByName } from './lib/liveFetch';
@@ -270,27 +271,54 @@ export default function App() {
     })();
   }, [viewRegion]);
   // Tiled skeleton: stream the core-index tiles the current view + timeline
-  // window need, mirroring the region-chunk loader above but keyed on the 10°
-  // cell grid and era buckets.
+  // window need, mirroring the region-chunk loader above but keyed on the 10° cell
+  // grid and era buckets. Tiles go through a small scheduler (lib/tileQueue.ts): at
+  // most MAX_TILE_FETCHES at once, nearest the view centre first, and tiles that
+  // have not started when the view changes are dropped (and un-marked, so they are
+  // requested again if the camera returns). A tile already in flight is still merged.
+  const tileSchedulerRef = useRef<TileScheduler | null>(null);
+  const tileRequestRef = useRef(0);
+  const tileBufferRef = useRef<TimelineEvent[]>([]);
+  const tileFlushRef = useRef<number | null>(null);
   useEffect(() => {
     if (!viewRegion) return;
+    const requestId = ++tileRequestRef.current;
     void (async () => {
       tileManifestRef.current ??= loadTileManifest(import.meta.env.BASE_URL);
       const manifest = await tileManifestRef.current;
-      if (!manifest) return;
+      // A newer view arrived while the manifest was loading: it will do the work.
+      if (!manifest || requestId !== tileRequestRef.current) return;
+      tileSchedulerRef.current ??= createTileScheduler(
+        (t) => loadTile(import.meta.env.BASE_URL, t.cell, t.bucket, () => {
+          window.setTimeout(() => loadedTilesRef.current.delete(`${t.cell}#${t.bucket}`), 10_000);
+        }),
+        (fresh) => {
+          // Batched: one state update per ~100 ms instead of one per tile.
+          tileBufferRef.current.push(...fresh);
+          tileFlushRef.current ??= window.setTimeout(() => {
+            tileFlushRef.current = null;
+            const batch = tileBufferRef.current;
+            tileBufferRef.current = [];
+            if (batch.length) setEvents((prev) => mergeNewEvents(prev, batch));
+          }, 100);
+        },
+      );
+      const scheduler = tileSchedulerRef.current;
+      // The view changed: whatever has not started is stale. Un-mark it first so
+      // tilesToLoad can ask for it again if it is still wanted.
+      for (const t of scheduler.dropPending()) loadedTilesRef.current.delete(`${t.cell}#${t.bucket}`);
       const cells = cellsForRect(viewRegion, 10, 10); // one-cell margin, seamless pan
-      const timeWindow = clampWindow({ centerBP: heavyYearsBP, span: ZOOM_SPANS[zoomIdx] });
-      const buckets = bucketsForWindow(timeWindow);
+      const buckets = bucketsForWindow({ centerBP: heavyYearsBP, span: ZOOM_SPANS[zoomIdx] });
       const need = tilesToLoad(manifest, cells, buckets, loadedTilesRef.current);
       if (need.length === 0) return;
-      const fresh = (
-        await Promise.all(need.map((t) => loadTile(import.meta.env.BASE_URL, t.cell, t.bucket, () => {
-          window.setTimeout(() => loadedTilesRef.current.delete(`${t.cell}#${t.bucket}`), 10_000);
-        })))
-      ).flat();
-      // Merged even if the view has moved on since: these keys are already
-      // marked loaded, so dropping the result would lose them for the visit.
-      if (fresh.length) setEvents((prev) => mergeNewEvents(prev, fresh));
+      const lonSpan = viewRegion.e >= viewRegion.w ? viewRegion.e - viewRegion.w : 360 - (viewRegion.w - viewRegion.e);
+      let lon = viewRegion.w + lonSpan / 2;
+      if (lon > 180) lon -= 360;
+      scheduler.enqueue(sortTilesByDistance(
+        need,
+        { lat: (viewRegion.s + viewRegion.n) / 2, lon },
+        bucketFor(yearsBPToYear(heavyYearsBP)),
+      ));
     })();
   }, [viewRegion, heavyYearsBP, zoomIdx]);
   // The imported event you just picked (search/click) — its globe marker stays

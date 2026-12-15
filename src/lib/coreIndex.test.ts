@@ -7,7 +7,10 @@ import { eventsFromColumns, type CoreColumns } from './coreIndex';
 import { cellKey, cellsForRect } from './eventIndex';
 import { bucketFor, bucketsForWindow, BUCKET_COUNT } from './buckets';
 import { tilesToLoad, type TileManifest } from './coreTiles';
-import { ERAS, getEra, yearToYearsBP, clampWindow, OLDEST_BP } from './timeScale';
+import { ERAS, getEra, yearToYearsBP, OLDEST_BP, PRESENT_YEAR, ZOOM_SPANS } from './timeScale';
+import { eventVisibleAt, EVENT_QUERY_SPAN } from './eventVisibility';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { TimelineEvent } from './types';
 
 /** A deliberately awkward sample: unsorted years, negative coords, a span,
@@ -174,13 +177,41 @@ describe('tiled skeleton — view + window selection', () => {
     for (const k of cells) expect(k).toMatch(/^-?\d+\|\d+$/);
   });
 
-  it('bucketsForWindow covers the window and never starves a scrubbed year', () => {
-    // A tight modern window still includes the modern bucket, plus padding.
-    const modern = bucketsForWindow(clampWindow({ centerBP: 100, span: 100 }));
+  it('bucketsForWindow covers the playhead and stays tight around it', () => {
+    // A tight modern window still includes the modern bucket.
+    const modern = bucketsForWindow({ centerBP: 100, span: 100 });
     expect(modern.has(bucketFor(2000))).toBe(true);
-    // The whole-timeline span pulls in every bucket.
-    const all = bucketsForWindow(clampWindow({ centerBP: OLDEST_BP / 2, span: OLDEST_BP }));
-    expect(all.size).toBe(BUCKET_COUNT);
+    // ...and no longer drags in half the timeline: the 6,000-year blanket margin
+    // used to pull in the 12,000-5,300 BP era for a view of the present.
+    expect(modern.has(bucketFor(-8000))).toBe(false);
+    // The whole-timeline span is capped (PREFETCH_SPAN), so the default zoom no longer
+    // asks for every era; it asks for the eras around the playhead.
+    const all = bucketsForWindow({ centerBP: 100, span: OLDEST_BP });
+    expect(all.size).toBeLessThan(BUCKET_COUNT);
+    expect(all.has(bucketFor(2000))).toBe(true);
+    // A playhead in deep time still gets its own era.
+    expect(bucketsForWindow({ centerBP: 66_000_000, span: OLDEST_BP }).has(9)).toBe(true);
+  });
+
+  it('every marker the globe could draw sits in a bucket that is fetched', () => {
+    // The starvation guard, proved on the real data. The globe draws a row only if it
+    // started within EVENT_QUERY_SPAN of the playhead AND eventVisibleAt says so; its
+    // bucket must be in bucketsForWindow for that playhead at EVERY timeline zoom.
+    const events: TimelineEvent[] = JSON.parse(
+      readFileSync(join(process.cwd(), 'public', 'data', 'imported', 'events.json'), 'utf8'),
+    ).events;
+    const years = [-3_000_000, -60_000, -12_001, -10_000, -8_000, -5_300, -5_000, -3_000, -1_000, -300, -1, 0, 1, 300, 526, 800, 1066, 1300, 1500, 1800, 1826, 1900, 2000, 2025, 2026];
+    const starved: string[] = [];
+    for (const year of years) {
+      const centerBP = PRESENT_YEAR - year;
+      const fetched = ZOOM_SPANS.map((span) => bucketsForWindow({ centerBP, span }));
+      for (const e of events) {
+        if (Math.abs(e.startYear - year) > EVENT_QUERY_SPAN || !eventVisibleAt(e, year)) continue;
+        const b = bucketFor(e.startYear);
+        fetched.forEach((set, z) => { if (!set.has(b)) starved.push(`${e.name} (bucket ${b}) at ${year}, zoom ${z}`); });
+      }
+    }
+    expect(starved.slice(0, 10)).toEqual([]);
   });
 
   it('tilesToLoad honours the manifest and de-dupes against already-loaded', () => {
