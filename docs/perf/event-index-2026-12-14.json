@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "environment": {
+    "description": "Node-only runner. Browser frame times on the HP OmniBook (Radeon 840M) are not measured.",
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "availableParallelism": 2
+  },
+  "input": {
+    "file": "public/data/imported/events.json",
+    "sha256": "76996323b08d33252c5041455cba3a593b4f8e195e8e322d90ef82fe8bc0cede",
+    "events": 54190,
+    "bytes": 13700175
+  },
+  "workload": {
+    "seed": 2125443369,
+    "warmupRuns": 1,
+    "measuredRuns": 7,
+    "timeQueries": 1000,
+    "spatialQueries": 1000
+  },
+  "medianMs": {
+    "parseMs": 53.781,
+    "indexMs": 21.394,
+    "timeQueriesMs": 102.516,
+    "spatialQueriesMs": 56.233
+  },
+  "resultCounts": {
+    "timeMatches": 16196361,
+    "spatialCandidates": 690800
+  }
+}

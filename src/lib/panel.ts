@@ -102,6 +102,11 @@ const NO_3D_NAMES = new Set([
   // keep would misrepresent these two.
   'fort st angelo', // a low bastioned fort of the Knights on a harbour point, not a keep
   'rozafa castle', // a ruined hilltop enclosure, not an intact keep
+  // Hastings 1066 sites, Dec 2026: both are ruins. The generic archetypes
+  // would show an intact Gothic cathedral and an intact keep. Photo only
+  // until an own model exists (scripts/add-hastings-1066-sites.mjs).
+  'battle abbey', // the abbey church is gone; gatehouse and monks' ranges remain
+  'hastings castle', // cliff-top fragments on West Hill; the keep is lost
 ]);
 
 /** Pick a 3D model for an imported monument event from its name, so every
