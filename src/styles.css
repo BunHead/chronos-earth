@@ -3664,3 +3664,18 @@ a.credit-link:focus-visible {
 .overview-battle-pins button:focus-visible { z-index: 7; outline: 3px solid #fff; box-shadow: 0 0 0 6px #161923; }
 .timeline:not(.zoomed) .playhead { top: 72%; }
 .detail-age-label span { white-space: normal; overflow-wrap: anywhere; }
+.age-backdrop a {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #1a1c28;
+  color: #fff;
+  text-decoration: underline;
+  pointer-events: auto;
+}
+.age-backdrop a:focus-visible { outline-color: #fff; }

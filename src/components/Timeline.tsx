@@ -134,17 +134,28 @@ const ageArtwork = [
 ];
 
 function AgeBackdrop({ age }: { age: NonNullable<ReturnType<typeof getEra>> }) {
-  const [photo, setPhoto] = useState<{ name: string; url: string }>();
+  const [photo, setPhoto] = useState<{ name: string; url: string; credit: string }>();
   const title = ageArtwork[ERAS.indexOf(age)];
   useEffect(() => {
     let active = true;
     if (title) void loadThumb(title).then((url) => {
-      if (active && url) setPhoto({ name: title, url });
+      if (!active || !url) return;
+      const source = new URL(url, location.href);
+      const parts = source.pathname.split('/').filter(Boolean);
+      // Commons hosts freely licensed media. English Wikipedia also serves
+      // local fair-use files, so those images are left out of the backdrop.
+      if (source.origin !== 'https://upload.wikimedia.org' || parts[0] !== 'wikipedia' || parts[1] !== 'commons') return;
+      const file = parts[2] === 'thumb' ? parts[5] : parts[4];
+      if (file) setPhoto({ name: title, url, credit: `https://commons.wikimedia.org/wiki/File:${file}` });
     });
     return () => { active = false; };
   }, [title]);
-  return <div className="age-backdrop" aria-hidden="true" style={{ '--age-paint': age.color } as React.CSSProperties}>
-    {photo?.name === title && <img src={photo.url} alt="" />}
+  const art = photo?.name === title ? photo : undefined;
+  return <div className="age-backdrop" style={{ '--age-paint': age.color } as React.CSSProperties}>
+    {art && <>
+      <img src={art.url} alt="" />
+      <a href={art.credit}>Artwork and licence</a>
+    </>}
   </div>;
 }
 
