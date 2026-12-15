@@ -3,6 +3,7 @@
  * PanelContent shape the InfoPanel renders.
  */
 import type { AncientSite, Battle, EventCategory, Fauna, PanelContent, PanelSection, TimelineEvent } from './types';
+import { evidenceForBattle, evidenceForEvent, evidenceForSite } from './evidence';
 import { isBattleRejected, isModelRejected } from './review';
 
 const SITE_KICKER: Record<AncientSite['category'], string> = {
@@ -39,11 +40,18 @@ const MODEL_BY_ID: Record<string, string> = {
 const NO_3D_NAMES = new Set([
   'elmina castle',
   'riber castle',
+  // Gaps H2 Britain, Dec 2026 (scripts/add-gaps-britain-2026-12.mjs): "abbey"
+  // calls up the intact-cathedral model, which suits none of these.
+  'calke abbey', // a Baroque country house, never an abbey
+  'whitby abbey', // a roofless ruin on a cliff
+  'rievaulx abbey', // a roofless Cistercian ruin
+  'tintern abbey', // a roofless Cistercian ruin
   'brimstone hill fortress national park',
   'forth bridge',
   'palace of versailles',
   'drottningholm palace',
   'blenheim palace',
+  'linlithgow palace', // roofless courtyard palace (Dec 2026), not a keep
   'stoclet palace',
   'château de chambord',
   'alhambra',
@@ -69,6 +77,13 @@ const NO_3D_NAMES = new Set([
   'cusco cathedral',
   'newstead abbey',
   'castel del monte',
+  // Castles A, Dec 2026 (scripts/add-castles-2026-12a.mjs): forms the square
+  // curtain-and-keep archetype would misdraw.
+  'lewes castle', // two mottes with shell keeps
+  'conisbrough castle', // a round keep with six buttresses
+  'orford castle', // a round keep clasped by three square towers
+  'framlingham castle', // a curtain wall with 13 towers and no keep
+  'pontefract castle', // levelled in 1649; low ruins only
   // (Neuschwanstein un-suppressed Nov 2026: it has its own model now, neuschwanstein.ts.)
   'cahokia',
   'borobudur',
@@ -77,8 +92,31 @@ const NO_3D_NAMES = new Set([
   'malbork castle',
   'tournai cathedral',
   'konark sun temple',
+  // Castles B, Dec 2026 (scripts/add-castles-2026-12b.mjs): forms the square
+  // curtain-and-keep archetype would misdraw. Mirrors scripts/monument-archetype.mjs.
+  'warkworth castle',
+  'tintagel castle',
+  'restormel castle',
+  'raglan castle',
+  'kidwelly castle',
+  'criccieth castle',
+  'dolbadarn castle',
   // (Peveril Castle un-suppressed Dec 2026: it has its own model now, built as
   // the fragmentary ruin it is, peverilCastle.ts. Mirrors scripts/monument-archetype.mjs.)
+  // Gaps H1 (Dec 2026, scripts/add-gaps-world-2026-12.mjs): the generic square
+  // keep would misrepresent these (as it would Himeji Castle, above).
+  'summer palace', // a park of lakes, halls and pavilions, not one keep
+  'osaka castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  'matsumoto castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  // Castles G (Dec 2026, scripts/add-castles-2026-12g.mjs): the generic square
+  // keep would misrepresent these two.
+  'fort st angelo', // a low bastioned fort of the Knights on a harbour point, not a keep
+  'rozafa castle', // a ruined hilltop enclosure, not an intact keep
+  // Hastings 1066 sites, Dec 2026: both are ruins. The generic archetypes
+  // would show an intact Gothic cathedral and an intact keep. Photo only
+  // until an own model exists (scripts/add-hastings-1066-sites.mjs).
+  'battle abbey', // the abbey church is gone; gatehouse and monks' ranges remain
+  'hastings castle', // cliff-top fragments on West Hill; the keep is lost
 ]);
 
 /** Pick a 3D model for an imported monument event from its name, so every
@@ -156,6 +194,9 @@ export function monumentModelForName(name: string): string | null {
   // fragmentary ruin (peverilCastle.ts). It was suppressed until it had one:
   // the generic intact keep overstated it.
   if (/peveril castle|castleton castle/.test(n)) return 'peveril-castle';
+  // Haddon Hall near Bakewell: a medieval and Tudor manor house round two
+  // courtyards, not a castle (haddonHall.ts). Only its own name routes here.
+  if (/haddon hall/.test(n)) return 'haddon-hall';
   // Neuschwanstein on its ridge, through its history (neuschwanstein.ts) —
   // before the generic castle bucket, which could only give it a square fort.
   if (/neuschwanstein/.test(n)) return 'neuschwanstein';
@@ -241,6 +282,7 @@ export function siteToPanel(site: AncientSite): PanelContent {
     kicker: SITE_KICKER[site.category],
     title: site.name,
     date: site.builtYearLabel,
+    evidence: evidenceForSite(site),
     summary: site.consensusSummary,
     sections: [
       { heading: 'Why it matters', body: site.significance },
@@ -286,6 +328,7 @@ export function battleToPanel(battle: Battle): PanelContent {
     kicker: BATTLE_KICKER[battle.kind ?? 'battle'],
     title: battle.name,
     date: battle.dateLabel,
+    evidence: evidenceForBattle(battle),
     summary: battle.significance,
     commanders: battle.commanders,
     sideNames: [battle.belligerents.side1, battle.belligerents.side2],
@@ -405,6 +448,11 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
     kicker: e.attestation === 'legendary' ? 'Legend' : EVENT_KICKER[e.category],
     title: e.name,
     date,
+    // How sure the record is: no label until its notes have loaded (lib/evidence.ts).
+    ...(() => {
+      const evidence = evidenceForEvent(e);
+      return evidence ? { evidence } : {};
+    })(),
     // With a Wikipedia title we fetch the real summary + photo live on click;
     // otherwise fall back to a one-line note.
     ...(wikiTitle ? { wikiTitle } : { summary: `${EVENT_KICKER[e.category]} · ${date}.` }),

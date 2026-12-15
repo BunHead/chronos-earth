@@ -415,6 +415,14 @@ const PLACEMENTS: Placement[] = [
   // Attached to the existing pin (cur-peveril-castle, from 1086). Stages by
   // date in STAGE_TABLE, from the Norman castle to today's ruin.
   { model: 'peveril-castle', title: 'Peveril Castle', lat: 53.34028, lon: -1.77722, builtYear: 1086, sinkM: 75.4 },
+  // Haddon Hall carries its OWN slope and garden (components/haddonHall.ts),
+  // in true metres round Wikipedia's point (53.1939, -1.6498, inside the
+  // house), with OpenStreetMap's plan placed as published (ODbL; no aerial
+  // photo used). Its y = 0 is 106 m above sea level and the ground at the pin
+  // is 126.8 m (AWS Terrain Tiles), so sinking it 20.8 m puts its ground on
+  // the real ground at the pin. Attached to the existing pin (cur-haddon-hall,
+  // from 1087); the model itself stands from c. 1370 (STAGE_TABLE).
+  { model: 'haddon-hall', title: 'Haddon Hall', lat: 53.1939, lon: -1.6498, builtYear: 1370, sinkM: 20.8 },
   // THE TERRACOTTA ARMY, Pit 1 (the Captain, 8 Oct 2026). Shown painted and
   // complete, roof cut away, from c. 210 BCE; the pits were burned and caved
   // in by 206 BCE (traditionally blamed on Xiang Yu's rebels) and lay buried

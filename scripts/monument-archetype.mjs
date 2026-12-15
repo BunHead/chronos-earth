@@ -21,6 +21,12 @@ export const NO_3D_NAMES = new Set([
   // Seed: keyword false-friends.
   'elmina castle', // a low West African coastal trade fort, not a turreted keep
   'riber castle', // a Victorian Gothic folly, not a medieval castle
+  // Gaps H2 Britain, Dec 2026 (scripts/add-gaps-britain-2026-12.mjs): "abbey"
+  // calls up the intact-cathedral model, which suits none of these.
+  'calke abbey', // a Baroque country house, never an abbey
+  'whitby abbey', // a roofless ruin on a cliff
+  'rievaulx abbey', // a roofless Cistercian ruin
+  'tintern abbey', // a roofless Cistercian ruin
   'brimstone hill fortress national park', // a fortress park, not a single keep
   'forth bridge', // a railway bridge (snared by "forth" ⊃ "fort")
   // From the cheap-AI (Haiku) correctness review — the generic archetype would
@@ -29,6 +35,7 @@ export const NO_3D_NAMES = new Set([
   'palace of versailles',
   'drottningholm palace',
   'blenheim palace',
+  'linlithgow palace', // roofless 15th-century courtyard palace (Dec 2026), not a keep
   'stoclet palace',
   'château de chambord',
   'alhambra',
@@ -56,6 +63,13 @@ export const NO_3D_NAMES = new Set([
   'cusco cathedral', // Andean Baroque colonial, not Gothic
   'newstead abbey', // a ruined priory turned country house, not an intact cathedral
   'castel del monte', // a unique octagonal castle, not a square keep
+  // Castles A, Dec 2026 (scripts/add-castles-2026-12a.mjs): forms the square
+  // curtain-and-keep archetype would misdraw.
+  'lewes castle', // two mottes with shell keeps
+  'conisbrough castle', // a round keep with six buttresses
+  'orford castle', // a round keep clasped by three square towers
+  'framlingham castle', // a curtain wall with 13 towers and no keep
+  'pontefract castle', // levelled in 1649; low ruins only
   // (Neuschwanstein un-suppressed Nov 2026: its own model now. Mirrors src/lib/panel.ts.)
   'cahokia', // great earthen mounds, not a stone stepped-pyramid
   'borobudur', // a Buddhist stupa-mandala, not a Mesoamerican stepped-pyramid
@@ -64,8 +78,31 @@ export const NO_3D_NAMES = new Set([
   'malbork castle', // the world's largest BRICK castle; a grey stone keep understates it
   'tournai cathedral', // Romanesque five-tower silhouette, not twin-tower Gothic
   'konark sun temple', // a stone chariot with wheels — too distinctive for a spired temple
+  // Castles B, Dec 2026 (scripts/add-castles-2026-12b.mjs): forms the square
+  // curtain-and-keep archetype would misdraw. Prefer no 3D to a wrong one.
+  'warkworth castle', // a keep shaped like a cross, on a motte
+  'tintagel castle', // scattered ruins on a cliff and an island, no keep
+  'restormel castle', // a round shell keep
+  'raglan castle', // a late fortified palace with a six-sided Great Tower
+  'kidwelly castle', // concentric walls and a great gatehouse, no keep
+  'criccieth castle', // a twin-towered gatehouse on a headland, no keep
+  'dolbadarn castle', // a round Welsh tower
   // (Peveril Castle un-suppressed Dec 2026: its own model now, built as the
   // fragmentary ruin it is, peverilCastle.ts. Mirrors src/lib/panel.ts.)
+  // Gaps H1 (Dec 2026, scripts/add-gaps-world-2026-12.mjs): the generic square
+  // keep would misrepresent these (as it would Himeji Castle, above).
+  'summer palace', // a park of lakes, halls and pavilions, not one keep
+  'osaka castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  'matsumoto castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  // Castles G (Dec 2026, scripts/add-castles-2026-12g.mjs): the generic square
+  // keep would misrepresent these two.
+  'fort st angelo', // a low bastioned fort of the Knights on a harbour point, not a keep
+  'rozafa castle', // a ruined hilltop enclosure, not an intact keep
+  // Hastings 1066 sites, Dec 2026: both are ruins. The generic archetypes
+  // would show an intact Gothic cathedral and an intact keep. Photo only
+  // until an own model exists (scripts/add-hastings-1066-sites.mjs).
+  'battle abbey', // the abbey church is gone; gatehouse and monks' ranges remain
+  'hastings castle', // cliff-top fragments on West Hill; the keep is lost
 ]);
 
 /** Every 3D archetype buildModel() in Monument3D.tsx can actually render. */
@@ -83,7 +120,7 @@ export const VALID_MODELS = [
   // Scotland.
   'edinburgh-castle', 'royal-mile', 'canongate',
   // England.
-  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'hardwick-hall', 'wollaton-hall', 'derby-cathedral', 'peveril-castle',
+  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'hardwick-hall', 'wollaton-hall', 'derby-cathedral', 'peveril-castle', 'haddon-hall',
   // Bavaria.
   'neuschwanstein',
   // Sydney.
@@ -176,6 +213,7 @@ const KEYWORD_RULES = [
   { rule: 'Wollaton Hall keyword (Smythson\'s prospect house and its corner towers)', model: 'wollaton-hall', re: /wollaton hall/ },
   { rule: "Derby Cathedral keyword (All Saints: the 16th-century tower and Gibbs's church)", model: 'derby-cathedral', re: /derby cathedral|cathedral church of all saints,? derby|all saints'? (church|cathedral),? derby/ },
   { rule: 'Peveril Castle keyword (the crag at Castleton and its fragmentary ruin, not an intact keep)', model: 'peveril-castle', re: /peveril castle|castleton castle/ },
+  { rule: 'Haddon Hall keyword (the medieval and Tudor manor house near Bakewell, not a castle)', model: 'haddon-hall', re: /haddon hall/ },
   { rule: 'Neuschwanstein keyword (its ridge and the Palas, before the castle bucket)', model: 'neuschwanstein', re: /neuschwanstein/ },
   { rule: 'The Shard keyword', model: 'shard', re: /the shard|shard london/ },
   { rule: 'Gherkin / 30 St Mary Axe keyword', model: 'gherkin', re: /gherkin|30 st mary axe/ },

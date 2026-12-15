@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { evidenceForBattle, evidenceForEvent, evidenceForSite, hoverEvidence } from '../lib/evidence';
 import * as Cesium from 'cesium';
 import { readableLabel } from '../lib/labelStyle';
 // NOTE: Cesium's widget CSS is NOT imported here. vite-plugin-cesium already
@@ -1614,9 +1615,13 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
               chronosEvent?: TimelineEvent;
             })
           | undefined;
-        if (id?.chronosSite) label = id.chronosSite.name;
-        else if (id?.chronosBattle) label = `⚔ ${id.chronosBattle.name} · ${id.chronosBattle.dateLabel}`;
-        else if (id?.chronosEvent) label = id.chronosEvent.name;
+        // The evidence label rides along (lib/evidence.ts): the hover bubble
+        // is a hint; the panel, opened by click or keyboard, has the full label.
+        const tag = (t: string | null) => (t ? ` · ${t}` : '');
+        if (id?.chronosSite) label = id.chronosSite.name + tag(hoverEvidence(evidenceForSite(id.chronosSite)));
+        else if (id?.chronosBattle)
+          label = `⚔ ${id.chronosBattle.name} · ${id.chronosBattle.dateLabel}` + tag(hoverEvidence(evidenceForBattle(id.chronosBattle)));
+        else if (id?.chronosEvent) label = id.chronosEvent.name + tag(hoverEvidence(evidenceForEvent(id.chronosEvent)));
       } catch {
         /* picking mid-render can throw — never break the hover */
       }

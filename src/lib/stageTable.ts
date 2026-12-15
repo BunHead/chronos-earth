@@ -350,6 +350,16 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1374, suffix: '-b70' }, // lead removal ordered; roofless is our interpretation
     { from: 1609, suffix: '' },     // "very ruinous": represented by today's remains
   ],
+  // Haddon Hall (components/haddonHall.ts). Dates: Wikipedia 'Haddon Hall'
+  // (the hall, kitchens and parlour c. 1370; the chapel finished 1427; the long
+  // gallery 16th century) and Historic England 1334982 as quoted (the gate
+  // tower late 15th century; the top terrace wall early 17th). Nothing before
+  // c. 1370 is shown. All hedged in the phase notes.
+  'haddon-hall': [
+    { from: 1370, suffix: '-b20' }, // the medieval house (reconstructed)
+    { from: 1480, suffix: '-b45' }, // the gate tower and the ranges round both courtyards
+    { from: 1600, suffix: '' },     // the long gallery and the terraces: today's plan
+  ],
   neuschwanstein: [
     { from: 1100, suffix: '-b15' }, // the twin castles of Vorder- and Hinterhohenschwangau
     { from: 1800, suffix: '-b30' }, // their ruins
