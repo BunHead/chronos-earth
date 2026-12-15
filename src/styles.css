@@ -1034,6 +1034,20 @@ a.credit-link:focus-visible {
 .info-source a:focus-visible {
   outline-color: var(--text);
 }
+/* The same links in the skin's accent colour (5.4:1 or better on the panel in
+   every skin; with no colour set, the browser's link blue was 1.9:1 on the dark
+   skins, WCAG 2.2 AA 1.4.3) and always underlined, so a link never relies on
+   colour alone (1.4.1). Checked in infoSourceLinks.test.ts. */
+.info-source a,
+.info-source a:visited {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.info-source a:hover {
+  text-decoration-thickness: 2px;
+}
 
 /* ------------------------------------------------------------------ *
  * Info panel (slides in from the right)
