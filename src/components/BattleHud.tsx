@@ -17,29 +17,30 @@ interface BattleHudProps {
   /** The schematic map floating alongside the real ground. */
   mapOpen: boolean;
   onToggleMap: () => void;
+  hastings?: { still: boolean; onCards: () => void; onExtra: () => void };
 }
 
 const PLAY_MS = 6500; // reading time per phase when the battle plays itself
 
-export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onToggleMap }: BattleHudProps) {
+export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onToggleMap, hastings }: BattleHudProps) {
   const [playing, setPlaying] = useState(false);
   const last = view.phases.length - 1;
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || hastings?.still) return;
     if (phase >= last) {
       setPlaying(false);
       return;
     }
     const t = window.setTimeout(() => onPhase(phase + 1), PLAY_MS);
     return () => window.clearTimeout(t);
-  }, [playing, phase, last, onPhase]);
+  }, [playing, phase, last, onPhase, hastings?.still]);
 
   const p = view.phases[phase];
   return (
-    <div className="battle-hud" role="group" aria-label={`${view.title} on the globe`}>
+    <div className={hastings ? "battle-hud hastings-map-hud" : "battle-hud"} role="group" aria-label={`${view.title} on the globe`}>
       <div className="bh-header" onPointerDown={(e) => startDrag(e, '.battle-hud')} title="Drag to move">
-        <span className="bh-title">⚔ {view.title}</span>
+        <span className="bh-title" id={hastings ? "hastings-map-title" : undefined} tabIndex={hastings ? -1 : undefined}>⚔ {view.title}</span>
         <button
           className={`bh-map${mapOpen ? ' is-on' : ''}`}
           onClick={onToggleMap}
@@ -60,6 +61,7 @@ export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onTo
         <button onClick={() => onPhase(Math.max(0, phase - 1))} disabled={phase === 0} aria-label="Previous phase">‹</button>
         <button
           className="bh-play"
+          disabled={hastings?.still}
           onClick={() => setPlaying((v) => !v)}
           aria-label={playing ? 'Pause the battle' : 'Play the battle through'}
         >
@@ -70,7 +72,14 @@ export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onTo
         </span>
         <button onClick={() => onPhase(Math.min(last, phase + 1))} disabled={phase === last} aria-label="Next phase">›</button>
       </div>
-      {p?.narration && <p className="bh-narration">{p.narration}</p>}
+      {p?.narration && <p className="bh-narration" aria-live={hastings ? "polite" : undefined}>{p.narration}</p>}
+      {hastings && <div className="bh-extras">
+        {hastings.still && <p>Still mode. Use Previous and Next to change stage.</p>}
+        <button type="button" onClick={() => { setPlaying(false); hastings.onCards(); }}>Title cards</button>
+        <button type="button" onClick={() => { setPlaying(false); hastings.onExtra(); }}>Optional 3D close-ups</button>
+        <a href="https://github.com/oscarrobertson/Uk-Heightmap-Generator/blob/63bcce68ba59002d1fe1d07ec238a06d99d56284/data/570000-110000.asc">OS Terrain 50</a>
+        <span>© Crown copyright and database right · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a></span>
+      </div>}
     </div>
   );
 }

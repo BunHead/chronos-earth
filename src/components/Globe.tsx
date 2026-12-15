@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { evidenceForBattle, evidenceForEvent, evidenceForSite, hoverEvidence } from '../lib/evidence';
 import * as Cesium from 'cesium';
 import { readableLabel } from '../lib/labelStyle';
@@ -221,6 +221,8 @@ interface GlobeProps {
   timelinePlaying?: boolean;
   /** Time Rift freezes the camera so its captured left frame stays registered. */
   cameraLocked?: boolean;
+  /** Suspend Cesium while a separate full-screen scene owns the display. */
+  pauseRendering?: boolean;
   sites: AncientSite[];
   battles: Battle[];
   showSites: boolean;
@@ -285,11 +287,19 @@ const DIVE_RADIUS_DEG = 0.45;
 const PALEO_MA = 4;
 
 const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
-  { currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
+  { currentYearsBP, timelinePlaying = false, cameraLocked = false, pauseRendering = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<Cesium.Viewer | null>(null);
+  const pausedRef = useRef(pauseRendering);
+  pausedRef.current = pauseRendering;
+  useLayoutEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed()) return;
+    viewer.useDefaultRenderLoop = !pauseRendering;
+    if (!pauseRendering) viewer.scene.requestRender();
+  }, [pauseRendering]);
   const cameraLockedRef = useRef(cameraLocked);
   cameraLockedRef.current = cameraLocked;
   const paleoRef = useRef<PaleoController | null>(null);
@@ -1578,6 +1588,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
 
     viewerRef.current = viewer;
+    viewer.useDefaultRenderLoop = !pausedRef.current;
 
     // STAGE E — the monuments stand on the Earth itself: the exported .glb
     // fleet, clamped to the ground at true scale and calibrated bearing,

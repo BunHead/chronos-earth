@@ -16,7 +16,8 @@ strengths. Stage IDs stay stable as research replaces provisional assertions.
 The record's `todo` lists the fields to revisit after Worf's dossier.
 
 Run `npm run lint:scenes` to check scene records and terrain assets.
-The site does not import or fetch this record yet.
+The site fetches this record and its terrain on demand when a visitor opens
+the Hastings map player or the optional 3D presentation.
 
 ## Hastings terrain
 
