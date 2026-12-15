@@ -11,6 +11,7 @@
  * src/lib/coreIndex.test.ts.
  */
 import { OLDEST_BP, PRESENT_YEAR, type TimeWindow } from './timeScale';
+import { EVENT_QUERY_SPAN } from './eventVisibility';
 
 /** Older edge (startBP) of each era, oldest→youngest. Kept in lockstep with the
  * ERAS table in timeScale.ts (there's a test asserting bucketFor === getEra). */
@@ -33,16 +34,40 @@ export function bucketFor(startYear: number): number {
   return ERA_START_BP.length - 1;
 }
 
+/** How much of the timeline window the loader prefetches around the playhead.
+ * The window is only a hint for scrubbing: the loader re-runs whenever the
+ * playhead moves, so a 538-million-year window must not pull in every era for the
+ * view (it used to: one zoomed-out look at Europe fetched ~400 tiles). 2,000
+ * years keeps a normal scrub inside what is already fetched. */
+export const PREFETCH_SPAN = 2000;
+
 /**
- * Every era bucket whose events could be visible in a timeline window. The globe
- * queries a wide year slice around the current moment (±5000y, stretched with age
- * for deep time), so we pad the window generously — a bucket that overlaps the
- * padded [younger, older] BP range is loaded. Padding guarantees no starvation:
- * a marker the globe would draw is always in a fetched bucket.
+ * How far from the playhead a marker can still be drawn, in years — measured from
+ * eventVisibleAt (src/lib/eventVisibility.ts), not guessed:
+ *  - PAST: the globe only looks at rows that started within EVENT_QUERY_SPAN years
+ *    before the playhead (a city founded 3000 BCE is still drawn in 2026).
+ *  - FUTURE: only "milestone" rows show before their own date, within 150 x age
+ *    (age = 1 in modern times, up to 30 in deep time).
  */
-export function bucketsForWindow(win: TimeWindow, marginYears = 6000): Set<number> {
-  const olderBP = win.centerBP + win.span / 2 + marginYears;
-  const youngerBP = Math.max(0, win.centerBP - win.span / 2 - marginYears);
+export const DRAW_REACH_PAST = EVENT_QUERY_SPAN;
+export function drawReachFuture(year: number): number {
+  return 150 * Math.min(30, Math.max(1, -year / 300));
+}
+
+/**
+ * Every era bucket whose events could be drawn for a playhead and timeline window.
+ * The window is capped at PREFETCH_SPAN (see above), then padded by exactly the
+ * distance a marker can be drawn from the playhead — DRAW_REACH_PAST into the
+ * past, drawReachFuture() towards the present. Anything tighter would starve a
+ * marker the globe would draw (tested against the real data in
+ * coreIndex.test.ts); anything looser is wasted bandwidth. This replaces a blanket
+ * 6,000-year margin on both sides.
+ */
+export function bucketsForWindow(win: TimeWindow, prefetchSpan = PREFETCH_SPAN): Set<number> {
+  const half = Math.min(win.span, prefetchSpan) / 2;
+  const olderBP = win.centerBP + half + DRAW_REACH_PAST;
+  const olderYear = PRESENT_YEAR - (win.centerBP + half);
+  const youngerBP = Math.max(0, win.centerBP - half - drawReachFuture(olderYear));
   const set = new Set<number>();
   for (let i = 0; i < ERA_START_BP.length; i++) {
     const startBP = ERA_START_BP[i];

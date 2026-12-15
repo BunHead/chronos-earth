@@ -17,6 +17,7 @@
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA = join(__dirname, '..', 'public', 'data');
@@ -70,56 +71,144 @@ export const bucketFor = (startYear) => {
 /** A tile's on-disk name — cell (|→_ for Windows) plus its era bucket. */
 export const tileFileName = (cell, bucket) => `${cell.replace('|', '_')}__b${bucket}.json`;
 
-/** How many events ride in the always-loaded headline LOD tier, so the globe is
- * never empty while cells stream in — and so search has something to find at a
- * cold start.
+/* ------------------------------------------------------------------ *
+ * THE HEADLINE TIER — the first file, filled by SIZE not by a guessed count.
  *
- * Raised 600 → 1000 on 20 Sept 2026. Every curated row now rides here (see the
- * headline build below), and at 278 of them they were taking nearly half the
- * old budget, which would have pushed genuinely famous harvested entries out
- * instead. Measured before changing it: the packed file is ~85 bytes an event,
- * so 600 rows cost 51 KB and 1000 cost about 85 KB — against a 2.47 MB cold
- * load of which Cesium alone is 1.85 MB. It is not the thing to economise on.
+ * It used to be HEADLINE_COUNT = 4300 rows plus every hand-curated row forced in,
+ * and every few days the corpus grew until a test tripped and someone shaved the
+ * count by 100 (Nov 2, Dec 11 ...). Now there is a byte budget and the build fills
+ * it, best-ranked rows first, so the file can never go over and nobody chooses a
+ * count. Nothing is lost by leaving a row out: every row lives in its (cell, era)
+ * tile, in search.json / search-top.json and in detail/<cell>.json, and tiles load
+ * as soon as the view is zoomed in.
  *
- * Raised again 1000 → 2500 later the same day, because the dataset more than
- * doubled (3,768 → 7,970) when the harvest was repaired, and a fixed cap
- * against a doubled dataset is a TIGHTENING. Measured: the notability cut-off
- * rose from 69 sitelinks to 75, and eighty-odd entries fell out of reach of a
- * cold search — Çatalhöyük, Thebes, Cyrene, Leptis Magna, Prambanan. Exactly
- * the failure this tier exists to prevent, arriving by the back door.
- *
- * Raised a third time 2,500 → 4,500 on 22 Sept, when the repaired people
- * harvest landed 9,102 figures overnight (13,474 → 22,576 events) and the
- * cut-off sprang back from 33 to 77. 878 rows that had been findable the day
- * before were not: the 1556 Shaanxi earthquake, Joseph I, Georg Simmel,
- * Surtsey. 4,500 brings back every one of them and costs ~110 KB gzipped.
- *
- * AND THE RULE I WROTE HERE TWO DAYS AGO WAS WRONG, so here is the correction
- * rather than a quiet edit. It said: "it is a FRACTION of the dataset, keep it
- * near a third." A third of 22,576 is 7,500 rows — 183 KB gzipped, well past
- * what belongs on the critical path. The fraction rule only looked right while
- * the dataset was small.
- *
- * The honest rule is: THIS CAP IS BOUNDED BY THE WIRE BUDGET, NOT BY A
- * FRACTION. It can have roughly 120 KB gzipped of the cold load (the limit
- * `headlineTier.test.ts` guards), which at ~25 gzipped bytes a row is about
- * 4,800 rows. We are near that ceiling now.
- *
- * SO WHEN THIS NEXT BINDS, DO NOT RAISE IT AGAIN — raise it and you are simply
- * choosing which famous thing becomes unfindable. The exit ramp is to stop
- * making one tier do two jobs. It currently both (a) draws the globe before
- * cells stream and (b) is the only thing search can reach. Job (a) needs full
- * rows but only ever draws ≤130 markers; job (b) needs every row but only
- * name/id/year/coords. Split them, and let the search index load LAZILY after
- * first paint — off the critical path entirely, where its size stops mattering
- * and everything becomes findable. */
-// 4,500 → 4,400 on 2 Nov 2026: fossil batches 6–9 added ~60 curated rows (~33 gzipped bytes each)
-// and tipped the headline tier over its 120 KB wire budget (headlineTier.test.ts). The cap is
-// bounded by that budget, so the ~100 lowest-ranked harvested rows give way; they stay in the full index.
-// 4,400 → 4,300 on 11 Dec 2026: main sat 180 gzipped bytes under the budget, with several curated
-// pin batches open at once (Great Wall, US landmarks C, castles C). Same rule as 2 Nov: the 100
-// lowest-ranked harvested rows give way, and they stay in the full index (findable once their cell loads).
-const HEADLINE_COUNT = 4300;
+ * What goes in first, in order:
+ *   1. rows the globe would draw at the date it OPENS on (OPENING_YEAR below) — so
+ *      the first view is fully populated before any tile arrives;
+ *   2. for every year the playhead can sit at, the rows the zoomed-out globe would
+ *      pick (its top few per category — Globe.tsx EVENT_PER_CATEGORY_BY_TIER[0]) —
+ *      so scrubbing the whole-globe view never shows a thinner map than before;
+ *   3. everything else by rank: notability, plus a bonus for hand-added rows and for
+ *      prehistory (the stretch of the timeline nearest the opening date).
+ * ------------------------------------------------------------------ */
+/** Gzipped size the test enforces (headlineTier.test.ts). It was 120 KB at 4,300 rows. */
+export const HEADLINE_BUDGET_BYTES = 70 * 1024;
+/** The build stops at this share of the budget: Pages gzips at its own level, so keep headroom. */
+export const HEADLINE_FILL = 0.95;
+/** Rank bonus for hand-added rows (a person chose them; many carry a low harvest score). */
+export const CURATED_BONUS = 30;
+/** Rank bonus for rows older than 12,000 years — the first part of the timeline, next to the opening date. */
+export const PREHISTORY_BONUS = 40;
+/** The year the globe opens on: no ?time= means OLDEST_BP (src/lib/sceneState.ts readSceneState). */
+export const OPENING_YEAR = PRESENT_YEAR - OLDEST_BP;
+/** Per sampled year: best rows kept per category (the globe draws 10) and overall (it draws 34), plus slack. */
+const GUARANTEE_PER_CATEGORY = 12;
+const GUARANTEE_PER_YEAR = 40;
+const isPlaceCategory = (c) => c === 'city' || c === 'monument';
+const EVENT_QUERY_SPAN = 5000; // MIRRORED from src/lib/eventVisibility.ts
+
+/** MIRRORED from eventVisibleAt in src/lib/eventVisibility.ts (parity is unit-tested in coreIndex.test.ts). */
+export function eventVisibleAt(ev, year) {
+  const age = Math.min(30, Math.max(1, -ev.startYear / 300));
+  const from = ev.startYear;
+  if (ev.category === 'battle') {
+    const linger = 3 + 9 * Math.min(1, (ev.notability ?? 0) / 350);
+    return year >= from && year <= from + linger * age;
+  }
+  if (ev.category === 'disaster') {
+    const until = ev.endYear !== undefined ? ev.endYear + 2 : from + 5 * age;
+    return year >= from && year <= until;
+  }
+  if (ev.category === 'person') return year >= from && year <= (ev.endYear ?? from + 85 * age);
+  if (ev.category === 'event') return year >= from && year <= from + 120 * age;
+  if (ev.category === 'city' || ev.category === 'monument') {
+    return year >= from && (ev.endYear === undefined || year <= ev.endYear);
+  }
+  return Math.abs(from - year) <= 150 * age || (ev.endYear !== undefined && year >= from && year <= ev.endYear);
+}
+
+/** Approximates cityProminence (src/lib/capitals.ts): a capital outranks a non-capital of similar fame. */
+const prominenceAt = (e, year) =>
+  (e.notability ?? 0) +
+  (Array.isArray(e.capitalOf) && e.capitalOf.some((r) => (r.from == null || year >= r.from) && !(r.to != null && year > r.to)) ? 250 : 0);
+
+/** Years the playhead can plausibly sit at, dense near the present and coarser further back
+ * (every window is at least a few years wide, so a step of |distance|/400 never skips one). */
+function sampleYears(rows) {
+  const years = new Set([OPENING_YEAR]);
+  for (let y = PRESENT_YEAR; y > -12_000; y -= Math.max(1, Math.floor((PRESENT_YEAR - y) / 400))) years.add(y);
+  for (const r of rows) if (r.startYear <= -12_000) years.add(r.startYear); // prehistory: one stop per row
+  return [...years];
+}
+
+/** The rows the zoomed-out globe could pick at some year (group 2 above). For every
+ * sampled year this mirrors the globe's own choice at its widest zoom (Globe.tsx,
+ * zoomTier 0): the best PER_CATEGORY visible rows of each category — places ranked
+ * by prominence, so a capital outranks a non-capital — then the best OVERALL of
+ * those. Both caps carry a little slack because the globe also spreads places apart.
+ * Returns a Set of ids. */
+export function guaranteedRows(rows) {
+  const byCat = new Map();
+  for (const r of rows.filter((r) => !isCapitalRow(r))) (byCat.get(r.category) ?? byCat.set(r.category, []).get(r.category)).push(r);
+  for (const list of byCat.values()) list.sort((a, b) => (b.notability ?? 0) - (a.notability ?? 0));
+  const capitals = rows.filter(isCapitalRow);
+  const inQuery = (r, year) => r.startYear >= year - EVENT_QUERY_SPAN && r.startYear <= year + EVENT_QUERY_SPAN;
+  const keep = new Set();
+  for (const year of sampleYears(rows)) {
+    const candidates = [];
+    for (const [cat, list] of byCat) {
+      const best = [];
+      for (const r of list) {
+        if (!inQuery(r, year) || !eventVisibleAt(r, year)) continue;
+        best.push(r);
+        if (best.length >= GUARANTEE_PER_CATEGORY) break;
+      }
+      if (isPlaceCategory(cat)) {
+        for (const r of capitals) if (r.category === cat && inQuery(r, year) && eventVisibleAt(r, year)) best.push(r);
+        best.sort((a, b) => prominenceAt(b, year) - prominenceAt(a, year));
+      }
+      candidates.push(...best.slice(0, GUARANTEE_PER_CATEGORY));
+    }
+    candidates.sort((a, b) => prominenceAt(b, year) - prominenceAt(a, year));
+    for (const r of candidates.slice(0, GUARANTEE_PER_YEAR)) keep.add(r.id);
+  }
+  return keep;
+}
+const isCapitalRow = (r) => Array.isArray(r.capitalOf) && r.capitalOf.length > 0;
+
+const gzipBytes = (rows) => gzipSync(JSON.stringify(packColumns(rows)), { level: 9 }).length;
+
+/** Fill the headline tier to the byte budget. Returns the rows (year-sorted) and what decided them. */
+export function pickHeadline(rows, budget = HEADLINE_BUDGET_BYTES * HEADLINE_FILL) {
+  const opening = rows.filter(
+    (r) => Math.abs(r.startYear - OPENING_YEAR) <= EVENT_QUERY_SPAN && eventVisibleAt(r, OPENING_YEAR),
+  );
+  const openingIds = new Set(opening.map((r) => r.id));
+  const guaranteed = guaranteedRows(rows);
+  const rank = (r) =>
+    (r.notability ?? 0) +
+    (String(r.id).startsWith('cur-') ? CURATED_BONUS : 0) +
+    (r.startYear <= PRESENT_YEAR - 12_000 ? PREHISTORY_BONUS : 0);
+  const byRank = (a, b) => rank(b) - rank(a) || a.startYear - b.startYear;
+  const tier = (r) => (openingIds.has(r.id) ? 0 : guaranteed.has(r.id) ? 1 : 2);
+  const ordered = [...rows].sort((a, b) => tier(a) - tier(b) || byRank(a, b));
+  const sorted = (n) => ordered.slice(0, n).sort((a, b) => a.startYear - b.startYear);
+  let lo = 0;
+  let hi = ordered.length;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (gzipBytes(sorted(mid)) <= budget) lo = mid;
+    else hi = mid - 1;
+  }
+  const headline = sorted(lo);
+  return {
+    headline,
+    opening: opening.length,
+    guaranteed: ordered.filter((r) => tier(r) <= 1).length,
+    guaranteedKept: headline.filter((r) => tier(r) <= 1).length,
+    bytes: gzipBytes(headline),
+  };
+}
 
 /** The app derives wikidataId from the id ("q243", "q-af-Q182059") so the
  * skeleton needn't ship the column. Where that fails — curated rows such as
@@ -282,27 +371,11 @@ async function main() {
   }
   for (const cell of Object.keys(availByCell)) availByCell[cell].sort((a, b) => a - b);
 
-  // Headline LOD tier: what is loaded before any cell streams in — and so, in
-  // practice, THE ONLY THING SEARCH CAN FIND from a cold start.
-  //
-  // EVERY HAND-CURATED ROW RIDES HERE, whatever its notability. This was a
-  // straight ranking by notability, and the consequence only showed up once the
-  // corpus grew: the cut-off is a moving target, and by 20 Sept 2026 it had
-  // climbed to 116 and quietly thrown 33 curated entries out of reach. Typing
-  // "Eridu" — or Uruk, Harappa, Gilgamesh, King Arthur, Beowulf, the Chicxulub
-  // impact, the 1918 influenza pandemic — returned nothing but an offer to
-  // search the web, while the row sat in the dataset all along. Harvested
-  // footballers were outranking the things a person had chosen by hand.
-  //
-  // A curated row exists precisely because someone decided it mattered. That
-  // decision should not be re-litigated every time the harvest adds a name.
-  const isCurated = (r) => String(r.id).startsWith('cur-');
-  const curated = rows.filter(isCurated);
-  const byFame = rows
-    .filter((r) => !isCurated(r))
-    .sort((a, b) => (b.notability ?? 0) - (a.notability ?? 0))
-    .slice(0, Math.max(0, HEADLINE_COUNT - curated.length));
-  const headline = [...curated, ...byFame].sort((a, b) => a.startYear - b.startYear);
+  // Headline tier: what is loaded before any cell streams in. Filled by byte budget
+  // (see pickHeadline above) — no row count, no forced rows. Curated rows are
+  // findable in search.json / search-top.json and sit in their tile like any other.
+  const picked = pickHeadline(rows);
+  const headline = picked.headline;
   await writeFile(join(TILE_DIR, 'headline.json'), JSON.stringify(packColumns(headline)));
 
   // THE SEARCH INDEX — every row, so search can find ANYTHING, not just what
@@ -364,7 +437,8 @@ async function main() {
   );
   console.log(
     `tiled skeleton: ${tileRows.size} tiles across ${Object.keys(availByCell).length} cells · ` +
-      `headline ${headline.length} events`,
+      `headline ${headline.length} events, ${(picked.bytes / 1024).toFixed(1)} KB gz of ${HEADLINE_BUDGET_BYTES / 1024} KB budget ` +
+      `(${picked.opening} drawn at the opening date, ${picked.guaranteedKept}/${picked.guaranteed} zoomed-out picks kept)`,
   );
 }
 
