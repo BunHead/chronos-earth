@@ -1,1 +1,1 @@
-{"v":1,"id":["cur-cahokia"],"name":["Cahokia"],"lat":[38.66],"lon":[-90.06],"year":[1050],"endYear":[1350],"category":["city"],"notability":[400],"wiki":[""],"cell":["3|26"],"attest":[null],"cap":[null]}
+{"v":1,"id":["cur-monks-mound","cur-cahokia"],"name":["Monks Mound","Cahokia"],"lat":[38.6607,38.66],"lon":[-90.062,-90.06],"year":[900,1050],"endYear":[null,1350],"category":["monument","city"],"notability":[150,400],"wiki":["",""],"cell":["3|26","3|26"],"attest":[null,null],"cap":[null,null],"qid":{"cur-monks-mound":"Q280444"}}
