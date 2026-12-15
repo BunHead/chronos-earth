@@ -20,7 +20,7 @@ The site does not import or fetch this record yet.
 
 ## Hastings terrain
 
-Contains OS data © Crown copyright and database right. Reused under the
+Contains OS data © Crown copyright and database right 2026. Reused under the
 [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 The direct OS Downloads endpoint was unavailable in the build environment. The
 source is the same [archived OS Terrain 50 TQ71 ASCII grid](https://github.com/oscarrobertson/Uk-Heightmap-Generator/blob/63bcce68ba59002d1fe1d07ec238a06d99d56284/data/570000-110000.asc)
