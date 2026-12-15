@@ -205,6 +205,16 @@ export interface TourStep {
   text: string;
   /** Optionally open this battle's info panel at this stop. */
   battleId?: string;
+  /** Where this stop's facts come from, shown as a link under its text. */
+  source?: TourSource;
+}
+
+/** A source for a tour or a stop: what it is, where, and its licence. */
+export interface TourSource {
+  label: string;
+  url: string;
+  /** e.g. "CC BY-SA 4.0". */
+  licence?: string;
 }
 
 export interface Tour {
@@ -213,6 +223,8 @@ export interface Tour {
   title: string;
   description: string;
   steps: TourStep[];
+  /** The journey's sources, listed on its last stop. */
+  sources?: TourSource[];
 }
 
 /* ------------------------------------------------------------------ *
@@ -385,6 +397,10 @@ export interface PanelContent {
   summaryChecked?: boolean;
   /** Where the hand-checked text came from, shown as "Source" under it. */
   sourceUrl?: string;
+  /** How sure the record is (Fact / Well supported / Debated / Theory /
+   * Legend), why, how exact its date and point are, and a source to check
+   * (lib/evidence.ts). Shown under the date as a small label. */
+  evidence?: import('./evidence').Evidence;
   /** A licensed source credited in a small line under the text (a Pleiades
    * place: "Pleiades gazetteer · CC-BY 3.0"), not in the panel's body. */
   credit?: { label: string; url: string; licence: string };

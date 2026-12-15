@@ -3,6 +3,7 @@
  * PanelContent shape the InfoPanel renders.
  */
 import type { AncientSite, Battle, EventCategory, Fauna, PanelContent, PanelSection, TimelineEvent } from './types';
+import { evidenceForBattle, evidenceForEvent, evidenceForSite } from './evidence';
 import { isBattleRejected, isModelRejected } from './review';
 
 const SITE_KICKER: Record<AncientSite['category'], string> = {
@@ -39,6 +40,12 @@ const MODEL_BY_ID: Record<string, string> = {
 const NO_3D_NAMES = new Set([
   'elmina castle',
   'riber castle',
+  // Gaps H2 Britain, Dec 2026 (scripts/add-gaps-britain-2026-12.mjs): "abbey"
+  // calls up the intact-cathedral model, which suits none of these.
+  'calke abbey', // a Baroque country house, never an abbey
+  'whitby abbey', // a roofless ruin on a cliff
+  'rievaulx abbey', // a roofless Cistercian ruin
+  'tintern abbey', // a roofless Cistercian ruin
   'brimstone hill fortress national park',
   'forth bridge',
   'palace of versailles',
@@ -84,6 +91,10 @@ const NO_3D_NAMES = new Set([
   'summer palace', // a park of lakes, halls and pavilions, not one keep
   'osaka castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
   'matsumoto castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  // Castles G (Dec 2026, scripts/add-castles-2026-12g.mjs): the generic square
+  // keep would misrepresent these two.
+  'fort st angelo', // a low bastioned fort of the Knights on a harbour point, not a keep
+  'rozafa castle', // a ruined hilltop enclosure, not an intact keep
 ]);
 
 /** Pick a 3D model for an imported monument event from its name, so every
@@ -249,6 +260,7 @@ export function siteToPanel(site: AncientSite): PanelContent {
     kicker: SITE_KICKER[site.category],
     title: site.name,
     date: site.builtYearLabel,
+    evidence: evidenceForSite(site),
     summary: site.consensusSummary,
     sections: [
       { heading: 'Why it matters', body: site.significance },
@@ -294,6 +306,7 @@ export function battleToPanel(battle: Battle): PanelContent {
     kicker: BATTLE_KICKER[battle.kind ?? 'battle'],
     title: battle.name,
     date: battle.dateLabel,
+    evidence: evidenceForBattle(battle),
     summary: battle.significance,
     commanders: battle.commanders,
     sideNames: [battle.belligerents.side1, battle.belligerents.side2],
@@ -413,6 +426,11 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
     kicker: e.attestation === 'legendary' ? 'Legend' : EVENT_KICKER[e.category],
     title: e.name,
     date,
+    // How sure the record is: no label until its notes have loaded (lib/evidence.ts).
+    ...(() => {
+      const evidence = evidenceForEvent(e);
+      return evidence ? { evidence } : {};
+    })(),
     // With a Wikipedia title we fetch the real summary + photo live on click;
     // otherwise fall back to a one-line note.
     ...(wikiTitle ? { wikiTitle } : { summary: `${EVENT_KICKER[e.category]} · ${date}.` }),

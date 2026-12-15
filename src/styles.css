@@ -1104,6 +1104,83 @@ a.credit-link:focus-visible {
   margin-bottom: 14px;
 }
 
+/* Evidence label under a record's date (components/EvidenceLabel.tsx,
+   lib/evidence.ts): Fact / Well supported / Debated / Theory / Legend. Text
+   plus a shape and a solid or dashed border, never colour alone; skin
+   colours only, so it keeps the skin's AA contrast. Native <details>. */
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: -8px 0 14px;
+  font-size: 13px;
+}
+.evidence-details[open] {
+  flex-basis: 100%;
+}
+.evidence-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px; /* WCAG 2.2 AA 2.5.8 target size */
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+}
+.evidence-summary::-webkit-details-marker {
+  display: none;
+}
+.evidence-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: calc(10px * var(--r-scale));
+  font-weight: 600;
+}
+/* The less certain levels get a dashed border as well as their own shape. */
+.evidence--debated .evidence-chip,
+.evidence--theory .evidence-chip,
+.evidence--legend .evidence-chip {
+  border-style: dashed;
+}
+/* Not yet checked: a dotted border, as well as its own shape (○). */
+.evidence--unrated .evidence-chip {
+  border-style: dotted;
+}
+.evidence-why {
+  color: var(--text-dim);
+  text-decoration: underline;
+}
+.evidence-body {
+  margin: 6px 0 2px;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+.evidence-body p {
+  margin: 0 0 4px;
+}
+.evidence-key {
+  color: var(--text);
+  font-weight: 600;
+}
+.evidence-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+/* The skin-aware focus ring, as for the panel's other source links: the global
+   #7fd0ff ring is 1.5:1 on the Atlas paper (WCAG 2.2 AA 1.4.11;
+   evidenceLabel.test.ts checks it). */
+.evidence-summary:focus-visible,
+.evidence-source:focus-visible {
+  outline-color: var(--text);
+}
+
 .info-actions {
   display: flex;
   gap: 8px;
@@ -2343,6 +2420,26 @@ a.credit-link:focus-visible {
   padding: 14px 16px 10px;
   backdrop-filter: blur(6px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  /* Never taller than the room above the timeline (below the top bar): a long
+     stop, or a last stop with its sources, scrolls inside the card, and the
+     browser scrolls each focused link or button into view (WCAG 2.2 AA 1.4.10,
+     2.4.11; tourSources.test.ts and the 320 x 256 check in the PR). */
+  max-height: calc(100vh - var(--timeline-height) - 88px);
+  max-height: calc(100dvh - var(--timeline-height) - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Short screens (a phone on its side, 320 x 256 zoom): the timeline alone takes
+   most of the height, so the card sits at the top instead, over the timeline
+   while a tour runs, and scrolls within the screen. */
+@media (max-height: 520px) {
+  .tour-card {
+    top: 8px;
+    bottom: auto;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
 }
 
 .tour-head {
@@ -2381,6 +2478,40 @@ a.credit-link:focus-visible {
 .tour-nav {
   display: flex;
   gap: 8px;
+}
+
+/* A stop's source, and the journey's sources on its last stop. Skin colours
+   only (AA in every skin) and the skin-aware focus ring, as for the info
+   panel's source links (WCAG 2.2 AA 1.4.11; tourSources.test.ts). */
+.tour-card p.tour-source {
+  margin: -6px 0 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.tour-sources {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.tour-sources h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--text);
+}
+.tour-sources ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.tour-source a,
+.tour-sources a {
+  display: inline-block;
+  min-height: 24px; /* WCAG 2.2 AA 2.5.8 target size */
+  line-height: 24px;
+  color: var(--text);
+}
+.tour-source a:focus-visible,
+.tour-sources a:focus-visible {
+  outline-color: var(--text);
 }
 
 /* ------------------------------------------------------------------ *

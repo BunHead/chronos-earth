@@ -21,6 +21,12 @@ export const NO_3D_NAMES = new Set([
   // Seed: keyword false-friends.
   'elmina castle', // a low West African coastal trade fort, not a turreted keep
   'riber castle', // a Victorian Gothic folly, not a medieval castle
+  // Gaps H2 Britain, Dec 2026 (scripts/add-gaps-britain-2026-12.mjs): "abbey"
+  // calls up the intact-cathedral model, which suits none of these.
+  'calke abbey', // a Baroque country house, never an abbey
+  'whitby abbey', // a roofless ruin on a cliff
+  'rievaulx abbey', // a roofless Cistercian ruin
+  'tintern abbey', // a roofless Cistercian ruin
   'brimstone hill fortress national park', // a fortress park, not a single keep
   'forth bridge', // a railway bridge (snared by "forth" ⊃ "fort")
   // From the cheap-AI (Haiku) correctness review — the generic archetype would
@@ -71,6 +77,10 @@ export const NO_3D_NAMES = new Set([
   'summer palace', // a park of lakes, halls and pavilions, not one keep
   'osaka castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
   'matsumoto castle', // a Japanese castle: a tiered tower on stone walls, not a European keep
+  // Castles G (Dec 2026, scripts/add-castles-2026-12g.mjs): the generic square
+  // keep would misrepresent these two.
+  'fort st angelo', // a low bastioned fort of the Knights on a harbour point, not a keep
+  'rozafa castle', // a ruined hilltop enclosure, not an intact keep
 ]);
 
 /** Every 3D archetype buildModel() in Monument3D.tsx can actually render. */
