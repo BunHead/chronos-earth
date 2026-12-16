@@ -262,7 +262,7 @@ interface GlobeProps {
   onDive: (target: { kind: 'battle' | 'site' | 'event'; id: string }) => void;
   /** Reports the patch of Earth in view once zoomed toward a region (null at
    * orbit) — the timeline uses it to tell that region's own story. */
-  onViewRegion: (rect: { w: number; s: number; e: number; n: number } | null) => void;
+  onViewRegion: (rect: { w: number; s: number; e: number; n: number } | null, zoomTier?: number) => void;
   /** The ground point directly under the camera, at every height — which is
    * what "where am I looking?" means for the Sky and Weather dial. Distinct
    * from onViewRegion, whose centre degenerates to 0°N 0°E in orbit. */
@@ -385,7 +385,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
 
   // Tell the app what region we're looking at (null at orbit / whole globe).
   useEffect(() => {
-    onViewRegionRef.current(zoomTier >= 1 ? viewRect : null);
+    onViewRegionRef.current(zoomTier >= 1 ? viewRect : null, zoomTier);
   }, [zoomTier, viewRect]);
 
   // Crisp borders under zoom: the border engine re-rasterises the viewed

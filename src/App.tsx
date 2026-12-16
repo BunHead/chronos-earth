@@ -44,7 +44,7 @@ import { loadSearchIndex, rowToEvent } from './lib/searchIndex';
 import { cellsForRect } from './lib/eventIndex';
 import { bucketsForWindow, bucketFor } from './lib/buckets';
 import { createTileScheduler, sortTilesByDistance, type TileScheduler } from './lib/tileQueue';
-import { loadTileManifest, loadHeadline, loadTile, tilesToLoad, type TileManifest } from './lib/coreTiles';
+import { loadTileManifest, loadHeadline, loadTile, tilesToLoad, tileKey, type TileManifest } from './lib/coreTiles';
 import { useEscape } from './lib/escapeStack';
 import { fetchByName } from './lib/liveFetch';
 import { loadLiveCache, addToLiveCache } from './lib/liveCache';
@@ -242,6 +242,9 @@ export default function App() {
   // The patch of Earth the camera is looking at (null = orbit / whole globe);
   // when set, the timeline tells that region's own story.
   const [viewRegion, setViewRegion] = useState<{ w: number; s: number; e: number; n: number } | null>(null);
+  // The globe's camera zoom tier (0 orbit .. 3 below 1,200 km), reported with the
+  // view region. Step B: tiers 1 and 2 stream major tiles only; tier 3 adds the rest.
+  const [viewZoomTier, setViewZoomTier] = useState(0);
   // The ground directly under the camera — where you are STANDING, as opposed
   // to the patch of Earth in shot. The Sky and Weather dial runs off this: its
   // sun altitude, its solar clock, and above all the eclipse finder, which asks
@@ -290,8 +293,8 @@ export default function App() {
       if (!manifest || requestId !== tileRequestRef.current) return;
       tileSchedulerRef.current ??= createTileScheduler(
         (t) => loadTile(import.meta.env.BASE_URL, t.cell, t.bucket, () => {
-          window.setTimeout(() => loadedTilesRef.current.delete(`${t.cell}#${t.bucket}`), 10_000);
-        }),
+          window.setTimeout(() => loadedTilesRef.current.delete(tileKey(t.cell, t.bucket, t.layer)), 10_000);
+        }, t.layer ?? 'major'),
         (fresh) => {
           // Batched: one state update per ~100 ms instead of one per tile.
           tileBufferRef.current.push(...fresh);
@@ -306,10 +309,10 @@ export default function App() {
       const scheduler = tileSchedulerRef.current;
       // The view changed: whatever has not started is stale. Un-mark it first so
       // tilesToLoad can ask for it again if it is still wanted.
-      for (const t of scheduler.dropPending()) loadedTilesRef.current.delete(`${t.cell}#${t.bucket}`);
+      for (const t of scheduler.dropPending()) loadedTilesRef.current.delete(tileKey(t.cell, t.bucket, t.layer));
       const cells = cellsForRect(viewRegion, 10, 10); // one-cell margin, seamless pan
       const buckets = bucketsForWindow({ centerBP: heavyYearsBP, span: ZOOM_SPANS[zoomIdx] });
-      const need = tilesToLoad(manifest, cells, buckets, loadedTilesRef.current);
+      const need = tilesToLoad(manifest, cells, buckets, loadedTilesRef.current, viewZoomTier >= 3);
       if (need.length === 0) return;
       const lonSpan = viewRegion.e >= viewRegion.w ? viewRegion.e - viewRegion.w : 360 - (viewRegion.w - viewRegion.e);
       let lon = viewRegion.w + lonSpan / 2;
@@ -320,7 +323,7 @@ export default function App() {
         bucketFor(yearsBPToYear(heavyYearsBP)),
       ));
     })();
-  }, [viewRegion, heavyYearsBP, zoomIdx]);
+  }, [viewRegion, heavyYearsBP, zoomIdx, viewZoomTier]);
   // The imported event you just picked (search/click) — its globe marker stays
   // visible even when the declutter caps would have hidden it.
   // The searched-for / flown-to event — kept as the OBJECT, because a quiet
@@ -1236,7 +1239,7 @@ export default function App() {
         onCampaignLabel={setCampaignLabel}
         onGraphicsLost={handleGraphicsLost}
         onSeek={seekEvent}
-        onViewRegion={setViewRegion}
+        onViewRegion={(rect, tier) => { setViewRegion(rect); setViewZoomTier(tier ?? 0); }}
         onViewCentre={setViewCentre}
         initialCamera={initialScene.camera}
         onDive={(t) => {
