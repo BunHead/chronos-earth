@@ -158,6 +158,8 @@ export const VALID_MODELS = [
   'terracotta-army',
   // New York.
   'liberty',
+  // Washington, D.C.
+  'white-house',
   // Paris.
   'eiffel', 'arc-triomphe', 'louvre',
   // Precursor claims, below the surface (lib/precursorMesh.ts).
@@ -241,6 +243,7 @@ const KEYWORD_RULES = [
   { rule: "Derby Cathedral keyword (All Saints: the 16th-century tower and Gibbs's church)", model: 'derby-cathedral', re: /derby cathedral|cathedral church of all saints,? derby|all saints'? (church|cathedral),? derby/ },
   { rule: 'Peveril Castle keyword (the crag at Castleton and its fragmentary ruin, not an intact keep)', model: 'peveril-castle', re: /peveril castle|castleton castle/ },
   { rule: 'Haddon Hall keyword (the medieval and Tudor manor house near Bakewell, not a castle)', model: 'haddon-hall', re: /haddon hall/ },
+  { rule: 'White House keyword (Washington, D.C.; never the Tennessee town named plain "White House")', model: 'white-house', re: /^\s*the white house\s*$|white house,? washington|white house state ballroom/ },
   { rule: 'Neuschwanstein keyword (its ridge and the Palas, before the castle bucket)', model: 'neuschwanstein', re: /neuschwanstein/ },
   { rule: 'The Shard keyword', model: 'shard', re: /the shard|shard london/ },
   { rule: 'Gherkin / 30 St Mary Axe keyword', model: 'gherkin', re: /gherkin|30 st mary axe/ },

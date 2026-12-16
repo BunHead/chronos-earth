@@ -185,6 +185,24 @@ letter — every rule here was paid for with a real failure.
   cliffs, the block's sides and the trees are viewerOnly. Viewer-only parts
   still count in the footprint, so keep tree crowns inside the ground block.
 
+- The White House (Dec 2026, cloud): Overpass dropped every connection, but
+  the Overture Maps copy of OpenStreetMap on S3 carried the house, its
+  building:parts (with heights) and the new East Wing's outline. Only the two
+  latest Overture releases stay on S3, so a building OSM has since deleted
+  (the old East Wing) cannot be read there: judge it and say so.
+- three.js `absellipse(…, π, 0, true)` ("clockwise" from π to 0) draws the
+  UPPER half (y > 0), not the lower. For the half with y < 0 use `π, 2π, false`.
+  The South Portico's podium sat inside the house until a render showed it.
+- A hollow shell (rising, burned, gutted) must not carry a full-plan belt
+  course or entablature: a solid slab at that height reads as a roof. Draw
+  bands round a shell as four strips.
+- The fleet budget was tight when the White House joined, so each of its
+  stages is ONE piece (every colour in vertex colours, all 'matte', glass as a
+  dark colour). After Haddon Hall took main to 1,792 of 1,800, only seven of
+  its eleven builder stages are exported (1,799): STAGE_TABLE never shows a
+  part before it was built, and the phase notes say when a change waits for
+  the next file.
+
 ## Scene truths
 
 - Water: meanders (CatmullRom + flattened tube), never rectangles ("planks").

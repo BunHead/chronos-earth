@@ -10,6 +10,7 @@ import { buckinghamNote } from '../lib/buckinghamNote';
 import { westminsterNote } from '../lib/westminsterNote';
 import { peverilNote } from '../lib/peverilNote';
 import { haddonNote } from '../lib/haddonNote';
+import { whiteHouseNote } from '../lib/whiteHouseNote';
 import EvidenceLabel from './EvidenceLabel';
 import { landmarkNote } from '../lib/landmarkMesh';
 import { applyTone, type ToneId } from '../lib/tone';
@@ -414,10 +415,10 @@ export default function InfoPanel({ content: rawContent, tone, onClose, onFly, o
               </p>
             )}
             {(() => {
-              // Peveril Castle and Haddon Hall: what the model is, and its data
-              // credits as links. Full-strength text (no opacity), so it keeps
-              // AA contrast in every skin.
-              const pv = peverilNote(content.monument3d) ?? haddonNote(content.monument3d);
+              // Peveril Castle, Haddon Hall and the White House: what the model is,
+              // and its data credits as links. Full-strength text (no opacity), so
+              // it keeps AA contrast in every skin.
+              const pv = peverilNote(content.monument3d) ?? haddonNote(content.monument3d) ?? whiteHouseNote(content.monument3d);
               return pv && (
                 <p className="model-credit peveril-note" style={{ fontSize: '0.75em', margin: '4px 0' }}>
                   {pv.text}{' '}Data:{' '}

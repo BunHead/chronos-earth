@@ -41,6 +41,7 @@ import { buildWollatonHall } from './wollatonHall';
 import { buildDerbyCathedral } from './derbyCathedral';
 import { buildPeverilCastle } from './peverilCastle';
 import { buildHaddonHall } from './haddonHall';
+import { buildWhiteHouse } from './whiteHouse';
 import { buildRoyalMile } from './royalMile';
 import { buildGreatWallSection, isGwSectionModel, SPECS as GW_SPECS, GW_SECTION_MODELS } from './greatWallSections';
 import { buildCanongate } from './canongate';
@@ -5867,6 +5868,14 @@ export function buildModel(
     // stands roofed today: it never builds a ruin.
     ground = '#6d8d48';
     buildHaddonHall(group, buildFrac);
+    group.userData.selfRuined = true;
+  } else if (model === 'white-house') {
+    // The White House, Washington, D.C., from Hoban's house (1792) to the new
+    // East Wing under construction (2026), through its history (whiteHouse.ts).
+    // A representation; the new wing is a massing of what is reported built.
+    ground = '#6f8f47';
+    buildWhiteHouse(group, buildFrac);
+    // Never a generic ruin: its burned stage (1814) is built by the model.
     group.userData.selfRuined = true;
   } else if (model.startsWith('meso-')) {
     // A whole-site temple measured off OpenStreetMap (scripts/build-meso-site.mjs).
