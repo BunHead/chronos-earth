@@ -72,6 +72,27 @@ export const bucketFor = (startYear) => {
 export const tileFileName = (cell, bucket) => `${cell.replace('|', '_')}__b${bucket}.json`;
 
 /* ------------------------------------------------------------------ *
+ * IMPORTANCE LAYERS (faster loading, step B).
+ *
+ * Each (cell, era) tile is split in two:
+ *   major — hand-added rows (cur-*), rows with notability >= MAJOR_NOTABILITY,
+ *           and any row that is or was a capital (cities rank by prominence,
+ *           +250 while a capital, so a quiet capital can still be drawn far out);
+ *   rest  — everything else.
+ * The major layer keeps the tile's old file name (<cell>__b<bucket>.json); the
+ * rest layer is <cell>__b<bucket>r.json. A layer with no rows is not written. Zoom tiers 1 and 2 load major only,
+ * tier 3 (below 1,200 km) loads rest as well. The manifest lists which layers
+ * exist (manifest.rest), so the client never 404-probes.
+ * ------------------------------------------------------------------ */
+export const MAJOR_NOTABILITY = 60;
+export const isMajorRow = (e) =>
+  String(e.id).startsWith('cur-') ||
+  (e.notability ?? 0) >= MAJOR_NOTABILITY ||
+  (Array.isArray(e.capitalOf) && e.capitalOf.length > 0);
+/** The rest layer's file name — MIRRORED in src/lib/coreTiles.ts. */
+export const restTileFileName = (cell, bucket) => `${cell.replace('|', '_')}__b${bucket}r.json`;
+
+/* ------------------------------------------------------------------ *
  * THE HEADLINE TIER — the first file, filled by SIZE not by a guessed count.
  *
  * It used to be HEADLINE_COUNT = 4300 rows plus every hand-curated row forced in,
@@ -355,20 +376,33 @@ async function main() {
 
   const tileRows = new Map(); // "cell|bucket" → event[]  (year-sorted, since rows is)
   const availByCell = {}; // cell → sorted unique bucket indices present
+  const restByCell = {}; // cell → sorted bucket indices that have a rest layer (step B)
+  const majorByCell = {}; // cell → sorted bucket indices whose major layer has rows (step B)
   for (const e of rows) {
     const cell = cellKeyFor(e.lat, e.lon);
     const bucket = bucketFor(e.startYear);
     const key = `${cell}#${bucket}`;
     let list = tileRows.get(key);
-    if (!list) tileRows.set(key, (list = []));
-    list.push(e);
+    if (!list) tileRows.set(key, (list = { major: [], rest: [] }));
+    list[isMajorRow(e) ? 'major' : 'rest'].push(e);
   }
   for (const [key, list] of tileRows) {
     const [cell, bucketStr] = key.split('#');
     const bucket = Number(bucketStr);
-    await writeFile(join(TILE_DIR, tileFileName(cell, bucket)), JSON.stringify(packColumns(list)));
+    // Major keeps the old name. A tile with no major rows gets no major file
+    // (238 of 778 tiles), so it costs no request; manifest.major says which exist.
+    if (list.major.length) {
+      await writeFile(join(TILE_DIR, tileFileName(cell, bucket)), JSON.stringify(packColumns(list.major)));
+      (majorByCell[cell] ??= []).push(bucket);
+    }
+    if (list.rest.length) {
+      await writeFile(join(TILE_DIR, restTileFileName(cell, bucket)), JSON.stringify(packColumns(list.rest)));
+      (restByCell[cell] ??= []).push(bucket);
+    }
     (availByCell[cell] ??= []).push(bucket);
   }
+  for (const cell of Object.keys(restByCell)) restByCell[cell].sort((a, b) => a - b);
+  for (const cell of Object.keys(majorByCell)) majorByCell[cell].sort((a, b) => a - b);
   for (const cell of Object.keys(availByCell)) availByCell[cell].sort((a, b) => a - b);
 
   // Headline tier: what is loaded before any cell streams in. Filled by byte budget
@@ -426,7 +460,7 @@ async function main() {
   await writeFile(join(TILE_DIR, 'search-top.json'), JSON.stringify(searchTop));
 
   // Manifest so the client never 404-probes: which era buckets each cell holds.
-  const manifest = { v: 1, cell: CELL, buckets: BUCKET_COUNT, headline: headline.length, tiles: availByCell };
+  const manifest = { v: 2, cell: CELL, buckets: BUCKET_COUNT, headline: headline.length, tiles: availByCell, majorNotability: MAJOR_NOTABILITY, major: majorByCell, rest: restByCell };
   await writeFile(join(TILE_DIR, 'manifest.json'), JSON.stringify(manifest));
 
   const kb = (n) => `${(n / 1024).toFixed(1)} KB`;

@@ -17,7 +17,7 @@ import type { TimelineEvent } from './types';
 /** Concurrent tile fetches. Browsers allow ~6 per host over HTTP/1.1. */
 export const MAX_TILE_FETCHES = 6;
 
-export interface TileRef { cell: string; bucket: number }
+export interface TileRef { cell: string; bucket: number; layer?: 'major' | 'rest' }
 
 const CELL = 10;
 const CELLS = 360 / CELL;

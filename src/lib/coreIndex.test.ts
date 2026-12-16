@@ -2,14 +2,14 @@ import { describe, it, expect } from 'vitest';
 // The build script is plain Node ESM and exports its pure core for exactly
 // this test: proving the emit (script) and the reconstruction (app) agree.
 // @ts-expect-error — untyped .mjs module outside src/
-import { buildCoreIndex, cellKeyFor, cellFileName, bucketFor as bucketForBuild, packColumns, tileFileName } from '../../scripts/build-core-index.mjs';
+import { buildCoreIndex, cellKeyFor, cellFileName, bucketFor as bucketForBuild, packColumns, tileFileName, restTileFileName, isMajorRow, MAJOR_NOTABILITY } from '../../scripts/build-core-index.mjs';
 import { eventsFromColumns, type CoreColumns } from './coreIndex';
 import { cellKey, cellsForRect } from './eventIndex';
 import { bucketFor, bucketsForWindow, BUCKET_COUNT } from './buckets';
 import { tilesToLoad, type TileManifest } from './coreTiles';
 import { ERAS, getEra, yearToYearsBP, OLDEST_BP, PRESENT_YEAR, ZOOM_SPANS } from './timeScale';
 import { eventVisibleAt, EVENT_QUERY_SPAN } from './eventVisibility';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { TimelineEvent } from './types';
 
@@ -226,7 +226,7 @@ describe('tiled skeleton — view + window selection', () => {
     // A second pass over the same view asks for nothing new.
     expect(tilesToLoad(manifest, ['5|18', '4|18'], new Set([12]), loaded)).toEqual([]);
     // Widening the window to bucket 11 now pulls the remaining tile.
-    expect(tilesToLoad(manifest, ['5|18'], new Set([11, 12]), loaded)).toEqual([{ cell: '5|18', bucket: 11 }]);
+    expect(tilesToLoad(manifest, ['5|18'], new Set([11, 12]), loaded)).toEqual([{ cell: '5|18', bucket: 11, layer: 'major' }]);
   });
 });
 
@@ -281,5 +281,69 @@ describe('a curated row keeps its Wikidata id through the skeleton', () => {
       expect(byId.get('q243')?.wikidataId).toBe('Q243');
       expect(Object.keys((cols as CoreColumns).qid ?? {})).toEqual(['cur-city-lothal']);
     }
+  });
+});
+
+describe('tiled skeleton — step B importance layers', () => {
+  const dir = join(process.cwd(), 'public', 'data', 'core-index');
+  const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')) as TileManifest;
+  const ids = (f: string) => (JSON.parse(readFileSync(join(dir, f), 'utf8')) as { id: string[] }).id;
+
+  it('the manifest lists exactly the layer files that exist, and nothing 404s', () => {
+    expect(manifest.v).toBe(2);
+    expect(manifest.major).toBeDefined();
+    expect(manifest.rest).toBeDefined();
+    const listed = new Set<string>();
+    for (const [cell, buckets] of Object.entries(manifest.tiles)) {
+      for (const b of buckets) {
+        const hasMajor = manifest.major![cell]?.includes(b) ?? false;
+        const hasRest = manifest.rest![cell]?.includes(b) ?? false;
+        expect(hasMajor || hasRest, `${cell} b${b} has a layer`).toBe(true);
+        expect(existsSync(join(dir, tileFileName(cell, b))), tileFileName(cell, b)).toBe(hasMajor);
+        expect(existsSync(join(dir, restTileFileName(cell, b))), restTileFileName(cell, b)).toBe(hasRest);
+        if (hasMajor) listed.add(tileFileName(cell, b));
+        if (hasRest) listed.add(restTileFileName(cell, b));
+      }
+    }
+    const onDisk = readdirSync(dir).filter((f) => f.includes('__b'));
+    expect(onDisk.filter((f) => !listed.has(f))).toEqual([]);
+  });
+
+  it('major + rest together hold every event exactly once, split by the major rule', () => {
+    const events: (TimelineEvent & { capitalOf?: unknown[] })[] = JSON.parse(
+      readFileSync(join(process.cwd(), 'public', 'data', 'imported', 'events.json'), 'utf8'),
+    ).events;
+    const major = new Set<string>();
+    const rest = new Set<string>();
+    for (const f of readdirSync(dir).filter((x) => x.includes('__b'))) {
+      for (const id of ids(f)) (/r\.json$/.test(f) ? rest : major).add(id);
+    }
+    expect(major.size + rest.size).toBe(events.length);
+    const wrong = events.filter((e) => (isMajorRow(e) ? !major.has(e.id) || rest.has(e.id) : !rest.has(e.id) || major.has(e.id)));
+    expect(wrong.slice(0, 5).map((e) => e.id)).toEqual([]);
+    // Every hand-added pin (Hoover Dam, the White House, ...) is in a major layer.
+    const curated = events.filter((e) => e.id.startsWith('cur-'));
+    expect(curated.length).toBeGreaterThan(500);
+    expect(curated.filter((e) => !major.has(e.id)).map((e) => e.id)).toEqual([]);
+    expect(MAJOR_NOTABILITY).toBe(60);
+  });
+
+  it('tiers 1-2 ask for major layers only; tier 3 adds the rest layers', () => {
+    const cells = Object.keys(manifest.tiles);
+    const all = new Set(Array.from({ length: BUCKET_COUNT }, (_, i) => i));
+    const far = tilesToLoad(manifest, cells, all, new Set(), false);
+    expect(far.every((t) => t.layer === 'major')).toBe(true);
+    const loaded = new Set<string>();
+    const first = tilesToLoad(manifest, cells, all, loaded, false);
+    // Zooming closer to tier 3 then asks only for the rest layers.
+    const closer = tilesToLoad(manifest, cells, all, loaded, true);
+    expect(closer.length).toBeGreaterThan(0);
+    expect(closer.every((t) => t.layer === 'rest')).toBe(true);
+    const restCount = Object.values(manifest.rest!).reduce((a, l) => a + l.length, 0);
+    expect(closer.length).toBe(restCount);
+    expect(first.length).toBe(Object.values(manifest.major!).reduce((a, l) => a + l.length, 0));
+    // Opening straight at tier 3 asks for both.
+    const direct = tilesToLoad(manifest, cells, all, new Set(), true);
+    expect(direct.length).toBe(first.length + restCount);
   });
 });

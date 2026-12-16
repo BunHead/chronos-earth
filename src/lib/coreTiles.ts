@@ -30,7 +30,23 @@ export interface TileManifest {
   headline: number;
   /** cell key → the era-bucket indices that have a tile file. */
   tiles: Record<string, number[]>;
+  /**
+   * Step B importance layers. Since manifest v2 each tile is split into a MAJOR
+   * layer (the old file name) and a REST layer (<cell>__b<bucket>r.json).
+   * cell key → the era buckets that have a rest layer. Absent on an older
+   * (v1) manifest, where every tile file holds all of its rows.
+   */
+  rest?: Record<string, number[]>;
+  /**
+   * cell key → the era buckets whose major layer has rows. A layer with no rows
+   * is not written, so this avoids requesting a file that isn't there. Absent on
+   * a v1 manifest.
+   */
+  major?: Record<string, number[]>;
 }
+
+/** Which layer of a tile: 'major' (or the whole tile on a v1 manifest) or 'rest'. */
+export type TileLayer = 'major' | 'rest';
 
 function tilesUrl(baseUrl: string, file: string): string {
   return `${baseUrl}data/core-index/${file}`;
@@ -59,14 +75,19 @@ export async function loadHeadline(baseUrl: string): Promise<TimelineEvent[]> {
 }
 
 /** A tile's on-disk name — MIRRORED from tileFileName in build-core-index.mjs. */
-function tileFileName(cell: string, bucket: number): string {
-  return `${cell.replace('|', '_')}__b${bucket}.json`;
+function tileFileName(cell: string, bucket: number, layer: TileLayer = 'major'): string {
+  return `${cell.replace('|', '_')}__b${bucket}${layer === 'rest' ? 'r' : ''}.json`;
 }
 
-/** One (cell, bucket) tile's events ([] on any failure — never breaks the app). */
-export async function loadTile(baseUrl: string, cell: string, bucket: number, onFailure?: () => void): Promise<TimelineEvent[]> {
+/** The loaded-set key for one layer of one (cell, bucket) tile. */
+export function tileKey(cell: string, bucket: number, layer: TileLayer = 'major'): string {
+  return layer === 'rest' ? `${cell}#${bucket}#rest` : `${cell}#${bucket}`;
+}
+
+/** One layer of one (cell, bucket) tile's events ([] on any failure — never breaks the app). */
+export async function loadTile(baseUrl: string, cell: string, bucket: number, onFailure?: () => void, layer: TileLayer = 'major'): Promise<TimelineEvent[]> {
   try {
-    const res = await fetchData(tilesUrl(baseUrl, tileFileName(cell, bucket)));
+    const res = await fetchData(tilesUrl(baseUrl, tileFileName(cell, bucket, layer)));
     if (!res.ok) { onFailure?.(); return []; }
     return eventsFromColumns((await res.json()) as CoreColumns);
   } catch {
@@ -80,23 +101,40 @@ export async function loadTile(baseUrl: string, cell: string, bucket: number, on
  * exist (per manifest) and fall in the timeline window. Skips tiles already in
  * `loaded` and marks the returned ones as loaded, so a caller can fire the
  * fetches without re-requesting on the next pan/scrub.
+ *
+ * Step B: asks for the MAJOR layer of each tile. With `includeRest` (zoom
+ * tier 3, below 1,200 km) it also asks for the REST layer wherever the manifest
+ * says one exists. A tile whose major layer loaded earlier at tier 1 or 2 is not
+ * fetched again; only its rest layer is added.
  */
 export function tilesToLoad(
   manifest: TileManifest,
   cells: string[],
   buckets: Set<number>,
   loaded: Set<string>,
-): Array<{ cell: string; bucket: number }> {
-  const out: Array<{ cell: string; bucket: number }> = [];
+  includeRest = false,
+): Array<{ cell: string; bucket: number; layer: TileLayer }> {
+  const out: Array<{ cell: string; bucket: number; layer: TileLayer }> = [];
   for (const cell of cells) {
     const avail = manifest.tiles[cell];
     if (!avail) continue; // no data in this cell — don't 404-probe
+    const restAvail = includeRest ? manifest.rest?.[cell] : undefined;
     for (const bucket of avail) {
       if (!buckets.has(bucket)) continue;
-      const key = `${cell}#${bucket}`;
-      if (loaded.has(key)) continue;
-      loaded.add(key);
-      out.push({ cell, bucket });
+      const key = tileKey(cell, bucket);
+      // v2 manifest: skip a major layer that has no rows (no file written).
+      const majorMissing = manifest.major !== undefined && !(manifest.major[cell]?.includes(bucket) ?? false);
+      if (!majorMissing && !loaded.has(key)) {
+        loaded.add(key);
+        out.push({ cell, bucket, layer: 'major' });
+      }
+      if (restAvail && restAvail.includes(bucket)) {
+        const rkey = tileKey(cell, bucket, 'rest');
+        if (!loaded.has(rkey)) {
+          loaded.add(rkey);
+          out.push({ cell, bucket, layer: 'rest' });
+        }
+      }
     }
   }
   return out;
