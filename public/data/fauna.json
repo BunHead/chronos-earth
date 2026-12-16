@@ -58,7 +58,7 @@
       "fromMa": 75,
       "toMa": 71,
       "region": "Gobi Desert, Mongolia",
-      "blurb": "A turkey-sized, feathered hunter — far smaller than the movies, but with a famous sickle claw.",
+      "blurb": "A turkey-sized, feathered hunter — far smaller than the movies, but with a famous sickle claw. A 2026 study (Napoli and others, PNAS) proposes that the Gobi fossils long filed as Velociraptor mongoliensis are really four kinds: V. mongoliensis, two new species (V. galtuul and V. djadokhtari) and a new genus and species, Pterolestes fenex. It rests on a few small skull features and a new statistical method, so it is one study's proposal, not yet a settled split.",
       "wiki": "Velociraptor",
       "track": [
         {
@@ -71,7 +71,9 @@
           "lon": 93.58,
           "lat": 40.13
         }
-      ]
+      ],
+      "sourceUrl": "https://www.sci.news/paleontology/velociraptors-15249.html",
+      "paperUrl": "https://doi.org/10.1073/pnas.2614968123"
     },
     {
       "id": "spinosaurus",
