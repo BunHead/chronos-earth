@@ -1,3 +1,4 @@
+import DeepTime from "./DeepTime";
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ERAS,
@@ -22,6 +23,7 @@ import { eventPasses } from '../lib/subLayers';
 import { clampTimelineHeight, gripKeyHeight, keyboardClick } from '../lib/keyboard';
 
 interface TimelineProps {
+  playDeepTime: (start: number) => void;
   yearsBP: number;
   onChange: (yearsBP: number) => void;
   isPlaying: boolean;
@@ -332,6 +334,7 @@ function MuralCircle({
 }
 
 export default function Timeline({
+  playDeepTime,
   yearsBP,
   onChange,
   isPlaying,
@@ -760,7 +763,8 @@ export default function Timeline({
     },
     [stepTime, onChange],
   );
-  const valueText = `${formatTime(yearsBP)}${era ? `, ${era.name} ${era.kind === 'geological' ? 'era' : 'age'}` : ''}`;
+  const timeLabel = yearsBP === OLDEST_BP ? "538.8 Mya" : formatTime(yearsBP);
+  const valueText = `${timeLabel}${era ? `, ${era.name} ${era.kind === 'geological' ? 'era' : 'age'}` : ''}`;
 
   return (
     <div
@@ -782,8 +786,9 @@ export default function Timeline({
       {collapsed ? null : (
       <>
       <div className="timeline-top">
+        <DeepTime play={playDeepTime} />
         <div className="timeline-readout">
-          <span className="time">{formatTime(yearsBP)}</span>
+          <span className="time">{timeLabel}</span>
           <span className="era">
             {era ? (
               <>

@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { GlobeBoundary, TextHistory, StartupStatus } from './components/StartupFallback';
 import { DATA_FAILURE_EVENT } from './lib/fetchData';
 import Globe, { type GlobeHandle } from './components/Globe';
-import { livingGlobeEnabled } from './lib/motion';
+import { livingGlobeEnabled, reducedMotion } from './lib/motion';
 import { altitudeFor, placeIn, yearToShow, type CountryRow } from './lib/countryIndex';
 import {
   cellKeysForRect,
@@ -12,6 +12,10 @@ import {
 } from './lib/regionChunks';
 import Timeline from './components/Timeline';
 import InfoPanel from './components/InfoPanel';
+import { stages, stageAt } from './lib/deepTime';
+import { HASTINGS_CENTRE, HASTINGS_MAP_ID, loadHastingsMap } from './lib/hastings/mapScene';
+import { formationsFor, stages as hastingsStages } from './lib/hastings/presentation';
+import { isLite } from './lib/liteMode';
 import LayersPanel from './components/LayersPanel';
 import BattleHud from './components/BattleHud';
 import SearchBox from './components/SearchBox';
@@ -344,6 +348,7 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 3600);
   };
+  const hastingsRequest = useRef(0);
   const [battleViews, setBattleViews] = useState<Record<string, BattleViewData>>({});
   // A battle currently staged ON the globe (armies standing at the real site).
   const [globeBattle, setGlobeBattle] = useState<{ id: string; view: BattleViewData; phase: number } | null>(null);
@@ -378,10 +383,22 @@ export default function App() {
     void document.fonts?.ready.then(fit);
     return () => window.removeEventListener('resize', fit);
   }, []);
-  // The first-run explainer. A reviewer opening the site cold found it "a bit
-  // confusing" (30 Jul 2026) — it now says what this is and which three things
-  // to touch. Shown once; re-openable from the About panel.
-  const [showWelcome, setShowWelcome] = useState(() => !hasSeenWelcome());
+  // Keep shared scenes and reduced-motion visits out of autoplay. The
+  // original explainer remains available from About.
+  const [intro, setIntro] = useState<number | null>(() => {
+    const params = new URLSearchParams(location.search);
+    return !showEnabled() && !reducedMotion() && !params.has('time') && !params.has('cam') &&
+    (!hasSeenWelcome() || params.get('intro') === '1') ? 0 : null;
+  });
+  const [showWelcome, setShowWelcome] = useState(() => intro === null && !hasSeenWelcome());
+  const [stage, setStage] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const endIntro = useCallback(() => {
+    setIntro(null);
+    markWelcomeSeen();
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.deep-toggle')?.focus({ preventScroll: true }));
+  }, []);
+  useEscape(endIntro, intro !== null);
   // The floating frames over the globe (⋯ menu toggles): Weather & Sky for
   // everyone — it lights the REAL globe by the real sun — and the compass.
   const [skyOpen, setSkyOpen] = useState(false);
@@ -496,7 +513,7 @@ export default function App() {
     const v = clampDensity(d);
     setFigureDensity(v);
     setBattleFigureDensity(v);
-    if (globeBattle) {
+    if (globeBattle && globeBattle.view.id !== HASTINGS_MAP_ID) {
       const b = battles.find((x) => x.id === globeBattle.id);
       if (b) {
         showBattleOnGlobe(b.lat, b.lon, globeBattle.view, b.year);
@@ -746,7 +763,7 @@ export default function App() {
 
   useEffect(() => {
     if (!skyOpen) {
-      globeRef.current?.setSunLighting(false);
+      if (globeBattle?.view.id !== HASTINGS_MAP_ID) globeRef.current?.setSunLighting(false);
       return;
     }
     // While the eclipse sweep is running it owns Cesium's clock — the shadow
@@ -905,6 +922,8 @@ export default function App() {
   // THE GLOBE IS THE BATTLEFIELD: nudge the timeline to the day, dive to
   // the real ground, and raise the armies where they actually fought.
   const visitBattle = (id: string, fly = true) => {
+    if (id === 'hastings') { void openHastingsMap(fly); return; }
+    hastingsRequest.current++;
     const battle = battles.find((b) => b.id === id);
     if (!battle) return;
     const raw = battleViews[id] ?? synthesizeBattleView(battle);
@@ -935,6 +954,37 @@ export default function App() {
       temperature: seasonalTemperature(battle.lat, date),
     }));
     setSkyOpen(true);
+  };
+
+  const hastingsStill = () => isLite() || reducedMotion();
+  const hastingsLight = (index: number) => {
+    const [hour, minute] = hastingsStages[index].time.split(':').map(Number);
+    setSky((current) => ({ ...current, date: new Date(Date.UTC(1066, 9, 20)), solarHours: hour + minute / 60, auto: false }));
+    globeRef.current?.setSunLighting(true);
+    globeRef.current?.setSunTime(new Date(Date.UTC(1066, 9, 20)), hour + minute / 60, HASTINGS_CENTRE.lon);
+  };
+
+  const openHastingsMap = async (fly: boolean) => {
+    const request = ++hastingsRequest.current;
+    try {
+      const { record, terrain, view } = await loadHastingsMap();
+      if (request !== hastingsRequest.current) return;
+      setIsPlaying(false);
+      setYearsBP(yearToYearsBP(1066));
+      setZoomIdx(ZOOM_SPANS.length - 1);
+      setSkyOpen(false);
+      closePanel();
+      setBattleMapOpen(false);
+      setBattleMapPopped(true);
+      showBattleOnGlobe(HASTINGS_CENTRE.lat, HASTINGS_CENTRE.lon, view, 1066,
+        { terrain, formations: formationsFor(record), still: hastingsStill, lite: isLite() });
+      setGlobeBattle({ id: 'hastings', view, phase: 0 });
+      hastingsLight(0);
+      requestAnimationFrame(() => document.getElementById('hastings-map-title')?.focus());
+      if (fly) globeRef.current?.flyToMonument(HASTINGS_CENTRE.lon, HASTINGS_CENTRE.lat, 155, 55);
+    } catch {
+      showToast('The Hastings terrain could not load. The battle account remains available.');
+    }
   };
 
   // Search picks: jump to a site or an era.
@@ -1209,13 +1259,14 @@ export default function App() {
 
   return (
     <div className={`app${timeRift ? ' compare-active' : ''}`}>
-      <a className="skip-link" href="#chronos-search">Skip to search</a>
+      {intro === null && <a className="skip-link" href="#chronos-search">Skip to search</a>}
       <GlobeBoundary onFailure={failGlobe}>
       <Globe
         ref={globeRef}
         currentYearsBP={heavyYearsBP}
         timelinePlaying={isPlaying}
         cameraLocked={Boolean(timeRift)}
+        intro={intro} paused={paused} onStage={setStage} endIntro={endIntro}
         sites={sites}
         battles={battles}
         showSites={showSites}
@@ -1243,6 +1294,7 @@ export default function App() {
         onViewCentre={setViewCentre}
         initialCamera={initialScene.camera}
         onDive={(t) => {
+          if (intro !== null) return;
           // The dive: zooming right down onto a marker — make sure the
           // monument is standing there on the globe when you arrive.
           if (t.kind === 'battle') {
@@ -1263,6 +1315,16 @@ export default function App() {
       />
       </GlobeBoundary>
 
+      {intro !== null ? (
+        <div className="formation-controls">
+          <span role="status">{stages[stage][1]} · {stages[stage][2]}</span>
+          <button type="button" aria-label="Orbit left" onClick={() => globeRef.current?.orbit(15)}>↶</button>
+          <button autoFocus type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>
+          <button type="button" aria-label="Orbit right" onClick={() => globeRef.current?.orbit(-15)}>↷</button>
+          <button type="button" onClick={endIntro}>Skip</button>
+          <button type="button" onClick={() => { endIntro(); openText(); }}>Text view</button>
+        </div>
+      ) : <>
       {timeRift && (
         <Suspense fallback={null}><CompareMode
           snapshot={timeRift.snapshot}
@@ -1527,7 +1589,7 @@ export default function App() {
             setSky((s) => ({ ...s, ...next }));
             // The sun commands the field: dragging time forward or back
             // marches the battle to the phase that hour belongs to.
-            if (globeBattle && next.solarHours != null) {
+            if (globeBattle && globeBattle.view.id !== HASTINGS_MAP_ID && next.solarHours != null) {
               const idx = Math.max(
                 0,
                 Math.min(
@@ -1623,6 +1685,7 @@ export default function App() {
         onPopOutMap={() => setBattleMapPopped(true)}
       />
 
+
       {globeBattle && battleMapOpen && battleMapPopped && (
         <BattleMapFrame
           view={globeBattle.view}
@@ -1634,6 +1697,9 @@ export default function App() {
 
       {globeBattle && (
         <BattleHud
+          hastings={globeBattle.view.id === HASTINGS_MAP_ID ? {
+            still: reducedMotion(),
+          } : undefined}
           mapOpen={battleMapOpen}
           onToggleMap={() => setBattleMapOpen((v) => !v)}
           view={globeBattle.view}
@@ -1642,20 +1708,42 @@ export default function App() {
             setGlobeBattlePhase(globeBattle.view, i);
             // The day wears on with the fighting — stepping forward moves
             // the sun; the dial (and the real day/night line) follow.
-            if (i > globeBattle.phase) {
+            if (globeBattle.view.id === HASTINGS_MAP_ID) hastingsLight(i);
+            else if (i > globeBattle.phase) {
               setSky((s) => ({ ...s, solarHours: (s.solarHours + 1.5) % 24 }));
             }
             setGlobeBattle({ ...globeBattle, phase: i });
           }}
           onClose={() => {
             endGlobeBattle();
+            if (globeBattle.view.id === HASTINGS_MAP_ID) globeRef.current?.setSunLighting(skyOpen);
             setGlobeBattle(null);
           }}
         />
       )}
 
 
-      <Timeline
+      {globeBattle?.view.id !== HASTINGS_MAP_ID && <Timeline
+        playDeepTime={(start) => {
+          hastingsRequest.current++;
+          if (globeBattle) {
+            endGlobeBattle();
+            setGlobeBattle(null);
+          }
+          setSkyOpen(false);
+          globeRef.current?.setSunLighting(false);
+          setActiveTour(null);
+          setShowRunning(false);
+          closeTimeRift();
+          closePanel();
+          globeRef.current?.flyTo(10, 25, 24_000_000);
+          setIsPlaying(false);
+          setYearsBP(OLDEST_BP);
+          setZoomIdx(ZOOM_SPANS.length - 1);
+          setPaused(reducedMotion());
+          setStage(stageAt(start));
+          setIntro(start);
+        }}
         yearsBP={yearsBP}
         onChange={(v) => {
           setIsPlaying(false);
@@ -1681,7 +1769,8 @@ export default function App() {
         onVisibleEvents={setMuralEventIds}
         compareLeftBP={timeRift?.leftYearsBP}
         onToggleCompare={toggleTimeRift}
-      />
+      />}
+      </>}
     </div>
   );
 }
