@@ -3644,13 +3644,24 @@ a.credit-link:focus-visible {
   padding: 12px;
   text-align: center;
 }
+.app:has(.formation-controls) .globe { bottom: 0; }
 .formation-controls {
+  background: rgb(4 13 26 / 28%);
   bottom: max(24px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   width: min(94%, 32rem);
 }
-.formation-controls span { display: block; margin-bottom: 8px; }
+/* Keep the glass clear between controls. White over both layers has
+   at least 5:1 contrast even against a white sky. */
+.formation-controls span {
+  display: block;
+  width: fit-content;
+  padding: 4px 10px;
+  margin: 0 auto 8px;
+  border-radius: 8px;
+  background: rgb(3 10 20 / 48%);
+}
 .formation-controls button, .deep-toggle, #deep-time button {
   background: rgb(44 69 98 / 80%);
   border: 1px solid #acc9ed;
@@ -3693,3 +3704,13 @@ a.credit-link:focus-visible {
 .hastings-map-hud .bh-header { padding-top: 4px; }
 .hastings-map-hud .bh-sub, .hastings-map-hud .bh-sides { display: inline-flex; flex-wrap: wrap; margin-right: 12px; }
 .hastings-map-hud .bh-phase { position: sticky; top: 0; background: #0b131c; }
+
+.formation-controls button { background: rgb(3 10 20 / 48%); }
+.formation-controls button:focus-visible { box-shadow: 0 0 0 5px #071326; }
+.deep-art {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: url('./components/deep-time.webp') no-repeat;
+  background-size: 400% 200%;
+}

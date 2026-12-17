@@ -12,7 +12,7 @@ import {
 } from './lib/regionChunks';
 import Timeline from './components/Timeline';
 import InfoPanel from './components/InfoPanel';
-import { stages, stageAt } from './lib/deepTime';
+import { stages, stageAt, hasSeenIntro, markIntroSeen, shouldPlayIntro } from './lib/deepTime';
 import { HASTINGS_CENTRE, HASTINGS_MAP_ID, loadHastingsMap } from './lib/hastings/mapScene';
 import { formationsFor, stages as hastingsStages } from './lib/hastings/presentation';
 import { isLite } from './lib/liteMode';
@@ -103,7 +103,10 @@ interface TimeRiftState {
 }
 
 export default function App() {
-  const initialScene = useRef(readSceneState(window.location.search)).current;
+  const [intro, setIntro] = useState<number | null>(() =>
+    shouldPlayIntro(location.search, showEnabled(), hasSeenIntro()) ? 0 : null);
+  // Explicit replay takes precedence over a saved close-up and date.
+  const initialScene = useRef(readSceneState(intro === null ? location.search : '')).current;
   const layerStartsOn = (key: SceneLayerKey) => initialScene.layers?.has(key) ?? true;
   const [yearsBP, setYearsBP] = useState<number>(initialScene.yearsBP);
   // The globe's heavy per-tick work (markers, borders, drift) follows a
@@ -383,18 +386,12 @@ export default function App() {
     void document.fonts?.ready.then(fit);
     return () => window.removeEventListener('resize', fit);
   }, []);
-  // Keep shared scenes and reduced-motion visits out of autoplay. The
-  // original explainer remains available from About.
-  const [intro, setIntro] = useState<number | null>(() => {
-    const params = new URLSearchParams(location.search);
-    return !showEnabled() && !reducedMotion() && !params.has('time') && !params.has('cam') &&
-    (!hasSeenWelcome() || params.get('intro') === '1') ? 0 : null;
-  });
   const [showWelcome, setShowWelcome] = useState(() => intro === null && !hasSeenWelcome());
   const [stage, setStage] = useState(0);
   const [paused, setPaused] = useState(false);
   const endIntro = useCallback(() => {
     setIntro(null);
+    markIntroSeen();
     markWelcomeSeen();
     requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.deep-toggle')?.focus({ preventScroll: true }));
   }, []);
@@ -981,7 +978,7 @@ export default function App() {
       setGlobeBattle({ id: 'hastings', view, phase: 0 });
       hastingsLight(0);
       requestAnimationFrame(() => document.getElementById('hastings-map-title')?.focus());
-      if (fly) globeRef.current?.flyToMonument(HASTINGS_CENTRE.lon, HASTINGS_CENTRE.lat, 155, 55);
+      if (fly) globeRef.current?.flyToMonument(HASTINGS_CENTRE.lon, HASTINGS_CENTRE.lat, 120, 38);
     } catch {
       showToast('The Hastings terrain could not load. The battle account remains available.');
     }
@@ -1740,7 +1737,7 @@ export default function App() {
           setIsPlaying(false);
           setYearsBP(OLDEST_BP);
           setZoomIdx(ZOOM_SPANS.length - 1);
-          setPaused(reducedMotion());
+          setPaused(false);
           setStage(stageAt(start));
           setIntro(start);
         }}

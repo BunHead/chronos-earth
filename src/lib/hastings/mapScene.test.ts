@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { BattleScene, BattleTerrainGrid } from '../battleScene';
-import { hastingsHeight, hastingsView } from './mapScene';
+import { hastingsHeight, hastingsView, reliefPixel } from './mapScene';
 
 const record = JSON.parse(readFileSync('public/data/battle-scenes/hastings-1066.json', 'utf8')) as BattleScene;
 const ground = JSON.parse(readFileSync('public/data/battle-scenes/hastings-1066-terrain.json', 'utf8')) as BattleTerrainGrid;
@@ -25,4 +25,11 @@ describe('Hastings on the globe', () => {
     expect(hastingsHeight(ground, -400, -400)).toBe(ground.heightsDm[0] / 10);
     expect(hastingsHeight(ground, 400, 400)).toBe(ground.heightsDm[1680] / 10);
   });
+});
+
+it('distinguishes the surveyed ridge from the valley and shades opposing slopes', () => {
+  const crest = hastingsHeight(ground, 0, 0);
+  const valley = hastingsHeight(ground, 0, 360);
+  expect(reliefPixel(crest, 0, 0, 0)[0] - reliefPixel(valley, 0, 0, 0)[0]).toBeGreaterThan(90);
+  expect(reliefPixel(crest, .1, 0, 0)[1]).toBeGreaterThan(reliefPixel(crest, -.1, 0, 0)[1]);
 });

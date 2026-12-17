@@ -84,16 +84,62 @@ export function hastingsPosition(east: number, south: number, height: number): C
   );
 }
 
+// Bake a small relief map only when the battle opens. The colour ramp and
+// grass texture illustrate elevation, not surveyed medieval land cover.
+// Leave the survey heights unchanged so troops and volleys stay on the mesh.
+export function reliefPixel(height: number, eastSlope: number, southSlope: number, grain: number) {
+  const crest = Cesium.Math.clamp((height - 49) / 35, 0, 1);
+  // Raking light from the northwest, with extra contrast on shallow slopes.
+  const light = Cesium.Math.clamp(1 + 2.8 * eastSlope - 2.1 * southSlope, .52, 1.35);
+  return [
+    (54 + 139 * crest) * light + grain,
+    (86 + 87 * crest) * light + grain,
+    (62 + 33 * crest) * light + grain * .7,
+  ];
+}
+
+function reliefMap(terrain: BattleTerrainGrid) {
+  const canvas = document.createElement('canvas');
+  const size = 384;
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext('2d')!;
+  const image = context.createImageData(size, size);
+  const width = (terrain.columns - 1) * terrain.spacingMetres;
+  const depth = (terrain.rows - 1) * terrain.spacingMetres;
+  const sample = (x: number, y: number) => hastingsHeight(terrain, x, y);
+  let seed = 1066;
+  for (let row = 0; row < size; row++) {
+    const y = (row / (size - 1) - .5) * depth;
+    for (let col = 0; col < size; col++) {
+      const x = (col / (size - 1) - .5) * width;
+      const east = (sample(x + 12, y) - sample(x - 12, y)) / 24;
+      const south = (sample(x, y + 12) - sample(x, y - 12)) / 24;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const grain = 27 * (seed / 4294967296 - .5)
+        + 6 * Math.sin(x * .13 + Math.sin(y * .11)) * Math.cos(y * .08 + x * .04);
+      const offset = 4 * (row * size + col);
+      image.data.set(reliefPixel(sample(x, y), east, south, grain), offset);
+      // Soften the rectangular boundary where the patch meets the globe.
+      const edge = Math.min(col, row, size - 1 - col, size - 1 - row);
+      image.data[offset + 3] = 255 * Math.min(1, edge / 32);
+    }
+  }
+  context.putImageData(image, 0, 0);
+  return canvas;
+}
+
 export function addHastingsTerrain(viewer: Cesium.Viewer, terrain: BattleTerrainGrid): Cesium.Primitive {
   const { columns, rows, spacingMetres } = terrain;
   const positions: number[] = [];
   const indices: number[] = [];
+  const uv: number[] = [];
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
       const east = (x - (columns - 1) / 2) * spacingMetres;
       const south = (y - (rows - 1) / 2) * spacingMetres;
       const p = hastingsPosition(east, south, terrain.heightsDm[y * columns + x] / 10);
       positions.push(p.x, p.y, p.z);
+      uv.push(x / (columns - 1), 1 - y / (rows - 1));
       if (x >= columns - 1 || y >= rows - 1) continue;
       const a = y * columns + x;
       indices.push(a, a + columns, a + 1, a + 1, a + columns, a + columns + 1);
@@ -101,6 +147,10 @@ export function addHastingsTerrain(viewer: Cesium.Viewer, terrain: BattleTerrain
   }
   const geometry = Cesium.GeometryPipeline.computeNormal(new Cesium.Geometry({
     attributes: {
+      st: new Cesium.GeometryAttribute({
+        componentDatatype: Cesium.ComponentDatatype.FLOAT, componentsPerAttribute: 2,
+        values: new Float32Array(uv),
+      }),
       position: new Cesium.GeometryAttribute({
         componentDatatype: Cesium.ComponentDatatype.DOUBLE, componentsPerAttribute: 3,
         values: new Float64Array(positions),
@@ -111,11 +161,12 @@ export function addHastingsTerrain(viewer: Cesium.Viewer, terrain: BattleTerrain
     boundingSphere: Cesium.BoundingSphere.fromVertices(positions),
   }));
   return viewer.scene.primitives.add(new Cesium.Primitive({
-    geometryInstances: new Cesium.GeometryInstance({
-      geometry,
-      attributes: { color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.fromCssColorString('#68754b')) },
+    geometryInstances: new Cesium.GeometryInstance({ geometry }),
+    appearance: new Cesium.MaterialAppearance({
+      material: Cesium.Material.fromType('Image', { image: reliefMap(terrain) }),
+      translucent: true,
+      flat: true, // The hillshade is already baked into the texture.
     }),
-    appearance: new Cesium.PerInstanceColorAppearance({ translucent: false }),
     asynchronous: false,
   }));
 }
