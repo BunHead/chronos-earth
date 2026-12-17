@@ -1,3 +1,4 @@
+import { formEarth } from '../lib/formation';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { evidenceForBattle, evidenceForEvent, evidenceForSite, hoverEvidence } from '../lib/evidence';
 import * as Cesium from 'cesium';
@@ -200,6 +201,7 @@ export interface GlobeHandle {
   /** Read the current view (position + heading + pitch) for a share link. */
   getCamera: () => CameraState | null;
   resetNorth: () => void;
+  orbit: (degrees: number) => void;
   /** Sea level frame: manual sea in metres vs today (null = engine off). */
   setManualSea: (seaM: number | null) => void;
   /** Settings: keep a generous window of border frames on the GPU (fast travel)
@@ -217,6 +219,10 @@ export interface GlobeHandle {
 
 interface GlobeProps {
   /** Current position in time, in years before present. */
+  intro?: number | null;
+  paused?: boolean;
+  onStage?: (index: number) => void;
+  endIntro?: () => void;
   currentYearsBP: number;
   timelinePlaying?: boolean;
   /** Time Rift freezes the camera so its captured left frame stays registered. */
@@ -285,7 +291,7 @@ const DIVE_RADIUS_DEG = 0.45;
 const PALEO_MA = 4;
 
 const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
-  { currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
+  { intro, paused, onStage, endIntro, currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -790,6 +796,14 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     };
   };
 
+  const orbit = (degrees: number) => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed() || cameraLockedRef.current) return;
+    viewer.camera.cancelFlight();
+    viewer.camera.rotateLeft(Cesium.Math.toRadians(degrees));
+    viewer.scene.requestRender();
+  };
+
   const resetNorth = () => {
     const viewer = viewerRef.current;
     if (!viewer || viewer.isDestroyed() || cameraLockedRef.current) return;
@@ -877,7 +891,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     paleoRef.current?.setGpuCache(on);
   };
 
-  useImperativeHandle(ref, () => ({ flyTo, flyToEvent, flyToMonument, setSunTime, setSunLighting, getHeading, getCamera, resetNorth, setManualSea, captureFrame, rebuildDossier, setGpuBorderCache, setEclipseShadow, eclipseObscurationHere, playEclipse, stopEclipse }));
+  useImperativeHandle(ref, () => ({ flyTo, flyToEvent, flyToMonument, setSunTime, setSunLighting, getHeading, getCamera, resetNorth, orbit, setManualSea, captureFrame, rebuildDossier, setGpuBorderCache, setEclipseShadow, eclipseObscurationHere, playEclipse, stopEclipse }));
 
   // --- Create the viewer once. -------------------------------------------
   useEffect(() => {
@@ -1638,6 +1652,16 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       pulsingRef.current.clear();
     };
   }, []);
+
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (viewer && intro != null && onStage && endIntro) {
+      return formEarth(viewer, intro, () => !!pausedRef.current, onStage, endIntro);
+    }
+  }, [intro, onStage, endIntro]);
+
 
   // Drive continental drift + historical borders from the timeline.
   useEffect(() => {
