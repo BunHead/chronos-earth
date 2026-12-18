@@ -1,0 +1,233 @@
+[
+  {
+    "year": 1451,
+    "lat": 44.41,
+    "lon": 8.93,
+    "place": "Genoa",
+    "label": "Born into a family of wool workers.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1476,
+    "lat": 38.72,
+    "lon": -9.14,
+    "place": "Lisbon",
+    "label": "Settled in Portugal and worked in maritime trade.",
+    "evidence": "Theory",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus",
+    "approximate": true
+  },
+  {
+    "year": 1492,
+    "lat": 37.23,
+    "lon": -6.89,
+    "place": "Palos de la Frontera",
+    "label": "Left Spain on 3 August with three ships seeking a western route to Asia.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1492,
+    "lat": 28.09,
+    "lon": -17.11,
+    "place": "La Gomera, Canary Islands",
+    "label": "Took on supplies before crossing the Atlantic in September.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1492,
+    "lat": 24.05,
+    "lon": -74.5,
+    "place": "Guanahaní, Bahamas",
+    "label": "On 12 October he named the inhabited island San Salvador. Its modern identity is disputed.",
+    "evidence": "Theory",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1492,
+    "lat": 21.08,
+    "lon": -75.95,
+    "place": "Cuba",
+    "label": "Reached the northeast coast in October and encountered Taíno communities.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1492,
+    "lat": 19.75,
+    "lon": -72.2,
+    "place": "Hispaniola",
+    "label": "Left men at La Navidad after the Santa María ran aground in December.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1493,
+    "lat": 37.23,
+    "lon": -6.89,
+    "place": "Palos de la Frontera",
+    "label": "Returned to Spain in March.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1493,
+    "lat": 36.53,
+    "lon": -6.29,
+    "place": "Cádiz",
+    "label": "Departed in September with 17 ships to establish a colony.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1493,
+    "lat": 15.41,
+    "lon": -61.37,
+    "place": "Dominica",
+    "label": "Sighted the island in November on his second voyage.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1494,
+    "lat": 19.89,
+    "lon": -71.07,
+    "place": "La Isabela, Hispaniola",
+    "label": "Established a Spanish colony. Colonization brought forced labour and violence to the Taíno.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1494,
+    "lat": 18.47,
+    "lon": -77.4,
+    "place": "Jamaica",
+    "label": "Reached the north coast in May.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1496,
+    "lat": 36.53,
+    "lon": -6.29,
+    "place": "Cádiz",
+    "label": "Returned to Spain after the second voyage.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1498,
+    "lat": 36.78,
+    "lon": -6.35,
+    "place": "Sanlúcar de Barrameda",
+    "label": "Set out on his third voyage in May.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1498,
+    "lat": 10.08,
+    "lon": -61.02,
+    "place": "Trinidad",
+    "label": "Sighted Trinidad in July.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1498,
+    "lat": 10.6,
+    "lon": -62.3,
+    "place": "Gulf of Paria",
+    "label": "Explored the coast of mainland South America.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1500,
+    "lat": 18.48,
+    "lon": -69.89,
+    "place": "Santo Domingo",
+    "label": "Arrested over his rule of the colony and sent back to Spain.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1502,
+    "lat": 36.53,
+    "lon": -6.29,
+    "place": "Cádiz",
+    "label": "Began his fourth voyage in May.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1502,
+    "lat": 16.48,
+    "lon": -85.88,
+    "place": "Guanaja, Honduras",
+    "label": "Reached the Bay Islands while seeking a passage to Asia.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1503,
+    "lat": 9.4,
+    "lon": -81.16,
+    "place": "Belén, Panama",
+    "label": "Tried to establish a settlement on the Caribbean coast.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1503,
+    "lat": 18.45,
+    "lon": -77.21,
+    "place": "St Ann’s Bay, Jamaica",
+    "label": "Stranded with damaged ships for about a year.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1504,
+    "lat": 36.78,
+    "lon": -6.35,
+    "place": "Sanlúcar de Barrameda",
+    "label": "Returned to Spain for the last time in November.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  },
+  {
+    "year": 1506,
+    "lat": 41.65,
+    "lon": -4.73,
+    "place": "Valladolid",
+    "label": "Died on 20 May.",
+    "evidence": "Fact",
+    "source": "Encyclopaedia Britannica · Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "year": 970,
+    "lat": 65.06,
+    "lon": -21.54,
+    "place": "Iceland",
+    "label": "Probably born in Iceland. His exact birthplace and dates are uncertain.",
+    "evidence": "Theory",
+    "source": "The Vinland Sagas, trans. Keneva Kunz (Penguin, 2008) · Britannica, Leif Erikson",
+    "url": "https://www.britannica.com/biography/Leif-Erikson",
+    "approximate": true
+  },
+  {
+    "year": 986,
+    "lat": 61.15,
+    "lon": -45.51,
+    "place": "Brattahlíð, Greenland",
+    "label": "Grew up in the Greenland settlement founded by his father, Erik the Red.",
+    "evidence": "Theory",
+    "source": "The Vinland Sagas, trans. Keneva Kunz (Penguin, 2008) · Britannica, Leif Erikson",
+    "url": "https://www.britannica.com/biography/Leif-Erikson",
+    "approximate": true
+  },
+  {
+    "year": 999,
+    "lat": 63.43,
+    "lon": 10.4,
+    "place": "Norway",
+    "label": "According to the sagas, King Olaf brought Leif to Christianity. The marker represents the region.",
+    "evidence": "Theory",
+    "source": "The Vinland Sagas, trans. Keneva Kunz (Penguin, 2008) · Britannica, Leif Erikson",
+    "url": "https://www.britannica.com/biography/Leif-Erikson",
+    "approximate": true
+  },
+  {
+    "year": 1000,
+    "lat": 63.0,
+    "lon": -67.0,
+    "place": "Helluland",
+    "label": "One saga describes a rocky shore, possibly Baffin Island.",
+    "evidence": "Theory",
+    "source": "The Vinland Sagas, trans. Keneva Kunz (Penguin, 2008) · Britannica, Leif Erikson",
+    "url": "https://www.britannica.com/biography/Leif-Erikson",
+    "approximate": true
+  },
+  {
+    "year": 1000,
+    "lat": 54.0,
+    "lon": -57.0,
+    "place": "Markland",
+    "label": "The wooded coast in the story may have been Labrador.",
+    "evidence": "Theory",
+    "source": "The Vinland Sagas, trans. Keneva Kunz (Penguin, 2008) · Britannica, Leif Erikson",
+    "url": "https://www.britannica.com/biography/Leif-Erikson",
+    "approximate": true
+  },
+  {
+    "year": 1000,
+    "lat": 51.595,
+    "lon": -55.533,
+    "place": "Vinland · L’Anse aux Meadows",
+    "label": "Norse people settled here in Newfoundland. No evidence identifies Leif himself at this site.",
+    "evidence": "Theory",
+    "source": "UNESCO · L’Anse aux Meadows National Historic Site",
+    "url": "https://whc.unesco.org/en/list/4/",
+    "approximate": true
+  },
+  {
+    "year": 1001,
+    "lat": 61.15,
+    "lon": -45.51,
+    "place": "Greenland",
+    "label": "The Greenlanders’ saga says he sailed home with timber and grapes.",
+    "evidence": "Theory",
+    "source": "The Vinland Sagas, trans. Keneva Kunz (Penguin, 2008) · Britannica, Leif Erikson",
+    "url": "https://www.britannica.com/biography/Leif-Erikson",
+    "approximate": true
+  },
+  {
+    "year": 1020,
+    "lat": 61.15,
+    "lon": -45.51,
+    "place": "Greenland",
+    "label": "Probably died in Greenland. The year and location are estimates.",
+    "evidence": "Theory",
+    "source": "The Vinland Sagas, trans. Keneva Kunz (Penguin, 2008) · Britannica, Leif Erikson",
+    "url": "https://www.britannica.com/biography/Leif-Erikson",
+    "approximate": true
+  }
+]

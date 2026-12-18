@@ -33,6 +33,7 @@ export function StartupStatus({ offline, dataUnavailable, globeFailed, onDismiss
 }
 
 interface TextProps extends StatusProps {
+  trails?: ReactNode;
   yearsBP: number;
   onChange: (bp: number) => void;
   events: TimelineEvent[];
@@ -40,7 +41,7 @@ interface TextProps extends StatusProps {
   onGlobe?: () => void;
 }
 
-export function TextHistory({ yearsBP, onChange, events, fauna, onGlobe, ...status }: TextProps) {
+export function TextHistory({ trails, yearsBP, onChange, events, fauna, onGlobe, ...status }: TextProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
   const [date, setDate] = useState('');
@@ -78,6 +79,7 @@ export function TextHistory({ yearsBP, onChange, events, fauna, onGlobe, ...stat
       </div>
       <p id="text-date-error" role="status">{dateError ? "Enter a valid year within the timeline." : ""}</p>
     </form>
+    {trails}
     <h2>Events around {formatTime(yearsBP)}</h2>
     <p>Available records worldwide, within {margin.toLocaleString()} years of the selected time (including overlapping date ranges). This is a selection, not the complete archive.</p>
     {nearby.length === 0 ? <p>No loaded event records for this time. Try another date.</p> :

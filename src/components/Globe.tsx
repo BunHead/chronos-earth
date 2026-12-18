@@ -1,3 +1,4 @@
+import type { Stop } from './LifeTrail';
 import { detailSampler } from '../lib/adaptiveDetail';
 import { formEarth } from '../lib/formation';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
@@ -219,6 +220,7 @@ export interface GlobeHandle {
 }
 
 interface GlobeProps {
+  lifePath?: Stop[];
   /** Current position in time, in years before present. */
   intro?: number | null;
   paused?: boolean;
@@ -292,7 +294,7 @@ const DIVE_RADIUS_DEG = 0.45;
 const PALEO_MA = 4;
 
 const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
-  { intro, paused, onStage, endIntro, currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
+  { lifePath, intro, paused, onStage, endIntro, currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -1665,6 +1667,49 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       pulsingRef.current.clear();
     };
   }, []);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || !lifePath?.length) return;
+    const active = lifePath[lifePath.length - 1];
+    const marker = viewer.entities.add({
+      id: 'life-trail-location',
+      position: Cesium.Cartesian3.fromDegrees(active.lon, active.lat, 1500),
+      point: {
+        pixelSize: 16, color: Cesium.Color.GOLD,
+        outlineColor: Cesium.Color.BLACK, outlineWidth: 4,
+      },
+    });
+    const route = lifePath.length > 1 && viewer.entities.add({
+      id: 'life-trail-route',
+      polyline: {
+        positions: lifePath.map(s => Cesium.Cartesian3.fromDegrees(s.lon, s.lat, 1000)),
+        width: 6,
+        material: new Cesium.PolylineOutlineMaterialProperty({
+          color: Cesium.Color.GOLD, outlineColor: Cesium.Color.BLACK, outlineWidth: 2,
+        }),
+      },
+    });
+    const destination = Cesium.Cartesian3.fromDegrees(active.lon, active.lat, 10500000);
+    let flying = false;
+    if (!cameraLockedRef.current) {
+      viewer.camera.cancelFlight();
+      if (reducedMotion()) viewer.camera.setView({ destination });
+      else {
+        flying = true;
+        const finish = () => { flying = false; };
+        viewer.camera.flyTo({ destination, duration: 0.65, complete: finish, cancel: finish });
+      }
+    }
+    viewer.scene.requestRender();
+    return () => {
+      if (viewer.isDestroyed()) return;
+      if (flying) viewer.camera.cancelFlight();
+      viewer.entities.remove(marker);
+      if (route) viewer.entities.remove(route);
+      viewer.scene.requestRender();
+    };
+  }, [lifePath]);
 
   const pausedRef = useRef(paused);
   pausedRef.current = paused;

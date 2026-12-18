@@ -1,3 +1,4 @@
+import { useLifeTrail } from './components/LifeTrail';
 import { useGlobeView } from './components/ViewControls';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GlobeBoundary, TextHistory, StartupStatus } from './components/StartupFallback';
@@ -1011,12 +1012,24 @@ export default function App() {
     setYearsBP(bp);
   };
 
+  const trail = useLifeTrail(Math.round(yearsBPToYear(yearsBP)), year => {
+    setActiveTour(null);
+    handlePickYear(year);
+    setZoomIdx(0);
+  }, isPlaying);
+  const [choosingTrail, setChoosingTrail] = useState(false);
+  const selectPanel = (content: PanelContent) => {
+    const selectedTrail = trail.pick(content.event?.id);
+    setPanel(content);
+    return selectedTrail;
+  };
+
   // Search picks from the imported world: jump the timeline, fly there, open the panel.
   const handlePickEvent = (e: TimelineEvent) => {
     seekEvent(yearToYearsBP(e.startYear));
-    setPanel(eventToPanel(e));
+    const selectedTrail = selectPanel(eventToPanel(e));
     setFocusEvent(e);
-    globeRef.current?.flyToEvent(e.lon, e.lat);
+    if (!selectedTrail) globeRef.current?.flyToEvent(e.lon, e.lat);
   };
 
   // Search picks a COUNTRY: show a year it is on the map, fly to it, and open the
@@ -1241,7 +1254,7 @@ export default function App() {
   };
 
   if (textMode || globeFailed) {
-    return <TextHistory yearsBP={yearsBP} onChange={setYearsBP} events={events} fauna={fauna}
+    return <TextHistory trails={trail.controls} yearsBP={yearsBP} onChange={setYearsBP} events={events} fauna={fauna}
       offline={offline} dataUnavailable={dataUnavailable} globeFailed={globeFailed}
       onDismissDataNotice={dismissDataNotice}
       onGlobe={globeFailed ? undefined : () => {
@@ -1258,6 +1271,7 @@ export default function App() {
       <Globe
         ref={globeRef}
         currentYearsBP={heavyYearsBP}
+        lifePath={trail.path}
         timelinePlaying={isPlaying}
         cameraLocked={Boolean(timeRift)}
         intro={intro?.start ?? null} paused={paused} onStage={intro?.onStage} endIntro={endIntro}
@@ -1280,7 +1294,7 @@ export default function App() {
         muralEventIds={muralEventIds}
         focusEventId={focusEvent?.id ?? null}
         focusEvent={focusEvent}
-        onSelect={setPanel}
+        onSelect={selectPanel}
         onCampaignLabel={setCampaignLabel}
         onGraphicsLost={handleGraphicsLost}
         onSeek={seekEvent}
@@ -1364,6 +1378,11 @@ export default function App() {
         </div>
         <button ref={textViewButton} className="text-route-button" type="button" onClick={openText}>Text view</button>
         <AppMenu
+          onTrails={() => {
+            closePanel();
+            setChoosingTrail(true);
+            requestAnimationFrame(() => trail.picker.current?.focus());
+          }}
           tours={tours}
           onStartTour={(tour) => { setActiveTour(tour); setTourStep(0); }}
           onShare={() => void shareScene()}
@@ -1641,6 +1660,14 @@ export default function App() {
         )}
       </div>
 
+      {(choosingTrail || trail.id) && !view.hidden && <div className="trail-card">
+        {trail.controls}
+        <button aria-label="Close Life Trails" onClick={() => {
+          trail.open('');
+          setChoosingTrail(false);
+          document.querySelector<HTMLButtonElement>('button[aria-label="Journeys"]')?.focus();
+        }}>Close</button>
+      </div>}
       <Tours
         active={activeTour}
         step={tourStep}
@@ -1749,7 +1776,7 @@ export default function App() {
         showFauna={showFauna}
         region={viewRegion}
         viewCentre={viewCentre}
-        onSelect={setPanel}
+        onSelect={selectPanel}
         zoomIdx={zoomIdx}
         onZoomChange={setZoomIdx}
         onVisibleEvents={setMuralEventIds}
