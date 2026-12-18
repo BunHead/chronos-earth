@@ -60,6 +60,8 @@ export interface WatchDeps {
 export interface ModelLoadWatch {
   /** A model has been shown (or switched glb): pump frames until it is done. */
   watch: (id: string, uri: string) => void;
+  /** A retired render entity cannot be reused, even for the same URI. */
+  forget: (id: string) => void;
   /** Models still loading. */
   pending: () => number;
   /** Run one pump step now (the timer calls this). */
@@ -106,6 +108,11 @@ export function createModelLoadWatch(deps: WatchDeps): ModelLoadWatch {
   };
 
   return {
+    forget(id) {
+      settled.delete(id);
+      loading.delete(id);
+      if (!loading.size) stop();
+    },
     watch(id, uri) {
       if (settled.get(id) === uri || loading.get(id)?.uri === uri) return;
       const rec: ModelLoad = { id, uri, shownMs: deps.now(), readyMs: null };

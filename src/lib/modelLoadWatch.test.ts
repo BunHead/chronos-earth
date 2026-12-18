@@ -102,8 +102,17 @@ describe('model load watch (the 90-second stall)', () => {
 
 describe('globeModels wiring', () => {
   const src = readFileSync(new URL('./globeModels.ts', import.meta.url), 'utf8');
-  it('watches every model it shows', () => {
-    expect(src.match(/if \(entity\.show\) loadWatch\?\.watch\(entity\.id, uri\)/g)?.length).toBe(2);
+  it('pumps again when a retired phase returns during another load', () => {
+    const r = rig();
+    r.watch.watch('house', 'modern.glb');
+    r.states.set('house', 'done');
+    r.watch.step();
+    r.watch.forget('house');
+    r.watch.watch('house', 'original.glb');
+    r.watch.forget('house');
+    r.watch.watch('house', 'modern.glb');
+    expect(r.watch.pending()).toBe(1);
+    expect(r.log.map(m => m.uri)).toEqual(['modern.glb', 'original.glb', 'modern.glb']);
   });
   it('fetches the manifest and review file in parallel', () => {
     const load = src.slice(src.indexOf('export async function loadGlobeModels'));

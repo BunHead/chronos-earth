@@ -531,7 +531,7 @@ let loadWatch: ModelLoadWatch | null = null;
 const scratchSphere = new Cesium.BoundingSphere();
 function modelState(id: string): LoadState {
   const v = theViewer;
-  const entity = v && !v.isDestroyed() ? v.entities.getById(id) : undefined;
+  const entity = v && !v.isDestroyed() ? rendered.get(id) : undefined;
   if (!v || !entity) return 'failed';
   if (!entity.isShowing) return 'hidden';
   // Cesium's own readiness test (what viewer.zoomTo waits on) — present at
@@ -763,6 +763,7 @@ function seat(entity: Cesium.Entity, p: Placement): void {
     );
     entity.model.scale = new Cesium.ConstantProperty(1);
     entity.model.heightReference = new Cesium.ConstantProperty(Cesium.HeightReference.NONE);
+    syncSeat(entity);
     theViewer?.scene.requestRender();
     return;
   }
@@ -782,6 +783,7 @@ function seat(entity: Cesium.Entity, p: Placement): void {
     base != null ? Cesium.HeightReference.NONE
       : up !== 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND,
   );
+  syncSeat(entity);
   theViewer?.scene.requestRender();
 }
 
@@ -856,7 +858,7 @@ function addPlacement(p: Placement): void {
   const prior = entities.findIndex((e) => e.entity.id === id);
   if (prior >= 0) {
     if (p.generic || !entities[prior].p.generic) return;
-    viewer.entities.remove(entities[prior].entity);
+    removeRendered(viewer, id);
     entities.splice(prior, 1);
   }
   // …and a curated model clears any GENERIC stand-in within ~1 km, whatever
@@ -865,12 +867,12 @@ function addPlacement(p: Placement): void {
     for (let i = entities.length - 1; i >= 0; i--) {
       const e = entities[i];
       if (e.p.generic && curatedCovers(p, e.p)) {
-        viewer.entities.remove(e.entity);
+        removeRendered(viewer, e.entity.id);
         entities.splice(i, 1);
       }
     }
   }
-  const entity = viewer.entities.add({
+  const entity = new Cesium.Entity({
     id,
     position: Cesium.Cartesian3.fromDegrees(p.lon, p.lat),
     model: {
@@ -1121,7 +1123,65 @@ function showEstuary(on: boolean): void {
   }
   for (const e of estuary) e.show = on;
 }
+
+// Cesium ModelVisualizer accepts a completed async load by entity id alone.
+// Changing URI in place can leave two primitives alive under one id. Keep the
+// placement off-scene and retire its render entity before loading another URI.
+const rendered = new Map<string, Cesium.Entity>();
+let generation = 0;
+
+function removeRendered(viewer: Cesium.Viewer, id: string): void {
+  const old = rendered.get(id);
+  if (!old) return;
+  viewer.entities.remove(old);
+  // Release subscriptions to the placement's shared properties.
+  old.model = undefined;
+  old.position = undefined;
+  old.orientation = undefined;
+  rendered.delete(id);
+  loadWatch?.forget(id);
+}
+
+function syncSeat(entity: Cesium.Entity): void {
+  const active = rendered.get(entity.id);
+  if (!active || !entity.model) return;
+  active.position = entity.position;
+  active.orientation = entity.orientation;
+}
+
 function gate(entity: Cesium.Entity, p: Placement): void {
+  const viewer = theViewer;
+  if (!viewer || viewer.isDestroyed()) return;
+  const previousUri = entity.model?.uri;
+  resolveModel(entity, p);
+  const active = rendered.get(entity.id);
+  if (active && previousUri === entity.model?.uri) {
+    if (active.show !== entity.show) {
+      active.show = entity.show;
+      if (entity.show) {
+        const uri = entity.model?.uri?.getValue(viewer.clock.currentTime);
+        if (uri) loadWatch?.watch(entity.id, uri);
+      }
+      viewer.scene.requestRender();
+    }
+    return;
+  }
+  removeRendered(viewer, entity.id);
+  if (entity.show && entity.model) {
+    const next = viewer.entities.add({
+      id: `${entity.id}:${++generation}`,
+      position: entity.position,
+      orientation: entity.orientation,
+      model: entity.model,
+    });
+    rendered.set(entity.id, next);
+    const uri = entity.model.uri?.getValue(viewer.clock.currentTime);
+    if (uri) loadWatch?.watch(entity.id, uri);
+  }
+  if (active || entity.show) viewer.scene.requestRender();
+}
+
+function resolveModel(entity: Cesium.Entity, p: Placement): void {
   if (p.model === 'rings') {
     // The vision is a toggle, never the default — and never a timeline event.
     entity.show = atlantisVision && cameraNear(p);
@@ -1131,7 +1191,6 @@ function gate(entity: Cesium.Entity, p: Placement): void {
     const uri = `./models/${lite ? 'rings-lite' : 'rings'}.glb`;
     const current = (entity.model.uri as Cesium.Property | undefined)?.getValue(Cesium.JulianDate.now());
     if (current !== uri) entity.model.uri = new Cesium.ConstantProperty(uri);
-    if (entity.show) loadWatch?.watch(entity.id, uri);
     return;
   }
   const curYear = yearsBPToYear(lastYearsBP);
@@ -1176,7 +1235,6 @@ function gate(entity: Cesium.Entity, p: Placement): void {
   const uri = `./models/${fileFor(model + suffix)}.glb`;
   const current = (entity.model.uri as Cesium.Property | undefined)?.getValue(Cesium.JulianDate.now());
   if (current !== uri) entity.model.uri = new Cesium.ConstantProperty(uri);
-  if (entity.show) loadWatch?.watch(entity.id, uri);
 }
 
 /**
@@ -1214,13 +1272,13 @@ function gateDraped(entity: Cesium.Entity, p: Placement, suffix: string): boolea
     seat(entity, p);
     entity.model.uri = new Cesium.ConstantProperty(uri);
   }
-  loadWatch?.watch(entity.id, uri);
   return true;
 }
 
 /** Timeline + layer gate — call whenever the year or the Sites toggle moves. */
 export function updateGlobeModelVisibility(currentYearsBP: number, showSites: boolean): void {
-  lastYearsBP = currentYearsBP;
+  // Match the calendar year displayed for fractional slider positions.
+  lastYearsBP = yearToYearsBP(Math.round(yearsBPToYear(currentYearsBP)));
   lastShowSites = showSites;
   for (const { entity, p } of entities) gate(entity, p);
   gateCauseways();
