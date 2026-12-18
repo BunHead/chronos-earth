@@ -3605,7 +3605,7 @@ export function buildModel(
         else outline.lineTo(x, -z);
       }
       outline.closePath();
-      const slab = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth, bevelEnabled: false }), stoneLike({ color }));
+      const slab = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth, bevelEnabled: false }), stoneMat(color));
       slab.rotation.x = -Math.PI / 2;
       slab.position.y = y;
       group.add(slab);
@@ -3623,7 +3623,7 @@ export function buildModel(
     course(7.6, 2.4, 4.5);
     course(8, 4.5, 4.78, dress);
     course(7, 4.78, 5.1);
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 4.45, 4, 4), stoneLike({ color: granite }));
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 4.45, 4, 4), stoneMat(granite));
     shaft.rotation.y = Math.PI / 4;
     shaft.position.y = 7.1;
     group.add(shaft);
@@ -3649,6 +3649,25 @@ export function buildModel(
         pier.rotation.set(-0.16, 0, s * 0.16);
         face.add(pier);
       }
+    }
+    // Bake the masonry tints into vertices so the fort and pedestal share
+    // one textured draw call and one Draco decode job on the globe.
+    group.updateMatrixWorld(true);
+    const masonry: THREE.BufferGeometry[] = [];
+    group.traverse((part) => {
+      if (!(part instanceof THREE.Mesh)) return;
+      const geometry = part.geometry.index ? part.geometry.toNonIndexed() : part.geometry;
+      geometry.applyMatrix4(part.matrixWorld);
+      const count = geometry.getAttribute('position').count;
+      const colors = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) part.material.color.toArray(colors, 3 * i);
+      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      masonry.push(geometry);
+    });
+    const stonework = mergeGeometries(masonry);
+    if (stonework) {
+      group.clear();
+      group.add(new THREE.Mesh(stonework, stoneLike({ vertexColors: true })));
     }
     const base = 11.75;
     const lib = (m: THREE.Mesh) => { group.add(m); return m; };
