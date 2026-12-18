@@ -323,6 +323,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   onCampaignLabelRef.current = onCampaignLabel;
   const onGraphicsLostRef = useRef(onGraphicsLost);
   onGraphicsLostRef.current = onGraphicsLost;
+  const polarCaps = useRef<Cesium.Primitive[]>([]);
   /** The modern-Earth imagery layers (Natural Earth fallback + sharp satellite). */
   const modernLayersRef = useRef<Cesium.ImageryLayer[]>([]);
   /** Real-elevation terrain, once loaded, and whether it is currently applied. */
@@ -1164,9 +1165,10 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
         radii: new Cesium.Cartesian3(680_000, 680_000, 60_000),
         vertexFormat: Cesium.PerInstanceColorAppearance.VERTEX_FORMAT,
       });
+      polarCaps.current = [];
       for (const lat of [89.999, -89.999]) {
         const center = Cesium.Cartesian3.fromDegrees(0, lat, -20_000);
-        viewer.scene.primitives.add(
+        polarCaps.current.push(viewer.scene.primitives.add(
           new Cesium.Primitive({
             geometryInstances: new Cesium.GeometryInstance({
               geometry: capGeometry,
@@ -1180,7 +1182,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
             appearance: new Cesium.PerInstanceColorAppearance({ flat: true, closed: true }),
             asynchronous: false, // sync — the async path is unreliable here
           }),
-        );
+        ));
       }
     }
 
@@ -1669,7 +1671,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   useEffect(() => {
     const viewer = viewerRef.current;
     if (viewer && intro != null && onStage && endIntro) {
-      return formEarth(viewer, intro, () => !!pausedRef.current, onStage, endIntro);
+      return formEarth(viewer, intro, () => !!pausedRef.current, onStage, endIntro, polarCaps.current);
     }
   }, [intro, onStage, endIntro]);
 
