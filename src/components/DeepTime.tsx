@@ -57,7 +57,7 @@ export function IntroControls({ stage, paused, seek, toggle, orbit, skip, text }
     <button type="button" aria-label="Orbit left" onClick={() => orbit(15)}>↶</button>
     <button type="button" onClick={toggle}>{paused ? 'Play' : 'Pause'}</button>
     <button type="button" aria-label="Orbit right" onClick={() => orbit(-15)}>↷</button>
-    <button type="button" onClick={() => seek(start, false)}>Replay stage</button>
+    <button type="button" onClick={() => seek(start, false)}>Restart stage</button>
     <button type="button" onClick={skip}>Skip</button>
     <button type="button" onClick={text}>Text view</button>
   </section>;

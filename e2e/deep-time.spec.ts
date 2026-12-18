@@ -25,7 +25,7 @@ test('inspect, replay and revisit deep time with the keyboard', async ({ page })
   await page.keyboard.press('Enter');
   await expect(buttons.last()).toHaveAttribute('aria-current', 'step');
   await expect(player.getByRole('status')).toContainText('First life');
-  await player.getByText('Replay stage').click();
+  await player.getByText('Restart stage').click();
   await expect(player.getByText('Pause')).toBeVisible();
   await buttons.first().click();
   await expect(player.getByText('Play', { exact: true })).toBeVisible();
