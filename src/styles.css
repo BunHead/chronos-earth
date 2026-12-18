@@ -1553,6 +1553,26 @@ a.credit-link:focus-visible {
   height: 100%;
 }
 
+.liberty-view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #12202b;
+}
+.liberty-view button {
+  min-height: 36px;
+  padding: 4px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  background: #243d49;
+  border: 1px solid #99babe;
+  border-radius: 6px;
+  color: #fff;
+}
+.liberty-view button:hover { background: #315965; }
+.liberty-view button:focus-visible { outline: 3px solid #ffda72; }
+
 .bv-3d-hint {
   position: absolute;
   bottom: 10px;
