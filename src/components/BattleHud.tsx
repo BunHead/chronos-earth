@@ -5,6 +5,7 @@
  * armies: phase name, narration, side colours, ‹ › to step the phases,
  * ▶ to let the battle play itself. Draggable by its header.
  */
+import { CameraControls } from '../lib/hastings/CameraControls';
 import { useEffect, useRef, useState } from 'react';
 import type { BattleView } from '../lib/types';
 import { startDrag } from '../lib/windowDrag';
@@ -59,6 +60,7 @@ export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onTo
         <span><i style={{ background: view.sides.a.color }} /> {view.sides.a.name}</span>
         <span><i style={{ background: view.sides.b.color }} /> {view.sides.b.name}</span>
       </div>
+      {hastings && <CameraControls />}
       <div className="bh-phase">
         <button onClick={() => onPhase(Math.max(0, phase - 1))} disabled={phase === 0} aria-label="Previous phase">‹</button>
         <button

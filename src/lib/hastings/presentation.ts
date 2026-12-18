@@ -70,3 +70,16 @@ export function offsetsAt(poses: Offsets[], stage: number, progress: number): Of
   const mix = (lane: Lane) => from[lane] + (to[lane] - from[lane]) * fraction;
   return { english: mix('english'), missile: mix('missile'), foot: mix('foot'), horse: mix('horse') };
 }
+
+// Preserve each group's front corners and rear rank even on Lite. Keep the
+// shield wall continuous and leave wider intervals between mounted files.
+export function rankOffsets(group: Formation, lite: boolean): [number, number][] {
+  const { columns, n, spread, rows, lane } = group;
+  const files = Math.ceil(columns / (lane === 'english' ? (lite ? 2 : 1) : (lite ? 4 : 2)));
+  const depth = Math.ceil(n / columns);
+  const ranks = Math.min(depth, lite ? 2 : lane === 'missile' ? 2 : 3);
+  return Array.from({ length: files * ranks }, (_, i) => [
+    (i % files) * (columns - 1) * spread / Math.max(1, files - 1) / 8,
+    Math.floor(i / files) * (depth - 1) * rows / Math.max(1, ranks - 1) / 8,
+  ]);
+}

@@ -22,7 +22,7 @@ import { getViewer } from './globeModels';
 import { clampDensity, headgearForYear, keepFraction, unitFigures } from './battleMath';
 import type { Helmet } from './types';
 import type { BattleTerrainGrid } from './battleScene';
-import type { Formation } from './hastings/presentation';
+import { rankOffsets, type Formation } from './hastings/presentation';
 import { addHastingsTerrain, HASTINGS_FIELD_M, hastingsHeight, hastingsPosition } from './hastings/mapScene';
 
 /** Real ground the 100-wide choreography grid spans (metres). */
@@ -649,7 +649,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
   endGlobeBattle();
   site = { lat, lon };
   hastingsField = field;
-  if (field) terrainPatch = addHastingsTerrain(viewer, field.terrain);
+  if (field) terrainPatch = addHastingsTerrain(viewer, field.terrain, field.lite);
 
   // One allocation for the whole battle: where the view gives real strengths,
   // the blocks are shared out in proportion to them.
@@ -660,7 +660,8 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     const colour = view.sides[u.side].color;
     const start = gridToPosition(u.pos[0][0], u.pos[0][1]);
     const formation = field?.formations.find((group) => group.id === u.id);
-    const count = formation ? Math.ceil(formation.n / (field?.lite ? 16 : 5)) : (fielded.get(u.id) ?? 1);
+    const offsets = formation ? rankOffsets(formation, !!field?.lite)
+      : formationOffsets(u.shape, fielded.get(u.id) ?? 1);
     const helmet: Helmet = u.helmet ?? eraHelmet;
     const track: UnitTrack = {
       entity: null as unknown as Cesium.Entity,
@@ -669,7 +670,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
       side: u.side,
       shape: u.shape,
       colour,
-      fullCount: count,
+      fullCount: offsets.length,
       from: start,
       to: start,
       t0: 0,
@@ -685,15 +686,6 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     // ranks as the whole formation marches. Billboards only — the one
     // primitive this Cesium build renders reliably.
     const figImage = figureIcon(u.shape, colour, helmet);
-    const offsets = formation ? Array.from({ length: count }, (_, i) => {
-      // Sample across the frontage as well as the depth. A fixed stride
-      // can pick the same file in every rank on Lite (16 columns).
-      const files = Math.min(count, Math.ceil(formation.columns / (field?.lite ? 4 : 2)));
-      const ranks = Math.ceil(count / files);
-      const file = (i % files + .5) * formation.columns / files - .5;
-      const rank = (Math.floor(i / files) + .5) * Math.ceil(formation.n / formation.columns) / ranks - .5;
-      return [file * formation.spread / 8, rank * formation.rows / 8];
-    }) : formationOffsets(u.shape, count);
     for (const [ox, oy] of offsets) {
       const fig: FigureTrack = {
         entity: null as unknown as Cesium.Entity,
@@ -714,7 +706,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           // The sprite is drawn oversized for detail; show it at its real size.
-          scale: (field ? .45 : 1) / FIGURE_SS,
+          scale: (formation ? (formation.lane === 'missile' ? .32 : .45) : 1) / FIGURE_SS,
           scaleByDistance: new Cesium.NearFarScalar(2_000, 1, 25_000, 0.5),
         },
       });
@@ -943,4 +935,25 @@ export function endGlobeBattle(): void {
   site = null;
   terrainPatch = undefined;
   hastingsField = undefined;
+}
+
+// Each overview press advances one arc, with no ongoing motion to stop.
+export function focusHastings(preset: 'overview' | 'english' | 'norman', angle: number) {
+  const viewer = getViewer();
+  if (!viewer || !hastingsField) return;
+  const [east, south, heading, pitch, range] = {
+    overview: [0, 42, angle, -51, 310],
+    english: [0, -10, 156, -24, 128],
+    norman: [19, 60, -12, -21, 149],
+  }[preset];
+  const height = hastingsHeight(hastingsField.terrain, east, south);
+  const centre = hastingsPosition(east, south, height);
+  const aspect = viewer.canvas.clientWidth / Math.max(1, viewer.canvas.clientHeight);
+  viewer.camera.cancelFlight();
+  viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(centre, 1), {
+    offset: new Cesium.HeadingPitchRange(Cesium.Math.toRadians(heading),
+      Cesium.Math.toRadians(pitch), range * Math.max(1, aspect / 1.65)),
+    duration: hastingsField.still() ? 0 : 1.15,
+    easingFunction: Cesium.EasingFunction.CUBIC_IN_OUT,
+  });
 }
