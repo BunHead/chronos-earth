@@ -1,0 +1,33 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('Hastings camera and manual playback with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('https://**', route => route.abort());
+  await page.addInitScript(() => {
+    localStorage.setItem('chronos.perf', 'low');
+    localStorage.setItem('ce_seen_intro_v3', '1');
+    localStorage.setItem('ce_seen_welcome', '1');
+  });
+  await page.goto('/');
+  // Match the existing E2E software WebGL budget without shrinking the HUD.
+  await page.addStyleTag({ content: ".globe { width: 200px; height: 120px; }" });
+  await page.getByRole('combobox', { name: /Search people/ }).fill('Hastings');
+  await page.locator('.search-results li').filter({ hasText: /Battle.*Hastings/i }).first().click();
+  await page.getByText('Zoom to battle').click();
+  const hud = page.locator('.hastings-map-hud');
+  const button = (name: string) => hud.getByRole('button', { name });
+  await expect(button('Play the battle through')).toBeDisabled();
+  for (const [name, caption] of [['Overview orbit', '0°'], ['Overview orbit', '45°'],
+    ['English line', 'downhill'], ['Norman charge', 'uphill']]) {
+    await button(name).press('Enter');
+    await expect(hud.getByRole('status')).toContainText(caption);
+  }
+  await button('Next phase').press('Space');
+  await expect(hud.locator('.bh-phase-name')).toContainText('2/6');
+  await button('Previous phase').press('Enter');
+  await expect(hud.locator('.bh-phase-name')).toContainText('1/6');
+  const audit = await new AxeBuilder({ page }).include('.hastings-map-hud')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(audit.violations).toEqual([]);
+});

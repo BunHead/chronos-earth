@@ -1,0 +1,25 @@
+.hastings-map-hud.battle-hud {
+  max-height: min(46dvh, 290px);
+  scroll-padding-top: 42px;
+}
+.hastings-map-hud .ridge-camera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  font-size: 13px;
+}
+.ridge-camera button {
+  background: #20374b;
+  border: 1px solid #93b6cd;
+  border-radius: 6px;
+  padding: 4px 9px;
+  color: white;
+  cursor: pointer;
+}
+.ridge-camera button:hover { background: #365470; }
+.hastings-map-hud :is(button, a):focus-visible {
+  outline: 3px solid #ffdc80;
+  outline-offset: 1px;
+}

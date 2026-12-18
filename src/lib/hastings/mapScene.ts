@@ -98,9 +98,9 @@ export function reliefPixel(height: number, eastSlope: number, southSlope: numbe
   ];
 }
 
-function reliefMap(terrain: BattleTerrainGrid) {
+function reliefMap(terrain: BattleTerrainGrid, lite: boolean) {
   const canvas = document.createElement('canvas');
-  const size = 384;
+  const size = lite ? 256 : 768;
   canvas.width = canvas.height = size;
   const context = canvas.getContext('2d')!;
   const image = context.createImageData(size, size);
@@ -118,17 +118,49 @@ function reliefMap(terrain: BattleTerrainGrid) {
       const grain = 27 * (seed / 4294967296 - .5)
         + 6 * Math.sin(x * .13 + Math.sin(y * .11)) * Math.cos(y * .08 + x * .04);
       const offset = 4 * (row * size + col);
-      image.data.set(reliefPixel(sample(x, y), east, south, grain), offset);
+      const h = sample(x, y);
+      const slope = Math.min(1, Math.hypot(east, south) * 6);
+      const colour = reliefPixel(h, east, south, grain);
+      // Dry banks follow the contours. Broken ribbons of water and reeds
+      // occupy the valley floor, leaving the central approach open.
+      const wet = Cesium.Math.clamp((58 - h + 2 * Math.sin(x * .08 + y * .03)) / 6, 0, 1);
+      const ripple = Math.sin(y * .86 + Math.sin(x * .12) + grain * .09);
+      const marsh = ripple > .25 ? [61, 110, 111] : [99, 111, 59];
+      colour[0] += slope * 22;
+      colour[2] -= slope * 14;
+      for (let k = 0; k < 3; k++) {
+        image.data[offset + k] = Cesium.Math.lerp(colour[k], marsh[k] + grain, wet);
+      }
       // Soften the rectangular boundary where the patch meets the globe.
       const edge = Math.min(col, row, size - 1 - col, size - 1 - row);
-      image.data[offset + 3] = 255 * Math.min(1, edge / 32);
+      image.data[offset + 3] = 255 * Math.min(1, edge / (size / 12));
     }
   }
   context.putImageData(image, 0, 0);
+  // Bake overlapping crowns and their shadows into the same texture.
+  context.globalCompositeOperation = 'source-atop';
+  const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  context.scale(size / width, size / depth);
+  for (let i = 0; i < (lite ? 6000 : 14000); i++) {
+    const x = random() * width;
+    const y = random() * depth;
+    const margin = 165 + 43 * Math.sin(y * .035) + 22 * Math.cos(x * .07);
+    if (Math.abs(x - width / 2) < margin || sample(x - width / 2, y - depth / 2) < 57) continue;
+    const radius = 3 + random() * 5;
+    const crown = (shift: number, scale: number, colour: string) => {
+      context.fillStyle = colour;
+      context.beginPath();
+      context.arc(x + shift, y + shift, radius * scale, 0, 2 * Math.PI);
+      context.fill();
+    };
+    crown(3, 1.1, '#14291880');
+    crown(0, 1, random() < .5 ? '#415932' : '#526635');
+    crown(-radius * .28, .65, random() < .8 ? '#839449' : '#b39143');
+  }
   return canvas;
 }
 
-export function addHastingsTerrain(viewer: Cesium.Viewer, terrain: BattleTerrainGrid): Cesium.Primitive {
+export function addHastingsTerrain(viewer: Cesium.Viewer, terrain: BattleTerrainGrid, lite: boolean): Cesium.Primitive {
   const { columns, rows, spacingMetres } = terrain;
   const positions: number[] = [];
   const indices: number[] = [];
@@ -163,7 +195,7 @@ export function addHastingsTerrain(viewer: Cesium.Viewer, terrain: BattleTerrain
   return viewer.scene.primitives.add(new Cesium.Primitive({
     geometryInstances: new Cesium.GeometryInstance({ geometry }),
     appearance: new Cesium.MaterialAppearance({
-      material: Cesium.Material.fromType('Image', { image: reliefMap(terrain) }),
+      material: Cesium.Material.fromType('Image', { image: reliefMap(terrain, lite) }),
       translucent: true,
       flat: true, // The hillshade is already baked into the texture.
     }),

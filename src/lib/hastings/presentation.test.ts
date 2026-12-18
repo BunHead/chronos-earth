@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { BattleScene } from '../battleScene';
-import { formationsFor, offsetsAt, stageOffsets, stages } from './presentation';
+import { formationsFor, rankOffsets, offsetsAt, stageOffsets, stages } from './presentation';
 
 const record: BattleScene = JSON.parse(readFileSync('public/data/battle-scenes/hastings-1066.json', 'utf8'));
 const groups = formationsFor(record);
@@ -13,9 +13,13 @@ describe('Hastings presentation', () => {
     expect(groups.reduce((total, group) => total + group.n, 0)).toBeLessThanOrEqual(1200);
     let lite = 0;
     for (const group of groups) {
-      for (let i = 0; i < group.n; i++) {
-        if ((i + Math.floor(i / group.columns)) % 4 === 0) lite++;
-      }
+      const full = rankOffsets(group, false);
+      const sparse = rankOffsets(group, true);
+      expect(sparse.length).toBeLessThan(full.length);
+      expect(Math.hypot(...sparse[0])).toBe(0);
+      expect(sparse.at(-1)?.[0]).toBeCloseTo(full.at(-1)![0]);
+      expect(sparse.at(-1)?.[1]).toBeCloseTo(full.at(-1)![1]);
+      lite += sparse.length;
     }
     expect(lite).toBeLessThanOrEqual(300);
   });
