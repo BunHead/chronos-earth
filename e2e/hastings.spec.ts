@@ -10,6 +10,8 @@ test('Hastings camera and manual playback with reduced motion', async ({ page })
     localStorage.setItem('ce_seen_welcome', '1');
   });
   await page.goto('/');
+  // Match the existing E2E software WebGL budget without shrinking the HUD.
+  await page.addStyleTag({ content: ".globe { width: 200px; height: 120px; }" });
   await page.getByRole('combobox', { name: /Search people/ }).fill('Hastings');
   await page.locator('.search-results li').filter({ hasText: /Battle.*Hastings/i }).first().click();
   await page.getByText('Zoom to battle').click();
