@@ -13,7 +13,8 @@ import {
 } from './lib/regionChunks';
 import Timeline from './components/Timeline';
 import InfoPanel from './components/InfoPanel';
-import { stages, stageAt, hasSeenIntro, markIntroSeen, shouldPlayIntro } from './lib/deepTime';
+import { IntroControls, useIntro } from './components/DeepTime';
+import { hasSeenIntro, markIntroSeen, shouldPlayIntro } from './lib/deepTime';
 import { HASTINGS_CENTRE, HASTINGS_MAP_ID, loadHastingsMap } from './lib/hastings/mapScene';
 import { formationsFor, stages as hastingsStages } from './lib/hastings/presentation';
 import { isLite } from './lib/liteMode';
@@ -104,8 +105,8 @@ interface TimeRiftState {
 }
 
 export default function App() {
-  const [intro, setIntro] = useState<number | null>(() =>
-    shouldPlayIntro(location.search, showEnabled(), hasSeenIntro()) ? 0 : null);
+  const { intro, setIntro, stage, paused, setPaused, seek } = useIntro(() =>
+    shouldPlayIntro(location.search, showEnabled(), hasSeenIntro()));
   // Explicit replay takes precedence over a saved close-up and date.
   const initialScene = useRef(readSceneState(intro === null ? location.search : '')).current;
   const layerStartsOn = (key: SceneLayerKey) => initialScene.layers?.has(key) ?? true;
@@ -384,8 +385,6 @@ export default function App() {
     return () => window.removeEventListener('resize', fit);
   }, [intro, textMode, globeFailed, view.hidden]);
   const [showWelcome, setShowWelcome] = useState(() => intro === null && !hasSeenWelcome());
-  const [stage, setStage] = useState(0);
-  const [paused, setPaused] = useState(false);
   const endIntro = useCallback(() => {
     setIntro(null);
     markIntroSeen();
@@ -1261,7 +1260,7 @@ export default function App() {
         currentYearsBP={heavyYearsBP}
         timelinePlaying={isPlaying}
         cameraLocked={Boolean(timeRift)}
-        intro={intro} paused={paused} onStage={setStage} endIntro={endIntro}
+        intro={intro?.start ?? null} paused={paused} onStage={intro?.onStage} endIntro={endIntro}
         sites={sites}
         battles={battles}
         showSites={showSites}
@@ -1311,14 +1310,9 @@ export default function App() {
       </GlobeBoundary>
 
       {intro !== null ? (
-        <div className="formation-controls" data-playing={!paused}>
-          <span role="status">{stages[stage][1]} · {stages[stage][2]}</span>
-          <button type="button" aria-label="Orbit left" onClick={() => globeRef.current?.orbit(15)}>↶</button>
-          <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>
-          <button type="button" aria-label="Orbit right" onClick={() => globeRef.current?.orbit(-15)}>↷</button>
-          <button type="button" onClick={endIntro}>Skip</button>
-          <button type="button" onClick={() => { endIntro(); openText(); }}>Text view</button>
-        </div>
+        <IntroControls stage={stage} paused={paused} seek={seek} toggle={() => setPaused(!paused)}
+          orbit={degrees => globeRef.current?.orbit(degrees)} skip={endIntro}
+          text={() => { endIntro(); openText(); }} />
       ) : <>
       {timeRift && (
         <Suspense fallback={null}><CompareMode
@@ -1731,13 +1725,10 @@ export default function App() {
           setShowRunning(false);
           closeTimeRift();
           closePanel();
-          globeRef.current?.flyTo(10, 25, 24_000_000);
           setIsPlaying(false);
           setYearsBP(OLDEST_BP);
           setZoomIdx(ZOOM_SPANS.length - 1);
-          setPaused(false);
-          setStage(stageAt(start));
-          setIntro(start);
+          seek(start);
         }}
         yearsBP={yearsBP}
         onChange={(v) => {

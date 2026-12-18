@@ -1,4 +1,4 @@
-import { reducedMotion } from './motion';
+import { globeEase, reducedMotion } from './motion';
 import * as C from 'cesium';
 import { duration, stageAt } from './deepTime';
 
@@ -96,6 +96,7 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
     grain.pixelSize = size;
     grain.color = C.Color.fromAlpha(color, alpha, tint);
   }
+  let arrival: Animation | undefined;
   function draw() {
     const stage = stageAt(elapsed);
     const quiet = reducedMotion();
@@ -147,7 +148,21 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
       }
     }
     grains.forEach(drawGrain);
-    if (stage !== lastStage) change(stage);
+    if (stage !== lastStage) {
+      change(stage);
+      arrival?.cancel();
+      if (!quiet) {
+        arrival = viewer.canvas?.animate([{ opacity: .65 }, { opacity: 1 }],
+          { duration: 480, easing: 'ease-out' });
+      }
+      // Frame the wide disc and lunar debris, then move closer as Earth cools.
+      const heights = [32, 24, 28, 24, 22, 20, 18];
+      viewer.camera?.flyTo({
+        destination: C.Cartesian3.fromDegrees(10 + stage * 4, 25, heights[stage] * 1e6),
+        duration: quiet ? 0 : 1.2,
+        easingFunction: globeEase,
+      });
+    }
     lastStage = stage;
     scene.requestRender();
   }
@@ -169,7 +184,9 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
   frame = requestAnimationFrame(tick);
   return () => {
     cancelAnimationFrame(frame);
+    arrival?.cancel();
     if (viewer.isDestroyed()) return;
+    viewer.camera?.cancelFlight();
     polarCaps.forEach((cap, i) => { cap.show = capVisibility[i]; });
     showEarth(true);
     scene.globe.material = previous;

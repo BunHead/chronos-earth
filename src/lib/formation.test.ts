@@ -17,12 +17,14 @@ function play(start: number, reduced = false) {
   const primitives = new C.PrimitiveCollection();
   const scene = { globe, skyAtmosphere, primitives, requestRender: vi.fn() };
   const entities = new C.EntityCollection();
-  const viewer = { scene, entities, isDestroyed: () => false } as unknown as C.Viewer;
+  const camera = { flyTo: vi.fn(), cancelFlight: vi.fn() };
+  const canvas = { animate: vi.fn() };
+  const viewer = { camera, canvas, scene, entities, isDestroyed: () => false } as unknown as C.Viewer;
   const stages: number[] = [];
   const caps = [new C.Primitive(), new C.Primitive()];
   const stop = formEarth(viewer, start, () => false, i => stages.push(i), vi.fn(), caps);
   return {
-    caps, stages, stop, entities, scene,
+    camera, canvas, caps, stages, stop, entities, scene,
     visibility: () => [globe.show, globe.showGroundAtmosphere, skyAtmosphere.show],
     advance(seconds: number) {
       for (let i = 0; i < seconds; i++) tick(now += 1000);
@@ -61,9 +63,23 @@ it('hands off from Sun to accretion, glancing impact and Moon in order', () => {
 
 it('holds a single still per stage for reduced motion on direct entry', () => {
   const intro = play(16, true);
+  expect(intro.camera.flyTo).toHaveBeenCalledWith(expect.objectContaining({ duration: 0 }));
+  expect(intro.canvas.animate).not.toHaveBeenCalled();
   intro.advance(7);
   expect(intro.scene.requestRender).toHaveBeenCalledTimes(1);
   intro.advance(1);
   expect(intro.stages).toEqual([2, 3]);
   intro.stop();
+});
+
+it('reframes only on stage changes and stops the flight on skip', () => {
+  const intro = play(0);
+  intro.advance(7);
+  expect(intro.camera.flyTo).toHaveBeenCalledTimes(1);
+  intro.advance(1);
+  expect(intro.camera.flyTo).toHaveBeenCalledTimes(2);
+  expect(intro.camera.flyTo.mock.calls[1][0].duration).toBeGreaterThan(0);
+  expect(intro.canvas.animate).toHaveBeenCalledTimes(2);
+  intro.stop();
+  expect(intro.camera.cancelFlight).toHaveBeenCalledOnce();
 });
