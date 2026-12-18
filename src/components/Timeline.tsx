@@ -1,4 +1,4 @@
-import { cambrianPosition, formationPosition, formationSeconds, stages, stageAt } from '../lib/deepTime';
+import { cambrianPosition, formationPosition, stages, stageAt, timelineTarget } from '../lib/deepTime';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ERAS,
@@ -6,7 +6,6 @@ import {
   ZOOM_SPANS,
   formatTime,
   getEra,
-  posToYearsBP,
   yearsBPToPos,
   yearToYearsBP,
   clamp,
@@ -457,9 +456,10 @@ export default function Timeline({
 
   // A single pointer capture can travel back and forth between renderers.
   const scrub = useCallback((p: number) => {
-    if (p < boundary) playDeepTime(formationSeconds(p));
-    else onChange(posToYearsBP((p - boundary) / (1 - boundary)));
-  }, [boundary, onChange, playDeepTime]);
+    const target = timelineTarget(p, outer);
+    if (target.seconds !== undefined) playDeepTime(target.seconds);
+    else onChange(target.yearsBP);
+  }, [outer, onChange, playDeepTime]);
   const latestScrub = useRef(scrub);
   latestScrub.current = scrub;
   const detailPos = bpToWindowPos(yearsBP, win); // playhead on the linear rail

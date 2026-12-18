@@ -1,3 +1,5 @@
+import { OLDEST_BP, posToYearsBP } from './timeScale';
+
 export const stages = [
   [0, '4.6 Ga', 'Sun & dust disc'],
   [8, '4.54 Ga', 'Accretion'],
@@ -46,4 +48,11 @@ export function formationSeconds(position: number) {
   const i = Math.min(Math.floor(chapter), stages.length - 1);
   const start = stages[i][0];
   return start + (chapter - i) * ((stages[i + 1]?.[0] ?? duration) - start);
+}
+
+/** Resolve the shared slider without rounding the exact Cambrian date. */
+export function timelineTarget(position: number, outer: boolean) {
+  const boundary = outer ? cambrianPosition : 0;
+  if (position < boundary) return { seconds: formationSeconds(position) };
+  return { yearsBP: position === boundary ? OLDEST_BP : posToYearsBP((position - boundary) / (1 - boundary)) };
 }

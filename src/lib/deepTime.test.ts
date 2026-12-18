@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { cambrianPosition, formationPosition, formationSeconds, duration, stageAt, stages, shouldPlayIntro, introSeenKey } from './deepTime';
+import { timelineTarget, cambrianPosition, formationPosition, formationSeconds, duration, stageAt, stages, shouldPlayIntro, introSeenKey } from './deepTime';
 import { OLDEST_BP } from './timeScale';
 
 it('keeps every illustrated stop older than the unchanged Cambrian boundary', () => {
@@ -40,4 +40,17 @@ it('maps the seven pictures continuously up to the Cambrian seam', () => {
     expect(formationSeconds(formationPosition(seconds))).toBeCloseTo(seconds);
   }
   expect(formationPosition(duration)).toBe(cambrianPosition);
+});
+
+it('extends only the outer zoom and crosses the same Cambrian date in either direction', () => {
+  expect(timelineTarget(0, false)).toEqual({ yearsBP: OLDEST_BP });
+  expect(timelineTarget(0, true)).toEqual({ seconds: 0 });
+  expect(timelineTarget(1, true)).toEqual({ yearsBP: 0 });
+  for (const direction of [1, -1]) {
+    const positions = [-.01, 0, .01].map(offset => cambrianPosition + direction * offset);
+    const targets = positions.map(p => timelineTarget(p, true));
+    expect(targets[1]).toEqual({ yearsBP: OLDEST_BP });
+    expect(targets[1 - direction].seconds).toBeLessThan(duration);
+    expect(targets[1 + direction].yearsBP).toBeLessThan(OLDEST_BP);
+  }
 });
