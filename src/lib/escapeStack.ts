@@ -50,7 +50,10 @@ export function handleEscape(ctx: EscapeContext): boolean {
 function contextFor(e: KeyboardEvent): EscapeContext {
   const t = e.target as HTMLElement | null;
   const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
-  const overlayOpen = !!document.querySelector('dialog:modal, .bv-overlay:not(dialog), [aria-modal="true"]:not(dialog)');
+  // Cesium keeps its attribution dialog mounted inside a hidden backdrop.
+  const overlays = document.querySelectorAll('dialog:modal, .bv-overlay:not(dialog), [aria-modal="true"]:not(dialog)');
+  const overlayOpen = Array.from(overlays).some(el =>
+    el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible');
   return { typing, overlayOpen };
 }
 
