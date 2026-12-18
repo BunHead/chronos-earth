@@ -3,6 +3,15 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('inspect, replay and revisit deep time with the keyboard', async ({ page }) => {
   await page.route('https://**', route => route.abort());
+  await page.addInitScript(() => {
+    localStorage.setItem('chronos.perf', 'low');
+    // Limit software WebGL work without changing the mobile controls' viewport.
+    document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.textContent = '.globe { width: 200px; height: 120px; }';
+      document.head.append(style);
+    });
+  });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/?intro=1');
