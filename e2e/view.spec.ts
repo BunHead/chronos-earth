@@ -93,3 +93,36 @@ test('browser fullscreen follows display mode and permits restoring the UI', asy
   await display(false);
   await expect(page.getByRole('button', {name:'Enter fullscreen'})).toBeVisible();
 });
+
+test('White House rewinds to the original house and disappears before 1792', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(async () => {
+    const globe = await import('/src/lib/globeModels.ts');
+    const viewer = globe.getViewer();
+    if (!viewer) return false;
+    const destination = viewer.camera.positionWC.constructor.fromDegrees(-77.036553, 38.897674, 500);
+    viewer.camera.setView({ destination });
+    globe.updateGlobeModelVisibility(0, true);
+    return viewer.entities.values.some((e: { id: string }) => e.id.startsWith('mon3d-white-house-'));
+  });
+
+  const visit = (year: number) => page.evaluate(async year => {
+    const globe = await import('/src/lib/globeModels.ts');
+    const { yearToYearsBP } = await import('/src/lib/timeScale.ts');
+    globe.updateGlobeModelVisibility(yearToYearsBP(year), true);
+    const viewer = globe.getViewer();
+    return viewer.entities.values
+      .filter((e: { id: string, isShowing: boolean }) => e.id.startsWith('mon3d-white-house-') && e.isShowing)
+      .map((e: any) => ({ id: e.id, uri: e.model.uri.getValue(viewer.clock.currentTime) }));
+  }, year);
+
+  expect(await visit(1680)).toEqual([]);
+  const modern = await visit(2026);
+  expect(modern.map(m => m.uri)).toEqual(['./models/white-house.glb']);
+  const original = await visit(1800);
+  expect(original.map(m => m.uri)).toEqual(['./models/white-house-b20.glb']);
+  // A pending modern GLB must never be able to attach to the older phase.
+  expect(original[0].id).not.toBe(modern[0].id);
+  expect(await visit(1680)).toEqual([]);
+  expect((await visit(1902)).map(m => m.uri)).toEqual(['./models/white-house-b60.glb']);
+});
