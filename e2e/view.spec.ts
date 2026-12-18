@@ -50,18 +50,21 @@ test('Hastings header, keyboard controls and fullscreen restoration', async ({ p
 
 test('idle intro wakes on focus and respects reduced motion', async ({page}) => {
   await page.goto('/?intro=1');
-  const bar = page.locator('.formation-controls');
-  await expect(bar).toHaveCSS('opacity','0.1');
+  const bar = page.locator('.timeline');
+  await expect(bar).toHaveCSS('opacity','0');
   await bar.hover();
   await expect(bar).toHaveCSS('opacity','1');
   await page.mouse.move(0, 0);
-  await expect(bar).toHaveCSS('opacity','0.1');
-  await bar.getByText('Pause').focus();
+  await expect(bar).toHaveCSS('opacity','0');
+  await page.getByRole('button', { name: 'Text view' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(bar.getByRole('separator')).toBeFocused();
+  await bar.getByRole('button', { name: 'Pause' }).focus();
   await expect(bar).toHaveCSS('opacity','1');
   await page.keyboard.press('Enter');
   await expect(bar).toHaveAttribute('data-playing','false');
   await page.emulateMedia({reducedMotion:'reduce'});
-  await bar.getByText('Play').click();
+  await bar.getByRole('button', { name: 'Play' }).click();
   await page.mouse.move(0,0);
   await bar.getByText('Pause').blur();
   expect(await bar.evaluate(el => parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(.001);
@@ -125,4 +128,19 @@ test('White House rewinds to the original house and disappears before 1792', asy
   expect(original[0].id).not.toBe(modern[0].id);
   expect(await visit(1680)).toEqual([]);
   expect((await visit(1902)).map(m => m.uri)).toEqual(['./models/white-house-b60.glb']);
+});
+
+test.describe('touch intro', () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 667 } });
+  test('first bottom tap reveals controls without seeking', async ({ page }) => {
+    await page.goto('/?intro=1');
+    const bar = page.locator('.timeline');
+    await expect(bar).toHaveCSS('opacity', '0');
+    await page.touchscreen.tap(185, 654);
+    await expect(bar).toHaveCSS('opacity', '1');
+    await bar.getByRole('button', { name: 'Pause' }).tap();
+    await expect(bar).toHaveAttribute('data-playing', 'false');
+    await bar.getByRole('button', { name: 'Skip' }).tap();
+    await expect(bar).toHaveAttribute('data-intro', 'false');
+  });
 });

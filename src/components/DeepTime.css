@@ -1,55 +1,77 @@
-.app .formation-controls {
-  width: min(96%, 64rem);
-  max-height: 60dvh;
-  overflow: auto;
-  background: #081425eb;
-  padding: 8px;
-  bottom: max(8px, env(safe-area-inset-bottom));
+.history-strip, .formation-strip {
+  position: absolute;
+  inset: 0;
 }
-.app .formation-controls button, .app .deep-toggle, dialog#deep-time button {
-  min-height: 44px;
-  min-width: 44px;
-  background: #152942;
-  font-size: .875rem;
-  line-height: 1.25;
-}
-.app .deep-toggle { font-weight: bold; flex-shrink: 0; }
-dialog#deep-time {
-  position: fixed;
-  inset: 72px 0 12px;
-  margin: auto;
-  width: min(94%, 64rem);
-  max-height: calc(100dvh - 92px);
-  background: #081425;
-}
-dialog#deep-time::backdrop { background: #020913ce; }
-dialog#deep-time > .deep-stages {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-}
-#deep-time .deep-art { max-width: 8rem; }
-.formation-controls .deep-stages {
+.formation-strip {
   display: flex;
-  overflow-x: auto;
-  padding: 5px;
-  scroll-padding: 6px;
+  overflow: hidden;
+  border-radius: 10px 0 0 10px;
 }
-.formation-controls .deep-stages button {
-  flex: 1 0 7rem;
-  padding: 5px;
-  font-size: .8125rem;
+.formation-strip span {
+  flex: 1;
+  background: url('./deep-time.webp') no-repeat;
+  background-size: 400% 200%;
 }
-.deep-stages b { display: block; color: #ffe092; }
-.app .formation-controls button[aria-current] {
-  border-color: #ffdf91;
-  box-shadow: inset 0 -4px #ffdf91;
-  background: #374963;
+.timeline[data-outer=true] .rail { border-radius: 0 10px 10px 0; }
+.timeline[data-outer=true] .track { touch-action: none; }
+.timeline[data-outer=true] .playhead:focus-visible {
+  outline: 3px solid white;
+  box-shadow: 0 0 0 6px black;
 }
-.app .formation-controls button:hover, dialog#deep-time button:hover, .app .deep-toggle:hover {
-  background: #365473;
+.app[data-forming=true] .globe { bottom: 0; }
+.app[data-forming=true] .brand-text { display: none; }
+.timeline[data-intro=true] .btn { min-width: 44px; min-height: 44px; }
+.timeline[data-intro=true] .timeline-readout { width: 195px; }
+.timeline[data-intro=true] .era { color: var(--text); }
+@media (max-width: 950px) {
+  .timeline[data-outer=true]:not(.collapsed) {
+    height: auto;
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding-inline: 16px;
+  }
+  .timeline[data-outer=true] .timeline-top { flex-wrap: wrap; gap: 6px; }
+  .timeline[data-outer=true] .transport { flex-wrap: wrap; gap: 4px; }
+  .timeline[data-outer=true] .btn { padding-inline: 7px; }
+  .timeline[data-outer=true] .track-wrap { flex: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-reduce-motion]) .deep-stages button {
-    transition: background-color .3s, box-shadow .3s;
+  :root:not([data-reduce-motion]) .timeline[data-intro=true],
+  :root:not([data-reduce-motion]) .app[data-forming=true] .brand {
+    transition: opacity 220ms ease;
+  }
+  :root:not([data-reduce-motion]) .formation-strip {
+    animation: reveal-formation 240ms ease-out;
+  }
+  @keyframes reveal-formation {
+    from { clip-path: inset(0 0 0 100%); }
+    to { clip-path: inset(0); }
+  }
+  /* Keep the controls in Tab order. The first touch lands on the container
+     alone so revealing it cannot also skip or seek. */
+  :root:not([data-reduce-motion]) .app[data-forming=true]:has(.timeline[data-playing=true][data-tapped=false]):not(:has(.timeline:hover, .brand:hover, .timeline:focus-within, .brand:focus-within)) :is(.timeline, .brand) {
+    opacity: 0;
+    & > * { pointer-events: none; }
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .timeline .playhead.playing, .timeline .playhead.playing::before { animation: none; }
+}
+:root[data-reduce-motion] .timeline .playhead.playing,
+:root[data-reduce-motion] .timeline .playhead.playing::before { animation: none; }
+
+.formation-dates {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  color: var(--text);
+  font-size: 12px;
+  pointer-events: none;
+}
+.formation-dates span { flex: 1; }
+.formation-dates span:nth-child(2) { text-align: center; }
+.formation-dates span:last-child { text-align: right; }
+.timeline[data-outer=true] .era-label { background: #071422; color: white; }
+.text-history summary { cursor: pointer; padding: .75rem 0; }

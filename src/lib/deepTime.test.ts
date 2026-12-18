@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { duration, stageAt, stages, shouldPlayIntro, introSeenKey } from './deepTime';
+import { cambrianPosition, formationPosition, formationSeconds, duration, stageAt, stages, shouldPlayIntro, introSeenKey } from './deepTime';
 import { OLDEST_BP } from './timeScale';
 
 it('keeps every illustrated stop older than the unchanged Cambrian boundary', () => {
@@ -30,4 +30,14 @@ it('gives returning visitors one v3 viewing and honours explicit replay', () => 
   expect(shouldPlayIntro('?time=960', false, false)).toBe(false);
   expect(shouldPlayIntro('?cam=1', false, false)).toBe(false);
   expect(shouldPlayIntro('?intro=1&time=960&cam=1', true, true)).toBe(true);
+});
+
+it('maps the seven pictures continuously up to the Cambrian seam', () => {
+  stages.forEach(([start], i) => {
+    expect(formationPosition(start)).toBeCloseTo(i * cambrianPosition / stages.length);
+  });
+  for (let seconds = 0; seconds <= duration; seconds += .25) {
+    expect(formationSeconds(formationPosition(seconds))).toBeCloseTo(seconds);
+  }
+  expect(formationPosition(duration)).toBe(cambrianPosition);
 });
