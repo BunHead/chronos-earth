@@ -1,3 +1,4 @@
+import { useGlobeView } from './components/ViewControls';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GlobeBoundary, TextHistory, StartupStatus } from './components/StartupFallback';
 import { DATA_FAILURE_EVENT } from './lib/fetchData';
@@ -358,13 +359,8 @@ export default function App() {
   const [showAbout, setShowAbout] = useState(false);
   const [showManifest, setShowManifest] = useState(false);
 
-  // The title box and the centred search bar share the top row. On PC widths
-  // between the phone layout (760 px) and ~1500 px they collided and the
-  // search bar covered the ⋯ menu (measured 11 Oct 2026: already at 1280 px
-  // before the Support button, which widened the box). Tidy the box in steps
-  // until it clears the bar: 1 = Journeys shows its icon only, 2 = so does
-  // Support, 3 = no subtitle, 4 = the search bar drops beneath the box. Measured, not guessed, so
-  // fonts and future buttons can't reopen it. Wide screens stay at 0.
+  const view = useGlobeView();
+  // Refit whenever the header returns (including after Intro or Text view).
   const brandRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -372,20 +368,21 @@ export default function App() {
       const brand = brandRef.current;
       const vw = window.innerWidth;
       let level = 0;
-      if (brand && !('phone' in root.dataset) && vw > 760) {
-        const searchLeft = vw / 2 - Math.min(210, vw * 0.3);
+      if (brand && vw > 760) {
+        const searchLeft = document.querySelector('.search-box')?.getBoundingClientRect().left ?? 0;
         for (; level < 4; level++) {
           root.dataset.barFit = String(level);
           if (brand.getBoundingClientRect().right + 12 <= searchLeft) break;
         }
       }
       root.dataset.barFit = String(level);
+      if (brand) root.style.setProperty('--below-brand', (brand.getBoundingClientRect().bottom + 8) + 'px');
     };
     fit();
     window.addEventListener('resize', fit);
     void document.fonts?.ready.then(fit);
     return () => window.removeEventListener('resize', fit);
-  }, []);
+  }, [intro, textMode, globeFailed, view.hidden]);
   const [showWelcome, setShowWelcome] = useState(() => intro === null && !hasSeenWelcome());
   const [stage, setStage] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -1255,8 +1252,9 @@ export default function App() {
   }
 
   return (
-    <div className={`app${timeRift ? ' compare-active' : ''}`}>
-      {intro === null && <a className="skip-link" href="#chronos-search">Skip to search</a>}
+    <div data-bars-hidden={view.hidden} data-immersive={view.immersive} className={`app${timeRift ? ' compare-active' : ''}`}>
+      {intro === null && view.controls}
+      {intro === null && !view.hidden && <a className="skip-link" href="#chronos-search">Skip to search</a>}
       <GlobeBoundary onFailure={failGlobe}>
       <Globe
         ref={globeRef}
@@ -1313,10 +1311,10 @@ export default function App() {
       </GlobeBoundary>
 
       {intro !== null ? (
-        <div className="formation-controls">
+        <div className="formation-controls" data-playing={!paused}>
           <span role="status">{stages[stage][1]} · {stages[stage][2]}</span>
           <button type="button" aria-label="Orbit left" onClick={() => globeRef.current?.orbit(15)}>↶</button>
-          <button autoFocus type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>
+          <button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button>
           <button type="button" aria-label="Orbit right" onClick={() => globeRef.current?.orbit(-15)}>↷</button>
           <button type="button" onClick={endIntro}>Skip</button>
           <button type="button" onClick={() => { endIntro(); openText(); }}>Text view</button>

@@ -1,3 +1,4 @@
+import { detailSampler } from '../lib/adaptiveDetail';
 import { formEarth } from '../lib/formation';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { evidenceForBattle, evidenceForEvent, evidenceForSite, hoverEvidence } from '../lib/evidence';
@@ -1037,6 +1038,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
 
     // Measure actual render throughput in Auto. On-demand may already
     // have stopped drawing a still globe when the sample starts.
+    let stopDetail: (() => void) | undefined;
     let stopFpsProbe: (() => void) | undefined;
     if (!LITE && readLitePref() === 'auto' && typeof document !== 'undefined') {
       let frames = 0;
@@ -1058,7 +1060,15 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
         finishTimer = window.setTimeout(() => {
           const fps = frames * 1000 / (performance.now() - sampleStart);
           stopFpsProbe?.();
-          if (voided || viewer.isDestroyed() || !fpsTooLow(fps)) return;
+          if (viewer.isDestroyed()) return;
+          if (voided || !fpsTooLow(fps)) {
+            const sample = detailSampler(viewer.resolutionScale);
+            stopDetail = viewer.scene.postRender.addEventListener(() => {
+              const scale = sample(performance.now(), !document.hidden);
+              if (scale !== undefined) viewer.resolutionScale = scale;
+            });
+            return;
+          }
           markSlowDevice();
           applyLite(viewer);
           liteLiveRef.current = true;
@@ -1616,6 +1626,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       }
       popAnimsRef.current.clear();
       cleanupRenderMode?.();
+      stopDetail?.();
       stopStartupWork.current?.();
       stopStartupWork.current = undefined;
       stopGpuWatch();

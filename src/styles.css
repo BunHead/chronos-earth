@@ -205,7 +205,7 @@ body {
    search to a second row but keep it at the top centre — not under the
    title on the left (that looked like the box had moved). */
 :root[data-bar-fit='4'] .search-box {
-  top: 72px;
+  top: var(--below-brand, 80px);
   left: 50%;
   transform: translateX(-50%);
 }
@@ -3713,4 +3713,54 @@ a.credit-link:focus-visible {
   border-radius: 6px;
   background: url('./components/deep-time.webp') no-repeat;
   background-size: 400% 200%;
+}
+
+.view-controls {
+  position: absolute;
+  z-index: 31;
+  top: 16px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+}
+.view-controls button, .view-controls [role=status]:not(:empty) {
+  background: #0b1726;
+  color: white;
+  border: 1px solid #a4bad1;
+  border-radius: 8px;
+  min-width: 36px;
+  min-height: 40px;
+  padding: 6px;
+}
+.view-controls button { cursor: pointer; font-size: 16px; }
+.view-controls svg { display: block; stroke: currentColor; stroke-width: 2; fill: none; }
+.view-controls button:hover { background: #264366; }
+.view-controls button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #06101d;
+}
+.view-controls [role=status] { position: absolute; top: 48px; width: 220px; }
+.app .brand { left: 100px; }
+@media (max-width: 760px) {
+  .app .brand { left: 8px; top: 64px; max-width: calc(100% - 16px); flex-wrap: wrap; }
+  .app .search-box { top: 16px; left: 100px; right: 12px; width: auto; }
+  .app .layers-panel-wrap { top: var(--below-brand, 128px); }
+}
+.app[data-bars-hidden=true] :is(.brand, .search-box, .layers-panel-wrap, .campaign-banner),
+.app[data-immersive=true] :is(.border-legend, .battle-hud, .timeline, .info-panel, .app-sky, .version-toast,
+  .bmap-frame, .sea-frame, .compass-frame, .tour-card, .show-reel, .compare-label, .compare-dock) {
+  display: none;
+}
+.app[data-immersive=true] .globe { bottom: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduce-motion]) .formation-controls {
+    transition: opacity 180ms ease;
+  }
+  :root:not([data-reduce-motion]) .formation-controls[data-playing=true]:not(:hover):not(:focus-within) {
+    opacity: .1;
+    transition: opacity 650ms ease 3s;
+    @starting-style { opacity: 1; }
+  }
 }
