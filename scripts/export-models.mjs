@@ -28,7 +28,11 @@ const FLEET = [
   ['giza-menkaure', 'Pyramid of Menkaure'],
   ['giza-queen', 'Pyramid G1-a'],
   ['giza-queen-step', 'Pyramid G3-b'],
-  ['amphitheatre', 'Colosseum'],
+  // Roman amphitheatres in true metres (components/amphitheatres.ts): the
+  // earth-banked provincial kind (the generic form), Nîmes, El Jem.
+  ['amphitheatre', 'Roman amphitheatre'],
+  ['amphitheatre-masonry', 'Amphitheater of Nîmes'],
+  ['amphitheatre-great', 'Amphitheatre of El Jem'],
   // The true-metre Colosseum (components/colosseum.ts): this is what the
   // Colosseum pin uses. 'amphitheatre' stays for other amphitheatres.
   ['colosseum', 'Colosseum'],
@@ -57,7 +61,13 @@ const FLEET = [
   ['rings', 'Atlantis'],
   // The generic archetypes — so ANY harvested site can stand on the globe.
   ['tpillars', 'Göbekli Tepe'],
+  // Pyramids beyond Giza, true metres (components/pyramids.ts).
   ['pyramid', 'Pyramid'],
+  ['pyramid-djoser', 'Pyramid of Djoser'],
+  ['pyramid-bent', 'Bent Pyramid'],
+  ['pyramid-red', 'Red Pyramid'],
+  ['pyramid-cestius', 'Pyramid of Cestius'],
+  ['pyramid-meroe', 'Pyramids of Meroe'],
   ['stepped-pyramid', 'Stepped Pyramid'],
   ['sphinx', 'Great Sphinx'],
   ['circle', 'Stone Circle'],
@@ -66,7 +76,11 @@ const FLEET = [
   // that had never existed and both sites came up empty. Added 2026-09-18.
   ['megalith', 'Newgrange'],
   ['settlement', 'Ancient Settlement'],
+  // The castle family, true metres (components/castles.ts).
   ['castle', 'Castle'],
+  ['hillfort', 'Hill fort'],
+  ['roman-fort', 'Roman fort'],
+  ['sacre-coeur', 'Sacré-Cœur'],
   ['mansion', 'Mansion'],
   ['temple-tower', 'Temple Tower'],
   ['ziggurat', 'Eridu'],
@@ -132,7 +146,9 @@ const RUINS = [
   ['giza-khufu', 'Pyramid of Khufu'],
   ['giza-khafre', 'Pyramid of Khafre'],
   ['giza-menkaure', 'Pyramid of Menkaure'],
-  ['amphitheatre', 'Colosseum'],
+  // (No 'amphitheatre' ruin: the generic archetype is drawn as built, and no
+  // curated placement uses it. Its -ruin and -b30/-b60/-b90 files retired
+  // Dec 2026 with the remake, 28 pieces back to the fleet budget.)
   ['colosseum', 'Colosseum'],
   ['greek-temple', 'Parthenon'],
   ['stonehenge', 'Stonehenge'],
@@ -191,7 +207,6 @@ const BUILD_STAGES = [
   // b10 Norman 1087 · b25 spire 1221 · b40 spire lost 1561 · b50 Jones portico 1634 · b60 Fire 1666
   // · b65 Wren's footings 1675 · b75 choir 1697 · '' dome 1710, today
   ['st-pauls-site', "St Paul's Cathedral", [10, 25, 40, 50, 60, 65, 75]],
-  ['amphitheatre', 'Colosseum', [30, 60, 90]],
   ['colosseum', 'Colosseum', [30, 60, 90]],
   // (The impact's five frames — b15/b30/b50/b72 + base — are built
   // procedurally by scripts/build-impact-crater.mjs, 16 Oct 2026.)

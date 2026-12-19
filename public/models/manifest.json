@@ -4,8 +4,8 @@
     "kb": 36
   },
   "amphitheatre": {
-    "footprint": 15.843,
-    "kb": 165
+    "footprint": 8.2,
+    "kb": 44
   },
   "greek-temple": {
     "footprint": 11.4,
@@ -52,8 +52,8 @@
     "kb": 28
   },
   "pyramid": {
-    "footprint": 30,
-    "kb": 25
+    "footprint": 11.813,
+    "kb": 3
   },
   "stepped-pyramid": {
     "footprint": 15.42,
@@ -76,8 +76,8 @@
     "kb": 26
   },
   "castle": {
-    "footprint": 17.36,
-    "kb": 34
+    "footprint": 12,
+    "kb": 24
   },
   "mansion": {
     "footprint": 20,
@@ -163,10 +163,6 @@
     "footprint": 45.042,
     "kb": 27
   },
-  "amphitheatre-ruin": {
-    "footprint": 15.843,
-    "kb": 144
-  },
   "greek-temple-ruin": {
     "footprint": 11.938,
     "kb": 50
@@ -198,18 +194,6 @@
   "stonehenge-b90": {
     "footprint": 25.18,
     "kb": 43
-  },
-  "amphitheatre-b30": {
-    "footprint": 15.843,
-    "kb": 83
-  },
-  "amphitheatre-b60": {
-    "footprint": 15.843,
-    "kb": 130
-  },
-  "amphitheatre-b90": {
-    "footprint": 15.843,
-    "kb": 157
   },
   "tower-of-london-b15": {
     "footprint": 27.6,
@@ -1339,5 +1323,45 @@
   "hadrians-wall-ruin": {
     "footprint": 2200,
     "kb": 12
+  },
+  "amphitheatre-masonry": {
+    "footprint": 13.314,
+    "kb": 94
+  },
+  "amphitheatre-great": {
+    "footprint": 14.812,
+    "kb": 125
+  },
+  "pyramid-djoser": {
+    "footprint": 12.1,
+    "kb": 2
+  },
+  "pyramid-bent": {
+    "footprint": 18.943,
+    "kb": 2
+  },
+  "pyramid-red": {
+    "footprint": 22,
+    "kb": 1
+  },
+  "pyramid-cestius": {
+    "footprint": 3.2,
+    "kb": 1
+  },
+  "pyramid-meroe": {
+    "footprint": 15,
+    "kb": 4
+  },
+  "hillfort": {
+    "footprint": 29.971,
+    "kb": 27
+  },
+  "roman-fort": {
+    "footprint": 16.6,
+    "kb": 47
+  },
+  "sacre-coeur": {
+    "footprint": 8.5,
+    "kb": 41
   }
 }

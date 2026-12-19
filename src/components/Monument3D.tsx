@@ -30,6 +30,10 @@ import { buildNottinghamCastle } from './nottinghamCastle';
 import { buildBolsoverCastle } from './bolsoverCastle';
 import { buildColossus } from './colossus';
 import { buildPharos } from './pharos';
+import { buildPyramid, isPyramidModel } from './pyramids';
+import { buildCastleModel, isCastleModel } from './castles';
+import { buildAmphitheatre, isAmphitheatreModel } from './amphitheatres';
+import { buildSacreCoeur } from './sacreCoeur';
 import { buildMausoleum } from './mausoleum';
 import { buildHangingGardens } from './hangingGardens';
 import { buildNinevehGarden } from './ninevehGarden';
@@ -122,9 +126,7 @@ function getStoneTexture(): THREE.CanvasTexture {
 type PbrKey = 'map' | 'normalMap' | 'roughnessMap';
 type PbrSet = Partial<Record<PbrKey, THREE.Texture>>;
 const stonePbr: PbrSet = {};
-const sandPbr: PbrSet = {};
 const stoneFamily = new Set<THREE.MeshStandardMaterial>();
-const sandFamily = new Set<THREE.MeshStandardMaterial>();
 function loadPbr(
   set: PbrSet,
   family: Set<THREE.MeshStandardMaterial>,
@@ -149,10 +151,6 @@ loadPbr(stonePbr, stoneFamily, [
   ['normalMap', 'stone_nor.jpg', false],
   ['roughnessMap', 'stone_rough.jpg', false],
 ]);
-loadPbr(sandPbr, sandFamily, [
-  ['map', 'sandstone_diff.jpg', true],
-  ['normalMap', 'sandstone_nor.jpg', false],
-]);
 function registerPbr(
   m: THREE.MeshStandardMaterial,
   set: PbrSet,
@@ -169,13 +167,6 @@ function stoneLike(opts: THREE.MeshStandardMaterialParameters): THREE.MeshStanda
     new THREE.MeshStandardMaterial({ roughness: 1, map: getStoneTexture(), ...opts }),
     stonePbr,
     stoneFamily,
-  );
-}
-function sandLike(opts: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial {
-  return registerPbr(
-    new THREE.MeshStandardMaterial({ roughness: 1, map: getStoneTexture(), ...opts }),
-    sandPbr,
-    sandFamily,
   );
 }
 
@@ -1716,20 +1707,11 @@ export function buildModel(
     ground = buildRoundBarrow(group);
   } else if (model === 'stonehenge') {
     buildStonehenge(group, phase, buildFrac);
-  } else if (model === 'pyramid') {
-    ground = '#c9b487';
-    const pyr = (w: number, h: number, x: number, z: number) => {
-      const m = new THREE.Mesh(
-        new THREE.ConeGeometry((w / 2) * Math.SQRT2, h, 4),
-        sandLike({ color: SANDSTONE, flatShading: true }),
-      );
-      m.rotation.y = Math.PI / 4;
-      m.position.set(x, h / 2, z);
-      return m;
-    };
-    group.add(pyr(10, 7, 0, 0));
-    group.add(pyr(7, 5, -9, 4));
-    group.add(pyr(5, 3.6, -15, 7));
+  } else if (isPyramidModel(model)) {
+    // Pyramids beyond Giza, each in true metres (pyramids.ts): the Step
+    // Pyramid, the Bent and Red Pyramids, Cestius, a Meroë row, and a
+    // generic Fifth Dynasty complex for the rest (the audit's first redo).
+    ground = buildPyramid(group, model);
   } else if (model === 'stepped-pyramid') {
     // El Castillo–style Mesoamerican pyramid: square terraces with an IDENTICAL
     // grand stair on EACH of the four faces, every stair flanked by feathered-
@@ -1790,187 +1772,11 @@ export function buildModel(
         group.add(block(1.9, h, 1.9, x + (Math.random() - 0.5) * 0.3, h / 2, z, '#b58c5a'));
       }
     }
-  } else if (model === 'castle') {
-    // A stylised medieval castle: a square curtain wall with crenellations,
-    // round corner towers under conical roofs, a twin-towered gatehouse with a
-    // REAL arched gateway you can see through, and a taller central keep. As a
-    // RUIN it builds its own form — a roofless shelled keep, broken curtain
-    // walls at varying heights and roofless tower stumps (an English-castle
-    // ruin, not a rubble heap), so it handles its own collapse.
-    ground = '#5c6544';
-    if (ruined) group.userData.selfRuined = true;
-    const wallC = ruined ? '#8a8175' : '#9a9184';
-    const roofC = '#6a4a3a';
-    const R = 7; // half-width of the curtain-wall square
-    const wallH = 3.2;
-    const wallT = 0.9;
-    const gap = 3.2; // the gateway opening in the south wall
-    const half = (2 * R - gap) / 2;
-    const gw = gap + 0.6; // gatehouse wall width (bites into the flanking walls)
-    const gd = wallT + 0.6; // gatehouse depth (projects proud of the curtain)
-    const rnd = (i: number, k = 0) => {
-      const s = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453;
-      return s - Math.floor(s);
-    };
-    // A gatehouse wall pierced by a genuine arched gateway (Shape + semicircle
-    // hole, extruded through the depth) — daylight passes into the courtyard.
-    const buildGate = (gh: number): { ghw: number; gspring: number } => {
-      const ghw = 0.95; // gateway half-width
-      const gspring = 1.9; // springline of the arch
-      const gs = new THREE.Shape();
-      gs.moveTo(-gw / 2, 0);
-      gs.lineTo(gw / 2, 0);
-      gs.lineTo(gw / 2, gh);
-      gs.lineTo(-gw / 2, gh);
-      gs.closePath();
-      const gp = new THREE.Path();
-      gp.moveTo(-ghw, 0);
-      gp.lineTo(-ghw, gspring);
-      gp.absarc(0, gspring, ghw, Math.PI, 0, true);
-      gp.lineTo(ghw, 0);
-      gp.closePath();
-      gs.holes.push(gp);
-      const gGeo = new THREE.ExtrudeGeometry(gs, { depth: gd, bevelEnabled: false, curveSegments: 18 });
-      gGeo.translate(0, 0, -gd / 2);
-      const gate = new THREE.Mesh(gGeo, stoneMat(wallC));
-      gate.position.set(0, 0, R);
-      group.add(gate);
-      return { ghw, gspring };
-    };
-
-    if (!ruined) {
-      // ---- Intact castle ----
-      // A row of merlons (the toothed battlement) marching along a wall top.
-      const merlons = (x0: number, z0: number, dx: number, dz: number, len: number) => {
-        const n = Math.max(2, Math.round(len / 1.2));
-        for (let i = 0; i <= n; i++) {
-          const t = -len / 2 + len * (i / n);
-          group.add(block(0.55, 0.7, 0.55, x0 + dx * t, wallH + 0.35, z0 + dz * t, wallC));
-        }
-      };
-      // North, east and west curtain walls (south wall is split for the gate).
-      group.add(block(2 * R, wallH, wallT, 0, wallH / 2, -R, wallC));
-      group.add(block(wallT, wallH, 2 * R, -R, wallH / 2, 0, wallC));
-      group.add(block(wallT, wallH, 2 * R, R, wallH / 2, 0, wallC));
-      merlons(0, -R, 1, 0, 2 * R);
-      merlons(-R, 0, 0, 1, 2 * R);
-      merlons(R, 0, 0, 1, 2 * R);
-      // South wall in two halves, leaving a gateway in the middle.
-      for (const s of [-1, 1] as const) {
-        const cx = s * (gap / 2 + half / 2);
-        group.add(block(half, wallH, wallT, cx, wallH / 2, R, wallC));
-        merlons(cx, R, 1, 0, half);
-      }
-      // Round corner towers with conical roofs.
-      const tower = (x: number, z: number, h: number, rad: number) => {
-        const t = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad * 1.12, h, 12), stoneMat(wallC));
-        t.position.set(x, h / 2, z);
-        group.add(t);
-        const roof = new THREE.Mesh(
-          new THREE.ConeGeometry(rad * 1.4, rad * 1.9, 12),
-          stoneLike({ color: roofC, flatShading: true }),
-        );
-        roof.position.set(x, h + rad * 0.95, z);
-        group.add(roof);
-      };
-      for (const sx of [-1, 1] as const)
-        for (const sz of [-1, 1] as const) tower(sx * R, sz * R, wallH + 2.4, 1.2);
-      // Gatehouse: two towers flanking a real arched gateway, crenellated over.
-      for (const s of [-1, 1] as const) tower(s * (gap / 2 + 0.3), R, wallH + 1.2, 0.85);
-      const gh = wallH + 1.2;
-      const { ghw, gspring } = buildGate(gh);
-      for (let i = 0; i <= 3; i++) // gatehouse battlement
-        group.add(block(0.5, 0.55, gd, -gw / 2 + gw * (i / 3), gh + 0.28, R, wallC));
-      // A portcullis of iron bars set in the gateway mouth (still see-through).
-      const barMat = new THREE.MeshStandardMaterial({ color: '#33302b', roughness: 0.55, metalness: 0.45 });
-      const barTop = gspring + ghw * 0.55;
-      for (let i = 0; i < 5; i++)
-        group.add(matBlock(0.09, barTop, 0.09, -ghw * 0.78 + (ghw * 1.56) * (i / 4), barTop / 2, R + gd * 0.3, barMat));
-      for (let j = 0; j < 3; j++)
-        group.add(matBlock(ghw * 1.7, 0.09, 0.09, 0, 0.5 + j * (barTop / 3), R + gd * 0.3, barMat));
-      // The central keep — a tall square tower with its own battlement.
-      const keepH = 6.6;
-      group.add(block(3.6, keepH, 3.6, 0, keepH / 2, 0, wallC));
-      for (const [dx, dz, len] of [[1, 0, 3.6], [0, 1, 3.6]] as const) {
-        for (const off of [-1, 1] as const) {
-          const px = dz ? off * 1.8 : 0;
-          const pz = dx ? off * 1.8 : 0;
-          for (let i = 0; i <= 3; i++) {
-            const t = -len / 2 + len * (i / 3);
-            group.add(block(0.5, 0.6, 0.5, px + dx * t, keepH + 0.3, pz + dz * t, wallC));
-          }
-        }
-      }
-    } else {
-      // ---- Ruin: a shelled keep among broken curtain walls ----
-      // Broken curtain wall: short segments at deterministically varying heights,
-      // with occasional breaches gone entirely (centuries of quarrying).
-      const brokenWall = (cx: number, cz: number, dirX: number, dirZ: number, len: number, seed: number) => {
-        const n = Math.max(2, Math.round(len / 1.3));
-        const seg = len / n;
-        for (let i = 0; i < n; i++) {
-          const t = -len / 2 + seg * (i + 0.5);
-          const r = rnd(seed + i, 1);
-          if (r < 0.16) continue; // a breach — this stretch is gone
-          const hf = r < 0.44 ? 0.28 + rnd(seed + i, 2) * 0.22
-            : r < 0.76 ? 0.52 + rnd(seed + i, 3) * 0.28
-            : 0.82 + rnd(seed + i, 4) * 0.16;
-          const h = wallH * hf;
-          group.add(block(seg + 0.05, h, wallT, cx + dirX * t, h / 2, cz + dirZ * t, wallC));
-        }
-      };
-      brokenWall(0, -R, 1, 0, 2 * R, 10); // north
-      brokenWall(-R, 0, 0, 1, 2 * R, 30); // west
-      brokenWall(R, 0, 0, 1, 2 * R, 50); // east
-      for (const s of [-1, 1] as const) // south, flanking the gateway
-        brokenWall(s * (gap / 2 + half / 2), R, 1, 0, half, 70 + (s > 0 ? 20 : 0));
-      // Roofless tower stumps at the corners — the conical roofs are long gone.
-      const towerStump = (x: number, z: number, seed: number) => {
-        const ht = wallH * 0.8 + rnd(seed, 1) * 2.4;
-        const t = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.32, ht, 12), stoneMat(wallC));
-        t.position.set(x, ht / 2, z);
-        group.add(t);
-        for (let k = 0; k < 3; k++) { // ragged broken crown
-          const a = (k / 3) * Math.PI * 2 + rnd(seed, k + 2);
-          const bh = 0.3 + rnd(seed, k + 5) * 0.6;
-          group.add(block(0.5, bh, 0.5, x + Math.cos(a) * 0.78, ht + bh / 2 - 0.12, z + Math.sin(a) * 0.78, wallC));
-        }
-      };
-      let ts = 0;
-      for (const sx of [-1, 1] as const) for (const sz of [-1, 1] as const) towerStump(sx * R, sz * R, 100 + ts++ * 7);
-      // The gatehouse survives as a broken arch — the pointed silhouette of a
-      // castle ruin — flanked by two low stumps.
-      buildGate(wallH + 0.3);
-      for (let k = 0; k < 3; k++) // jagged teeth on the broken gatehouse crown
-        group.add(block(0.45, 0.3 + rnd(k, 3) * 0.5, gd, -gw / 2 + gw * ((k + 0.5) / 3), wallH + 0.4 + rnd(k, 6) * 0.3, R, wallC));
-      // The keep survives as a roofless SHELL — four walls at varying heights,
-      // corner posts standing tallest, window voids gaping.
-      const keepH = 5.8, kh = 1.9, kt = 0.55;
-      const kHf = [1.0, 0.6, 0.82, 0.42]; // N, S, W, E survive to different heights
-      const kdefs: Array<[number, number, number, number, number]> = [
-        [0, -kh, 2 * kh, kt, 0], [0, kh, 2 * kh, kt, 1], [-kh, 0, kt, 2 * kh, 2], [kh, 0, kt, 2 * kh, 3],
-      ];
-      for (const [cx, cz, w, d, idx] of kdefs) {
-        const h = keepH * kHf[idx];
-        group.add(block(w, h, d, cx, h / 2, cz, wallC));
-      }
-      for (const sx of [-1, 1] as const) // corner posts of the keep
-        for (const sz of [-1, 1] as const) {
-          const ph = keepH * (sx * sz > 0 ? 1.04 : 0.66);
-          group.add(block(kt + 0.16, ph, kt + 0.16, sx * kh, ph / 2, sz * kh, wallC));
-        }
-      for (const wx of [-0.7, 0.7] as const) // window voids on the tall north wall
-        group.add(block(0.5, 0.85, kt + 0.08, wx, 3.1, -kh, '#2b2620'));
-      // Fallen masonry, half-buried close to the walls it fell from.
-      for (let i = 0; i < 11; i++) {
-        const a = rnd(i, 7) * Math.PI * 2;
-        const rr = R * 0.45 + rnd(i, 8) * R * 0.5;
-        const bs = 0.5 + rnd(i, 9) * 0.7;
-        const b = block(bs, 0.32 + rnd(i, 3) * 0.4, bs * 0.8, Math.cos(a) * rr, 0.24, Math.sin(a) * rr * 0.92, '#8f877a', rnd(i, 4) * Math.PI);
-        b.rotation.z = (rnd(i, 5) - 0.5) * 0.5;
-        group.add(b);
-      }
-    }
+  } else if (isCastleModel(model)) {
+    // The stone castle, the Iron Age hill fort and the Roman fort, in true
+    // metres (castles.ts; the audit's second redo). The castle builds its own
+    // ruin form for the viewer's phase bar.
+    ground = buildCastleModel(group, model, ruined);
   } else if (model === 'mansion') {
     // A stylised Palladian country house: a symmetrical two-storey block with a
     // central pillared portico + pediment, two lower wings, ranks of windows, a
@@ -3220,199 +3026,14 @@ export function buildModel(
     // pin uses on the globe. Other amphitheatres still use 'amphitheatre'.
     ground = '#7a6f52';
     buildColosseum(group, buildFrac, ruined, stoneMat);
-  } else if (model === 'amphitheatre') {
-    // The Colosseum, with REAL arches: three tiers of see-through arched bays
-    // under a solid attic, wrapping the seating bank and arena. Intact (80 CE)
-    // it stands complete with a sand floor; as a RUIN it wears today's
-    // world-icon silhouette — the outer ring surviving on the north side only,
-    // stepping down jaggedly to the exposed inner wall, the arena floor gone
-    // and the hypogeum maze open to the sky. Handles its own ruin form.
-    group.userData.selfRuined = true;
-    ground = '#7a6f52';
-    // `buildFrac` (0..1) raises the amphitheatre TIER BY TIER: the elliptical
-    // foundation and ground arcade first, then the 2nd and 3rd arched storeys,
-    // and finally the solid attic — the finished Colosseum at frac 1. It only
-    // shapes the intact build; the ruin keeps its own fixed surviving profile.
-    const frac = buildFrac ?? 1;
-    const builtTiers = ruined ? 3 : frac >= 0.7 ? 3 : frac >= 0.35 ? 2 : 1;
-    const hasAttic = ruined || frac >= 0.92;
-    const trav = '#d3c2a0'; // travertine
-    const travDark = '#c2ae87';
-    const A = 7.4, B = 5.8;
-    const BAYS = 28;
-    const TIER_H = 2.3;
-    const ATTIC_H = 1.6;
-    const bayW = 1.78; // bay spacing on the ellipse runs ~1.3–1.66, so this overlaps into a continuous arcade
-
-    // A wall panel pierced by a genuine arch (rect + semicircle hole), extruded.
-    const archPanel = (w: number, h: number): THREE.ExtrudeGeometry => {
-      const s = new THREE.Shape();
-      s.moveTo(-w / 2, 0);
-      s.lineTo(w / 2, 0);
-      s.lineTo(w / 2, h);
-      s.lineTo(-w / 2, h);
-      s.closePath();
-      const hw = w * 0.27;
-      const spring = h * 0.5;
-      const hole = new THREE.Path();
-      hole.moveTo(-hw, 0);
-      hole.lineTo(-hw, spring);
-      hole.absarc(0, spring, hw, Math.PI, 0, true);
-      hole.lineTo(hw, 0);
-      hole.closePath();
-      s.holes.push(hole);
-      const g = new THREE.ExtrudeGeometry(s, { depth: 0.6, bevelEnabled: false });
-      g.translate(0, 0, -0.3);
-      return g;
-    };
-    const panelGeo = archPanel(bayW, TIER_H);
-    const innerGeo = archPanel(bayW * 0.82, TIER_H * 0.82);
-    const outerMat = stoneLike({ color: trav });
-    const altMat = stoneLike({ color: travDark });
-    // Graft from the bake-off winner: brighter-to-worn storey grading, shaded
-    // cornice stone, and a deterministic per-bay jitter so the ragged crown is
-    // identical from every render angle.
-    const travLt = '#d8c7a2';
-    const travDk = '#a89170';
-    const tierMats = [stoneLike({ color: travLt }), outerMat, altMat];
-    const rnd = (i: number, k = 0) => {
-      const s = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453;
-      return s - Math.floor(s);
-    };
-    // Low oval podium the whole monument stands on.
-    const podium = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.5, 64), stoneMat(travDk));
-    podium.scale.set(A + 0.4, 1, B + 0.4);
-    podium.position.y = 0.2;
-    group.add(podium);
-
-    // Outer-ring survival per bay: intact = full everywhere; ruined = full on
-    // one long arc (the real preserved side is the north — world −Z), then a
-    // jagged step-down to nothing.
-    const outerTiersAt = (t: number): number => {
-      if (!ruined) return builtTiers;
-      const d = Math.abs(Math.atan2(Math.sin(t - Math.PI * 1.5), Math.cos(t - Math.PI * 1.5)));
-      if (d < Math.PI * 0.5) return 3;
-      if (d < Math.PI * 0.62) return 2;
-      if (d < Math.PI * 0.74) return 1;
-      return 0;
-    };
-
-    for (let i = 0; i < BAYS; i++) {
-      const t = ((i + 0.5) / BAYS) * Math.PI * 2;
-      const x = Math.cos(t) * A;
-      const z = Math.sin(t) * B;
-      // True ellipse tangent (a plain -t leaves wedge gaps near the long ends).
-      const ry = Math.atan2(-B * Math.cos(t), -A * Math.sin(t));
-      const nTiers = outerTiersAt(t);
-      for (let k = 0; k < nTiers; k++) {
-        const p = new THREE.Mesh(panelGeo, tierMats[k]);
-        p.position.set(x, k * TIER_H, z);
-        p.rotation.y = ry;
-        group.add(p);
-        // Cornice ledge banding the top of each storey (follows the ruin profile).
-        group.add(block(bayW + 0.06, 0.16, 0.78, x, (k + 1) * TIER_H, z, travDk, ry));
-      }
-      if (nTiers === 3 && hasAttic) {
-        const a = block(bayW, ATTIC_H, 0.55, x, 3 * TIER_H + ATTIC_H / 2, z, '#c8b58f', ry);
-        weather(a, 0.02);
-        group.add(a);
-        if (i % 2 === 0) group.add(block(0.34, 0.46, 0.62, x, 3 * TIER_H + ATTIC_H / 2 + 0.12, z, '#4a4234', ry)); // attic window
-        group.add(block(bayW + 0.08, 0.2, 0.72, x, 3 * TIER_H + ATTIC_H, z, travDark, ry)); // crowning cornice
-      } else if (ruined && nTiers > 0) {
-        // Ragged broken crown — deterministically jittered rubble teeth.
-        for (let k = 0, nb = 1 + Math.floor(rnd(i, 1) * 2); k < nb; k++) {
-          const bh = 0.3 + rnd(i, k + 2) * 0.85;
-          const off = (rnd(i, k + 5) - 0.5) * bayW * 0.5;
-          const j = block(0.4 + rnd(i, k + 7) * 0.4, bh, 0.5, x + Math.cos(ry) * off, nTiers * TIER_H + bh / 2, z - Math.sin(ry) * off, travDark, ry);
-          weather(j, 0.12);
-          group.add(j);
-        }
-      }
-      // The inner (second) wall — lower and always present; it carries the
-      // building where the outer ring has fallen. During construction it never
-      // out-rises the outer arcade (so a half-built ring reads honestly).
-      for (let k = 0; k < Math.min(2, builtTiers); k++) {
-        const p = new THREE.Mesh(innerGeo, k % 2 ? outerMat : altMat);
-        p.position.set(Math.cos(t) * A * 0.8, k * TIER_H * 0.82, Math.sin(t) * B * 0.8);
-        p.rotation.y = ry;
-        group.add(p);
-      }
-    }
-    // Engaged half-columns + blocky capitals on the piers between arches
-    // (Doric→Ionic→Corinthian, stylised) — the winner's flourish, only where
-    // the façade still stands.
-    const shaftGeo = new THREE.CylinderGeometry(0.15, 0.17, TIER_H * 0.9, 10);
-    for (let i = 0; i < BAYS; i++) {
-      const tB = (i / BAYS) * Math.PI * 2;
-      const ntPier = Math.max(
-        outerTiersAt((((i - 1 + BAYS) % BAYS) + 0.5) / BAYS * Math.PI * 2),
-        outerTiersAt(((i + 0.5) / BAYS) * Math.PI * 2),
-      );
-      const ex = Math.cos(tB);
-      const ez = Math.sin(tB);
-      const cx = ex * A + ex * 0.36;
-      const cz = ez * B + ez * 0.36;
-      const ryp = Math.atan2(-B * ex, -A * ez);
-      for (let k = 0; k < ntPier; k++) {
-        const sh = new THREE.Mesh(shaftGeo, tierMats[k]);
-        sh.position.set(cx, k * TIER_H + TIER_H * 0.5, cz);
-        group.add(sh);
-        group.add(block(0.32, 0.15, 0.28, cx, (k + 1) * TIER_H - 0.1, cz, travLt, ryp)); // capital
-      }
-    }
-    // Seating bank sloping to the arena.
-    for (let s2 = 0; s2 < 4; s2++) {
-      const r = 0.66 - s2 * 0.1;
-      const y = 2.5 - s2 * 0.55;
-      for (let i = 0; i < 24; i++) {
-        const t2 = ((i + 0.5) / 24) * Math.PI * 2;
-        group.add(block(1.15, 0.5, 0.85, Math.cos(t2) * A * r, y, Math.sin(t2) * B * r, '#c9b891', -t2));
-      }
-    }
-    // The arena: golden sand when intact; when ruined, the floor is gone and
-    // the HYPOGEUM'S maze of service walls lies open to the sky.
-    const arena = new THREE.Mesh(new THREE.CircleGeometry(1, 48), stoneMat(ruined ? '#8a7c60' : '#dcc48d'));
-    arena.scale.set(A * 0.42, B * 0.42, 1);
-    arena.rotation.x = -Math.PI / 2;
-    arena.position.y = ruined ? 0.03 : 0.32;
-    group.add(arena);
-    if (ruined) {
-      const wallC = '#9d8f74';
-      for (let i = 0; i < 7; i++) {
-        const w = block(A * 0.72, 0.5, 0.16, 0, 0.25, 0, wallC);
-        w.rotation.y = (i / 7) * Math.PI;
-        group.add(w);
-      }
-      for (const rr of [0.18, 0.3]) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 6, 48), stoneMat(wallC));
-        ring.scale.set(A * rr, B * rr, 1);
-        ring.rotation.x = Math.PI / 2;
-        ring.position.y = 0.25;
-        group.add(ring);
-      }
-      group.add(block(A * 0.5, 0.55, 0.24, 0, 0.28, 0, '#8d8069')); // central spine
-      // The partial modern deck over the hypogeum's north half (as at the real
-      // site today), leaving the maze bared on the collapsed side.
-      const deckShape = new THREE.Shape();
-      deckShape.absellipse(0, 0, A * 0.42, B * 0.42, 0, Math.PI, false, 0);
-      deckShape.closePath();
-      const deck = new THREE.Mesh(
-        new THREE.ExtrudeGeometry(deckShape, { depth: 0.14, bevelEnabled: false, curveSegments: 36 }),
-        new THREE.MeshStandardMaterial({ color: '#7a5a34', roughness: 0.85, map: getStoneTexture() }),
-      );
-      deck.rotation.x = -Math.PI / 2;
-      deck.position.y = 0.62;
-      group.add(deck);
-      // Fallen travertine strewn where the outer ring collapsed (the south).
-      for (let k = 0; k < 12; k++) {
-        const a = Math.PI * 0.5 + (rnd(k, 9) - 0.5) * 2.0;
-        const rr = 1.03 + (rnd(k, 4) - 0.5) * 0.26;
-        const bs = 0.45 + rnd(k, 6) * 0.6;
-        const b = block(bs, 0.3 + rnd(k, 2) * 0.4, bs * 0.8, Math.cos(a) * A * rr, 0.3, Math.sin(a) * B * rr, travDark, rnd(k, 3) * Math.PI);
-        weather(b, 0.18);
-        group.add(b);
-      }
-    }
+  } else if (isAmphitheatreModel(model)) {
+    // Roman amphitheatres in true metres (amphitheatres.ts; the audit's third
+    // redo): the earth-banked provincial kind (the generic form), Nîmes's two
+    // storeys and El Jem's three. The Colosseum has its own (colosseum.ts).
+    ground = buildAmphitheatre(group, model);
+  } else if (model === 'sacre-coeur') {
+    // The Sacré-Cœur, Paris, in true metres (sacreCoeur.ts).
+    ground = buildSacreCoeur(group);
   } else if (model === 'impact') {
     // An impact told as a FIVE-frame sequence (buildFrac drives the frame):
     //   <0.2 comet FAR · <0.4 comet NEAR · <0.6 the IMPACT flash ·
