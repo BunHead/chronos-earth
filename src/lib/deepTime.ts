@@ -1,3 +1,5 @@
+import { OLDEST_BP, posToYearsBP } from './timeScale';
+
 export const stages = [
   [0, '4.6 Ga', 'Sun & dust disc'],
   [8, '4.54 Ga', 'Accretion'],
@@ -29,4 +31,28 @@ export function hasSeenIntro() {
 export function markIntroSeen() {
   try { localStorage.setItem(introSeenKey, '1'); }
   catch { /* Playback and skipping still work without storage. */ }
+}
+
+// Give each illustrated chapter equal room, then use the existing logarithmic
+// scale from the Cambrian onward. Never feed formation ages to the paleo engine.
+export const cambrianPosition = 0.5;
+export function formationPosition(seconds: number) {
+  const i = stageAt(seconds);
+  const start = stages[i][0];
+  const end = stages[i + 1]?.[0] ?? duration;
+  return cambrianPosition * (i + (seconds - start) / (end - start)) / stages.length;
+}
+
+export function formationSeconds(position: number) {
+  const chapter = position / cambrianPosition * stages.length;
+  const i = Math.min(Math.floor(chapter), stages.length - 1);
+  const start = stages[i][0];
+  return start + (chapter - i) * ((stages[i + 1]?.[0] ?? duration) - start);
+}
+
+/** Resolve the shared slider without rounding the exact Cambrian date. */
+export function timelineTarget(position: number, outer: boolean) {
+  const boundary = outer ? cambrianPosition : 0;
+  if (position < boundary) return { seconds: formationSeconds(position) };
+  return { yearsBP: position === boundary ? OLDEST_BP : posToYearsBP((position - boundary) / (1 - boundary)) };
 }

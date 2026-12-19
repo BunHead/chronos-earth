@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('inspect, replay and revisit deep time with the keyboard', async ({ page }) => {
+test.beforeEach(async ({ page }) => {
   await page.route('https://**', route => route.abort());
   await page.addInitScript(() => {
+    localStorage.setItem('ce_seen_welcome', '1');
     localStorage.setItem('chronos.perf', 'low');
     // Limit software WebGL work without changing the mobile controls' viewport.
     document.addEventListener('DOMContentLoaded', () => {
@@ -12,44 +13,46 @@ test('inspect, replay and revisit deep time with the keyboard', async ({ page })
       document.head.append(style);
     });
   });
+});
+
+test('inspect and revisit deep time with the keyboard and text view', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/?intro=1');
-  const player = page.locator('.formation-controls');
-  const buttons = player.locator('.deep-stages button');
-  await expect(buttons).toHaveCount(7);
-  await expect(player.getByText('Play', { exact: true })).toBeVisible();
-  await buttons.first().focus();
-  await page.keyboard.press('End');
-  await expect(buttons.last()).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(buttons.last()).toHaveAttribute('aria-current', 'step');
-  await expect(player.getByRole('status')).toContainText('First life');
-  await player.getByText('Restart stage').click();
-  await expect(player.getByText('Pause')).toBeVisible();
-  await buttons.first().click();
-  await expect(player.getByText('Play', { exact: true })).toBeVisible();
-  await expect(page.locator('.view-controls')).toBeHidden();
-  for (const button of await player.getByRole('button').all()) {
-    const box = await button.boundingBox();
-    expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
-  }
-  const audit = async (selector: string) => {
-    const result = await new AxeBuilder({ page }).include(selector)
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(result.violations).toEqual([]);
-  };
-  await audit('.formation-controls');
-  await page.keyboard.press('Escape');
-  const toggle = page.locator('.deep-toggle');
-  await expect(toggle).toBeFocused();
-  await page.keyboard.press('Enter');
-  const chooser = page.getByRole('dialog', { name: 'Deep time' });
-  await expect(chooser).toBeVisible();
-  await audit('#deep-time');
-  await page.keyboard.press('Escape');
-  await expect(toggle).toBeFocused();
-  await toggle.click();
-  await chooser.getByRole('button', { name: /Early oceans/ }).click();
-  await expect(player.getByRole('status')).toContainText('Early oceans');
+  const bar = page.locator('.timeline');
+  const slider = bar.getByRole('slider');
+  await expect(bar.locator('.formation-strip span')).toHaveCount(7);
+  await slider.focus();
+  for (let i = 0; i < 6; i++) await slider.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuetext', /First life/);
+  const audit = await new AxeBuilder({ page }).include('.timeline')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(audit.violations).toEqual([]);
+  await slider.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuetext', /538.8 Mya/);
+  await slider.press('ArrowLeft');
+  await expect(slider).toHaveAttribute('aria-valuetext', /First life/);
+  await bar.getByText('Skip').click();
+  await expect(slider).toBeFocused();
+  await page.getByRole('button', { name: 'Text view' }).click();
+  await page.getByText(/Deep Time — before/).click();
+  await expect(page.getByText(/4.4 Ga — Early oceans/)).toBeVisible();
+});
+
+test('zoom out and drag through the Cambrian in both directions', async ({ page }) => {
+  await page.goto('/?time=538800000');
+  const bar = page.locator('.timeline');
+  await bar.getByRole('button', { name: 'Zoom out' }).click();
+  await expect(bar.locator('.formation-strip span')).toHaveCount(7);
+  const track = (await bar.locator('.minimap').boundingBox())!;
+  const move = (p: number) => page.mouse.move(track.x + track.width * p, track.y + track.height / 2);
+  await move(.52);
+  await page.mouse.down();
+  await move(.47);
+  await expect(bar).toHaveAttribute('data-intro', 'true');
+  await move(.53);
+  await expect(bar).toHaveAttribute('data-intro', 'false');
+  await move(.4);
+  await expect(bar).toHaveAttribute('data-intro', 'true');
+  await page.mouse.up();
 });

@@ -1,3 +1,4 @@
+import { stages } from '../lib/deepTime';
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { formatTime, OLDEST_BP, parseYear, posToYearsBP, yearToYearsBP, yearsBPToPos, yearsBPToYear } from '../lib/timeScale';
 import type { Fauna, TimelineEvent } from '../lib/types';
@@ -59,6 +60,11 @@ export function TextHistory({ trails, yearsBP, onChange, events, fauna, onGlobe,
     <h1 id="text-history-heading" ref={heading} tabIndex={-1}>Chronos Earth — text view</h1>
     <StartupStatus {...status} />
     {onGlobe && <button type="button" onClick={onGlobe}>Return to globe</button>}
+    <details>
+      <summary>Deep Time — before the Cambrian</summary>
+      <p>Ga means billion years ago. The Cambrian begins 538.8 million years ago.</p>
+      <ol>{stages.map(([start, age, name]) => <li key={start}>{age} — {name}</li>)}</ol>
+    </details>
     <h2>Explore a time</h2>
     <label htmlFor="text-time">Timeline: {formatTime(yearsBP)}</label>
     <input id="text-time" type="range" min="0" max="1" step="0.0001" value={yearsBPToPos(yearsBP)}

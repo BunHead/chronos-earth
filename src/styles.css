@@ -3654,61 +3654,8 @@ a.credit-link:focus-visible {
   .app[data-lite] .mural-circle { animation: none; }
 }
 
-.formation-controls, #deep-time {
-  position: absolute;
-  z-index: 30;
-  background: rgb(8 18 35 / 94%);
-  color: white;
-  border: 1px solid #91acc8;
-  border-radius: 14px;
-  padding: 12px;
-  text-align: center;
-}
-.app:has(.formation-controls) .globe { bottom: 0; }
-.formation-controls {
-  background: rgb(4 13 26 / 28%);
-  bottom: max(24px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(94%, 32rem);
-}
-/* Keep the glass clear between controls. White over both layers has
-   at least 5:1 contrast even against a white sky. */
-.formation-controls span {
-  display: block;
-  width: fit-content;
-  padding: 4px 10px;
-  margin: 0 auto 8px;
-  border-radius: 8px;
-  background: rgb(3 10 20 / 48%);
-}
-.formation-controls button, .deep-toggle, #deep-time button {
-  background: rgb(44 69 98 / 80%);
-  border: 1px solid #acc9ed;
-  color: white;
-  border-radius: 8px;
-  min-height: 40px;
-  padding: 6px 10px;
-  margin: 2px;
-  cursor: pointer;
-}
-.formation-controls button:focus-visible, .deep-toggle:focus-visible, #deep-time button:focus-visible {
-  outline: 3px solid #ffdd79;
-  outline-offset: 1px;
-}
-#deep-time {
-  bottom: 100%;
-  left: 1%;
-  width: min(98%, 64rem);
-  max-height: 46vh;
-  overflow: auto;
-}
-#deep-time > div { display: flex; overflow-x: auto; padding: 5px; }
-#deep-time button { flex: 1 0 7rem; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-#deep-time b { color: #ffe092; width: 100%; border-top: 2px solid #acc9ed; }
 .bh-extras { display: flex; flex-wrap: wrap; gap: 6px; }
 .bh-extras a { color: inherit; text-decoration: underline; }
-.deep-toggle { min-width: 36px; font-size: 26px; line-height: 1; }
 .hastings-map-hud {
   max-height: min(46dvh, max(176px, var(--timeline-height)));
   overflow-y: auto;
@@ -3725,15 +3672,6 @@ a.credit-link:focus-visible {
 .hastings-map-hud .bh-sub, .hastings-map-hud .bh-sides { display: inline-flex; flex-wrap: wrap; margin-right: 12px; }
 .hastings-map-hud .bh-phase { position: sticky; top: 0; background: #0b131c; }
 
-.formation-controls button { background: rgb(3 10 20 / 48%); }
-.formation-controls button:focus-visible { box-shadow: 0 0 0 5px #071326; }
-.deep-art {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 6px;
-  background: url('./components/deep-time.webp') no-repeat;
-  background-size: 400% 200%;
-}
 
 .view-controls {
   position: absolute;
