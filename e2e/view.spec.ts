@@ -148,7 +148,7 @@ test.describe('touch intro', () => {
 test('Hoover Dam construction follows the timeline in both directions', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('combobox', { name: /Search people/ }).fill('Hoover Dam');
-  await page.locator('.search-results li').filter({ hasText: /Hoover Dam/i }).first().click();
+  await page.locator('.search-results li').filter({ hasText: /Hoover Dam/i }).filter({ hasText: /1936/ }).first().click();
   const story = page.getByRole('region', { name: 'Construction timeline' });
   const slider = story.getByRole('slider');
   await expect(slider).toHaveValue('1936');
