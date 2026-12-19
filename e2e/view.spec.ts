@@ -144,3 +144,26 @@ test.describe('touch intro', () => {
     await expect(bar).toHaveAttribute('data-intro', 'false');
   });
 });
+
+test('Hoover Dam construction follows the timeline in both directions', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('combobox', { name: /Search people/ }).fill('Hoover Dam');
+  await page.locator('.search-results li').filter({ hasText: /Hoover Dam/i }).first().click();
+  const story = page.getByRole('region', { name: 'Construction timeline' });
+  const slider = story.getByRole('slider');
+  await expect(slider).toHaveValue('1936');
+  await slider.press('Home');
+  for (const label of ['Tunnels', 'Cofferdams', 'Concrete', 'Concrete', 'Dam crest', 'Lake Mead']) {
+    await expect(story.locator('[aria-current]')).toContainText(label);
+    await slider.press('ArrowRight');
+  }
+  await slider.press('ArrowLeft');
+  await expect(story.getByRole('img')).toHaveAccessibleName(/curved concrete wall/);
+  await story.getByRole('button', { name: /1932/ }).press('Enter');
+  await expect(slider).toHaveValue('1932');
+  await page.getByRole('slider', { name: /Timeline —/ }).press('End');
+  await expect(story.locator('[aria-current]')).toContainText('Lake Mead');
+  const audit = await new AxeBuilder({ page }).include('.construction')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(audit.violations).toEqual([]);
+});

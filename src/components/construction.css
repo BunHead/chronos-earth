@@ -1,0 +1,30 @@
+.construction {
+  margin: 1rem 0;
+  padding: 12px;
+  background: #142335;
+  color: #f4f7fb;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.construction-art {
+  position: relative;
+  aspect-ratio: 360 / 168;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.construction-art > div { position: absolute; inset: 0; opacity: 0; }
+.construction-art > .visible { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .construction-art > div { transition: opacity 160ms ease; }
+}
+.construction input { width: 100%; height: 32px; margin: 6px 0; accent-color: #ffcf87; }
+.construction .bv-phase-bar { padding: 4px 0; }
+.construction .bv-phase { padding: 6px; border-color: #bbc9dc; flex: 1; }
+.construction .bv-phase:not(.active) { color: #fff; }
+.construction .bv-phase span { font-size: 12px; }
+.construction .bv-phase.active { box-shadow: 0 0 0 2px white; }
+.construction :is(input, button):focus-visible { outline: 3px solid #75edff; outline-offset: 2px; }
+.construction-caption { display: grid; }
+.construction-caption > div { grid-area: 1 / 1; }
