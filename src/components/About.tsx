@@ -135,6 +135,22 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               aerial photo is used in the model.
             </li>
             <li>
+              <b>Hadrian's Wall (Sewingshields) model:</b> a representation of one stretch. Its line,
+              turrets, Milecastle 35 and Sewingshields farm are{' '}
+              <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              (ODbL), read from the{' '}
+              <a className="credit-link" href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              copy and used as published. Milecastle 34 and Sewingshields Castle are{' '}
+              <a className="credit-link" href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a>{' '}
+              points (CC0). Its ground is{' '}
+              <a className="credit-link" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">Terrain Tiles</a>{' '}
+              (Mapzen / Tilezen, on AWS Open Data): United Kingdom terrain data © Environment Agency
+              copyright and/or database right 2015, all rights reserved, released under the{' '}
+              <a className="credit-link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3</a>.
+              Its history is from Wikipedia, and Historic England and English Heritage as quoted in
+              search results. No aerial photo is used in the model.
+            </li>
+            <li>
               <b>The White House (Washington, D.C.) model:</b> a representation. Its plan is{' '}
               <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
               (ODbL), read from the{' '}

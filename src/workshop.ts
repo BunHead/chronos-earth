@@ -98,6 +98,7 @@ const MODELS: Array<[string, string]> = [
   ['derby-cathedral', 'Derby Cathedral (All Saints)'],
   ['peveril-castle', 'Peveril Castle (Castleton, the ruin and its history)'],
   ['haddon-hall', 'Haddon Hall (near Bakewell, through its history)'],
+  ['hadrians-wall', "Hadrian's Wall (Sewingshields, AD 122 to today)"],
   ['white-house', 'The White House (Washington, D.C., 1792 to the new East Wing)'],
   ['neuschwanstein', 'Neuschwanstein Castle'],
   ['terracotta-army', 'Terracotta Army (Pit 1, Qin)'],
@@ -183,6 +184,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   'derby-cathedral': { title: 'Derby Cathedral', lat: 52.9248, lon: -1.4773 }, // the Wikidata point, inside the body
   'peveril-castle': { title: 'Peveril Castle', lat: 53.34028, lon: -1.77722 }, // Wikipedia's point, in the bailey
   'haddon-hall': { title: 'Haddon Hall', lat: 53.1939, lon: -1.6498 }, // Wikipedia's point, inside the house
+  'hadrians-wall': { title: "Hadrian's Wall", lat: 55.0272, lon: -2.2971 }, // the model's origin on the Wall line (the pin Q57357 is 450 m SSE)
   'white-house': { title: 'The White House', lat: 38.897674, lon: -77.036553 }, // the main block's OSM centroid
   'neuschwanstein': { title: 'Neuschwanstein Castle', lat: 47.5576, lon: 10.7498 },
   'terracotta-army': { title: 'Terracotta Army', lat: 34.3847, lon: 109.2731 }, // Pit 1's hall (Wikipedia 34°23′5″N 109°16′23″E)
@@ -248,6 +250,8 @@ const STAGE: Record<string, { label: string; max: number; kind: 'sea' | 'build' 
   // Peveril Castle's five stages (peverilCastle.ts); the globe swaps the same ones by date.
   'peveril-castle': { label: 'Through time — Norman castle (reconstructed) · the keep · complete · lead removal ordered (roofless: interpreted) · the ruin (today’s remains)', max: 1, kind: 'build' },
   // Haddon Hall's three stages (haddonHall.ts); the globe swaps the same ones by date.
+  // Hadrian's Wall's stages (hadriansWall.ts); the globe swaps the same ones by date.
+  'hadrians-wall': { label: 'Through time — building c. 122 · Antonine years · turrets gone c. 200 · after Rome · medieval · farm 1800s · today (ruin)', max: 1, kind: 'build' },
   'haddon-hall': { label: 'Through time — the medieval house c. 1370 (reconstructed) · gate tower and courtyards, late 1400s · long gallery and terraces c. 1600 (today’s plan)', max: 1, kind: 'build' },
   // The White House's eleven stages (whiteHouse.ts); the globe swaps the same ones by date.
   'white-house': { label: 'Through time — walls rising · 1800 · burned 1814 · South Portico · North Portico · 1902 wings · 1942 · rebuilt inside 1949 · 1952 · East Wing pulled down 2025 · new wing’s frame 2026 (a massing)', max: 1, kind: 'build' },

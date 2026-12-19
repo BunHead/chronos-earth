@@ -10,6 +10,7 @@
 import MESO_TEMPLES from '../data/meso-temples.json';
 import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
 import { HADDON_FIT_WIDTH_M } from './haddonFit';
+import { HW_FIT_WIDTH_M } from './hwStages';
 
 export interface MonumentFit {
   /** Real-world footprint width in metres. */
@@ -243,6 +244,10 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // round the pin on its ground block (165 m east to west, the same in every
   // stage: one shared constant, lib/haddonFit.ts), so the facing is 0.
   'haddon-hall': { widthM: HADDON_FIT_WIDTH_M, facingDeg: 0 },
+  // Hadrian's Wall (components/hadriansWall.ts), authored north-up in true
+  // metres on its ground square (2.2 km, the same in every stage), so the
+  // facing is 0. On the globe it is draped (lib/gwDrape.ts) and takes scale 1.
+  'hadrians-wall': { widthM: HW_FIT_WIDTH_M, facingDeg: 0 },
   // The White House (components/whiteHouse.ts), authored north-up in true
   // metres (its walls run due east-west in OpenStreetMap), so the facing is 0.
   // The width is its invisible pad's east-west side (whFitWidthM()): the West

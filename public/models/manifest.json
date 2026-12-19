@@ -1331,5 +1331,13 @@
   "white-house-b95": {
     "footprint": 22.3,
     "kb": 43
+  },
+  "hadrians-wall": {
+    "footprint": 2200,
+    "kb": 10
+  },
+  "hadrians-wall-ruin": {
+    "footprint": 2200,
+    "kb": 12
   }
 }

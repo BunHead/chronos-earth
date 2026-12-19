@@ -320,6 +320,23 @@ letter — every rule here was paid for with a real failure.
   the page PDF came through after a short wait. Wikidata's query service with
   an `EntitySearch` mwapi call finds a place's point when the plain search fails.
 
+- Hadrian's Wall (Dec 2026, cloud): with the fleet at 1,797 of 1,800 pieces,
+  a nine-stage model had two pieces to spend. A DRAPED model (lib/gwDrape.ts)
+  is built in the browser for every stage, so only two stock files went to disk
+  ('' and '-ruin', one piece each, vertex colours), and lib/hwStages.ts maps any
+  other stage to its nearer stock file for when the terrain cannot be sampled.
+  The globe's time gate drops a stage whose file is not in the manifest: a
+  model with in-browser stages must be let through there by name.
+- A ground mesh flagged `noShadow` is left out of the export's footprint: the
+  fit then scales the model by the wrong width (2,047 m measured for a 2,200 m
+  square). Keep the ground `viewerOnly` only.
+- A Wikidata point anchored INTO an OpenStreetMap line kinks it by a few metres
+  (Milecastle 34). Anchor known points only where OSM has no line, and put the
+  structure on the nearest line station.
+- Overture's OSM copy has no Vallum or ditch near Sewingshields, and the AWS
+  terrain south of the Wall there is smooth (no LIDAR detail): earthworks whose
+  line cannot be read are left out and the notes say so.
+
 ## Review gates (all must pass before ship)
 
 `npx tsc --noEmit` · `npx vitest run` (167+) · `npm run build` · renders read

@@ -118,6 +118,9 @@ const FLEET = [
   ['derby-cathedral', 'Derby Cathedral'],
   ['peveril-castle', 'Peveril Castle'],
   ['haddon-hall', 'Haddon Hall'],
+  // Hadrian's Wall: '' the Wall in use, and its '-ruin' (below). Its other
+  // stages are built in the browser on the globe's terrain (lib/gwDrape.ts).
+  ['hadrians-wall', "Hadrian's Wall"],
   ['white-house', 'The White House'],
 ];
 
@@ -160,6 +163,8 @@ const RUINS = [
   ['great-wall-laolongtou', "Old Dragon's Head (Laolongtou)"],
   // Not a ruin but an EXCAVATION: the open pit as shown since 1974.
   ['terracotta-army', 'Terracotta Army'],
+  // Hadrian's Wall today: consolidated remains, a farm of its stone (hadriansWall.ts).
+  ['hadrians-wall', "Hadrian's Wall"],
 ];
 
 // Construction stages — building-over-time. Only monuments whose buildModel

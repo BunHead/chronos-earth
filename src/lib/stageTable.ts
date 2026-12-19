@@ -355,6 +355,23 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
   // gallery 16th century) and Historic England 1334982 as quoted (the gate
   // tower late 15th century; the top terrace wall early 17th). Nothing before
   // c. 1370 is shown. All hedged in the phase notes.
+  // Hadrian's Wall at Sewingshields (components/hadriansWall.ts), one stretch
+  // through time. Dates: Wikipedia 'Hadrian's Wall', 'Turret (Hadrian's Wall)',
+  // 'Antonine Wall', 'Milecastle 34', 'Milecastle 35'; Historic England 1045001
+  // (the farmhouse), as quoted in search results. Approximate dates are hedged
+  // in lib/monumentPhases.ts. Only '' and '-ruin' are files on disk; the globe
+  // builds the others on its own terrain (lib/gwDrape.ts, lib/hwStages.ts).
+  'hadrians-wall': [
+    { from: 122, suffix: '-b20' },  // building begins under Hadrian (c. 122)
+    { from: 128, suffix: '' },      // most of the Wall built in about six years (approximate)
+    { from: 142, suffix: '-b40' },  // the Antonine Wall begun; turrets left, many robbed of stone
+    { from: 162, suffix: '' },      // back on Hadrian's Wall (c. 162; some say 164): turrets rebuilt
+    { from: 200, suffix: '-b55' },  // late 2nd or early 3rd century: the turrets here demolished (approximate)
+    { from: 410, suffix: '-b70' },  // end of Roman rule in Britain (c. 410, approximate)
+    { from: 1300, suffix: '-b85' }, // longhouses in Milecastle 35 (13th-16th c.); a tower here by 1415
+    { from: 1800, suffix: '-b90' }, // Sewingshields farmhouse, early 1800s, partly of Roman stone
+    { from: 1980, suffix: '-ruin' }, // after the 1978-80 digs: today's consolidated remains
+  ],
   'haddon-hall': [
     { from: 1370, suffix: '-b20' }, // the medieval house (reconstructed)
     { from: 1480, suffix: '-b45' }, // the gate tower and the ranges round both courtyards

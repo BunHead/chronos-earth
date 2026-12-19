@@ -33,8 +33,11 @@ export const GW_DRAPED_MODELS: readonly string[] = [
   'great-wall-mutianyu', 'great-wall-gubeikou', 'great-wall-jinshanling', 'great-wall-simatai',
   'great-wall-huangyaguan', 'great-wall-laolongtou',
 ];
+/** Hadrian's Wall (components/hadriansWall.ts) is draped the same way: a
+ * long wall over the Whin Sill crags cannot stand as one rigid mesh either. */
+export const HW_DRAPED_MODEL = 'hadrians-wall';
 export function isDrapedModel(model: string): boolean {
-  return GW_DRAPED_MODELS.includes(model);
+  return GW_DRAPED_MODELS.includes(model) || model === HW_DRAPED_MODEL;
 }
 
 type Status = 'sampling' | 'ready' | 'failed';
@@ -90,12 +93,21 @@ export function requestDrape(viewer: Cesium.Viewer, model: string, onChange: () 
   states.set(model, state);
   void (async () => {
     try {
-      const { GW_GLOBE_MODELS, gwDrapePoints } = await import('../components/greatWallSections');
-      const { GW_SECTIONS } = await import('../data/greatWallSections');
-      const key = GW_GLOBE_MODELS[model];
-      const pin = GW_SECTIONS[key].pin;
-      const origin = { lat: pin.lat, lon: pin.lon };
-      const pts = gwDrapePoints(key);
+      let origin: { lat: number; lon: number };
+      let pts: Array<[number, number]>;
+      if (model === HW_DRAPED_MODEL) {
+        const { hwDrapePoints } = await import('../components/hadriansWall');
+        const { HW_DATA } = await import('../data/hadriansWall');
+        origin = { ...HW_DATA.origin };
+        pts = hwDrapePoints();
+      } else {
+        const { GW_GLOBE_MODELS, gwDrapePoints } = await import('../components/greatWallSections');
+        const { GW_SECTIONS } = await import('../data/greatWallSections');
+        const key = GW_GLOBE_MODELS[model];
+        const pin = GW_SECTIONS[key].pin;
+        origin = { lat: pin.lat, lon: pin.lon };
+        pts = gwDrapePoints(key);
+      }
       const cartos = pts.map(([x, z]) => {
         const ll = frameToDegrees(origin, x, z);
         return Cesium.Cartographic.fromDegrees(ll.lon, ll.lat);
@@ -140,10 +152,16 @@ export function drapeUri(model: string, suffix: string, onChange: () => void): s
   void (async () => {
     try {
       const THREE = await import('three');
-      const { GW_GLOBE_MODELS, buildGreatWallDraped, gwKindForSuffix } = await import('../components/greatWallSections');
-      const key = GW_GLOBE_MODELS[model];
       const group = new THREE.Group();
-      const built = buildGreatWallDraped(group, key, gwKindForSuffix(key, suffix), s.heights!);
+      let built: { refM: number } | null;
+      if (model === HW_DRAPED_MODEL) {
+        const { buildHadriansWallDraped, hwKindForSuffix } = await import('../components/hadriansWall');
+        built = buildHadriansWallDraped(group, hwKindForSuffix(suffix), s.heights!);
+      } else {
+        const { GW_GLOBE_MODELS, buildGreatWallDraped, gwKindForSuffix } = await import('../components/greatWallSections');
+        const key = GW_GLOBE_MODELS[model];
+        built = buildGreatWallDraped(group, key, gwKindForSuffix(key, suffix), s.heights!);
+      }
       if (!built) throw new Error('too few heights');
       const blob = await toGlb(group);
       if (states.get(model) !== s) return; // reset while building

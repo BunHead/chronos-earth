@@ -306,6 +306,32 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
+    // Hadrian's Wall at Sewingshields (components/hadriansWall.ts); the globe
+    // swaps the same stages by date (lib/stageTable.ts). Sources and hedges in
+    // the component. Only the Wall's own name matches (not its forts).
+    match: "hadrian's wall",
+    phases: [
+      { fromYear: 122, yearLabel: 'c. 122', label: 'Building the Wall', model: 'hadrians-wall', build: 0.2,
+        note: 'Before this, the frontier was the Stanegate road and its forts, a few km to the south. Building began in about 122 under the Emperor Hadrian, by soldiers of three legions. Turrets and milecastles went up first, then the wall between them. Here it was stone from the start (further west it was first built of turf). Turret 34A is shown only marked out: it seems to have been built late. Which stretches were finished first is a picture, not a record.' },
+      { fromYear: 128, yearLabel: 'c. 128', label: 'The Wall in use', model: 'hadrians-wall', build: 1,
+        note: 'Most of the Wall took about six years. A stone wall about 4.5 m high, a turret every third of a Roman mile and a small fort (milecastle) with a gate every mile. From Milecastle 34 eastwards a ditch lies in front; on Sewingshields Crags none was needed. Whether the top had a walkway or battlements is not known. The Vallum earthwork to the south is not drawn: its line here could not be read from open data.' },
+      { fromYear: 142, yearLabel: 'c. 142', label: 'The frontier moves north', model: 'hadrians-wall', build: 0.4,
+        note: 'The Emperor Antoninus Pius began a new turf wall in Scotland, the Antonine Wall, in about 142. Hadrian’s Wall was left with few men. Many turrets were robbed of stone at this time. How much each turret here lost is a guess.' },
+      { fromYear: 162, yearLabel: 'c. 162', label: 'Back to Hadrian’s Wall', model: 'hadrians-wall', build: 1,
+        note: 'The Antonine Wall was given up in about 162 (some sources say 164) and the army came back. The turrets were rebuilt and manned again. The Military Way, a road behind the Wall, was probably built soon after; it is not drawn.' },
+      { fromYear: 200, yearLabel: 'c. 200', label: 'Turrets taken down', model: 'hadrians-wall', build: 0.55,
+        note: 'In the late 2nd or early 3rd century the turrets in this part of the Wall (from 33B to 41B) were given up and taken down, and the gap in the wall behind each was filled. Milecastle 35 got new buildings on its east and west sides. Where they stood inside is a guess.' },
+      { fromYear: 410, yearLabel: 'c. 410', label: 'After Rome', model: 'hadrians-wall', build: 0.7,
+        note: 'Roman rule in Britain ended in about 410; when the last soldiers left this stretch is not known. With nobody to mend it, roofs fell in. The Wall still stood tall: Bede, who died in 735, gave it as 12 feet (about 3.7 m) high where he knew it.' },
+      { fromYear: 1300, yearLabel: 'c. 1300', label: 'Medieval farms and a tower', model: 'hadrians-wall', build: 0.85,
+        note: 'The Wall became a quarry. Between the 1200s and 1500s two longhouses were built inside Milecastle 35, of its stone (their size and thatch are a guess). Sewingshields had a tower, called a castle in a list of 1415. Nothing of it shows today and its exact place is not known: it is drawn at Wikidata’s point, and its look is a guess.' },
+      { fromYear: 1800, yearLabel: 'early 1800s', label: 'A farm of Roman stone', model: 'hadrians-wall', build: 0.9,
+        note: 'Sewingshields farmhouse was built in the early 1800s; its back wall is squared stone taken from the Wall (Historic England). It stands on the site of Turret 34B. The farm buildings drawn are today’s, from OpenStreetMap; which stood then is not known. When the tower fell is not known either.' },
+      { fromYear: 1980, yearLabel: 'today', label: 'Today', model: 'hadrians-wall', build: 1, state: 'ruin',
+        note: 'Turret 34A was consolidated in 1912 and 1971 and Milecastle 35 after digs in 1978-80 (its medieval houses were removed then). Milecastle 34 has no remains: a walled clump of trees marks it. The Wall became a World Heritage Site in 1987 and the Hadrian’s Wall Path opened in 2003. Heights of what shows today are judged.' },
+    ],
+  },
+  {
     // Haddon Hall (components/haddonHall.ts); the globe swaps the same stages
     // by date (lib/stageTable.ts). Sources and hedges in the component.
     match: 'haddon hall',

@@ -17,6 +17,7 @@
  * the Captain's Westminster check reads otherwise.
  */
 import { isDrapedModel, drapePlacement, drapeStatus, drapeUri, requestDrape, resetDrapes } from './gwDrape';
+import { hwStockSuffix } from './hwStages';
 import WESTMINSTER_PLAN from '../data/westminster-plan.json';
 import BUCKINGHAM_PLAN from '../data/buckingham-plan.json';
 import { periodGround, periodTrees, PERIOD_GROUND_UNTIL } from './buckinghamGround';
@@ -422,6 +423,13 @@ const PLACEMENTS: Placement[] = [
   // is 126.8 m (AWS Terrain Tiles), so sinking it 20.8 m puts its ground on
   // the real ground at the pin. Attached to the existing pin (cur-haddon-hall,
   // from 1087); the model itself stands from c. 1370 (STAGE_TABLE).
+  // Hadrian's Wall: one real stretch at Sewingshields, Turret 35A to Turret 33B
+  // (components/hadriansWall.ts), in true metres round a point on the Wall line;
+  // the app's pin (Q57357, 55.0242, -2.2925) lies 450 m SSE of it. Like the Great
+  // Wall sections it is DRAPED on the globe's own terrain (lib/gwDrape.ts);
+  // sinkM (its baked ground at the origin) is only the fallback. Stages by date
+  // in STAGE_TABLE, from c. 122 to today.
+  { model: 'hadrians-wall', title: "Hadrian's Wall", lat: 55.0272, lon: -2.2971, builtYear: 122, sinkM: 45.4 },
   { model: 'haddon-hall', title: 'Haddon Hall', lat: 53.1939, lon: -1.6498, builtYear: 1370, sinkM: 20.8 },
   // The White House (components/whiteHouse.ts), in true metres round the main
   // block's centroid in OpenStreetMap (ODbL; no aerial photo used to place it).
@@ -1199,7 +1207,9 @@ function resolveModel(entity: Cesium.Entity, p: Placement): void {
   const model = p.model;
   const { suffix: staged, bornYear } = stageFor(p.model, p.builtYear, curYear);
   // Only ever point at a stage glb we actually exported; else fall back to base.
-  let suffix = staged && theManifest[`${model}${staged}`]?.footprint ? staged : '';
+  // Hadrian's Wall builds every stage in the browser (lib/gwDrape.ts) and maps
+  // a stage with no file to its stock file below (lib/hwStages.ts).
+  let suffix = staged && (theManifest[`${model}${staged}`]?.footprint || model === 'hadrians-wall') ? staged : '';
   // The ruin we know overrides once its date arrives.
   if (p.ruinYear != null && curYear >= p.ruinYear && theManifest[`${model}-ruin`]?.footprint) {
     suffix = '-ruin';
@@ -1232,6 +1242,9 @@ function resolveModel(entity: Cesium.Entity, p: Placement): void {
 
   if (!entity.model) return;
   if (isDrapedModel(model) && entity.show && gateDraped(entity, p, suffix)) return;
+  // Hadrian's Wall keeps only two stage files on disk (lib/hwStages.ts): when
+  // it cannot be draped, the nearer of the two stands in for the stage.
+  if (model === 'hadrians-wall') suffix = hwStockSuffix(suffix);
   const uri = `./models/${fileFor(model + suffix)}.glb`;
   const current = (entity.model.uri as Cesium.Property | undefined)?.getValue(Cesium.JulianDate.now());
   if (current !== uri) entity.model.uri = new Cesium.ConstantProperty(uri);
