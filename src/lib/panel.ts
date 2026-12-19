@@ -228,6 +228,10 @@ export function monumentModelForName(name: string): string | null {
   // Haddon Hall near Bakewell: a medieval and Tudor manor house round two
   // courtyards, not a castle (haddonHall.ts). Only its own name routes here.
   if (/haddon hall/.test(n)) return 'haddon-hall';
+  // Hadrian's Wall: one real stretch at Sewingshields through its history
+  // (hadriansWall.ts). Only the Wall's own name: its forts, milecastles and
+  // turrets (their own pins) keep what they had.
+  if (/^(the )?hadrian['’]?s wall$/.test(n.trim())) return 'hadrians-wall';
   // The White House, Washington, D.C., through its history (whiteHouse.ts).
   // Narrow on purpose: the town of White House, Tennessee (q2787872), is named
   // plain "White House" and must never borrow it.

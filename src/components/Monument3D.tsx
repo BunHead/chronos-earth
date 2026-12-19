@@ -41,6 +41,7 @@ import { buildWollatonHall } from './wollatonHall';
 import { buildDerbyCathedral } from './derbyCathedral';
 import { buildPeverilCastle } from './peverilCastle';
 import { buildHaddonHall } from './haddonHall';
+import { buildHadriansWall } from './hadriansWall';
 import { buildWhiteHouse } from './whiteHouse';
 import { buildRoyalMile } from './royalMile';
 import { buildGreatWallSection, isGwSectionModel, SPECS as GW_SPECS, GW_SECTION_MODELS } from './greatWallSections';
@@ -5960,6 +5961,12 @@ export function buildModel(
     ground = '#6d8d48';
     buildHaddonHall(group, buildFrac);
     group.userData.selfRuined = true;
+  } else if (model === 'hadrians-wall') {
+    // Hadrian's Wall at Sewingshields, AD 122 to today (hadriansWall.ts): the
+    // OSM line, turrets and milecastles in true metres. A representation. It
+    // builds its own ruin (today's consolidated remains).
+    ground = '#6c7a46';
+    buildHadriansWall(group, buildFrac, ruined);
   } else if (model === 'white-house') {
     // The White House, Washington, D.C., from Hoban's house (1792) to the new
     // East Wing under construction (2026), through its history (whiteHouse.ts).

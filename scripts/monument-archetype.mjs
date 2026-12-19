@@ -151,7 +151,7 @@ export const VALID_MODELS = [
   // Scotland.
   'edinburgh-castle', 'royal-mile', 'canongate',
   // England.
-  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'hardwick-hall', 'wollaton-hall', 'derby-cathedral', 'peveril-castle', 'haddon-hall',
+  'nottingham-castle', 'chatsworth', 'crooked-spire', 'bolsover-castle', 'hardwick-hall', 'wollaton-hall', 'derby-cathedral', 'peveril-castle', 'haddon-hall', 'hadrians-wall',
   // Bavaria.
   'neuschwanstein',
   // Sydney.
@@ -247,6 +247,7 @@ const KEYWORD_RULES = [
   { rule: "Derby Cathedral keyword (All Saints: the 16th-century tower and Gibbs's church)", model: 'derby-cathedral', re: /derby cathedral|cathedral church of all saints,? derby|all saints'? (church|cathedral),? derby/ },
   { rule: 'Peveril Castle keyword (the crag at Castleton and its fragmentary ruin, not an intact keep)', model: 'peveril-castle', re: /peveril castle|castleton castle/ },
   { rule: 'Haddon Hall keyword (the medieval and Tudor manor house near Bakewell, not a castle)', model: 'haddon-hall', re: /haddon hall/ },
+  { rule: "Hadrian's Wall, the Wall's own name only (one stretch at Sewingshields through time)", model: 'hadrians-wall', re: /^(the )?hadrian['’]?s wall$/ },
   { rule: 'White House keyword (Washington, D.C.; never the Tennessee town named plain "White House")', model: 'white-house', re: /^\s*the white house\s*$|white house,? washington|white house state ballroom/ },
   { rule: 'Neuschwanstein keyword (its ridge and the Palas, before the castle bucket)', model: 'neuschwanstein', re: /neuschwanstein/ },
   { rule: 'The Shard keyword', model: 'shard', re: /the shard|shard london/ },
