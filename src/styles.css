@@ -3784,3 +3784,43 @@ a.credit-link:focus-visible {
     @starting-style { opacity: 1; }
   }
 }
+
+.trail-card {
+  position: absolute;
+  top: 18%;
+  left: 12px;
+  width: min(21rem, calc(100% - 24px));
+  max-height: 48%;
+  overflow: auto;
+  z-index: 15;
+}
+.trail-card, .text-history .life-trail {
+  background: #102239;
+  color: #fff;
+  border: 1px solid #95adc6;
+  border-radius: 14px;
+  padding: 14px;
+  box-sizing: border-box;
+  line-height: 1.45;
+}
+.life-trail label { font-weight: 700; }
+.life-trail select { display: block; width: 100%; margin: 6px 0 10px; }
+.life-trail p { margin: 6px 0; }
+.life-trail b, .life-trail a, .text-history .life-trail a { color: #ffe08a; }
+.trail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.trail-card button, .life-trail select, .text-history .life-trail button {
+  color: white;
+  background: #203e60;
+  border: 1px solid #a5bfd9;
+  border-radius: 6px;
+  font: inherit;
+  min-height: 40px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.trail-card > button { margin-top: 8px; }
+.life-trail button:disabled { opacity: .65; cursor: default; }
+.trail-card :focus-visible, .text-history .life-trail :focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 2px;
+}

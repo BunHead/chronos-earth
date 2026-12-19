@@ -21,6 +21,7 @@ const LITE_WHY: Record<LiteReason, string> = {
 };
 
 interface AppMenuProps {
+  onTrails: () => void;
   tours: Tour[];
   onStartTour: (t: Tour) => void;
   onShare: () => void;
@@ -52,7 +53,7 @@ interface AppMenuProps {
  * controls (story tours, settings, about) so the globe stays uncluttered.
  * More settings (themes/skins, captions, text size) slot in here as they land.
  */
-export default function AppMenu({ tours, onStartTour, onShare, onAbout, onManifest, skyOpen, onToggleSky, compassOpen, onToggleCompass, seaOpen, onToggleSea, reduceMotion, onReduceMotion, gpuBorderCache, onGpuBorderCache, figureDensity, onFigureDensity, skin, onSkin, tone, onTone }: AppMenuProps) {
+export default function AppMenu({ onTrails, tours, onStartTour, onShare, onAbout, onManifest, skyOpen, onToggleSky, compassOpen, onToggleCompass, seaOpen, onToggleSea, reduceMotion, onReduceMotion, gpuBorderCache, onGpuBorderCache, figureDensity, onFigureDensity, skin, onSkin, tone, onTone }: AppMenuProps) {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<'root' | 'tours' | 'settings'>('root');
   const ref = useRef<HTMLDivElement>(null);
@@ -177,6 +178,7 @@ export default function AppMenu({ tours, onStartTour, onShare, onAbout, onManife
           {view === 'tours' && (
             <>
               <button className="app-menu-item back" onClick={() => setView('root')}>‹ Back</button>
+              <button className="app-menu-item" onClick={() => { close(); onTrails(); }}>Life Trails</button>
               {tours.map((t) => (
                 <button key={t.id} className="app-menu-item tour" onClick={() => { close(); onStartTour(t); }}>
                   <span className="app-menu-emoji">{t.emoji}</span>
