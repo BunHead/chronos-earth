@@ -11,6 +11,10 @@ import MESO_TEMPLES from '../data/meso-temples.json';
 import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
 import { HADDON_FIT_WIDTH_M } from './haddonFit';
 import { HW_FIT_WIDTH_M } from './hwStages';
+import {
+  AMPH_EARTH, AMPH_ELJEM, AMPH_NIMES, BENT, CASTLE, CESTIUS, DJOSER, HILLFORT, MEROE, PYRAMID_GENERIC, RED,
+  ROMAN_FORT, SACRE_COEUR, genericPyramidWidth,
+} from './archetypeDims';
 
 export interface MonumentFit {
   /** Real-world footprint width in metres. */
@@ -22,6 +26,33 @@ export interface MonumentFit {
 // Specific, well-known monuments — real footprint (m) and facing where known.
 // `match` is a lowercase substring of the title (first hit wins).
 const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
+  // The Monument Model Audit's remade archetypes (Dec 2026), each in true
+  // metres (lib/archetypeDims.ts): a named site at its own published size.
+  // Before 'giza' and the rest — first hit wins.
+  { match: 'pyramid of djoser', widthM: DJOSER.extentM, facingDeg: 0 },
+  { match: 'bent pyramid', widthM: BENT.extentM, facingDeg: 0 },
+  { match: 'red pyramid', widthM: RED.extentM, facingDeg: 0 },
+  { match: 'pyramid of cestius', widthM: CESTIUS.extentM, facingDeg: 0 },
+  { match: 'pyramids of meroe', widthM: MEROE.extentM, facingDeg: 0 },
+  // Pyramids drawn with the generic complex, at their own base (Lehner 2008:
+  // Sahure 78.75 m; Senusret III 105 m), so the court scales with them.
+  { match: 'pyramid of sahure', widthM: genericPyramidWidth(78.75), facingDeg: 0 },
+  { match: 'senusret iii', widthM: genericPyramidWidth(105), facingDeg: 0 },
+  { match: 'amphitheater of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 0 },
+  { match: 'amphitheatre of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 0 },
+  { match: 'arena of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 0 },
+  { match: 'el jem', widthM: AMPH_ELJEM.extentM, facingDeg: 0 },
+  { match: 'el djem', widthM: AMPH_ELJEM.extentM, facingDeg: 0 },
+  // Maiden Castle, Dorset: 19 ha inside its ramparts (Sharples 1991, as given
+  // by Wikipedia), about 2.2 times as long as it is wide. Its long axis with
+  // the ramparts comes to roughly 850 m — an estimate from the area, stated.
+  { match: 'maiden castle', widthM: 850, facingDeg: 0 },
+  // The Saalburg's cohort fort: 3.2 ha (Wikipedia), about 221 × 147 m inside
+  // the wall; the fort plan's 140 m long side scaled to its 221 m.
+  { match: 'saalburg', widthM: Math.round((ROMAN_FORT.extentM * 221) / ROMAN_FORT.fortZ), facingDeg: 0 },
+  // The Sacré-Cœur: 85 m long, its portico facing south over Paris.
+  { match: 'sacré-cœur', widthM: SACRE_COEUR.extentM, facingDeg: 0 },
+  { match: 'sacre-coeur', widthM: SACRE_COEUR.extentM, facingDeg: 0 },
   // The Giza pyramids, each its own true-metre model (Monument3D buildGizaPart):
   // widths are the real bases (Wikipedia; Verner 2007). Before 'giza' — first hit wins.
   { match: 'pyramid of khufu', widthM: 230.33, facingDeg: 0 },
@@ -104,12 +135,25 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // footprint and the site stands at scale 1; north-aligned like Giza.
   'stonehenge-site': { widthM: 124.3, facingDeg: 0 },
   'round-barrow': { widthM: 24, facingDeg: 0 },
-  pyramid: { widthM: 200, facingDeg: 0 },
+  // The remade archetypes (Monument Model Audit, Dec 2026) are authored in
+  // true metres (lib/archetypeDims.ts): widthM is each one's own extent, so a
+  // site of the typical size stands at scale 1.
+  pyramid: { widthM: PYRAMID_GENERIC.extentM, facingDeg: 0 },
+  'pyramid-djoser': { widthM: DJOSER.extentM, facingDeg: 0 },
+  'pyramid-bent': { widthM: BENT.extentM, facingDeg: 0 },
+  'pyramid-red': { widthM: RED.extentM, facingDeg: 0 },
+  'pyramid-cestius': { widthM: CESTIUS.extentM, facingDeg: 0 },
+  'pyramid-meroe': { widthM: MEROE.extentM, facingDeg: 0 },
+  hillfort: { widthM: HILLFORT.extentM, facingDeg: 0 },
+  'roman-fort': { widthM: ROMAN_FORT.extentM, facingDeg: 0 },
+  'amphitheatre-masonry': { widthM: AMPH_NIMES.extentM, facingDeg: 0 },
+  'amphitheatre-great': { widthM: AMPH_ELJEM.extentM, facingDeg: 0 },
+  'sacre-coeur': { widthM: SACRE_COEUR.extentM, facingDeg: 0 },
   'stepped-pyramid': { widthM: 120, facingDeg: 0 },
   sphinx: { widthM: 73, facingDeg: 90 },
   circle: { widthM: 40, facingDeg: 0 },
   settlement: { widthM: 90, facingDeg: 0 },
-  castle: { widthM: 120, facingDeg: 0 },
+  castle: { widthM: CASTLE.extentM, facingDeg: 0 },
   mansion: { widthM: 65, facingDeg: 0 },
   cathedral: { widthM: 110, facingDeg: 90 },
   'greek-temple': { widthM: 65, facingDeg: 90 },
@@ -118,7 +162,7 @@ const BY_MODEL: Record<string, MonumentFit> = {
   pagoda: { widthM: 30, facingDeg: 0 },
   lighthouse: { widthM: 25, facingDeg: 0 },
   'leaning-tower': { widthM: 21, facingDeg: 0 }, // widest axis N–S: 18.8 m base steps plus the ~3.9 m southward lean of the top; facing 0 keeps the authored +Z lean pointing south
-  amphitheatre: { widthM: 150, facingDeg: 0 },
+  amphitheatre: { widthM: AMPH_EARTH.extentM, facingDeg: 0 },
   // The true-metre Colosseum (components/colosseum.ts): 189 m on its long axis,
   // authored east–west and turned 19.5° clockwise to the real bearing (109.5°).
   colosseum: { widthM: 189, facingDeg: -19.5 },

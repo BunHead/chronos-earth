@@ -102,13 +102,16 @@ describe('the true-metre Colosseum', () => {
     expect(south).toBeLessThan(36);
   });
 
-  it('keyword routing still leaves other amphitheatres on the stylised archetype', () => {
-    // Event and audit name rules stay on 'amphitheatre' so Verona, El Jem and
-    // the rest are not given the Rome-specific true-metre model. The curated
-    // globe pin is wired separately in globeModels.ts to 'colosseum'.
+  it('keyword routing leaves other amphitheatres on the generic archetypes, never the Rome-specific model', () => {
+    // Event and audit name rules never send Verona, El Jem and the rest to the
+    // Rome-specific true-metre model. The curated globe pin is wired
+    // separately in globeModels.ts to 'colosseum'. Since the Monument Model
+    // Audit's redo (Dec 2026) El Jem has the three-storey form
+    // (amphitheatres.ts); the plain name rule stays on 'amphitheatre'.
     expect(monumentModelForName('Colosseum')).toBe('amphitheatre');
     expect(auditModelForName('Colosseum')).toBe('amphitheatre');
-    expect(monumentModelForName('El Djem Amphitheatre')).toBe('amphitheatre');
+    expect(monumentModelForName('El Djem Amphitheatre')).toBe('amphitheatre-great');
+    expect(monumentModelForName('El Djem Amphitheatre')).not.toBe('colosseum');
     expect(VALID_MODELS).toContain('colosseum');
     expect(VALID_MODELS).toContain('amphitheatre');
   });

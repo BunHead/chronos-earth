@@ -337,6 +337,24 @@ letter — every rule here was paid for with a real failure.
   terrain south of the Wall there is smooth (no LIDAR detail): earthworks whose
   line cannot be read are left out and the notes say so.
 
+- The generic archetypes remade (Monument Model Audit follow-up, Dec 2026:
+  pyramids.ts, castles.ts, amphitheatres.ts, sacreCoeur.ts). A generic form is
+  still built in TRUE METRES at a size TYPICAL of its class, and its info-panel
+  note (lib/archetypeNote.ts) begins "A generic representation, not a model of
+  this site". Its fit widthM is its own extent (lib/archetypeDims.ts), so a
+  typical site stands at scale 1 and a named one scales to its published size.
+  Generic placements only ever show the BASE file: stage files for a generic
+  archetype are wasted pieces unless a curated placement uses them.
+- A ditch cannot be dug: the export stands a model on its lowest point, so a
+  ditch below y = 0 lifts the whole model. Draw ditches as dark bands at ground
+  level and say so in the note.
+- Kit models flushed with `{ matte: { side: THREE.DoubleSide } }` need no care
+  over winding for roofs and banks; glTF keeps `doubleSided`.
+- Keyword routing: JavaScript's `\b` treats every non-ASCII letter as a
+  non-word character, so `/\bur\b/` matched "Cœur" (Sacré-Cœur went to the
+  ziggurat). Use letter-aware look-arounds with the `u` flag:
+  `(?<![\p{L}\p{N}])ur(?![\p{L}\p{N}])`.
+
 ## Review gates (all must pass before ship)
 
 `npx tsc --noEmit` · `npx vitest run` (167+) · `npm run build` · renders read

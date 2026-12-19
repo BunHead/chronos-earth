@@ -148,6 +148,26 @@ const NO_3D_NAMES = new Set([
   // "church" would call up the twin-towered Gothic cathedral, which a modest
   // parish church with one west tower and broach spire is not. Photo only.
   "st bartholomew's church, clay cross",
+  // Monument Model Audit follow-up, Dec 2026 (docs/audit/monument-models,
+  // finding 7.1): rows the keyword cascade sent to a model that misdraws them.
+  'eragiza', // a Syrian town: "giza" matched inside its name
+  'etruscan pyramid of bomarzo', // a stepped altar cut in a boulder, not a pyramid
+  'great pyramid of cholula', // a stepped platform buried under a hill, a church on top
+  'roman amphitheater at guildhall, london', // footings under the Guildhall yard, not a standing building
+  'erroneous duplicate: corinth roman amphitheater', // a data error, not a monument
+  'basilica aemilia', // a Roman civic hall, footings in the Forum
+  'bir ftouha basilica', // excavated footings of an early Christian church
+  'knowlton church and earth works', // a roofless Norman church inside a henge
+  'woodhenge', // rings of timber posts, not stone
+  'castle dykes', // a henge, not a castle
+  'ladle hill iron age fort', // an UNFINISHED hill fort: its ramparts were never completed
+  'maen castle', // a cliff castle: one rampart across a headland, not an oval hill fort
+  'italic temple of castel di ieri', // a temple
+  'château-bas (roman temple)', // a temple
+  'castle acre priory', // a ruined priory
+  'cape coast castle', // a whitewashed coastal trade fort, like Elmina
+  'osu castle', // a whitewashed coastal trade fort, like Elmina
+  'fort ross', // a timber stockade
 ]);
 
 /** Pick a 3D model for an imported monument event from its name, so every
@@ -161,17 +181,37 @@ export function monumentModelForName(name: string): string | null {
   // Mesopotamian temple-mountains, before the Mesoamerican row below claims
   // them: a ziggurat is buttressed mud brick with a triple stair, not a Maya
   // platform. Eridu, Ur, Uruk, Nippur, Lagash all resolve here.
-  if (/ziggurat|eridu|nippur|lagash|\buruk\b|\bur\b|babylon|etemenanki/.test(n)) return 'ziggurat';
-  if (/teotihuac|tikal|chich[eé]n|taj[ií]n|monte alb|borobudur|ziggurat|uxmal|cop[aá]n|caracol|cahokia|templo mayor|step pyramid/.test(n))
+  // The Sacré-Cœur, Paris: its own domed basilica (sacreCoeur.ts). Before the
+  // ziggurat row, whose "ur" once matched inside "cœur" (audit finding 7.1).
+  if (/sacr[eé][- ]c(œ|oe)ur|basilique du sacr|sacred heart basilica,? (of )?(paris|montmartre)/.test(n)) return 'sacre-coeur';
+  // "ur" and "uruk" as whole WORDS in any script: JavaScript's \b takes "œ"
+  // (and every non-ASCII letter) for a non-word character, so \bur\b matched
+  // "Cœur" (Sacré-Cœur, Cœur Défense). Letter-aware look-arounds do not.
+  if (/ziggurat|eridu|nippur|lagash|(?<![\p{L}\p{N}])(uruk|ur)(?![\p{L}\p{N}])|babylon|etemenanki/u.test(n)) return 'ziggurat';
+  // The Step Pyramid of Djoser, before the Mesoamerican row's "step pyramid".
+  if (/djoser|zoser|step pyramid of saqqara/.test(n)) return 'pyramid-djoser';
+  // "monte alb" alone also caught Sant'Egidio del Monte ALBino's aqueduct.
+  if (/teotihuac|tikal|chich[eé]n|taj[ií]n|monte alb[aá]n|borobudur|ziggurat|uxmal|cop[aá]n|caracol|cahokia|templo mayor|step pyramid/.test(n))
     return 'stepped-pyramid';
   if (/sphinx/.test(n)) return 'sphinx'; // before pyramid — "Sphinx of Giza"
-  if (/pyramid|giza/.test(n)) return 'pyramid';
+  // Pyramids with their own true-metre models (pyramids.ts), then the
+  // generic Egyptian pyramid complex. "giza" only as a word: "Eragiza" is a town.
+  if (/bent pyramid/.test(n)) return 'pyramid-bent';
+  if (/red pyramid/.test(n)) return 'pyramid-red';
+  if (/pyramid of (gaius )?cestius|piramide cestia/.test(n)) return 'pyramid-cestius';
+  if (/pyramids? (of|at) mero[eë]|mero[eë] pyramids?/.test(n)) return 'pyramid-meroe';
+  if (/pyramid|\bgiza\b/.test(n)) return 'pyramid';
   if (/stonehenge/.test(n)) return 'stonehenge';
   if (/henge|stone circle|carnac|avebury/.test(n)) return 'circle';
   if (/aqueduct|pont du gard/.test(n)) return 'aqueduct';
   if (/pagoda/.test(n)) return 'pagoda';
   if (/lighthouse|pharos/.test(n)) return 'lighthouse';
   if (/leaning tower|torre di pisa/.test(n)) return 'leaning-tower';
+  // Amphitheatres in true metres (amphitheatres.ts): Nîmes's two arcaded
+  // storeys (Arles and Verona are its kind), El Jem's three (Capua's too),
+  // and the earth-banked provincial kind for every other.
+  if (/^(?=.*(amphithea|arena|ar[eè]nes))(?=.*(n[iî]mes|\barles\b|verona|\bpula\b))/.test(n)) return 'amphitheatre-masonry';
+  if (/^(?=.*(amphithea|colise))(?=.*(el d?jem|thysdrus|capua))/.test(n)) return 'amphitheatre-great';
   if (/colosseum|colise|amphitheatre|amphitheater/.test(n)) return 'amphitheatre';
   // London landmarks — matched BEFORE the generic castle/palace bucket below, so
   // "Buckingham Palace" and "Palace of Westminster" get their own facades.
@@ -189,7 +229,9 @@ export function monumentModelForName(name: string): string | null {
   // it, so it gets no 3D at all: prefer none to a wrong one. Matched on the
   // name rather than added to NO_3D_NAMES so the apostrophe can't defeat it.
   if (/ruins? of st\.? paul/.test(n)) return null;
-  if (/st\.? paul/.test(n)) return 'st-pauls';
+  // London's St Paul's only: "St Paul" alone sent Mdina's cathedral, two
+  // churches and a Roman villa to Wren's dome (audit finding 7.1).
+  if (/^(st\.?|saint) paul'?s cathedral(,? london)?$/.test(n.trim())) return 'st-pauls';
   if (/tower of london|white tower/.test(n)) return 'tower-of-london';
   // Edinburgh Castle on Castle Rock, through its history (edinburghCastle.ts) —
   // before the generic castle bucket, which gave it a square fort on flat grass.
@@ -284,7 +326,15 @@ export function monumentModelForName(name: string): string | null {
   // Word-boundaried so bridges/parks aren't dragged in: "Forth Bridge" no longer
   // matches "fort", "Brimstone Hill Fortress National Park" no longer matches
   // "fort". Real castles/forts/palaces get the dedicated castle model.
-  if (/\b(castle|castel|fort|citadel|palace|palais|alc[aá]zar|ch[aâ]teau|kremlin)\b|alhambra/.test(n))
+  // Forts that are not castles get their own forms (castles.ts), and those
+  // with no honest model get none, BEFORE the castle bucket: a fortlet is too
+  // small for the fort plan; Gorgan's forts are Sasanian, not Roman.
+  if (/\bfortlet\b|great wall of gorgan/.test(n)) return null;
+  if (/\bhill ?fort\b|^(maiden|barbury|maesbury|ch[uû]n) castle$/.test(n.trim())) return 'hillfort';
+  if (/\broman (auxiliary )?fort\b|\bauxiliary fort\b|^saalburg\b|^rough castle$|^unnamed fort\b/.test(n.trim())) return 'roman-fort';
+  // Palaces are not castles (audit finding 7.1): a palace has no keep and no
+  // curtain, so "palace"/"palais" no longer call the castle up.
+  if (/\b(castle|castel|fort|citadel|alc[aá]zar|ch[aâ]teau|kremlin)\b|alhambra/.test(n))
     return 'castle';
   if (/cathedral|basilica|minster|abbey|church|notre-dame|sagrada|duomo/.test(n)) return 'cathedral';
   if (/parthenon|acropolis|greek temple|temple of (zeus|apollo|artemis|athena|poseidon|hera)/.test(n))
@@ -313,7 +363,11 @@ export function resolveMonumentModel(site: AncientSite): string | null {
   // below-surface three in MODEL_BY_ID) get one; the rest — the maps — get
   // NO 3D button: prefer none to a wrong one.
   if (site.category === 'precursor-hypothesis') return null;
-  return 'megalith';
+  // NO DEFAULT MODEL (Monument Model Audit, finding 7.1). The old fallback
+  // stood seven generic stones on any curated site with no rule: the Kalambo
+  // Falls wooden structure, the Nazca Lines, Bruniquel Cave's stalagmite
+  // rings. Truly megalithic sites reach 'megalith' through MODEL_BY_ID.
+  return null;
 }
 
 export function siteToPanel(site: AncientSite): PanelContent {

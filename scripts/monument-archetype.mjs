@@ -134,6 +134,26 @@ export const NO_3D_NAMES = new Set([
   // "church" would call up the twin-towered Gothic cathedral, which a modest
   // parish church with one west tower and broach spire is not. Photo only.
   "st bartholomew's church, clay cross",
+  // Monument Model Audit follow-up, Dec 2026 (docs/audit/monument-models,
+  // finding 7.1): rows the keyword cascade sent to a model that misdraws them.
+  'eragiza', // a Syrian town: "giza" matched inside its name
+  'etruscan pyramid of bomarzo', // a stepped altar cut in a boulder, not a pyramid
+  'great pyramid of cholula', // a stepped platform buried under a hill, a church on top
+  'roman amphitheater at guildhall, london', // footings under the Guildhall yard, not a standing building
+  'erroneous duplicate: corinth roman amphitheater', // a data error, not a monument
+  'basilica aemilia', // a Roman civic hall, footings in the Forum
+  'bir ftouha basilica', // excavated footings of an early Christian church
+  'knowlton church and earth works', // a roofless Norman church inside a henge
+  'woodhenge', // rings of timber posts, not stone
+  'castle dykes', // a henge, not a castle
+  'ladle hill iron age fort', // an UNFINISHED hill fort: its ramparts were never completed
+  'maen castle', // a cliff castle: one rampart across a headland, not an oval hill fort
+  'italic temple of castel di ieri', // a temple
+  'château-bas (roman temple)', // a temple
+  'castle acre priory', // a ruined priory
+  'cape coast castle', // a whitewashed coastal trade fort, like Elmina
+  'osu castle', // a whitewashed coastal trade fort, like Elmina
+  'fort ross', // a timber stockade
 ]);
 
 /** Every 3D archetype buildModel() in Monument3D.tsx can actually render. */
@@ -174,13 +194,18 @@ export const VALID_MODELS = [
   'great-wall-han', 'great-wall-yumenguan', 'great-wall-jiayuguan', 'great-wall-juyongguan',
   'great-wall-mutianyu', 'great-wall-gubeikou', 'great-wall-jinshanling', 'great-wall-simatai',
   'great-wall-huangyaguan', 'great-wall-laolongtou',
+  // The Monument Model Audit's redo, Dec 2026, true metres: pyramids beyond
+  // Giza (pyramids.ts), the castle family (castles.ts), amphitheatres
+  // (amphitheatres.ts) and the Sacré-Cœur (sacreCoeur.ts).
+  'pyramid-djoser', 'pyramid-bent', 'pyramid-red', 'pyramid-cestius', 'pyramid-meroe',
+  'hillfort', 'roman-fort', 'amphitheatre-masonry', 'amphitheatre-great', 'sacre-coeur',
 ];
 
 /** Ancient-stone archetypes — believable only for genuinely ancient things.
  * A monument dated to the modern era wearing one of these is an anachronism. */
 export const ANCIENT_STONE_MODELS = new Set([
   'tpillars', 'stonehenge', 'pyramid', 'stepped-pyramid', 'sphinx', 'circle',
-  'megalith', 'impact',
+  'megalith', 'impact', 'pyramid-djoser', 'pyramid-bent', 'pyramid-red', 'pyramid-meroe', 'hillfort',
 ]);
 
 /** Curated ancient-site id → model, verbatim from panel.ts MODEL_BY_ID. */
@@ -214,17 +239,29 @@ const KEYWORD_RULES = [
   // Mesopotamian temple-mountains, before the Mesoamerican row below claims
   // them: a ziggurat is buttressed mud brick with a triple stair, not a Maya
   // platform. Eridu, Ur, Uruk, Nippur, Lagash all resolve here.
-  { rule: 'mesopotamian ziggurat keyword', model: 'ziggurat', re: /ziggurat|eridu|nippur|lagash|\buruk\b|\bur\b|babylon|etemenanki/ },
-  { rule: 'mesoamerican/temple-mountain keyword', model: 'stepped-pyramid', re: /teotihuac|tikal|chich[eé]n|taj[ií]n|monte alb|borobudur|ziggurat|uxmal|cop[aá]n|caracol|cahokia|templo mayor|step pyramid/ },
+  // The Sacré-Cœur, Paris (sacreCoeur.ts), before the ziggurat row, whose
+  // "ur" once matched inside "cœur" (audit finding 7.1). Mirrors panel.ts.
+  { rule: 'Sacré-Cœur keyword (its own domed basilica)', model: 'sacre-coeur', re: /sacr[eé][- ]c(œ|oe)ur|basilique du sacr|sacred heart basilica,? (of )?(paris|montmartre)/ },
+  // "ur"/"uruk" as whole words in any script: JS \b takes "œ" for a non-word
+  // character, so \bur\b matched "Cœur". Letter-aware look-arounds do not.
+  { rule: 'mesopotamian ziggurat keyword', model: 'ziggurat', re: /ziggurat|eridu|nippur|lagash|(?<![\p{L}\p{N}])(uruk|ur)(?![\p{L}\p{N}])|babylon|etemenanki/u },
+  { rule: 'Step Pyramid of Djoser keyword (before the Mesoamerican "step pyramid")', model: 'pyramid-djoser', re: /djoser|zoser|step pyramid of saqqara/ },
+  { rule: 'mesoamerican/temple-mountain keyword', model: 'stepped-pyramid', re: /teotihuac|tikal|chich[eé]n|taj[ií]n|monte alb[aá]n|borobudur|ziggurat|uxmal|cop[aá]n|caracol|cahokia|templo mayor|step pyramid/ },
   { rule: '"sphinx" keyword', model: 'sphinx', re: /sphinx/ },
-  { rule: '"pyramid"/"giza" keyword', model: 'pyramid', re: /pyramid|giza/ },
+  { rule: 'Bent Pyramid keyword', model: 'pyramid-bent', re: /bent pyramid/ },
+  { rule: 'Red Pyramid keyword', model: 'pyramid-red', re: /red pyramid/ },
+  { rule: 'Pyramid of Cestius keyword', model: 'pyramid-cestius', re: /pyramid of (gaius )?cestius|piramide cestia/ },
+  { rule: 'Pyramids of Meroë keyword', model: 'pyramid-meroe', re: /pyramids? (of|at) mero[eë]|mero[eë] pyramids?/ },
+  { rule: '"pyramid"/"giza" keyword ("giza" as a word)', model: 'pyramid', re: /pyramid|\bgiza\b/ },
   { rule: '"stonehenge" keyword', model: 'stonehenge', re: /stonehenge/ },
   { rule: 'stone-circle keyword', model: 'circle', re: /henge|stone circle|carnac|avebury/ },
   { rule: '"aqueduct" keyword', model: 'aqueduct', re: /aqueduct|pont du gard/ },
   { rule: '"pagoda" keyword', model: 'pagoda', re: /pagoda/ },
   { rule: 'lighthouse keyword', model: 'lighthouse', re: /lighthouse|pharos/ },
   { rule: 'leaning tower keyword', model: 'leaning-tower', re: /leaning tower|torre di pisa/ },
-  { rule: 'amphitheatre keyword', model: 'amphitheatre', re: /colosseum|colise|amphitheatre|amphitheater/ },
+  { rule: 'two-storey masonry amphitheatre (Nîmes, Arles, Verona, Pula)', model: 'amphitheatre-masonry', re: /^(?=.*(amphithea|arena|ar[eè]nes))(?=.*(n[iî]mes|\barles\b|verona|\bpula\b))/ },
+  { rule: 'three-storey masonry amphitheatre (El Jem, Capua)', model: 'amphitheatre-great', re: /^(?=.*(amphithea|colise))(?=.*(el d?jem|thysdrus|capua))/ },
+  { rule: 'amphitheatre keyword (the earth-banked provincial kind)', model: 'amphitheatre', re: /colosseum|colise|amphitheatre|amphitheater/ },
   { rule: 'London Eye keyword', model: 'london-eye', re: /london eye|millennium wheel/ },
   { rule: 'Buckingham Palace keyword', model: 'buckingham', re: /buckingham/ },
   { rule: 'Palace of Westminster / Big Ben keyword', model: 'westminster', re: /palace of westminster|houses of parliament|big ben|elizabeth tower/ },
@@ -233,7 +270,7 @@ const KEYWORD_RULES = [
   // domed cathedral -- no model in the fleet resembles it, so it gets none.
   // MUST stay ahead of the st-pauls rule below. Mirrors src/lib/panel.ts.
   { rule: 'Ruins of St Paul, Macau -- a bare facade, no honest model', model: null, re: /ruins? of st\.? paul/ },
-  { rule: "St Paul's Cathedral keyword (before the cathedral bucket)", model: 'st-pauls', re: /st\.? paul/ },
+  { rule: "St Paul's Cathedral, London, by its own name only (before the cathedral bucket)", model: 'st-pauls', re: /^\s*(st\.?|saint) paul'?s cathedral(,? london)?\s*$/ },
   { rule: 'Tower of London / White Tower keyword', model: 'tower-of-london', re: /tower of london|white tower/ },
   { rule: 'Edinburgh Castle keyword (Castle Rock, before the castle bucket)', model: 'edinburgh-castle', re: /edinburgh castle/ },
   { rule: 'Royal Mile keyword (the street itself, Castlehill to the Netherbow)', model: 'royal-mile', re: /^(the )?royal mile(,? edinburgh)?$/ },
@@ -276,7 +313,10 @@ const KEYWORD_RULES = [
   { rule: 'Eiffel Tower exact-name keyword', model: 'eiffel', re: /^(the )?(eiffel tower|tour eiffel)$/ },
   { rule: 'Arc de Triomphe keyword (not the Carrousel arch)', model: 'arc-triomphe', re: /arc de triomphe(?! du carrousel)/ },
   { rule: 'Louvre keyword (before the palace/castle bucket)', model: 'louvre', re: /palais du louvre|louvre palace|louvre museum|mus[eé]e du louvre|^(the )?louvre$/ },
-  { rule: 'castle/fort/palace keyword (word-boundaried)', model: 'castle', re: /\b(castle|castel|fort|citadel|palace|palais|alc[aá]zar|ch[aâ]teau|kremlin)\b|alhambra/ },
+  { rule: 'fortlet or Gorgan fort -- no honest model', model: null, re: /\bfortlet\b|great wall of gorgan/ },
+  { rule: 'Iron Age hill fort keyword', model: 'hillfort', re: /\bhill ?fort\b|^\s*(maiden|barbury|maesbury|ch[uû]n) castle\s*$/ },
+  { rule: 'Roman fort keyword (the playing-card plan)', model: 'roman-fort', re: /\broman (auxiliary )?fort\b|\bauxiliary fort\b|^\s*saalburg\b|^\s*rough castle\s*$|^\s*unnamed fort\b/ },
+  { rule: 'castle/fort keyword (word-boundaried; palaces are not castles)', model: 'castle', re: /\b(castle|castel|fort|citadel|alc[aá]zar|ch[aâ]teau|kremlin)\b|alhambra/ },
   { rule: 'cathedral/church keyword', model: 'cathedral', re: /cathedral|basilica|minster|abbey|church|notre-dame|sagrada|duomo/ },
   { rule: 'greek-temple keyword', model: 'greek-temple', re: /parthenon|acropolis|greek temple|temple of (zeus|apollo|artemis|athena|poseidon|hera)/ },
   { rule: 'South/SE-Asian temple keyword → spired temple', model: 'temple-tower', re: /prambanan|preah vihear|konark|khajuraho|brihadeeswara|kailasa|virupaksha|candi / },
@@ -318,7 +358,9 @@ export function classifySite(site) {
   // A precursor hypothesis is a claim, not a building: no model unless it has
   // an honest one of its own (explicit .model or the id map above).
   if (site.category === 'precursor-hypothesis') return { model: null, rule: 'category = precursor-hypothesis (no 3D)' };
-  return { model: 'megalith', rule: 'DEFAULT — no rule matched, generic megalith' };
+  // No default model (audit finding 7.1): seven generic stones misdrew the
+  // Kalambo Falls timbers, the Nazca Lines and Bruniquel Cave. Mirrors panel.ts.
+  return { model: null, rule: 'no rule matched → no 3D button' };
 }
 
 /** Plain form matching panel.ts resolveMonumentModel exactly (for parity test). */

@@ -14,6 +14,7 @@ import { hadriansWallNote } from '../lib/hadriansWallNote';
 import { whiteHouseNote } from '../lib/whiteHouseNote';
 import EvidenceLabel from './EvidenceLabel';
 import { landmarkNote } from '../lib/landmarkMesh';
+import { archetypeNote } from '../lib/archetypeNote';
 import { applyTone, type ToneId } from '../lib/tone';
 import { onEnterOrSpace } from '../lib/keyboard';
 import { fetchWikiSummary, pictureAlt, wikiImageTitleFor, wikiPageUrl } from '../lib/wikiImage';
@@ -413,6 +414,13 @@ export default function InfoPanel({ content: rawContent, tone, onClose, onFly, o
             {landmarkNote(content.monument3d) && (
               <p className="model-credit landmark-note" style={{ fontSize: '0.75em', opacity: 0.85, margin: '4px 0' }}>
                 {landmarkNote(content.monument3d)}
+              </p>
+            )}
+            {archetypeNote(content.monument3d) && (
+              // What the model shows and whether it is a generic stand-in
+              // (WCAG 1.1.1). Full-strength text, no opacity: AA contrast.
+              <p className="model-credit archetype-note" style={{ fontSize: '0.75em', margin: '4px 0' }}>
+                {archetypeNote(content.monument3d)}
               </p>
             )}
             {(() => {
