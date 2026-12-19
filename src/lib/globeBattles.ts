@@ -22,6 +22,7 @@ import { getViewer } from './globeModels';
 import { clampDensity, headgearForYear, keepFraction, unitFigures } from './battleMath';
 import type { Helmet } from './types';
 import type { BattleTerrainGrid } from './battleScene';
+import { addAmbience } from './hastings/ambience';
 import { rankOffsets, type Formation } from './hastings/presentation';
 import { addHastingsTerrain, HASTINGS_FIELD_M, hastingsHeight, hastingsPosition } from './hastings/mapScene';
 
@@ -586,6 +587,8 @@ interface HastingsField {
   lite: boolean;
 }
 let hastingsField: HastingsField | undefined;
+let ambience: ReturnType<typeof addAmbience> | undefined;
+export function pauseAmbience(paused: boolean) { ambience?.pause(paused); }
 
 function localPosition(gx: number, gy: number, lift = 0.8): Cesium.Cartesian3 {
   const east = (gx - 50) * HASTINGS_FIELD_M / 100;
@@ -762,6 +765,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     });
     units.set(u.id, track);
   }
+  if (field) ambience = addAmbience(viewer, field.still, localPosition, sprite);
   setGlobeBattlePhase(view, 0);
   if (!field) pumpFrames();
   if (import.meta.env.DEV) {
@@ -916,6 +920,8 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
 
 /** The field falls silent — remove every unit, arrow, dust cloud and fire. */
 export function endGlobeBattle(): void {
+  ambience?.destroy();
+  ambience = undefined;
   const viewer = getViewer();
   cancelAnimationFrame(renderTick);
   if (viewer) {
