@@ -5,7 +5,7 @@ function fullscreenMode() {
   return matchMedia('(display-mode: fullscreen)').matches ? 'browser' : 'window';
 }
 
-export function useGlobeView() {
+export function useGlobeView(skyOpen: boolean, toggleSky: () => void) {
   const [mode, setMode] = useState(fullscreenMode);
   const [collapsed, setCollapsed] = useState(false);
   const [restored, setRestored] = useState(false);
@@ -59,6 +59,7 @@ export function useGlobeView() {
           </svg>
         )}
       </button>
+      {immersive && <button type="button" aria-expanded={skyOpen} onClick={toggleSky}>Sky &amp; Weather</button>}
       <span role="status">{message}</span>
     </div>
   );

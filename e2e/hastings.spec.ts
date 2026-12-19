@@ -27,7 +27,23 @@ test('Hastings camera and manual playback with reduced motion', async ({ page })
   await expect(hud.locator('.bh-phase-name')).toContainText('2/6');
   await button('Previous phase').press('Enter');
   await expect(hud.locator('.bh-phase-name')).toContainText('1/6');
+  await button('Sky & Weather').click();
+  const dial = page.getByRole('slider', { name: /Time of day/ });
+  await dial.press('ArrowUp');
+  await expect(hud.locator('.bh-phase-name')).toContainText('2/6');
+  await dial.press('ArrowDown');
+  await expect(hud.locator('.bh-phase-name')).toContainText('1/6');
+  await dial.press('Escape');
+  await expect(dial).toBeHidden();
+  const pinsVisible = () => page.evaluate(async () => {
+    const { getViewer } = await import('/src/lib/globeModels.ts');
+    const { globePinLayer } = await import('/src/lib/globeBattles.ts');
+    return globePinLayer(getViewer()).show;
+  });
+  await expect.poll(pinsVisible).toBe(false);
   const audit = await new AxeBuilder({ page }).include('.hastings-map-hud')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(audit.violations).toEqual([]);
+  await button('Leave the battlefield').click();
+  await expect.poll(pinsVisible).toBe(true);
 });

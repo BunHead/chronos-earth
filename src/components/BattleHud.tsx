@@ -18,7 +18,7 @@ interface BattleHudProps {
   /** The schematic map floating alongside the real ground. */
   mapOpen: boolean;
   onToggleMap: () => void;
-  hastings?: { still: boolean };
+  hastings?: { still: boolean; skyOpen: boolean; toggleSky: () => void };
 }
 
 const PLAY_MS = 6500; // reading time per phase when the battle plays itself
@@ -60,7 +60,13 @@ export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onTo
         <span><i style={{ background: view.sides.a.color }} /> {view.sides.a.name}</span>
         <span><i style={{ background: view.sides.b.color }} /> {view.sides.b.name}</span>
       </div>
-      {hastings && <CameraControls />}
+      {hastings && <>
+        <button type="button" aria-expanded={hastings.skyOpen} onClick={() => {
+          setPlaying(false);
+          hastings.toggleSky();
+        }}>Sky &amp; Weather</button>
+        <CameraControls />
+      </>}
       <div className="bh-phase">
         <button onClick={() => onPhase(Math.max(0, phase - 1))} disabled={phase === 0} aria-label="Previous phase">‹</button>
         <button

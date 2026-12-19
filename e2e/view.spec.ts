@@ -41,6 +41,8 @@ test('Hastings header, keyboard controls and fullscreen restoration', async ({ p
   await page.keyboard.press('Enter');
   await expect(page.locator('.battle-hud')).toBeHidden();
   await expect(page.locator('.border-legend')).toBeHidden();
+  await page.getByRole('button', {name:'Sky & Weather'}).click();
+  await expect(page.getByRole('slider', { name: /Time of day/ })).toBeVisible();
   await page.getByRole('button', {name:'Exit fullscreen'}).click();
   await expect(page.locator('.battle-hud')).toBeVisible();
   await expect(search).toBeHidden();
@@ -143,4 +145,26 @@ test.describe('touch intro', () => {
     await bar.getByRole('button', { name: 'Skip' }).tap();
     await expect(bar).toHaveAttribute('data-intro', 'false');
   });
+});
+
+test('Sydney retains daylight colour under soft relief and dims with the solar dial', async ({ page }) => {
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(async () => {
+    const globe = await import('/src/lib/globeModels.ts');
+    const viewer = globe.getViewer();
+    if (!viewer) return null;
+    viewer.camera.setView({ destination: viewer.camera.positionWC.constructor.fromDegrees(151.2153, -33.8568, 500) });
+    globe.updateGlobeModelVisibility(0, true);
+    const opera = viewer.entities.values.find((e: { id: string }) => e.id.startsWith('mon3d-opera-house-'));
+    if (!opera) return null;
+    const time = viewer.clock.currentTime.constructor.fromDate(new Date('2026-06-20T14:00:00Z'));
+    viewer.clock.currentTime = time;
+    viewer.scene.globe.enableLighting = true;
+    const brightness = () => opera.model.color.getValue(time).red;
+    const daylight = brightness();
+    globe.setModelSolarLighting(viewer, true);
+    const night = brightness();
+    globe.setModelSolarLighting(viewer, false);
+    return [daylight, night, brightness(), !!opera.model.customShader.getValue(time)];
+  })).toEqual([1, 0.12, 1, true]);
 });

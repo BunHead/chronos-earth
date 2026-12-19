@@ -750,7 +750,16 @@ dialog.modal-overlay {
 }
 /* The zoomed-in mural timeline is taller than the CSS variable — stay above it. */
 .app:has(.timeline.zoomed) .map-notices {
-  bottom: 334px;
+  bottom: calc(max(320px, var(--timeline-height)) + 14px);
+}
+/* Reserve the left dock for open tools. On narrow screens and during
+   presentations the legend yields to the foreground controls. */
+.app:has(.app-sky, .sea-frame, .compass-frame) .map-notices { left: 272px; }
+.app:has(.tour-card) .map-notices { left: 392px; }
+.app:has(.battle-hud, .show-reel) .border-legend { display: none; }
+@media (max-width: 760px) {
+  .app:has(.tour-card, .app-sky, .sea-frame, .compass-frame) .map-notices { left: 8px; }
+  .app:has(.tour-card, .app-sky, .sea-frame, .compass-frame) .border-legend { display: none; }
 }
 .border-legend span {
   display: flex;
@@ -2881,7 +2890,12 @@ a.credit-link:focus-visible {
 .app-sky {
   position: fixed; left: 20px; top: 120px; z-index: 32;
 }
-.app-sky .sky-dial { position: relative; right: auto; top: auto; bottom: auto; }
+.app-sky .sky-dial {
+  position: relative; right: auto; top: auto; bottom: auto;
+  max-height: calc(100dvh - 132px); overflow-y: auto; background: #101722;
+}
+.app-sky button { min-width: 24px; min-height: 24px; }
+.app-sky :focus-visible { outline: 2px solid #ffdc80; outline-offset: 1px; }
 
 /* ── Sea level frame — the Captain's hand on the world's water ─────────── */
 .sea-frame {
@@ -3665,6 +3679,9 @@ a.credit-link:focus-visible {
   background: #0b131c;
 }
 .hastings-map-hud :is(.bh-title, .bh-narration, .bh-sub, .bh-phase-name, .bh-sides) { color: #f0f5ff; }
+.hastings-map-hud > button {
+  background: #20374b; color: white; border: 1px solid #93b6cd; border-radius: 6px;
+}
 .hastings-map-hud button { min-height: 32px; min-width: 32px; }
 
 .hastings-map-hud .bh-extras { font-size: 12px; margin: 6px 0; }
@@ -3674,6 +3691,7 @@ a.credit-link:focus-visible {
 
 
 .view-controls {
+  max-width: calc(100% - 24px); flex-wrap: wrap;
   position: absolute;
   z-index: 31;
   top: 16px;
@@ -3706,7 +3724,7 @@ a.credit-link:focus-visible {
   .app .layers-panel-wrap { top: var(--below-brand, 128px); }
 }
 .app[data-bars-hidden=true] :is(.brand, .search-box, .layers-panel-wrap, .campaign-banner),
-.app[data-immersive=true] :is(.border-legend, .battle-hud, .timeline, .info-panel, .app-sky, .version-toast,
+.app[data-immersive=true] :is(.border-legend, .battle-hud, .timeline, .info-panel, .version-toast,
   .bmap-frame, .sea-frame, .compass-frame, .tour-card, .show-reel, .compare-label, .compare-dock) {
   display: none;
 }
