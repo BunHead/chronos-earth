@@ -1,0 +1,4545 @@
+{
+ "schemaVersion": 1,
+ "id": "waterloo-1815",
+ "battleId": "waterloo",
+ "theatre": {
+  "value": "land",
+  "evidence": "sourced",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+ },
+ "terrain": {
+  "file": "waterloo-1815-terrain.json",
+  "source": "Copernicus DEM GLO-30 Public, tile N50 E004, smoothed to approximate bare ground; Lion's Mound removed",
+  "evidence": "hypothetical",
+  "sourceUrl": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+  "note": "A modern surface model, filtered to remove trees and roofs narrower than about 125 m. The Lion's Mound (built 1823 to 1826) is filled in from the ground around it. The 1815 crest near the mound was higher, by an unrecorded amount; that is not reconstructed.",
+  "licence": "Copernicus DEM licence (free of charge for any lawful use, with attribution)",
+  "licenceUrl": "https://spacedata.copernicus.eu/en/web/guest/collections/copernicus-digital-elevation-model/#Licencing",
+  "attribution": "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "surveyDate": {
+   "value": null,
+   "evidence": "unknown",
+   "note": "TanDEM-X acquisitions from 2011 to 2015; no single survey date."
+  }
+ },
+ "stages": [
+  {
+   "stageId": "waterloo-1815-s01",
+   "name": {
+    "value": "The attack on Hougoumont",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+    "note": "Stage name follows the sequence in the article and the Waterloo dossier."
+   },
+   "summary": {
+    "value": "Reille's II Corps attacks the walled château and farm of Hougoumont on Wellington's right. The fight there lasts all day. Rain overnight has soaked the ground, and the French delayed the attack to let it dry.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "date": {
+    "value": {
+     "calendar": "gregorian",
+     "precision": "day",
+     "start": "1815-06-18"
+    },
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "localTime": {
+    "value": "11:30",
+    "evidence": "sourced",
+    "note": "Other sources give about 11:30; Wellington's dispatch says about ten o'clock. The start time is disputed. Local mean time.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "weather": {
+    "value": "Heavy rain the night before; the ground is soaked and muddy. Daytime cloud and showers are not recorded in this record.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "sun": {
+    "value": {
+     "azimuthDeg": 164.9,
+     "altitudeDeg": 62.1
+    },
+    "evidence": "hypothetical",
+    "note": "Computed with astronomy-engine for 50.676 N, 4.414 E at the stage time, taken as local mean time. Only as good as the time."
+   },
+   "groups": [
+    {
+     "id": "allied-hougoumont",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Hougoumont garrison",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Guards light companies, Nassau and Hanoverian troops held the château, garden and wood edge.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1402,
+       "southMetres": 606
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q2269566",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 90
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 8.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-right",
+     "side": "allied",
+     "kind": "guard-infantry",
+     "label": "Wellington's right: Foot Guards and Adam's brigade",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Includes Maitland's 1st Foot Guards and Adam's light brigade (52nd) that met the Imperial Guard.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -880,
+       "southMetres": -470
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 14.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-centre",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Alten's division (centre)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "British, King's German Legion and Hanoverian brigades west of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -430,
+       "southMetres": -560
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 520
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 11.06,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-la-haye-sainte",
+     "side": "allied",
+     "kind": "rifle-infantry",
+     "label": "La Haye Sainte garrison (KGL)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Major Baring's 2nd Light Battalion, King's German Legion.",
+     "strength": {
+      "value": {
+       "min": 400,
+       "max": 400
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives 400 light infantry of the King's German Legion."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -152,
+       "southMetres": -229
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q1798856",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 60
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 8.57,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-left",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Picton's division (left)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Kempt's and Pack's brigades, with Bijlandt's Dutch-Belgians, east of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 420,
+       "southMetres": -680
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-papelotte",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Papelotte garrison (Nassau)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Papelotte and the neighbouring hamlets were fortified and garrisoned.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1401,
+       "southMetres": -467
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q16034599",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 80
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 20,
+       "columns": 10,
+       "fileSpacingMetres": 8.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-heavy-cavalry",
+     "side": "allied",
+     "kind": "heavy-cavalry",
+     "label": "Household and Union cavalry brigades",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Uxbridge's two heavy cavalry brigades.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 0,
+       "southMetres": -930
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 48,
+       "columns": 24,
+       "fileSpacingMetres": 30.43,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-artillery",
+     "side": "allied",
+     "kind": "foot-artillery",
+     "label": "Allied batteries on the ridge",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Batteries along the crest; gunners sheltered in the squares during the cavalry charges.",
+     "strength": {
+      "value": {
+       "min": 156,
+       "max": 156
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "Guns: Wellington had 156 guns in all."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -300,
+       "southMetres": -470
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "south",
+       "frontageMetres": 1100
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 157.14,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-iv-corps",
+     "side": "prussian",
+     "kind": "militia-infantry",
+     "label": "Bülow's IV Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Line and Landwehr infantry with cavalry and guns; drawn as Landwehr, who made up much of the corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "Not yet on this map: Bülow's corps was marching from Wavre. Napoleon saw Prussian troops near Chapelle-Saint-Lambert at about 13:00."
+     },
+     "positionalConfidence": "unknown",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 84,
+       "columns": 42,
+       "fileSpacingMetres": 17.07,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-i-corps",
+     "side": "prussian",
+     "kind": "line-infantry",
+     "label": "Zieten's I Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Arrived on Wellington's left near Papelotte in the evening.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "Not yet on this map: Zieten's corps arrived near Papelotte in the evening (about 19:00 to 19:30)."
+     },
+     "positionalConfidence": "unknown",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 19.35,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-reille",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Reille's II Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Including Jérôme Bonaparte's division, which attacked Hougoumont.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1300,
+       "southMetres": 1000
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-derlon",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "d'Erlon's I Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Attacked in large columns over a front of about 1,000 m.",
+     "strength": {
+      "value": {
+       "min": 14000,
+       "max": 14000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "About 14,000 men in the 13:30 attack (three of its four divisions)."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 520,
+       "southMetres": 820
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "north",
+       "frontageMetres": 1000
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 112,
+       "columns": 56,
+       "fileSpacingMetres": 18.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-grand-battery",
+     "side": "french",
+     "kind": "foot-artillery",
+     "label": "The grand battery",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "A great battery that opened on Wellington's centre-left before d'Erlon's attack.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 330,
+       "southMetres": 420
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "north",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 63.64,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-cavalry",
+     "side": "french",
+     "kind": "heavy-cavalry",
+     "label": "French cavalry (cuirassiers and Guard cavalry)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Milhaud's cuirassiers and the Guard light cavalry, later joined by Kellermann's corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -450,
+       "southMetres": 1150
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "north",
+       "frontageMetres": 800
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 88,
+       "columns": 44,
+       "fileSpacingMetres": 18.6,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-lobau",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Lobau's VI Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Sent to the right flank to meet the Prussians.",
+     "strength": {
+      "value": {
+       "min": 6000,
+       "max": 6000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives Lobau's VI Corps 6,000 men."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 150,
+       "southMetres": 1300
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "east",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 56,
+       "columns": 28,
+       "fileSpacingMetres": 22.22,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-young-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Young Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "All eight battalions of the Young Guard were sent to Plancenoit.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -150,
+       "southMetres": 1500
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "east",
+       "frontageMetres": 300
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 40,
+       "columns": 20,
+       "fileSpacingMetres": 15.79,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-imperial-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Imperial Guard: Middle and Old Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Napoleon's last reserve; the Middle Guard attacked at about 19:30.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 40,
+       "southMetres": 1300
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 400
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 12.9,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    }
+   ],
+   "cameraPresets": [
+    {
+     "id": "overview",
+     "kind": "overview",
+     "label": "Battlefield overview",
+     "evidence": "schematic",
+     "note": "Editorial viewpoint over the centre of the field.",
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "orbit": {
+      "azimuthRadians": 0,
+      "elevationRadians": 0.75,
+      "distanceMetres": 3300
+     }
+    },
+    {
+     "id": "allied-ridge",
+     "kind": "line-pov",
+     "label": "From the allied ridge",
+     "evidence": "schematic",
+     "note": "Representative viewpoint behind the crest near the crossroads; not a named person's view.",
+     "target": [
+      -150,
+      0,
+      150
+     ],
+     "eye": [
+      -150,
+      180,
+      -750
+     ]
+    },
+    {
+     "id": "french-ridge",
+     "kind": "line-pov",
+     "label": "From La Belle Alliance",
+     "evidence": "schematic",
+     "note": "Representative viewpoint on the French ridge near the inn.",
+     "target": [
+      -150,
+      0,
+      -250
+     ],
+     "eye": [
+      -27,
+      180,
+      1003
+     ]
+    },
+    {
+     "id": "hougoumont",
+     "kind": "free-orbit",
+     "label": "Hougoumont",
+     "evidence": "schematic",
+     "note": "Close orbit of the château and farm.",
+     "target": [
+      -1402,
+      0,
+      606
+     ],
+     "orbit": {
+      "azimuthRadians": 0.3,
+      "elevationRadians": 0.6,
+      "distanceMetres": 650
+     }
+    },
+    {
+     "id": "plancenoit",
+     "kind": "free-orbit",
+     "label": "Plancenoit",
+     "evidence": "schematic",
+     "note": "Close orbit of the village on the French right rear.",
+     "target": [
+      1074,
+      0,
+      1747
+     ],
+     "orbit": {
+      "azimuthRadians": -0.6,
+      "elevationRadians": 0.6,
+      "distanceMetres": 800
+     }
+    }
+   ],
+   "captions": [
+    {
+     "value": "Hougoumont: the attack begins from the wood to the south.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    },
+    {
+     "value": "Wellington's infantry waits behind the crest, out of sight of the French guns.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    }
+   ],
+   "arrows": [
+    {
+     "side": "french",
+     "from": {
+      "eastMetres": -1300,
+      "southMetres": 920
+     },
+     "to": {
+      "eastMetres": -1402,
+      "southMetres": 696
+     }
+    }
+   ]
+  },
+  {
+   "stageId": "waterloo-1815-s02",
+   "name": {
+    "value": "d'Erlon's attack",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+    "note": "Stage name follows the sequence in the article and the Waterloo dossier."
+   },
+   "summary": {
+    "value": "After the grand battery opens on Wellington's centre-left, d'Erlon's I Corps advances in large columns, some 14,000 men over a front of about 1,000 m. Picton is killed. The Household and Union heavy cavalry brigades charge, break the columns, then ride too far and are cut up.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "date": {
+    "value": {
+     "calendar": "gregorian",
+     "precision": "day",
+     "start": "1815-06-18"
+    },
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "localTime": {
+    "value": "13:30",
+    "evidence": "sourced",
+    "note": "The article gives about 13:30 for the advance of three divisions, some 14,000 men. Local mean time.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "weather": {
+    "value": "Wet ground slows the French guns.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "sun": {
+    "value": {
+     "azimuthDeg": 220.8,
+     "altitudeDeg": 57.7
+    },
+    "evidence": "hypothetical",
+    "note": "Computed with astronomy-engine for 50.676 N, 4.414 E at the stage time, taken as local mean time. Only as good as the time."
+   },
+   "groups": [
+    {
+     "id": "allied-hougoumont",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Hougoumont garrison",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Guards light companies, Nassau and Hanoverian troops held the château, garden and wood edge.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1402,
+       "southMetres": 606
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q2269566",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 90
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 8.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-right",
+     "side": "allied",
+     "kind": "guard-infantry",
+     "label": "Wellington's right: Foot Guards and Adam's brigade",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Includes Maitland's 1st Foot Guards and Adam's light brigade (52nd) that met the Imperial Guard.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -880,
+       "southMetres": -470
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 14.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-centre",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Alten's division (centre)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "British, King's German Legion and Hanoverian brigades west of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -430,
+       "southMetres": -560
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 520
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 11.06,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-la-haye-sainte",
+     "side": "allied",
+     "kind": "rifle-infantry",
+     "label": "La Haye Sainte garrison (KGL)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Major Baring's 2nd Light Battalion, King's German Legion.",
+     "strength": {
+      "value": {
+       "min": 400,
+       "max": 400
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives 400 light infantry of the King's German Legion."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -152,
+       "southMetres": -229
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q1798856",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 60
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 8.57,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-left",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Picton's division (left)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Kempt's and Pack's brigades, with Bijlandt's Dutch-Belgians, east of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 330,
+       "southMetres": -600
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-papelotte",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Papelotte garrison (Nassau)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Papelotte and the neighbouring hamlets were fortified and garrisoned.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1401,
+       "southMetres": -467
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q16034599",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 80
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 20,
+       "columns": 10,
+       "fileSpacingMetres": 8.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-heavy-cavalry",
+     "side": "allied",
+     "kind": "heavy-cavalry",
+     "label": "Household and Union cavalry brigades",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Uxbridge's two heavy cavalry brigades.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 260,
+       "southMetres": 120
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 48,
+       "columns": 24,
+       "fileSpacingMetres": 30.43,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-artillery",
+     "side": "allied",
+     "kind": "foot-artillery",
+     "label": "Allied batteries on the ridge",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Batteries along the crest; gunners sheltered in the squares during the cavalry charges.",
+     "strength": {
+      "value": {
+       "min": 156,
+       "max": 156
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "Guns: Wellington had 156 guns in all."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -300,
+       "southMetres": -470
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "south",
+       "frontageMetres": 1100
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 157.14,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-iv-corps",
+     "side": "prussian",
+     "kind": "militia-infantry",
+     "label": "Bülow's IV Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Line and Landwehr infantry with cavalry and guns; drawn as Landwehr, who made up much of the corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "Not yet on this map: Bülow's corps was marching from Wavre. Napoleon saw Prussian troops near Chapelle-Saint-Lambert at about 13:00."
+     },
+     "positionalConfidence": "unknown",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 84,
+       "columns": 42,
+       "fileSpacingMetres": 17.07,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-i-corps",
+     "side": "prussian",
+     "kind": "line-infantry",
+     "label": "Zieten's I Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Arrived on Wellington's left near Papelotte in the evening.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "Not yet on this map: Zieten's corps arrived near Papelotte in the evening (about 19:00 to 19:30)."
+     },
+     "positionalConfidence": "unknown",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 19.35,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-reille",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Reille's II Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Including Jérôme Bonaparte's division, which attacked Hougoumont.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1250,
+       "southMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-derlon",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "d'Erlon's I Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Attacked in large columns over a front of about 1,000 m.",
+     "strength": {
+      "value": {
+       "min": 14000,
+       "max": 14000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "About 14,000 men in the 13:30 attack (three of its four divisions)."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 330,
+       "southMetres": -330
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 1000
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 112,
+       "columns": 56,
+       "fileSpacingMetres": 18.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-grand-battery",
+     "side": "french",
+     "kind": "foot-artillery",
+     "label": "The grand battery",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "A great battery that opened on Wellington's centre-left before d'Erlon's attack.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 330,
+       "southMetres": 420
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "north",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 63.64,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-cavalry",
+     "side": "french",
+     "kind": "heavy-cavalry",
+     "label": "French cavalry (cuirassiers and Guard cavalry)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Milhaud's cuirassiers and the Guard light cavalry, later joined by Kellermann's corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -450,
+       "southMetres": 1150
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "north",
+       "frontageMetres": 800
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 88,
+       "columns": 44,
+       "fileSpacingMetres": 18.6,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-lobau",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Lobau's VI Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Sent to the right flank to meet the Prussians.",
+     "strength": {
+      "value": {
+       "min": 6000,
+       "max": 6000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives Lobau's VI Corps 6,000 men."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 800,
+       "southMetres": 1250
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "east",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 56,
+       "columns": 28,
+       "fileSpacingMetres": 22.22,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-young-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Young Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "All eight battalions of the Young Guard were sent to Plancenoit.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -150,
+       "southMetres": 1500
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "east",
+       "frontageMetres": 300
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 40,
+       "columns": 20,
+       "fileSpacingMetres": 15.79,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-imperial-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Imperial Guard: Middle and Old Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Napoleon's last reserve; the Middle Guard attacked at about 19:30.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 40,
+       "southMetres": 1300
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 400
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 12.9,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    }
+   ],
+   "cameraPresets": [
+    {
+     "id": "overview",
+     "kind": "overview",
+     "label": "Battlefield overview",
+     "evidence": "schematic",
+     "note": "Editorial viewpoint over the centre of the field.",
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "orbit": {
+      "azimuthRadians": 0,
+      "elevationRadians": 0.75,
+      "distanceMetres": 3300
+     }
+    },
+    {
+     "id": "allied-ridge",
+     "kind": "line-pov",
+     "label": "From the allied ridge",
+     "evidence": "schematic",
+     "note": "Representative viewpoint behind the crest near the crossroads; not a named person's view.",
+     "target": [
+      -150,
+      0,
+      150
+     ],
+     "eye": [
+      -150,
+      180,
+      -750
+     ]
+    },
+    {
+     "id": "french-ridge",
+     "kind": "line-pov",
+     "label": "From La Belle Alliance",
+     "evidence": "schematic",
+     "note": "Representative viewpoint on the French ridge near the inn.",
+     "target": [
+      -150,
+      0,
+      -250
+     ],
+     "eye": [
+      -27,
+      180,
+      1003
+     ]
+    },
+    {
+     "id": "hougoumont",
+     "kind": "free-orbit",
+     "label": "Hougoumont",
+     "evidence": "schematic",
+     "note": "Close orbit of the château and farm.",
+     "target": [
+      -1402,
+      0,
+      606
+     ],
+     "orbit": {
+      "azimuthRadians": 0.3,
+      "elevationRadians": 0.6,
+      "distanceMetres": 650
+     }
+    },
+    {
+     "id": "plancenoit",
+     "kind": "free-orbit",
+     "label": "Plancenoit",
+     "evidence": "schematic",
+     "note": "Close orbit of the village on the French right rear.",
+     "target": [
+      1074,
+      0,
+      1747
+     ],
+     "orbit": {
+      "azimuthRadians": -0.6,
+      "elevationRadians": 0.6,
+      "distanceMetres": 800
+     }
+    }
+   ],
+   "captions": [
+    {
+     "value": "The grand battery fires over the valley.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    },
+    {
+     "value": "Allied heavy cavalry charge into d'Erlon's columns.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    }
+   ],
+   "arrows": [
+    {
+     "side": "french",
+     "from": {
+      "eastMetres": 520,
+      "southMetres": 700
+     },
+     "to": {
+      "eastMetres": 330,
+      "southMetres": -420
+     }
+    },
+    {
+     "side": "french",
+     "from": {
+      "eastMetres": 330,
+      "southMetres": 420
+     },
+     "to": {
+      "eastMetres": 330,
+      "southMetres": -560
+     }
+    },
+    {
+     "side": "allied",
+     "from": {
+      "eastMetres": 0,
+      "southMetres": -860
+     },
+     "to": {
+      "eastMetres": 260,
+      "southMetres": 60
+     }
+    }
+   ]
+  },
+  {
+   "stageId": "waterloo-1815-s03",
+   "name": {
+    "value": "Ney's cavalry charges",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+    "note": "Stage name follows the sequence in the article and the Waterloo dossier."
+   },
+   "summary": {
+    "value": "Ney mistakes casualties moving to the rear for a retreat and sends massed French cavalry up the slope between Hougoumont and La Haye Sainte. The allied infantry forms squares and the charges fail to break them. Bülow's Prussian IV Corps comes out of the Bois de Paris and attacks Lobau at 16:30.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "date": {
+    "value": {
+     "calendar": "gregorian",
+     "precision": "day",
+     "start": "1815-06-18"
+    },
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "localTime": {
+    "value": "16:00",
+    "evidence": "sourced",
+    "note": "The article says a little before 16:00. Local mean time.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "weather": {
+    "value": "Heavy powder smoke hangs over the field.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "sun": {
+    "value": {
+     "azimuthDeg": 262.5,
+     "altitudeDeg": 36.8
+    },
+    "evidence": "hypothetical",
+    "note": "Computed with astronomy-engine for 50.676 N, 4.414 E at the stage time, taken as local mean time. Only as good as the time."
+   },
+   "groups": [
+    {
+     "id": "allied-hougoumont",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Hougoumont garrison",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Guards light companies, Nassau and Hanoverian troops held the château, garden and wood edge.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1402,
+       "southMetres": 606
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q2269566",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 90
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 8.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-right",
+     "side": "allied",
+     "kind": "guard-infantry",
+     "label": "Wellington's right: Foot Guards and Adam's brigade",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Includes Maitland's 1st Foot Guards and Adam's light brigade (52nd) that met the Imperial Guard.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -820,
+       "southMetres": -430
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "square",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Wellington's infantry formed squares against the cavalry (sourced). The number, size and spacing of the squares here are schematic."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 14.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-centre",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Alten's division (centre)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "British, King's German Legion and Hanoverian brigades west of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -430,
+       "southMetres": -520
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "square",
+       "facing": "south",
+       "frontageMetres": 520
+      },
+      "evidence": "schematic",
+      "note": "Wellington's infantry formed squares against the cavalry (sourced). The number, size and spacing of the squares here are schematic."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 11.06,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-la-haye-sainte",
+     "side": "allied",
+     "kind": "rifle-infantry",
+     "label": "La Haye Sainte garrison (KGL)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Major Baring's 2nd Light Battalion, King's German Legion.",
+     "strength": {
+      "value": {
+       "min": 400,
+       "max": 400
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives 400 light infantry of the King's German Legion."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -152,
+       "southMetres": -229
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q1798856",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 60
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 8.57,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-left",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Picton's division (left)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Kempt's and Pack's brigades, with Bijlandt's Dutch-Belgians, east of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 420,
+       "southMetres": -680
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-papelotte",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Papelotte garrison (Nassau)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Papelotte and the neighbouring hamlets were fortified and garrisoned.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1401,
+       "southMetres": -467
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q16034599",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 80
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 20,
+       "columns": 10,
+       "fileSpacingMetres": 8.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-heavy-cavalry",
+     "side": "allied",
+     "kind": "heavy-cavalry",
+     "label": "Household and Union cavalry brigades",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Uxbridge's two heavy cavalry brigades.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -60,
+       "southMetres": -900
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 48,
+       "columns": 24,
+       "fileSpacingMetres": 30.43,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-artillery",
+     "side": "allied",
+     "kind": "foot-artillery",
+     "label": "Allied batteries on the ridge",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Batteries along the crest; gunners sheltered in the squares during the cavalry charges.",
+     "strength": {
+      "value": {
+       "min": 156,
+       "max": 156
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "Guns: Wellington had 156 guns in all."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -300,
+       "southMetres": -470
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "south",
+       "frontageMetres": 1100
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 157.14,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-iv-corps",
+     "side": "prussian",
+     "kind": "militia-infantry",
+     "label": "Bülow's IV Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Line and Landwehr infantry with cavalry and guns; drawn as Landwehr, who made up much of the corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1900,
+       "southMetres": 1150
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 84,
+       "columns": 42,
+       "fileSpacingMetres": 17.07,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-i-corps",
+     "side": "prussian",
+     "kind": "line-infantry",
+     "label": "Zieten's I Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Arrived on Wellington's left near Papelotte in the evening.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "Not yet on this map: Zieten's corps arrived near Papelotte in the evening (about 19:00 to 19:30)."
+     },
+     "positionalConfidence": "unknown",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 19.35,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-reille",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Reille's II Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Including Jérôme Bonaparte's division, which attacked Hougoumont.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1150,
+       "southMetres": 850
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "north",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-derlon",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "d'Erlon's I Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Attacked in large columns over a front of about 1,000 m.",
+     "strength": {
+      "value": {
+       "min": 14000,
+       "max": 14000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "About 14,000 men in the 13:30 attack (three of its four divisions)."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 560,
+       "southMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "north",
+       "frontageMetres": 1000
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 112,
+       "columns": 56,
+       "fileSpacingMetres": 18.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-grand-battery",
+     "side": "french",
+     "kind": "foot-artillery",
+     "label": "The grand battery",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "A great battery that opened on Wellington's centre-left before d'Erlon's attack.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 330,
+       "southMetres": 420
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "north",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 63.64,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-cavalry",
+     "side": "french",
+     "kind": "heavy-cavalry",
+     "label": "French cavalry (cuirassiers and Guard cavalry)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Milhaud's cuirassiers and the Guard light cavalry, later joined by Kellermann's corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -620,
+       "southMetres": -360
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-column",
+       "facing": "north",
+       "frontageMetres": 800
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 88,
+       "columns": 44,
+       "fileSpacingMetres": 18.6,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-lobau",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Lobau's VI Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Sent to the right flank to meet the Prussians.",
+     "strength": {
+      "value": {
+       "min": 6000,
+       "max": 6000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives Lobau's VI Corps 6,000 men."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1100,
+       "southMetres": 1250
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "east",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 56,
+       "columns": 28,
+       "fileSpacingMetres": 22.22,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-young-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Young Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "All eight battalions of the Young Guard were sent to Plancenoit.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -150,
+       "southMetres": 1500
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "east",
+       "frontageMetres": 300
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 40,
+       "columns": 20,
+       "fileSpacingMetres": 15.79,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-imperial-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Imperial Guard: Middle and Old Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Napoleon's last reserve; the Middle Guard attacked at about 19:30.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 40,
+       "southMetres": 1300
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 400
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 12.9,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    }
+   ],
+   "cameraPresets": [
+    {
+     "id": "overview",
+     "kind": "overview",
+     "label": "Battlefield overview",
+     "evidence": "schematic",
+     "note": "Editorial viewpoint over the centre of the field.",
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "orbit": {
+      "azimuthRadians": 0,
+      "elevationRadians": 0.75,
+      "distanceMetres": 3300
+     }
+    },
+    {
+     "id": "allied-ridge",
+     "kind": "line-pov",
+     "label": "From the allied ridge",
+     "evidence": "schematic",
+     "note": "Representative viewpoint behind the crest near the crossroads; not a named person's view.",
+     "target": [
+      -150,
+      0,
+      150
+     ],
+     "eye": [
+      -150,
+      180,
+      -750
+     ]
+    },
+    {
+     "id": "french-ridge",
+     "kind": "line-pov",
+     "label": "From La Belle Alliance",
+     "evidence": "schematic",
+     "note": "Representative viewpoint on the French ridge near the inn.",
+     "target": [
+      -150,
+      0,
+      -250
+     ],
+     "eye": [
+      -27,
+      180,
+      1003
+     ]
+    },
+    {
+     "id": "hougoumont",
+     "kind": "free-orbit",
+     "label": "Hougoumont",
+     "evidence": "schematic",
+     "note": "Close orbit of the château and farm.",
+     "target": [
+      -1402,
+      0,
+      606
+     ],
+     "orbit": {
+      "azimuthRadians": 0.3,
+      "elevationRadians": 0.6,
+      "distanceMetres": 650
+     }
+    },
+    {
+     "id": "plancenoit",
+     "kind": "free-orbit",
+     "label": "Plancenoit",
+     "evidence": "schematic",
+     "note": "Close orbit of the village on the French right rear.",
+     "target": [
+      1074,
+      0,
+      1747
+     ],
+     "orbit": {
+      "azimuthRadians": -0.6,
+      "elevationRadians": 0.6,
+      "distanceMetres": 800
+     }
+    }
+   ],
+   "captions": [
+    {
+     "value": "Allied infantry in squares on the plateau.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    },
+    {
+     "value": "Prussian columns appear from the Bois de Paris to the east.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    }
+   ],
+   "arrows": [
+    {
+     "side": "french",
+     "from": {
+      "eastMetres": -450,
+      "southMetres": 900
+     },
+     "to": {
+      "eastMetres": -640,
+      "southMetres": -300
+     }
+    },
+    {
+     "side": "prussian",
+     "from": {
+      "eastMetres": 1950,
+      "southMetres": 1150
+     },
+     "to": {
+      "eastMetres": 1300,
+      "southMetres": 1250
+     }
+    }
+   ]
+  },
+  {
+   "stageId": "waterloo-1815-s04",
+   "name": {
+    "value": "La Haye Sainte falls",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+    "note": "Stage name follows the sequence in the article and the Waterloo dossier."
+   },
+   "summary": {
+    "value": "Rallied troops of d'Erlon's corps take La Haye Sainte when the King's German Legion runs out of ammunition. French skirmishers and horse artillery move up and fire into the squares at close range; Wellington's centre is close to breaking. At Plancenoit the Young Guard is sent against the Prussians.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "date": {
+    "value": {
+     "calendar": "gregorian",
+     "precision": "day",
+     "start": "1815-06-18"
+    },
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "localTime": {
+    "value": "18:15",
+    "evidence": "hypothetical",
+    "note": "No clock time in the article; standard accounts put the fall at about 18:00 to 18:30. 18:15 is a reconstruction. Local mean time."
+   },
+   "weather": {
+    "value": "Powder smoke over the centre.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "sun": {
+    "value": {
+     "azimuthDeg": 287.9,
+     "altitudeDeg": 15.8
+    },
+    "evidence": "hypothetical",
+    "note": "Computed with astronomy-engine for 50.676 N, 4.414 E at the stage time, taken as local mean time. Only as good as the time."
+   },
+   "groups": [
+    {
+     "id": "allied-hougoumont",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Hougoumont garrison",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Guards light companies, Nassau and Hanoverian troops held the château, garden and wood edge.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1402,
+       "southMetres": 606
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q2269566",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 90
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 8.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-right",
+     "side": "allied",
+     "kind": "guard-infantry",
+     "label": "Wellington's right: Foot Guards and Adam's brigade",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Includes Maitland's 1st Foot Guards and Adam's light brigade (52nd) that met the Imperial Guard.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -800,
+       "southMetres": -430
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "square",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Wellington's infantry formed squares against the cavalry (sourced). The number, size and spacing of the squares here are schematic."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 14.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-centre",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Alten's division (centre)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "British, King's German Legion and Hanoverian brigades west of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -400,
+       "southMetres": -500
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "square",
+       "facing": "south",
+       "frontageMetres": 520
+      },
+      "evidence": "schematic",
+      "note": "Wellington's infantry formed squares against the cavalry (sourced). The number, size and spacing of the squares here are schematic."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 11.06,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-la-haye-sainte",
+     "side": "allied",
+     "kind": "rifle-infantry",
+     "label": "La Haye Sainte garrison (KGL)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Major Baring's 2nd Light Battalion, King's German Legion.",
+     "strength": {
+      "value": {
+       "min": 400,
+       "max": 400
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives 400 light infantry of the King's German Legion."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -230,
+       "southMetres": -520
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "south",
+       "frontageMetres": 60
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 8.57,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-left",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Picton's division (left)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Kempt's and Pack's brigades, with Bijlandt's Dutch-Belgians, east of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 380,
+       "southMetres": -660
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-papelotte",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Papelotte garrison (Nassau)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Papelotte and the neighbouring hamlets were fortified and garrisoned.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1401,
+       "southMetres": -467
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q16034599",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 80
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 20,
+       "columns": 10,
+       "fileSpacingMetres": 8.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-heavy-cavalry",
+     "side": "allied",
+     "kind": "heavy-cavalry",
+     "label": "Household and Union cavalry brigades",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Uxbridge's two heavy cavalry brigades.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -120,
+       "southMetres": -880
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 48,
+       "columns": 24,
+       "fileSpacingMetres": 30.43,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-artillery",
+     "side": "allied",
+     "kind": "foot-artillery",
+     "label": "Allied batteries on the ridge",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Batteries along the crest; gunners sheltered in the squares during the cavalry charges.",
+     "strength": {
+      "value": {
+       "min": 156,
+       "max": 156
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "Guns: Wellington had 156 guns in all."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -300,
+       "southMetres": -470
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "south",
+       "frontageMetres": 1100
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 157.14,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-iv-corps",
+     "side": "prussian",
+     "kind": "militia-infantry",
+     "label": "Bülow's IV Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Line and Landwehr infantry with cavalry and guns; drawn as Landwehr, who made up much of the corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1320,
+       "southMetres": 1640
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 84,
+       "columns": 42,
+       "fileSpacingMetres": 17.07,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-i-corps",
+     "side": "prussian",
+     "kind": "line-infantry",
+     "label": "Zieten's I Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Arrived on Wellington's left near Papelotte in the evening.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "Not yet on this map: Zieten's corps arrived near Papelotte in the evening (about 19:00 to 19:30)."
+     },
+     "positionalConfidence": "unknown",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 19.35,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-reille",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Reille's II Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Including Jérôme Bonaparte's division, which attacked Hougoumont.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1100,
+       "southMetres": 820
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "north",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-derlon",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "d'Erlon's I Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Attacked in large columns over a front of about 1,000 m.",
+     "strength": {
+      "value": {
+       "min": 14000,
+       "max": 14000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "About 14,000 men in the 13:30 attack (three of its four divisions)."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 60,
+       "southMetres": -120
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 1000
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 112,
+       "columns": 56,
+       "fileSpacingMetres": 18.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-grand-battery",
+     "side": "french",
+     "kind": "foot-artillery",
+     "label": "The grand battery",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "A great battery that opened on Wellington's centre-left before d'Erlon's attack.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 330,
+       "southMetres": 420
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "north",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 63.64,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-cavalry",
+     "side": "french",
+     "kind": "heavy-cavalry",
+     "label": "French cavalry (cuirassiers and Guard cavalry)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Milhaud's cuirassiers and the Guard light cavalry, later joined by Kellermann's corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -560,
+       "southMetres": 250
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "north",
+       "frontageMetres": 800
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 88,
+       "columns": 44,
+       "fileSpacingMetres": 18.6,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-lobau",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Lobau's VI Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Sent to the right flank to meet the Prussians.",
+     "strength": {
+      "value": {
+       "min": 6000,
+       "max": 6000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives Lobau's VI Corps 6,000 men."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1000,
+       "southMetres": 1450
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "east",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 56,
+       "columns": 28,
+       "fileSpacingMetres": 22.22,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-young-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Young Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "All eight battalions of the Young Guard were sent to Plancenoit.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 980,
+       "southMetres": 1720
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "east",
+       "frontageMetres": 300
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 40,
+       "columns": 20,
+       "fileSpacingMetres": 15.79,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-imperial-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Imperial Guard: Middle and Old Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Napoleon's last reserve; the Middle Guard attacked at about 19:30.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 60,
+       "southMetres": 1150
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 400
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 12.9,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    }
+   ],
+   "cameraPresets": [
+    {
+     "id": "overview",
+     "kind": "overview",
+     "label": "Battlefield overview",
+     "evidence": "schematic",
+     "note": "Editorial viewpoint over the centre of the field.",
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "orbit": {
+      "azimuthRadians": 0,
+      "elevationRadians": 0.75,
+      "distanceMetres": 3300
+     }
+    },
+    {
+     "id": "allied-ridge",
+     "kind": "line-pov",
+     "label": "From the allied ridge",
+     "evidence": "schematic",
+     "note": "Representative viewpoint behind the crest near the crossroads; not a named person's view.",
+     "target": [
+      -150,
+      0,
+      150
+     ],
+     "eye": [
+      -150,
+      180,
+      -750
+     ]
+    },
+    {
+     "id": "french-ridge",
+     "kind": "line-pov",
+     "label": "From La Belle Alliance",
+     "evidence": "schematic",
+     "note": "Representative viewpoint on the French ridge near the inn.",
+     "target": [
+      -150,
+      0,
+      -250
+     ],
+     "eye": [
+      -27,
+      180,
+      1003
+     ]
+    },
+    {
+     "id": "hougoumont",
+     "kind": "free-orbit",
+     "label": "Hougoumont",
+     "evidence": "schematic",
+     "note": "Close orbit of the château and farm.",
+     "target": [
+      -1402,
+      0,
+      606
+     ],
+     "orbit": {
+      "azimuthRadians": 0.3,
+      "elevationRadians": 0.6,
+      "distanceMetres": 650
+     }
+    },
+    {
+     "id": "plancenoit",
+     "kind": "free-orbit",
+     "label": "Plancenoit",
+     "evidence": "schematic",
+     "note": "Close orbit of the village on the French right rear.",
+     "target": [
+      1074,
+      0,
+      1747
+     ],
+     "orbit": {
+      "azimuthRadians": -0.6,
+      "elevationRadians": 0.6,
+      "distanceMetres": 800
+     }
+    }
+   ],
+   "captions": [
+    {
+     "value": "La Haye Sainte is taken.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    },
+    {
+     "value": "Fighting for Plancenoit on the French right rear.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    }
+   ],
+   "arrows": [
+    {
+     "side": "french",
+     "from": {
+      "eastMetres": 60,
+      "southMetres": 0
+     },
+     "to": {
+      "eastMetres": -152,
+      "southMetres": -189
+     }
+    },
+    {
+     "side": "prussian",
+     "from": {
+      "eastMetres": 1400,
+      "southMetres": 1640
+     },
+     "to": {
+      "eastMetres": 1100,
+      "southMetres": 1720
+     }
+    },
+    {
+     "side": "french",
+     "from": {
+      "eastMetres": 820,
+      "southMetres": 1720
+     },
+     "to": {
+      "eastMetres": 1050,
+      "southMetres": 1720
+     }
+    }
+   ]
+  },
+  {
+   "stageId": "waterloo-1815-s05",
+   "name": {
+    "value": "The Guard is repulsed; the Prussians break through",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+    "note": "Stage name follows the sequence in the article and the Waterloo dossier."
+   },
+   "summary": {
+    "value": "Napoleon commits the Imperial Guard against Wellington's centre-right. Maitland's Foot Guards rise and fire at close range and the 52nd wheels onto the Guard's flank; the Guard falls back. Zieten's Prussian I Corps attacks near Papelotte and the Prussians press at Plancenoit. The cry goes up that the Guard is retreating, and the French army breaks.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "date": {
+    "value": {
+     "calendar": "gregorian",
+     "precision": "day",
+     "start": "1815-06-18"
+    },
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "localTime": {
+    "value": "19:30",
+    "evidence": "sourced",
+    "note": "The article gives about 19:30 for the Guard attack, and says that by 19:30 the French line was bent into a horseshoe. Local mean time.",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "weather": {
+    "value": "Evening light, low in the west; heavy smoke.",
+    "evidence": "sourced",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   },
+   "sun": {
+    "value": {
+     "azimuthDeg": 301.6,
+     "altitudeDeg": 5.1
+    },
+    "evidence": "hypothetical",
+    "note": "Computed with astronomy-engine for 50.676 N, 4.414 E at the stage time, taken as local mean time. Only as good as the time."
+   },
+   "groups": [
+    {
+     "id": "allied-hougoumont",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Hougoumont garrison",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Guards light companies, Nassau and Hanoverian troops held the château, garden and wood edge.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -1402,
+       "southMetres": 606
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q2269566",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 90
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 8.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-right",
+     "side": "allied",
+     "kind": "guard-infantry",
+     "label": "Wellington's right: Foot Guards and Adam's brigade",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Includes Maitland's 1st Foot Guards and Adam's light brigade (52nd) that met the Imperial Guard.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -620,
+       "southMetres": -400
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 14.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-centre",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Alten's division (centre)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "British, King's German Legion and Hanoverian brigades west of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -400,
+       "southMetres": -500
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 520
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 11.06,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-la-haye-sainte",
+     "side": "allied",
+     "kind": "rifle-infantry",
+     "label": "La Haye Sainte garrison (KGL)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Major Baring's 2nd Light Battalion, King's German Legion.",
+     "strength": {
+      "value": {
+       "min": 400,
+       "max": 400
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives 400 light infantry of the King's German Legion."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -230,
+       "southMetres": -560
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "south",
+       "frontageMetres": 60
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 8.57,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-left",
+     "side": "allied",
+     "kind": "line-infantry",
+     "label": "Picton's division (left)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Kempt's and Pack's brigades, with Bijlandt's Dutch-Belgians, east of the main road.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 380,
+       "southMetres": -640
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "south",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-papelotte",
+     "side": "allied",
+     "kind": "light-infantry",
+     "label": "Papelotte garrison (Nassau)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Papelotte and the neighbouring hamlets were fortified and garrisoned.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1401,
+       "southMetres": -467
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q16034599",
+      "note": "Garrison drawn at the building's modern coordinates (Wikidata)."
+     },
+     "positionalConfidence": "documented",
+     "formation": {
+      "value": {
+       "shape": "garrison",
+       "facing": "south",
+       "frontageMetres": 80
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 20,
+       "columns": 10,
+       "fileSpacingMetres": 8.89,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-heavy-cavalry",
+     "side": "allied",
+     "kind": "heavy-cavalry",
+     "label": "Household and Union cavalry brigades",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Uxbridge's two heavy cavalry brigades.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -160,
+       "southMetres": -860
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "south",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 48,
+       "columns": 24,
+       "fileSpacingMetres": 30.43,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "allied-artillery",
+     "side": "allied",
+     "kind": "foot-artillery",
+     "label": "Allied batteries on the ridge",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Batteries along the crest; gunners sheltered in the squares during the cavalry charges.",
+     "strength": {
+      "value": {
+       "min": 156,
+       "max": 156
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "Guns: Wellington had 156 guns in all."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -300,
+       "southMetres": -470
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "south",
+       "frontageMetres": 1100
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 16,
+       "columns": 8,
+       "fileSpacingMetres": 157.14,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-iv-corps",
+     "side": "prussian",
+     "kind": "militia-infantry",
+     "label": "Bülow's IV Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Line and Landwehr infantry with cavalry and guns; drawn as Landwehr, who made up much of the corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1150,
+       "southMetres": 1700
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 84,
+       "columns": 42,
+       "fileSpacingMetres": 17.07,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "prussian-i-corps",
+     "side": "prussian",
+     "kind": "line-infantry",
+     "label": "Zieten's I Corps (Prussian)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Arrived on Wellington's left near Papelotte in the evening.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 1700,
+       "southMetres": -420
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "west",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 19.35,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-reille",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Reille's II Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Including Jérôme Bonaparte's division, which attacked Hougoumont.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -950,
+       "southMetres": 760
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 900
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 96,
+       "columns": 48,
+       "fileSpacingMetres": 19.15,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-derlon",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "d'Erlon's I Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Attacked in large columns over a front of about 1,000 m.",
+     "strength": {
+      "value": {
+       "min": 14000,
+       "max": 14000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "About 14,000 men in the 13:30 attack (three of its four divisions)."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 260,
+       "southMetres": -80
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "north",
+       "frontageMetres": 1000
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 112,
+       "columns": 56,
+       "fileSpacingMetres": 18.18,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-grand-battery",
+     "side": "french",
+     "kind": "foot-artillery",
+     "label": "The grand battery",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "A great battery that opened on Wellington's centre-left before d'Erlon's attack.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 330,
+       "southMetres": 420
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "battery",
+       "facing": "north",
+       "frontageMetres": 700
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 24,
+       "columns": 12,
+       "fileSpacingMetres": 63.64,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-cavalry",
+     "side": "french",
+     "kind": "heavy-cavalry",
+     "label": "French cavalry (cuirassiers and Guard cavalry)",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Milhaud's cuirassiers and the Guard light cavalry, later joined by Kellermann's corps.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -420,
+       "southMetres": 650
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "cavalry-line",
+       "facing": "north",
+       "frontageMetres": 800
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 88,
+       "columns": 44,
+       "fileSpacingMetres": 18.6,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-lobau",
+     "side": "french",
+     "kind": "line-infantry",
+     "label": "Lobau's VI Corps",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Sent to the right flank to meet the Prussians.",
+     "strength": {
+      "value": {
+       "min": 6000,
+       "max": 6000
+      },
+      "evidence": "sourced",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+      "note": "The article gives Lobau's VI Corps 6,000 men."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 800,
+       "southMetres": 1500
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "line",
+       "facing": "east",
+       "frontageMetres": 600
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 56,
+       "columns": 28,
+       "fileSpacingMetres": 22.22,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-young-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Young Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "All eight battalions of the Young Guard were sent to Plancenoit.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": 920,
+       "southMetres": 1780
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "column",
+       "facing": "east",
+       "frontageMetres": 300
+      },
+      "evidence": "schematic",
+      "note": "Formation type follows the narrative (for example squares against cavalry). Frontage, depth and spacing are a drawing choice."
+     },
+     "representatives": {
+      "value": {
+       "count": 40,
+       "columns": 20,
+       "fileSpacingMetres": 15.79,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    },
+    {
+     "id": "french-imperial-guard",
+     "side": "french",
+     "kind": "guard-infantry",
+     "label": "Imperial Guard: Middle and Old Guard",
+     "evidence": "sourced",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+     "note": "Napoleon's last reserve; the Middle Guard attacked at about 19:30.",
+     "strength": {
+      "value": null,
+      "evidence": "unknown",
+      "note": "No strength for this formation in the sources read; see the army totals in the dossier."
+     },
+     "position": {
+      "value": {
+       "eastMetres": -560,
+       "southMetres": -340
+      },
+      "evidence": "schematic",
+      "note": "Placed from the narrative and the landmarks; not a surveyed position."
+     },
+     "positionalConfidence": "schematic",
+     "formation": {
+      "value": {
+       "shape": "square",
+       "facing": "north",
+       "frontageMetres": 400
+      },
+      "evidence": "schematic",
+      "note": "Wellington's infantry formed squares against the cavalry (sourced). The number, size and spacing of the squares here are schematic."
+     },
+     "representatives": {
+      "value": {
+       "count": 64,
+       "columns": 32,
+       "fileSpacingMetres": 12.9,
+       "rankSpacingMetres": 6
+      },
+      "evidence": "schematic",
+      "note": "A drawing budget, not a troop strength."
+     }
+    }
+   ],
+   "cameraPresets": [
+    {
+     "id": "overview",
+     "kind": "overview",
+     "label": "Battlefield overview",
+     "evidence": "schematic",
+     "note": "Editorial viewpoint over the centre of the field.",
+     "target": [
+      0,
+      0,
+      0
+     ],
+     "orbit": {
+      "azimuthRadians": 0,
+      "elevationRadians": 0.75,
+      "distanceMetres": 3300
+     }
+    },
+    {
+     "id": "allied-ridge",
+     "kind": "line-pov",
+     "label": "From the allied ridge",
+     "evidence": "schematic",
+     "note": "Representative viewpoint behind the crest near the crossroads; not a named person's view.",
+     "target": [
+      -150,
+      0,
+      150
+     ],
+     "eye": [
+      -150,
+      180,
+      -750
+     ]
+    },
+    {
+     "id": "french-ridge",
+     "kind": "line-pov",
+     "label": "From La Belle Alliance",
+     "evidence": "schematic",
+     "note": "Representative viewpoint on the French ridge near the inn.",
+     "target": [
+      -150,
+      0,
+      -250
+     ],
+     "eye": [
+      -27,
+      180,
+      1003
+     ]
+    },
+    {
+     "id": "hougoumont",
+     "kind": "free-orbit",
+     "label": "Hougoumont",
+     "evidence": "schematic",
+     "note": "Close orbit of the château and farm.",
+     "target": [
+      -1402,
+      0,
+      606
+     ],
+     "orbit": {
+      "azimuthRadians": 0.3,
+      "elevationRadians": 0.6,
+      "distanceMetres": 650
+     }
+    },
+    {
+     "id": "plancenoit",
+     "kind": "free-orbit",
+     "label": "Plancenoit",
+     "evidence": "schematic",
+     "note": "Close orbit of the village on the French right rear.",
+     "target": [
+      1074,
+      0,
+      1747
+     ],
+     "orbit": {
+      "azimuthRadians": -0.6,
+      "elevationRadians": 0.6,
+      "distanceMetres": 800
+     }
+    }
+   ],
+   "captions": [
+    {
+     "value": "The Middle Guard climbs the slope west of La Haye Sainte.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    },
+    {
+     "value": "Zieten's corps joins Wellington's left near Papelotte.",
+     "evidence": "schematic",
+     "note": "Caption for the drawn scene."
+    }
+   ],
+   "arrows": [
+    {
+     "side": "french",
+     "from": {
+      "eastMetres": 40,
+      "southMetres": 700
+     },
+     "to": {
+      "eastMetres": -560,
+      "southMetres": -300
+     }
+    },
+    {
+     "side": "allied",
+     "from": {
+      "eastMetres": -640,
+      "southMetres": -520
+     },
+     "to": {
+      "eastMetres": -600,
+      "southMetres": -380
+     }
+    },
+    {
+     "side": "prussian",
+     "from": {
+      "eastMetres": 1900,
+      "southMetres": -420
+     },
+     "to": {
+      "eastMetres": 1500,
+      "southMetres": -420
+     }
+    },
+    {
+     "side": "prussian",
+     "from": {
+      "eastMetres": 1300,
+      "southMetres": 1700
+     },
+     "to": {
+      "eastMetres": 980,
+      "southMetres": 1760
+     }
+    }
+   ]
+  }
+ ],
+ "todo": [
+  "Re-check every stage time in a primary source or an official history before showing it as more than approximate (dossier, step 5).",
+  "Replace schematic formation positions with positions traced from a public-domain period plan (Craan, 1816) once a scan is read.",
+  "Check the Wallonia 1 m terrain licence; if open, replace the 30 m surface model.",
+  "Add documented strengths for individual corps and garrisons where a source gives them."
+ ]
+}

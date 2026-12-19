@@ -16,8 +16,7 @@ import Timeline from './components/Timeline';
 import InfoPanel from './components/InfoPanel';
 import { useIntro } from './components/DeepTime';
 import { hasSeenIntro, markIntroSeen, shouldPlayIntro } from './lib/deepTime';
-import { HASTINGS_CENTRE, HASTINGS_MAP_ID, loadHastingsMap } from './lib/hastings/mapScene';
-import { formationsFor, stages as hastingsStages } from './lib/hastings/presentation';
+import { directedBattle, type DirectedBattle, type DirectedScene } from './lib/battleDirector';
 import { isLite } from './lib/liteMode';
 import LayersPanel from './components/LayersPanel';
 import BattleHud from './components/BattleHud';
@@ -355,10 +354,18 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 3600);
   };
-  const hastingsRequest = useRef(0);
+  // Bumped whenever a directed battle starts loading or is abandoned, so a
+  // slow load cannot stage itself over whatever the visitor did next.
+  const sceneRequest = useRef(0);
   const [battleViews, setBattleViews] = useState<Record<string, BattleViewData>>({});
   // A battle currently staged ON the globe (armies standing at the real site).
-  const [globeBattle, setGlobeBattle] = useState<{ id: string; view: BattleViewData; phase: number } | null>(null);
+  const [globeBattle, setGlobeBattle] = useState<{
+    id: string;
+    view: BattleViewData;
+    phase: number;
+    /** An on-map reconstruction run by the Battle Director (battleDirector.ts). */
+    directed?: { def: DirectedBattle; scene: DirectedScene };
+  } | null>(null);
   const [showAbout, setShowAbout] = useState(false);
   const [showManifest, setShowManifest] = useState(false);
 
@@ -507,7 +514,7 @@ export default function App() {
     const v = clampDensity(d);
     setFigureDensity(v);
     setBattleFigureDensity(v);
-    if (globeBattle && globeBattle.view.id !== HASTINGS_MAP_ID) {
+    if (globeBattle && !globeBattle.directed) {
       const b = battles.find((x) => x.id === globeBattle.id);
       if (b) {
         showBattleOnGlobe(b.lat, b.lon, globeBattle.view, b.year);
@@ -757,7 +764,7 @@ export default function App() {
 
   useEffect(() => {
     if (!skyOpen) {
-      if (globeBattle?.view.id !== HASTINGS_MAP_ID) globeRef.current?.setSunLighting(false);
+      if (!globeBattle?.directed) globeRef.current?.setSunLighting(false);
       return;
     }
     // While the eclipse sweep is running it owns Cesium's clock — the shadow
@@ -916,8 +923,9 @@ export default function App() {
   // THE GLOBE IS THE BATTLEFIELD: nudge the timeline to the day, dive to
   // the real ground, and raise the armies where they actually fought.
   const visitBattle = (id: string, fly = true) => {
-    if (id === 'hastings') { void openHastingsMap(fly); return; }
-    hastingsRequest.current++;
+    const directed = directedBattle(id);
+    if (directed) { void openDirectedBattle(directed, fly); return; }
+    sceneRequest.current++;
     const battle = battles.find((b) => b.id === id);
     if (!battle) return;
     const raw = battleViews[id] ?? synthesizeBattleView(battle);
@@ -950,34 +958,35 @@ export default function App() {
     setSkyOpen(true);
   };
 
-  const hastingsStill = () => isLite() || reducedMotion();
-  const hastingsLight = (index: number) => {
-    const [hour, minute] = hastingsStages[index].time.split(':').map(Number);
-    setSky((current) => ({ ...current, date: new Date(Date.UTC(1066, 9, 20)), solarHours: hour + minute / 60, auto: false }));
+  const sceneStill = () => isLite() || reducedMotion();
+  // The Sun stands where it did at the stage's local mean time on the day.
+  const sceneLight = (def: DirectedBattle, scene: DirectedScene, index: number) => {
+    const [hour, minute] = scene.stages[index].time.split(':').map(Number);
+    const hours = hour + minute / 60;
+    setSky((current) => ({ ...current, date: def.skyDay, solarHours: hours, auto: false }));
     globeRef.current?.setSunLighting(true);
-    globeRef.current?.setSunTime(new Date(Date.UTC(1066, 9, 20)), hour + minute / 60, HASTINGS_CENTRE.lon);
+    globeRef.current?.setSunTime(def.skyDay, hours, def.centre.lon);
   };
 
-  const openHastingsMap = async (fly: boolean) => {
-    const request = ++hastingsRequest.current;
+  const openDirectedBattle = async (def: DirectedBattle, fly: boolean) => {
+    const request = ++sceneRequest.current;
     try {
-      const { record, terrain, view } = await loadHastingsMap();
-      if (request !== hastingsRequest.current) return;
+      const scene = await def.load(sceneStill, isLite());
+      if (request !== sceneRequest.current) return;
       setIsPlaying(false);
-      setYearsBP(yearToYearsBP(1066));
+      setYearsBP(yearToYearsBP(def.year));
       setZoomIdx(ZOOM_SPANS.length - 1);
       setSkyOpen(false);
       closePanel();
       setBattleMapOpen(false);
       setBattleMapPopped(true);
-      showBattleOnGlobe(HASTINGS_CENTRE.lat, HASTINGS_CENTRE.lon, view, 1066,
-        { terrain, formations: formationsFor(record), still: hastingsStill, lite: isLite() });
-      setGlobeBattle({ id: 'hastings', view, phase: 0 });
-      hastingsLight(0);
-      requestAnimationFrame(() => document.getElementById('hastings-map-title')?.focus());
-      if (fly) globeRef.current?.flyToMonument(HASTINGS_CENTRE.lon, HASTINGS_CENTRE.lat, 120, 38);
+      showBattleOnGlobe(def.centre.lat, def.centre.lon, scene.view, def.year, scene.field);
+      setGlobeBattle({ id: def.battleId, view: scene.view, phase: 0, directed: { def, scene } });
+      sceneLight(def, scene, 0);
+      requestAnimationFrame(() => document.getElementById(`${def.key}-map-title`)?.focus());
+      if (fly) globeRef.current?.flyToMonument(def.centre.lon, def.centre.lat, def.fly.width, def.fly.pitch);
     } catch {
-      showToast('The Hastings terrain could not load. The battle account remains available.');
+      showToast(`The ${battles.find((b) => b.id === def.battleId)?.name ?? 'battlefield'} terrain could not load. The battle account remains available.`);
     }
   };
 
@@ -1277,6 +1286,7 @@ export default function App() {
         intro={intro} paused={paused} onProgress={setSeconds} endIntro={endIntro}
         sites={sites}
         battles={battles}
+        stagedSceneBattleId={globeBattle?.directed ? globeBattle.id : undefined}
         showSites={showSites}
         showBorders={showBorders}
         showFlags={showFlags}
@@ -1595,7 +1605,7 @@ export default function App() {
             setSky((s) => ({ ...s, ...next }));
             // The sun commands the field: dragging time forward or back
             // marches the battle to the phase that hour belongs to.
-            if (globeBattle && globeBattle.view.id !== HASTINGS_MAP_ID && next.solarHours != null) {
+            if (globeBattle && !globeBattle.directed && next.solarHours != null) {
               const idx = Math.max(
                 0,
                 Math.min(
@@ -1711,9 +1721,7 @@ export default function App() {
 
       {globeBattle && (
         <BattleHud
-          hastings={globeBattle.view.id === HASTINGS_MAP_ID ? {
-            still: reducedMotion(),
-          } : undefined}
+          director={globeBattle.directed ? { ...globeBattle.directed, still: reducedMotion() } : undefined}
           mapOpen={battleMapOpen}
           onToggleMap={() => setBattleMapOpen((v) => !v)}
           view={globeBattle.view}
@@ -1722,7 +1730,7 @@ export default function App() {
             setGlobeBattlePhase(globeBattle.view, i);
             // The day wears on with the fighting — stepping forward moves
             // the sun; the dial (and the real day/night line) follow.
-            if (globeBattle.view.id === HASTINGS_MAP_ID) hastingsLight(i);
+            if (globeBattle.directed) sceneLight(globeBattle.directed.def, globeBattle.directed.scene, i);
             else if (i > globeBattle.phase) {
               setSky((s) => ({ ...s, solarHours: (s.solarHours + 1.5) % 24 }));
             }
@@ -1730,7 +1738,7 @@ export default function App() {
           }}
           onClose={() => {
             endGlobeBattle();
-            if (globeBattle.view.id === HASTINGS_MAP_ID) globeRef.current?.setSunLighting(skyOpen);
+            if (globeBattle.directed) globeRef.current?.setSunLighting(skyOpen);
             setGlobeBattle(null);
           }}
         />
@@ -1738,12 +1746,12 @@ export default function App() {
 
 
       </>}
-      {globeBattle?.view.id !== HASTINGS_MAP_ID && <Timeline
+      {!globeBattle?.directed && <Timeline
         seconds={intro ? seconds : null}
         skip={endIntro}
         playDeepTime={(start) => {
           if (intro) return seek(start);
-          hastingsRequest.current++;
+          sceneRequest.current++;
           if (globeBattle) {
             endGlobeBattle();
             setGlobeBattle(null);
