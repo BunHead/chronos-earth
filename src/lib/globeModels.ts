@@ -738,6 +738,14 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
   }
 }
 
+// Soft globe relief also enables Cesium lighting. Only the user-controlled
+// solar clock should dim buildings by longitude (Sydney can be at midnight).
+const solarViewers = new WeakSet<Cesium.Viewer>();
+export function setModelSolarLighting(viewer: Cesium.Viewer, enabled: boolean) {
+  if (enabled) solarViewers.add(viewer);
+  else solarViewers.delete(viewer);
+}
+
 /** Review-file key for one monument's placement trim. */
 export function transformKey(model: string, lat: number, lon: number): string {
   return `place:${model}@${lat.toFixed(3)},${lon.toFixed(3)}`;
@@ -885,6 +893,16 @@ function addPlacement(p: Placement): void {
     position: Cesium.Cartesian3.fromDegrees(p.lon, p.lat),
     model: {
       uri: `./models/${fileFor(p.model)}.glb`,
+      // The tiled shells face away from Cesium's sun for much of the day.
+      // Approximate diffuse sky fill in linear space, before the local night
+      // and eclipse tint. Preserve both the granite colour and direct shading.
+      customShader: p.model === 'opera-house' ? new Cesium.CustomShader({
+        fragmentShaderText: `
+          void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
+            material.emissive += 0.32 * material.diffuse;
+          }
+        `,
+      }) : undefined,
       heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
       distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, REVEAL_DISTANCE),
       // Monuments sleep at night: glTF models carry their own light, so
@@ -898,7 +916,7 @@ function addPlacement(p: Placement): void {
         // underneath instead of the model's own roof.
         const ghost = isBuilderActive() ? 0.25 : 1;
         const v = theViewer;
-        if (!v || !v.scene.globe.enableLighting) return Cesium.Color.WHITE.withAlpha(ghost);
+        if (!v || !solarViewers.has(v)) return Cesium.Color.WHITE.withAlpha(ghost);
         const d = Cesium.JulianDate.toDate(v.clock.currentTime);
         const solar = (d.getUTCHours() + d.getUTCMinutes() / 60 + p.lon / 15 + 24) % 24;
         const day = Math.max(0, Math.min(1, (Math.cos(((solar - 12) / 12) * Math.PI) + 0.3) / 0.9));

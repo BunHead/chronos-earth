@@ -1,13 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { BattleScene } from '../battleScene';
-import { formationsFor, rankOffsets, offsetsAt, stageOffsets, stages } from './presentation';
+import { formationsFor, rankOffsets, offsetsAt, stageOffsets, stageAtHour, stageHours, stages } from './presentation';
 
 const record: BattleScene = JSON.parse(readFileSync('public/data/battle-scenes/hastings-1066.json', 'utf8'));
 const groups = formationsFor(record);
 const offsets = stageOffsets(record, groups);
 
 describe('Hastings presentation', () => {
+  it('holds the scene until the next start in either direction', () => {
+    expect(stageHours).toEqual([8, 9, 10.5, 12, 14.5, 16.5]);
+    expect([0, 9, 10.49, 10.5, 23, 14.5, 8].map(stageAtHour)).toEqual([0, 1, 1, 2, 5, 4, 0]);
+  });
+
   it('matches the scenes in the catalogue and stays within the figure limits', () => {
     expect(stages.map((stage) => stage.id)).toEqual(record.stages.map((stage) => stage.stageId));
     expect(groups.reduce((total, group) => total + group.n, 0)).toBeLessThanOrEqual(1200);

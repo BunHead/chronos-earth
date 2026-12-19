@@ -83,3 +83,14 @@ export function rankOffsets(group: Formation, lite: boolean): [number, number][]
     Math.floor(i / files) * (depth - 1) * rows / Math.max(1, ranks - 1) / 8,
   ]);
 }
+
+export const stageHours = stages.map(({ time }) => {
+  const [hour, minute] = time.split(':').map(Number);
+  return hour + minute / 60;
+});
+
+/** Hold each scene until the next recorded start, including the day's ends. */
+export function stageAtHour(hour: number): number {
+  const next = stageHours.findIndex(start => start > hour);
+  return next < 0 ? stageHours.length - 1 : Math.max(0, next - 1);
+}

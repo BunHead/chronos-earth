@@ -17,7 +17,7 @@ import InfoPanel from './components/InfoPanel';
 import { useIntro } from './components/DeepTime';
 import { hasSeenIntro, markIntroSeen, shouldPlayIntro } from './lib/deepTime';
 import { HASTINGS_CENTRE, HASTINGS_MAP_ID, loadHastingsMap } from './lib/hastings/mapScene';
-import { formationsFor, stages as hastingsStages } from './lib/hastings/presentation';
+import { formationsFor, stageHours, stageAtHour } from './lib/hastings/presentation';
 import { isLite } from './lib/liteMode';
 import LayersPanel from './components/LayersPanel';
 import BattleHud from './components/BattleHud';
@@ -362,7 +362,9 @@ export default function App() {
   const [showAbout, setShowAbout] = useState(false);
   const [showManifest, setShowManifest] = useState(false);
 
-  const view = useGlobeView();
+  const [skyOpen, setSkyOpen] = useState(false);
+  const toggleSky = () => setSkyOpen(open => !open);
+  const view = useGlobeView(skyOpen, toggleSky);
   // Refit whenever the header returns (including after Intro or Text view).
   const brandRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -395,7 +397,6 @@ export default function App() {
   useEscape(endIntro, intro !== null);
   // The floating frames over the globe (⋯ menu toggles): Weather & Sky for
   // everyone — it lights the REAL globe by the real sun — and the compass.
-  const [skyOpen, setSkyOpen] = useState(false);
   // Escape closes Sky and Weather too (keyboard users have no other quick way out).
   useEscape(() => setSkyOpen(false), skyOpen);
   const [compassOpen, setCompassOpen] = useState(false);
@@ -749,7 +750,7 @@ export default function App() {
   // to, so the dial always opens on a sensible local hour.
   const solarRefLonRef = useRef(viewCentre.lon);
   useEffect(() => {
-    if (skyOpen) solarRefLonRef.current = viewCentre.lon;
+    if (skyOpen) solarRefLonRef.current = globeBattle?.view.id === HASTINGS_MAP_ID ? HASTINGS_CENTRE.lon : viewCentre.lon;
     // Deliberately NOT depending on viewCentre.lon: opening the frame is what
     // re-pins the reference, not every drag of the globe afterwards.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -831,6 +832,15 @@ export default function App() {
     globeRef.current?.stopEclipse();
     setEclipseSweep(null);
   }, [skyOpen]);
+
+  // Both direct scrubbing and the dial's automatic clock drive the field.
+  useEffect(() => {
+    if (!skyOpen || globeBattle?.view.id !== HASTINGS_MAP_ID) return;
+    const phase = stageAtHour(sky.solarHours);
+    if (phase === globeBattle.phase) return;
+    setGlobeBattlePhase(globeBattle.view, phase);
+    setGlobeBattle({ ...globeBattle, phase });
+  }, [skyOpen, sky.solarHours, globeBattle]);
 
   // The dial's play button: the day rolls on while it's unpaused.
   useEffect(() => {
@@ -952,10 +962,10 @@ export default function App() {
 
   const hastingsStill = () => isLite() || reducedMotion();
   const hastingsLight = (index: number) => {
-    const [hour, minute] = hastingsStages[index].time.split(':').map(Number);
-    setSky((current) => ({ ...current, date: new Date(Date.UTC(1066, 9, 20)), solarHours: hour + minute / 60, auto: false }));
+    const hour = stageHours[index];
+    setSky((current) => ({ ...current, date: new Date(Date.UTC(1066, 9, 20)), solarHours: hour, auto: false }));
     globeRef.current?.setSunLighting(true);
-    globeRef.current?.setSunTime(new Date(Date.UTC(1066, 9, 20)), hour + minute / 60, HASTINGS_CENTRE.lon);
+    globeRef.current?.setSunTime(new Date(Date.UTC(1066, 9, 20)), hour, HASTINGS_CENTRE.lon);
   };
 
   const openHastingsMap = async (fly: boolean) => {
@@ -1386,7 +1396,7 @@ export default function App() {
           onAbout={() => setShowAbout(true)}
           onManifest={() => setShowManifest(true)}
           skyOpen={skyOpen}
-          onToggleSky={() => setSkyOpen((v) => !v)}
+          onToggleSky={toggleSky}
           compassOpen={compassOpen}
           onToggleCompass={() => setCompassOpen((v) => !v)}
           seaOpen={seaOpen}
@@ -1712,7 +1722,7 @@ export default function App() {
       {globeBattle && (
         <BattleHud
           hastings={globeBattle.view.id === HASTINGS_MAP_ID ? {
-            still: reducedMotion(),
+            still: reducedMotion(), skyOpen, toggleSky,
           } : undefined}
           mapOpen={battleMapOpen}
           onToggleMap={() => setBattleMapOpen((v) => !v)}
