@@ -37,6 +37,16 @@ function Terrain({ t }: { t: BattleTerrain }) {
 
   if (t.points && t.points.length > 1) {
     const d = t.points.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ');
+    // A ridge drawn as a line is its crest: a broad brown band, labelled.
+    if (t.type === 'ridge') {
+      const mid = t.points[Math.floor(t.points.length / 2)];
+      return (
+        <g>
+          <path d={d} fill="none" stroke="#6f6142" strokeWidth={3.2} strokeLinecap="round" opacity={0.6} />
+          {t.label && <text className="bmap-terrain-label" x={mid[0]} y={mid[1] - 2.4}>{t.label}</text>}
+        </g>
+      );
+    }
     return (
       <g>
         <path
@@ -141,7 +151,7 @@ export default function BattleMapSvg({ view, phase, getHeading }: BattleMapSvgPr
               y1={a.from[1]}
               x2={a.to[0]}
               y2={a.to[1]}
-              stroke={a.side ? colorFor(a.side) : '#ffffff'}
+              stroke={a.color ?? (a.side ? colorFor(a.side) : '#ffffff')}
               strokeWidth={0.9}
               opacity={0.9}
               markerEnd={`url(#bmap-arrow-${a.side ?? 'a'})`}
@@ -149,6 +159,8 @@ export default function BattleMapSvg({ view, phase, getHeading }: BattleMapSvgPr
           ))}
 
           {view.units.map((u) => {
+            // A force not yet on the field is not drawn.
+            if (u.present && !(u.present[Math.min(idx, u.present.length - 1)] ?? true)) return null;
             const p = u.pos[Math.min(idx, u.pos.length - 1)] ?? u.pos[0];
             // A block shrinks as its ranks thin, so the map tells the same
             // story the formations on the globe are telling.
@@ -160,7 +172,7 @@ export default function BattleMapSvg({ view, phase, getHeading }: BattleMapSvgPr
                   cx={p[0]}
                   cy={p[1]}
                   r={r}
-                  fill={colorFor(u.side)}
+                  fill={u.color ?? colorFor(u.side)}
                   stroke="rgba(0,0,0,0.5)"
                   strokeWidth={0.4}
                 />

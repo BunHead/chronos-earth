@@ -3656,7 +3656,7 @@ a.credit-link:focus-visible {
 
 .bh-extras { display: flex; flex-wrap: wrap; gap: 6px; }
 .bh-extras a { color: inherit; text-decoration: underline; }
-.hastings-map-hud {
+.scene-map-hud {
   max-height: min(46dvh, max(176px, var(--timeline-height)));
   overflow-y: auto;
   width: min(100%, 1080px);
@@ -3664,13 +3664,13 @@ a.credit-link:focus-visible {
   color: #fff;
   background: #0b131c;
 }
-.hastings-map-hud :is(.bh-title, .bh-narration, .bh-sub, .bh-phase-name, .bh-sides) { color: #f0f5ff; }
-.hastings-map-hud button { min-height: 32px; min-width: 32px; }
+.scene-map-hud :is(.bh-title, .bh-narration, .bh-sub, .bh-phase-name, .bh-sides) { color: #f0f5ff; }
+.scene-map-hud button { min-height: 32px; min-width: 32px; }
 
-.hastings-map-hud .bh-extras { font-size: 12px; margin: 6px 0; }
-.hastings-map-hud .bh-header { padding-top: 4px; }
-.hastings-map-hud .bh-sub, .hastings-map-hud .bh-sides { display: inline-flex; flex-wrap: wrap; margin-right: 12px; }
-.hastings-map-hud .bh-phase { position: sticky; top: 0; background: #0b131c; }
+.scene-map-hud .bh-extras { font-size: 12px; margin: 6px 0; }
+.scene-map-hud .bh-header { padding-top: 4px; }
+.scene-map-hud .bh-sub, .scene-map-hud .bh-sides { display: inline-flex; flex-wrap: wrap; margin-right: 12px; }
+.scene-map-hud .bh-phase { position: sticky; top: 0; background: #0b131c; }
 
 
 .view-controls {

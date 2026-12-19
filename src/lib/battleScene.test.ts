@@ -37,6 +37,21 @@ describe('battle scene records', () => {
     ]));
   });
 
+  it('accepts optional kit formations and stage arrows, and rejects malformed ones', () => {
+    const scene = structuredClone(fixture);
+    scene.stages[0].groups[0].formation = {
+      value: { shape: 'line', facing: 'south', frontageMetres: 120 }, evidence: 'schematic', note: 'Drawing choice.',
+    };
+    scene.stages[0].arrows = [{ side: 'norman', from: { eastMetres: 0, southMetres: 60 }, to: { eastMetres: 0, southMetres: 0 } }];
+    expect(validateBattleScene(scene, ids, sizes)).toEqual([]);
+    scene.stages[0].groups[0].formation!.value = { shape: 'line', facing: 'up' as 'north', frontageMetres: -1 };
+    scene.stages[0].arrows = [{ side: 'Norman side', from: { eastMetres: 0, southMetres: 60 } } as never];
+    expect(validateBattleScene(scene, ids, sizes)).toEqual(expect.arrayContaining([
+      expect.stringContaining('stages[0].groups[0].formation.value: invalid value'),
+      expect.stringContaining('stages[0].arrows[0]: expected a side key and from/to metres'),
+    ]));
+  });
+
   it('rejects an unknown catalogue ID and duplicate stage IDs', () => {
     const scene = structuredClone(fixture);
     scene.battleId = 'misspelt-hastings';
