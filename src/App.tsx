@@ -14,7 +14,7 @@ import {
 } from './lib/regionChunks';
 import Timeline from './components/Timeline';
 import InfoPanel from './components/InfoPanel';
-import { IntroControls, useIntro } from './components/DeepTime';
+import { useIntro } from './components/DeepTime';
 import { hasSeenIntro, markIntroSeen, shouldPlayIntro } from './lib/deepTime';
 import { HASTINGS_CENTRE, HASTINGS_MAP_ID, loadHastingsMap } from './lib/hastings/mapScene';
 import { formationsFor, stages as hastingsStages } from './lib/hastings/presentation';
@@ -106,7 +106,7 @@ interface TimeRiftState {
 }
 
 export default function App() {
-  const { intro, setIntro, stage, paused, setPaused, seek } = useIntro(() =>
+  const { intro, setIntro, seconds, setSeconds, paused, setPaused, seek } = useIntro(() =>
     shouldPlayIntro(location.search, showEnabled(), hasSeenIntro()));
   // Explicit replay takes precedence over a saved close-up and date.
   const initialScene = useRef(readSceneState(intro === null ? location.search : '')).current;
@@ -162,6 +162,7 @@ export default function App() {
   };
   const openText = () => {
     setIsPlaying(false);
+    if (intro) endIntro();
     setTextMode(true);
     setViewRegion(null);
   };
@@ -390,7 +391,6 @@ export default function App() {
     setIntro(null);
     markIntroSeen();
     markWelcomeSeen();
-    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.deep-toggle')?.focus({ preventScroll: true }));
   }, []);
   useEscape(endIntro, intro !== null);
   // The floating frames over the globe (⋯ menu toggles): Weather & Sky for
@@ -1264,7 +1264,7 @@ export default function App() {
   }
 
   return (
-    <div data-bars-hidden={view.hidden} data-immersive={view.immersive} className={`app${timeRift ? ' compare-active' : ''}`}>
+    <div data-forming={intro !== null} data-bars-hidden={!intro && view.hidden} data-immersive={!intro && view.immersive} className={`app${timeRift ? ' compare-active' : ''}`}>
       {intro === null && view.controls}
       {intro === null && !view.hidden && <a className="skip-link" href="#chronos-search">Skip to search</a>}
       <GlobeBoundary onFailure={failGlobe}>
@@ -1274,7 +1274,7 @@ export default function App() {
         lifePath={trail.path}
         timelinePlaying={isPlaying}
         cameraLocked={Boolean(timeRift)}
-        intro={intro?.start ?? null} paused={paused} onStage={intro?.onStage} endIntro={endIntro}
+        intro={intro} paused={paused} onProgress={setSeconds} endIntro={endIntro}
         sites={sites}
         battles={battles}
         showSites={showSites}
@@ -1323,11 +1323,7 @@ export default function App() {
       />
       </GlobeBoundary>
 
-      {intro !== null ? (
-        <IntroControls stage={stage} paused={paused} seek={seek} toggle={() => setPaused(!paused)}
-          orbit={degrees => globeRef.current?.orbit(degrees)} skip={endIntro}
-          text={() => { endIntro(); openText(); }} />
-      ) : <>
+      {intro === null && <>
       {timeRift && (
         <Suspense fallback={null}><CompareMode
           snapshot={timeRift.snapshot}
@@ -1371,13 +1367,14 @@ export default function App() {
         )}
       </div>
 
+      </>}
       <div className="brand" role="banner" ref={brandRef}>
         <div className="brand-text">
           <h1>Chronos Earth</h1>
-          <p>540 million years of history · drag the timeline to travel</p>
+          <p>4.6 billion years of history · drag the timeline to travel</p>
         </div>
         <button ref={textViewButton} className="text-route-button" type="button" onClick={openText}>Text view</button>
-        <AppMenu
+        {intro === null && <AppMenu
           onTrails={() => {
             closePanel();
             setChoosingTrail(true);
@@ -1409,8 +1406,9 @@ export default function App() {
           onGpuBorderCache={setGpuBorderCache}
           figureDensity={figureDensity}
           onFigureDensity={changeFigureDensity}
-        />
+        />}
       </div>
+      {intro === null && <>
 
       <SearchBox
         sites={sites}
@@ -1739,8 +1737,12 @@ export default function App() {
       )}
 
 
+      </>}
       {globeBattle?.view.id !== HASTINGS_MAP_ID && <Timeline
+        seconds={intro ? seconds : null}
+        skip={endIntro}
         playDeepTime={(start) => {
+          if (intro) return seek(start);
           hastingsRequest.current++;
           if (globeBattle) {
             endGlobeBattle();
@@ -1759,11 +1761,12 @@ export default function App() {
         }}
         yearsBP={yearsBP}
         onChange={(v) => {
+          if (intro) endIntro();
           setIsPlaying(false);
           setYearsBP(v);
         }}
-        isPlaying={isPlaying}
-        onTogglePlay={handleTogglePlay}
+        isPlaying={intro ? !paused : isPlaying}
+        onTogglePlay={intro ? () => setPaused(!paused) : handleTogglePlay}
         speed={speed}
         onSpeedChange={setSpeed}
         battles={battles}
@@ -1783,7 +1786,6 @@ export default function App() {
         compareLeftBP={timeRift?.leftYearsBP}
         onToggleCompare={toggleTimeRift}
       />}
-      </>}
     </div>
   );
 }

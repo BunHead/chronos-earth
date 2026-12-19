@@ -1,4 +1,4 @@
-import DeepTime from "./DeepTime";
+import { cambrianPosition, formationPosition, stages, stageAt, timelineTarget } from '../lib/deepTime';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ERAS,
@@ -6,7 +6,6 @@ import {
   ZOOM_SPANS,
   formatTime,
   getEra,
-  posToYearsBP,
   yearsBPToPos,
   yearToYearsBP,
   clamp,
@@ -23,6 +22,8 @@ import { eventPasses } from '../lib/subLayers';
 import { clampTimelineHeight, gripKeyHeight, keyboardClick } from '../lib/keyboard';
 
 interface TimelineProps {
+  seconds: number | null;
+  skip: () => void;
   playDeepTime: (start: number) => void;
   yearsBP: number;
   onChange: (yearsBP: number) => void;
@@ -334,7 +335,7 @@ function MuralCircle({
 }
 
 export default function Timeline({
-  playDeepTime,
+  seconds, skip, playDeepTime,
   yearsBP,
   onChange,
   isPlaying,
@@ -358,6 +359,19 @@ export default function Timeline({
   compareLeftBP,
   onToggleCompare,
 }: TimelineProps) {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const [heightPercent, setHeightPercent] = useState(0);
+  useEffect(() => {
+    const timeline = timelineRef.current!;
+    const measure = () => setHeightPercent(Math.min(100, Math.round(100 * timeline.offsetHeight / window.innerHeight)));
+    const observer = new ResizeObserver(measure);
+    observer.observe(timeline);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
   const minimapRef = useRef<HTMLDivElement | null>(null);
   /** Re-render after height drags so the mural can claim the new space. */
   const [, setHeightBump] = useState(0);
@@ -429,7 +443,25 @@ export default function Timeline({
   const [centerBP, setCenterBP] = useState(yearsBP);
   const win = clampWindow({ centerBP, span });
 
-  const pos = yearsBPToPos(yearsBP); // playhead on the log minimap
+  const [expanded, setExpanded] = useState(seconds !== null);
+  const [tapped, setTapped] = useState(false);
+  const forming = seconds !== null;
+  useEffect(() => {
+    if (!forming) setTapped(false);
+  }, [forming]);
+  const outer = !zoomedIn && (expanded || forming);
+  const boundary = outer ? cambrianPosition : 0;
+  const pos = forming ? formationPosition(seconds) : boundary + (1 - boundary) * yearsBPToPos(yearsBP);
+  const chapter = forming ? stages[stageAt(seconds)] : null;
+
+  // A single pointer capture can travel back and forth between renderers.
+  const scrub = useCallback((p: number) => {
+    const target = timelineTarget(p, outer);
+    if (target.seconds !== undefined) playDeepTime(target.seconds);
+    else onChange(target.yearsBP);
+  }, [outer, onChange, playDeepTime]);
+  const latestScrub = useRef(scrub);
+  latestScrub.current = scrub;
   const detailPos = bpToWindowPos(yearsBP, win); // playhead on the linear rail
   const era = getEra(yearsBP);
 
@@ -688,19 +720,19 @@ export default function Timeline({
 
   // --- Scrubbing (shared drag plumbing for both rails) ---
   const startDrag = useCallback(
-    (e: React.PointerEvent, trackRef: React.RefObject<HTMLDivElement>, toBP: (p: number) => number) => {
+    (e: React.PointerEvent, trackRef: React.RefObject<HTMLDivElement>, apply: (p: number) => void) => {
       const move = (clientX: number) => {
         const track = trackRef.current;
         if (!track) return;
         const rect = track.getBoundingClientRect();
         const p = clamp((clientX - rect.left) / rect.width, 0, 1);
-        onChange(toBP(p));
+        apply(p);
       };
       dragRef.current = move;
-      (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+      e.currentTarget.setPointerCapture?.(e.pointerId);
       move(e.clientX);
     },
-    [onChange],
+    [],
   );
 
   const onDragMove = useCallback((e: React.PointerEvent) => {
@@ -709,18 +741,27 @@ export default function Timeline({
 
   const onDragEnd = useCallback((e: React.PointerEvent) => {
     dragRef.current = null;
-    (e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
   }, []);
 
   // --- Zoom ---
   const setZoom = useCallback(
     (idx: number) => {
+      if (idx > LAST_ZOOM) {
+        setExpanded(true);
+        return;
+      }
+      if (outer) {
+        setExpanded(false);
+        if (forming) skip();
+        return;
+      }
       const next = clamp(idx, 0, LAST_ZOOM);
       if (next === zoomIdx) return;
       onZoomChange(next);
       setCenterBP(yearsBP); // centre the new zoom level on the current moment
     },
-    [zoomIdx, onZoomChange, yearsBP],
+    [zoomIdx, onZoomChange, yearsBP, outer, forming, skip],
   );
 
   const onWheel = useCallback(
@@ -739,11 +780,19 @@ export default function Timeline({
       if (zoomedIn) {
         onChange(clamp(yearsBP + olderDir * span * STEP_FRACTION * factor, 0, OLDEST_BP));
       } else {
-        const newPos = clamp(yearsBPToPos(yearsBP) - olderDir * STEP * factor, 0, 1);
-        onChange(posToYearsBP(newPos));
+        if (!outer && yearsBP === OLDEST_BP && olderDir > 0) {
+          setExpanded(true);
+          playDeepTime(stages[stages.length - 1][0]);
+        } else if (outer && factor === 1 && (forming || (olderDir > 0 && yearsBP === OLDEST_BP))) {
+          const next = (forming ? stageAt(seconds) : stages.length) - olderDir;
+          if (next >= stages.length) onChange(OLDEST_BP);
+          else playDeepTime(stages[Math.max(0, next)][0]);
+        } else {
+          scrub(clamp(pos - olderDir * STEP * factor, 0, 1));
+        }
       }
     },
-    [zoomedIn, yearsBP, span, onChange],
+    [zoomedIn, yearsBP, span, onChange, outer, forming, seconds, playDeepTime, scrub, pos],
   );
 
   // Keyboard scrubbing for the timeline slider (the playhead is the thumb).
@@ -756,19 +805,27 @@ export default function Timeline({
         case 'ArrowRight': case 'ArrowUp': e.preventDefault(); stepTime(-1); break;
         case 'PageDown': e.preventDefault(); stepTime(1, 8); break;
         case 'PageUp': e.preventDefault(); stepTime(-1, 8); break;
-        case 'Home': e.preventDefault(); onChange(OLDEST_BP); break;
+        case 'Home': e.preventDefault(); scrub(0); break;
         case 'End': e.preventDefault(); onChange(0); break;
         default: return;
       }
     },
-    [stepTime, onChange],
+    [stepTime, onChange, scrub],
   );
-  const timeLabel = yearsBP === OLDEST_BP ? "538.8 Mya" : formatTime(yearsBP);
-  const valueText = `${timeLabel}${era ? `, ${era.name} ${era.kind === 'geological' ? 'era' : 'age'}` : ''}`;
+  const timeLabel = chapter ? chapter[1] : yearsBP === OLDEST_BP ? "538.8 Mya" : formatTime(yearsBP);
+  const valueText = chapter ? `${chapter[1]}, ${chapter[2]}` : `${timeLabel}${era ? `, ${era.name} ${era.kind === 'geological' ? 'era' : 'age'}` : ''}`;
 
   return (
     <div
       className={`timeline${zoomedIn && !collapsed ? ' zoomed' : ''}${collapsed ? ' collapsed' : ''}`}
+      ref={timelineRef}
+      data-outer={outer}
+      data-intro={forming}
+      data-tapped={tapped}
+      onPointerDown={e => {
+        if (forming && e.pointerType === 'touch') setTapped(true);
+      }}
+      data-playing={isPlaying}
       role="region"
       aria-label="Timeline"
     >
@@ -778,6 +835,8 @@ export default function Timeline({
         onPointerDown={collapsed ? undefined : startHeightDrag}
         onDoubleClick={toggleCollapsed}
         role="separator"
+        aria-valuenow={heightPercent}
+        aria-valuetext={collapsed ? "Collapsed" : `${heightPercent}% of screen height`}
         aria-orientation="horizontal"
         aria-label="Timeline size: Up and Down arrows resize, Enter hides or shows"
         tabIndex={0}
@@ -786,11 +845,10 @@ export default function Timeline({
       {collapsed ? null : (
       <>
       <div className="timeline-top">
-        <DeepTime play={playDeepTime} />
         <div className="timeline-readout">
           <span className="time">{timeLabel}</span>
           <span className="era">
-            {era ? (
+            {chapter ? chapter[2] : era ? (
               <>
                 <b>
                   {era.icon} {era.name}
@@ -813,14 +871,17 @@ export default function Timeline({
           <button className="btn" title="Step forward in time" aria-label="Step forward in time" onClick={() => stepTime(-1)}>
             Fwd ⏭
           </button>
-          <button
+          {forming ? <button className="btn" onClick={() => {
+            skip();
+            minimapRef.current?.querySelector<HTMLElement>('[role=slider]')?.focus();
+          }}>Skip</button> : <button
             className={`btn compare-btn${compareLeftBP !== undefined ? ' active' : ''}`}
             title="Freeze this view and compare it with another date"
             aria-pressed={compareLeftBP !== undefined}
             onClick={onToggleCompare}
           >
             {compareLeftBP !== undefined ? '× Rift' : '◐ Compare'}
-          </button>
+          </button>}
         </div>
 
         <div className="zoom-controls" title="Zoom the timeline (or scroll over it)">
@@ -833,20 +894,20 @@ export default function Timeline({
             ＋
           </button>
           <span className="zoom-label">
-            {zoomLabel(span)}
+            {outer ? '4.6 Ga – Modern' : zoomLabel(span)}
             {mural.regionActive && <span className="region-chip" title="Showing this region's own story — zoom the globe out for the whole world">🔍 region</span>}
           </span>
           <button
             className="btn zoom-btn"
             onClick={() => setZoom(zoomIdx + 1)}
-            disabled={zoomIdx === LAST_ZOOM}
+            disabled={outer}
             aria-label="Zoom out"
           >
             －
           </button>
         </div>
 
-        <div className="speed">
+        {!forming && <div className="speed">
           <label htmlFor="speed">Speed</label>
           <select id="speed" value={speed} onChange={(e) => onSpeedChange(Number(e.target.value))}>
             {SPEED_OPTIONS.map((s) => (
@@ -855,72 +916,83 @@ export default function Timeline({
               </option>
             ))}
           </select>
-        </div>
+        </div>}
       </div>
 
       <div className="track-wrap" onWheel={onWheel}>
-        {/* --- Overview "minimap": the whole 250-My log mural --- */}
+        {/* --- Overview "minimap": formation chapters and logarithmic mural --- */}
         <div
           className="track minimap"
           ref={minimapRef}
-          onPointerDown={(e) => startDrag(e, minimapRef, posToYearsBP)}
+          onPointerDown={(e) => startDrag(e, minimapRef, p => latestScrub.current(p))}
           onPointerMove={onDragMove}
           onPointerUp={onDragEnd}
           onPointerCancel={onDragEnd}
         >
-          <div className="rail" style={{ background: muralGradient }} />
-          <MuralBackdrop />
+          {outer && <div className="formation-dates" aria-hidden="true">
+            <span>4.6 Ga</span><span>538.8 Mya</span><span>Modern</span>
+          </div>}
+          {outer && <div className="formation-strip" aria-hidden="true" style={{ width: `${boundary * 100}%` }}>
+            {stages.map(([start, age, name], i) => (
+              <span key={start} title={`${age} · ${name}`}
+                style={{ backgroundPosition: `${i % 4 * 100 / 3}% ${i < 4 ? 0 : 100}%` }} />
+            ))}
+          </div>}
+          <div className="history-strip" style={{ left: `${boundary * 100}%` }}>
+            <div className="rail" style={{ background: muralGradient }} />
+            <MuralBackdrop />
 
-          {ERA_LABEL_BOXES.map((b) => (
-            <div
-              key={b.name}
-              className="era-label"
-              style={{ left: `${b.left * 100}%`, width: `${b.width * 100}%` }}
-              title={b.name}
-            >
-              {b.name}
-            </div>
-          ))}
-
-          {enabledEventCats.has('battle') &&
-            battles.map((battle) => {
-              const bpos = yearsBPToPos(yearToYearsBP(battle.year));
-              // Flare red while this battle is "current" (matches the globe's window).
-              const hot =
-                yearsBP <= yearToYearsBP(battle.year) && yearsBP >= yearToYearsBP(battle.year + 3);
-            return (
-              <button
-                key={battle.id}
-                className={hot ? 'battle-pin hot' : 'battle-pin'}
-                style={{ left: `${bpos * 100}%` }}
-                title={`${battle.name} (${battle.dateLabel})`}
-                aria-label={`${battle.name} (${battle.dateLabel})`}
-                onPointerDown={(e) => {
-                  e.stopPropagation();
-                  onJumpToBattle(battle);
-                }}
-                onClick={keyboardClick(() => onJumpToBattle(battle))}
+            {ERA_LABEL_BOXES.map((b) => (
+              <div
+                key={b.name}
+                className="era-label"
+                style={{ left: `${b.left * 100}%`, width: `${b.width * 100}%` }}
+                title={b.name}
               >
-                ⚔
-              </button>
-            );
-          })}
+                {b.name}
+              </div>
+            ))}
 
-          {/* The slice the detail rail is showing. */}
-          {zoomedIn && (
-            <div
-              className="zoom-window"
-              style={{
-                left: `${yearsBPToPos(win.centerBP + win.span / 2) * 100}%`,
-                width: `${Math.max(
-                  yearsBPToPos(win.centerBP - win.span / 2) - yearsBPToPos(win.centerBP + win.span / 2),
-                  0.004,
-                ) * 100}%`,
-              }}
-              aria-hidden="true"
-            />
-          )}
+            {!forming && enabledEventCats.has('battle') &&
+              battles.map((battle) => {
+                const bpos = yearsBPToPos(yearToYearsBP(battle.year));
+                // Flare red while this battle is "current" (matches the globe's window).
+                const hot =
+                  yearsBP <= yearToYearsBP(battle.year) && yearsBP >= yearToYearsBP(battle.year + 3);
+              return (
+                <button
+                  key={battle.id}
+                  className={hot ? 'battle-pin hot' : 'battle-pin'}
+                  style={{ left: `${bpos * 100}%` }}
+                  title={`${battle.name} (${battle.dateLabel})`}
+                  aria-label={`${battle.name} (${battle.dateLabel})`}
+                  onPointerDown={(e) => {
+                    e.stopPropagation();
+                    onJumpToBattle(battle);
+                  }}
+                  onClick={keyboardClick(() => onJumpToBattle(battle))}
+                >
+                  ⚔
+                </button>
+              );
+            })}
 
+            {/* The slice the detail rail is showing. */}
+            {zoomedIn && (
+              <div
+                className="zoom-window"
+                style={{
+                  left: `${yearsBPToPos(win.centerBP + win.span / 2) * 100}%`,
+                  width: `${Math.max(
+                    yearsBPToPos(win.centerBP - win.span / 2) - yearsBPToPos(win.centerBP + win.span / 2),
+                    0.004,
+                  ) * 100}%`,
+                }}
+                aria-hidden="true"
+              />
+            )}
+
+          </div>
           <div className="playline" style={{ left: `${pos * 100}%` }} />
           <div
             className={isPlaying ? 'playhead playing' : 'playhead'}
@@ -937,7 +1009,7 @@ export default function Timeline({
           {compareLeftBP !== undefined && (
             <div
               className="compare-anchor"
-              style={{ left: `${yearsBPToPos(compareLeftBP) * 100}%` }}
+              style={{ left: `${(boundary + (1 - boundary) * yearsBPToPos(compareLeftBP)) * 100}%` }}
               title={`Frozen comparison date: ${formatTime(compareLeftBP)}`}
               aria-label={`Frozen comparison date: ${formatTime(compareLeftBP)}`}
             />
@@ -949,7 +1021,7 @@ export default function Timeline({
           <div
             className="track detail"
             ref={detailRef}
-            onPointerDown={(e) => startDrag(e, detailRef, (p) => windowPosToBP(p, win))}
+            onPointerDown={(e) => startDrag(e, detailRef, (p) => onChange(windowPosToBP(p, win)))}
             onPointerMove={onDragMove}
             onPointerUp={onDragEnd}
             onPointerCancel={onDragEnd}

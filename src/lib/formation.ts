@@ -38,7 +38,9 @@ czm_material czm_getMaterial(czm_materialInput m) {
 }`;
 
 export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean,
-  change: (index: number) => void, finish: () => void, polarCaps: C.Primitive[] = []) {
+  change: (index: number) => void, finish: () => void, polarCaps: C.Primitive[] = [],
+  progress?: (seconds: number) => void,
+  seek?: { current: ((seconds: number) => void) | null }) {
   const { scene } = viewer;
   const previous = scene.globe.material;
   const material = new C.Material({ fabric: { type: 'ChronosFormation', uniforms: { seconds: start }, source } });
@@ -168,6 +170,12 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
   }
   draw();
   let last = performance.now();
+  // Keep the material, particles and camera alive throughout a drag.
+  if (seek) seek.current = seconds => {
+    elapsed = seconds;
+    last = performance.now();
+    draw();
+  };
   let frame = 0;
   function tick(now: number) {
     if (viewer.isDestroyed()) return;
@@ -177,12 +185,14 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
       elapsed += Math.min(2, (now-last)/1000);
       last = now;
       if (elapsed >= duration) { finish(); return; }
+      progress?.(elapsed);
       draw();
     }
     frame = requestAnimationFrame(tick);
   }
   frame = requestAnimationFrame(tick);
   return () => {
+    if (seek) seek.current = null;
     cancelAnimationFrame(frame);
     arrival?.cancel();
     if (viewer.isDestroyed()) return;

@@ -222,9 +222,9 @@ export interface GlobeHandle {
 interface GlobeProps {
   lifePath?: Stop[];
   /** Current position in time, in years before present. */
-  intro?: number | null;
+  intro?: { start: number } | null;
   paused?: boolean;
-  onStage?: (index: number) => void;
+  onProgress?: (seconds: number) => void;
   endIntro?: () => void;
   currentYearsBP: number;
   timelinePlaying?: boolean;
@@ -294,7 +294,7 @@ const DIVE_RADIUS_DEG = 0.45;
 const PALEO_MA = 4;
 
 const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
-  { lifePath, intro, paused, onStage, endIntro, currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
+  { lifePath, intro, paused, onProgress, endIntro, currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -1713,12 +1713,18 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
 
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
+  const seekFormation = useRef<((seconds: number) => void) | null>(null);
+  const forming = intro != null;
+  useEffect(() => {
+    if (intro) seekFormation.current?.(intro.start);
+  }, [intro]);
   useEffect(() => {
     const viewer = viewerRef.current;
-    if (viewer && intro != null && onStage && endIntro) {
-      return formEarth(viewer, intro, () => !!pausedRef.current, onStage, endIntro, polarCaps.current);
+    if (viewer && intro != null && onProgress && endIntro) {
+      return formEarth(viewer, intro.start, () => !!pausedRef.current, () => {}, endIntro,
+        polarCaps.current, onProgress, seekFormation);
     }
-  }, [intro, onStage, endIntro]);
+  }, [forming, onProgress, endIntro]);
 
 
   // Drive continental drift + historical borders from the timeline.
