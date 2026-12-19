@@ -144,6 +144,10 @@ const NO_3D_NAMES = new Set([
   // until an own model exists (scripts/add-hastings-1066-sites.mjs).
   'battle abbey', // the abbey church is gone; gatehouse and monks' ranges remain
   'hastings castle', // cliff-top fragments on West Hill; the keep is lost
+  // Clay Cross church, Dec 2026 (scripts/add-clay-cross-church-2026-12.mjs):
+  // "church" would call up the twin-towered Gothic cathedral, which a modest
+  // parish church with one west tower and broach spire is not. Photo only.
+  "st bartholomew's church, clay cross",
 ]);
 
 /** Pick a 3D model for an imported monument event from its name, so every
