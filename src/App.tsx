@@ -970,6 +970,16 @@ export default function App() {
     setSkyOpen(true);
   };
 
+  // Move keyboard focus to the staged battle's title once its HUD is committed.
+  // A single animation frame can run before React commits the new HUD (seen
+  // with the #272 Sky toggle state), which left focus on <body>.
+  const directedKey = globeBattle?.directed?.def.key;
+  useEffect(() => {
+    if (!directedKey) return;
+    const frame = requestAnimationFrame(() => document.getElementById(directedKey + '-map-title')?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [directedKey]);
+
   const sceneStill = () => isLite() || reducedMotion();
   // The Sun stands where it did at the stage's local mean time on the day.
   const sceneLight = (def: DirectedBattle, scene: DirectedScene, index: number) => {

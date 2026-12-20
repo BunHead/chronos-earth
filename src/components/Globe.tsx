@@ -1337,6 +1337,11 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       // its scene opens. One shot — climbing back up re-arms it.
       if (carto.height > DIVE_REARM_HEIGHT) {
         divedRef.current = false;
+      } else if (!globePinLayer(viewer).show) {
+        // Pins are hidden while the camera is close to a staged battle (#272).
+        // Count that as dived, so leaving the battle does not instantly dive
+        // back into the same battlefield while the camera is still low.
+        divedRef.current = true;
       } else if (!divedRef.current && carto.height < DIVE_HEIGHT) {
         const camLon = Cesium.Math.toDegrees(carto.longitude);
         const camLat = Cesium.Math.toDegrees(carto.latitude);
