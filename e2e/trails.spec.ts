@@ -37,6 +37,10 @@ test('Text view rewinds, steps within a year and hides stops outside the lifespa
 test('globe follows timeline years, rewinds and dismisses without covering the rail', async ({ page }) => {
   test.slow();
   await page.route('https://**', route => route.abort());
+  await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/**', route =>
+    route.fulfill({ json: { thumbnail: { source: 'https://upload.wikimedia.org/320px-portrait.png' } } }));
+  await page.route('https://upload.wikimedia.org/960px-portrait.png', route =>
+    route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600"/>' }));
   await page.addInitScript(() => {
     document.addEventListener('DOMContentLoaded', () => {
       const style = document.createElement('style');
@@ -54,7 +58,7 @@ test('globe follows timeline years, rewinds and dismisses without covering the r
     await search.fill(String(year));
     await page.getByText('Jump the timeline to this year').click();
   };
-  const trail = page.locator('.trail-caption');
+  const trail = page.locator('.info-panel .life-trail');
   const marker = () => page.evaluate(async () => {
     const { getViewer } = await import('/src/lib/globeModels.ts');
     const viewer = getViewer();
@@ -68,19 +72,32 @@ test('globe follows timeline years, rewinds and dismisses without covering the r
   await jump(1492);
   await expect(trail).toContainText('Hispaniola');
   await expect.poll(marker).not.toBe(start);
+  const landfall = await marker();
+  await trail.getByText('Previous').press('Enter');
+  await expect(trail).toContainText('Cuba');
+  await expect.poll(marker).not.toBe(landfall);
+  await trail.getByText('Next').press('Space');
+  await expect.poll(marker).toBe(landfall);
   await jump(1451);
   await expect.poll(marker).toBe(start);
   await jump(1000);
   await expect(trail).toContainText('Vinland');
-  expect((await new AxeBuilder({ page }).include('.trail-caption').analyze()).violations).toEqual([]);
+  expect((await new AxeBuilder({ page }).include('.info-panel .life-trail').analyze()).violations).toEqual([]);
   await page.setViewportSize({ width: 360, height: 568 });
-  await expect(trail).toBeInViewport({ ratio: 1 });
-  expect(await trail.evaluate(el => el.getBoundingClientRect().bottom <
-    document.querySelector('.timeline')!.getBoundingClientRect().top)).toBe(true);
-  await trail.getByRole('button').press('Enter');
+  await expect(trail.getByRole('img', { name: /Leif Erikson/ })).toBeVisible();
+  expect(await page.locator('.info-panel').evaluate(el =>
+    el.getBoundingClientRect().bottom <= document.querySelector('.timeline')!.getBoundingClientRect().top)).toBe(true);
+  await trail.getByRole('combobox').selectOption('q7322');
+  await expect(trail).toContainText('Genoa');
+  await expect(trail.getByRole('img', { name: /Christopher Columbus/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Close Life Trails' }).press('Enter');
   await expect.poll(marker).toBeNull();
   const slider = page.getByRole('slider', { name: /Timeline —/ });
   await expect(slider).toBeFocused();
   await slider.press('End');
   await expect(trail).toHaveCount(0);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.getByRole('button', { name: 'Journeys' }).press('Enter');
+  await page.getByRole('button', { name: 'Life Trails', exact: true }).press('Enter');
+  await expect(trail.getByRole('combobox')).toBeFocused();
 });

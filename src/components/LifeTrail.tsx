@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { fetchWikiSummary, wikiPageUrl } from '../lib/wikiImage';
 import catalog from '../data/trails.json';
 
 export interface Stop {
@@ -38,7 +39,29 @@ export function stopAt(stops: Stop[], year: number, step = -1) {
   return next < 0 ? stops.length - 1 : next - 1;
 }
 
-export function useLifeTrail(year: number, seek: (year: number) => void, timelinePlaying: boolean) {
+function Portrait({ name }: { name: string }) {
+  const [thumbnail, setThumbnail] = useState<string>();
+  const [fullSize, setFullSize] = useState(true);
+  useEffect(() => {
+    let cancelled = false;
+    fetchWikiSummary(name).then(({ thumb }) => {
+      if (!cancelled) setThumbnail(thumb);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [name]);
+  const src = fullSize ? thumbnail?.replace(/\/\d+px-/, '/960px-') : thumbnail;
+  return <figure>
+    {src && <img src={src} alt={`Historical depiction of ${name}`} onError={() => {
+      if (src !== thumbnail) setFullSize(false);
+      else setThumbnail(undefined);
+    }} />}
+    <figcaption><a href={wikiPageUrl(name)}>{name} on Wikipedia</a></figcaption>
+  </figure>;
+}
+
+export function useLifeTrail(year: number, seek: (year: number) => void, playbackBlocked: boolean,
+  textMode: boolean, frameRoute: (stops: Stop[]) => void) {
+  const picker = useRef<HTMLSelectElement>(null);
   const [id, select] = useState('');
   const [dismissed, dismiss] = useState('');
   const [step, setStep] = useState(-1);
@@ -50,8 +73,12 @@ export function useLifeTrail(year: number, seek: (year: number) => void, timelin
   useEffect(() => {
     if (dismissed && dismissed !== person?.id) dismiss('');
   }, [person, dismissed]);
-  const stops = people.find(p => p.id === id)?.stops ?? [];
-  const index = stopAt(stops, rounded, step);
+  const selected = textMode ? people.find(p => p.id === id) : person;
+  const stops = selected?.stops ?? [];
+  const progress = selected ? routeProgress(stops,
+    Math.max(selected.start, Math.min(year, stops[stops.length - 1].year))) : 0;
+  const stepping = !playbackBlocked && stops[step]?.year === year;
+  const index = textMode ? stopAt(stops, rounded, step) : stepping ? step : Math.floor(progress);
   const active = stops[index];
   const open = (key: string) => {
     play(false);
@@ -59,7 +86,10 @@ export function useLifeTrail(year: number, seek: (year: number) => void, timelin
     setStep(-1);
     select(key);
     const chosen = people.find(p => p.id === key);
-    if (chosen) seek(chosen.start);
+    if (chosen) {
+      seek(chosen.start);
+      if (!textMode) frameRoute(chosen.stops);
+    }
   };
 
   const go = (i: number) => {
@@ -67,7 +97,7 @@ export function useLifeTrail(year: number, seek: (year: number) => void, timelin
     seek(stops[i].year);
   };
   useEffect(() => {
-    if (timelinePlaying || stops[step]?.year !== rounded) {
+    if (!stepping) {
       setStep(-1);
       play(false);
     } else if (playing) {
@@ -75,17 +105,18 @@ export function useLifeTrail(year: number, seek: (year: number) => void, timelin
       const timer = window.setTimeout(() => go(index + 1), 4000);
       return () => window.clearTimeout(timer);
     }
-  }, [rounded, step, playing, stops, timelinePlaying, index]);
+  }, [stepping, step, playing, stops, index]);
 
   const controls = <section className="life-trail" aria-label="Life Trails">
-    <label>Life Trails
-      <select value={id} onChange={e => open(e.target.value)}>
-        <option value="">Choose a person</option>
+    {!textMode && selected && <Portrait key={selected.id} name={selected.name} />}
+    <label>{textMode ? 'Life Trails' : 'Person'}
+      <select ref={picker} value={selected?.id ?? ''} onChange={e => open(e.target.value)}>
+        {textMode && <option value="">Choose a person</option>}
         {Object.entries(catalog).map(([key, person]) =>
           <option key={key} value={key}>{person.name}</option>)}
       </select>
     </label>
-    {id && <>
+    {selected && <>
       <div role="status" aria-atomic="true">
         {active ? <>
             <strong>{active.approximate && 'c. '}{active.year} · {active.place}</strong>
@@ -111,19 +142,12 @@ export function useLifeTrail(year: number, seek: (year: number) => void, timelin
     open(chosen.id);
     return chosen;
   };
-  const progress = visible ? routeProgress(person.stops,
-    Math.max(person.start, Math.min(year, person.stops[person.stops.length - 1].year))) : 0;
-  const stop = visible && person.stops[Math.floor(progress)];
-  const caption = stop && <div className="trail-space">
-    <div className="trail-caption">
-      <span role="status" aria-atomic="true">{person.name} · {stop.approximate && 'c. '}{stop.year} · {stop.place}
-        <span className="sr-only">. Approximate route. {stop.evidence}. {stop.label}</span>
-      </span>
-      <button aria-label="Hide life trail" onClick={() => {
-        dismiss(person.id);
-        document.querySelector<HTMLElement>('.timeline [role=slider]')?.focus();
-      }}>×</button>
-    </div>
-  </div>;
-  return { controls, caption, person: visible ? person : undefined, progress, pick };
+  const close = () => {
+    play(false);
+    setStep(-1);
+    dismiss(person?.id ?? '');
+    document.querySelector<HTMLElement>('.timeline [role=slider]')?.focus();
+  };
+  return { controls, picker, close, person: visible ? person : undefined,
+    progress: stepping ? step : progress, pick };
 }
