@@ -39,7 +39,7 @@
 
   /* ── Text ─────────────────────────────────────────────────────────── */
   --text: #e6edf3;
-  --text-dim: #94a3b8;
+  --text-dim: #adbed2;
   --text-bright: #eaf1f8;        /* on raised surfaces */
   --text-soft: #d9e4ef;
   --text-mute: #9fb3c7;
@@ -145,7 +145,7 @@ body {
 
 .brand p {
   margin: 2px 0 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
 }
 
@@ -265,11 +265,16 @@ body {
   font-size: 13px;
   cursor: pointer;
 }
+.copy-status:not(:empty) {
+  padding: 0 10px 6px 34px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
 .app-menu-item:hover { background: var(--surface-hover); }
 .app-menu-item select { margin-left: auto; font-size: 13px; padding: 4px 6px; min-height: 32px; } /* Lite Mode picker: finger-sized */
 a.app-menu-item { text-decoration: none; box-sizing: border-box; } /* link items (Workshop, harvester) match the buttons */
 .app-menu-item.tour { align-items: flex-start; }
-.app-menu-item.tour small { display: block; color: var(--text-dim); font-size: 11px; }
+.app-menu-item.tour small { display: block; color: var(--text-dim); font-size: 12px; }
 .app-menu-emoji { font-size: 18px; }
 .app-menu-arrow { margin-left: auto; color: var(--text-dim); }
 .app-menu-item.back { color: var(--text-dim); font-size: 12px; }
@@ -283,7 +288,7 @@ a.app-menu-item { text-decoration: none; box-sizing: border-box; } /* link items
   border: 0;
   cursor: pointer;
   padding: 2px 6px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   color: var(--text-dim);
   border-radius: calc(4px * var(--r-scale));
@@ -294,7 +299,7 @@ a.app-menu-item { text-decoration: none; box-sizing: border-box; } /* link items
 .layer-count {
   float: right;
   margin-left: 8px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;
 }
@@ -307,7 +312,7 @@ a.app-menu-item { text-decoration: none; box-sizing: border-box; } /* link items
 .skin-pick { display: flex; align-items: flex-start; gap: 10px; text-align: left; }
 .skin-pick .skin-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .skin-pick .skin-text b { font-weight: 600; }
-.skin-pick .skin-text small { color: var(--text-dim); font-size: 10.5px; line-height: 1.35; }
+.skin-pick .skin-text small { color: var(--text-dim); font-size: 12px; line-height: 1.35; }
 .skin-pick .skin-tick { margin-left: auto; color: var(--accent); align-self: center; }
 .skin-pick.on { background: rgba(255, 255, 255, 0.05); }
 .skin-swatch {
@@ -325,12 +330,12 @@ a.app-menu-item { text-decoration: none; box-sizing: border-box; } /* link items
 .skin-swatch-observatory { --sw-a: #12101f; --sw-b: #d4af6a; --sw-c: #ddd8e8; }
 .skin-swatch-stratum     { --sw-a: #14100c; --sw-b: #c2803d; --sw-c: #9c4a2e; }
 
-.app-menu-note { padding: 6px 10px; font-size: 11px; color: var(--text-dim); }
+.app-menu-note { padding: 6px 10px; font-size: 12px; color: var(--text-dim); }
 /* Section label in the ⋯ menu — separates the tools everyone gets from the
    maker's tools. Quiet by design: it is a signpost, not an item to click. */
 .app-menu-heading {
   padding: 9px 10px 3px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: var(--label-tracking);
   text-transform: var(--label-transform);
@@ -363,6 +368,7 @@ a.app-menu-item { text-decoration: none; box-sizing: border-box; } /* link items
 
 /* ── Accessibility: a clear keyboard focus ring on every control (WCAG
    2.4.7). Mouse clicks don't show it (:focus-visible), keyboard does. ── */
+summary:focus-visible,
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -370,7 +376,7 @@ select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible,
 [role='button']:focus-visible {
-  outline: 3px solid #7fd0ff;
+  outline: 3px solid var(--text);
   outline-offset: 2px;
   border-radius: calc(4px * var(--r-scale));
 }
@@ -513,9 +519,9 @@ dialog.modal-overlay {
 .flag-then {
   display: block;
   margin: -4px 0 8px;
-  font-size: 10px;
+  font-size: 12px;
   font-style: italic;
-  color: rgba(233, 239, 247, 0.6);
+  color: var(--text-dim);
 }
 .flag-today {
   float: right;
@@ -529,8 +535,8 @@ dialog.modal-overlay {
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
 }
 .flag-today em {
-  font-size: 10px;
-  color: rgba(233, 239, 247, 0.6);
+  font-size: 12px;
+  color: var(--text-dim);
 }
 
 /* Labelled regional lanes on the tall mural: a faint rule under each row,
@@ -570,8 +576,8 @@ dialog.modal-overlay {
   border-radius: calc(10px * var(--r-scale));
   background: rgba(74, 163, 255, 0.18);
   border: 1px solid rgba(74, 163, 255, 0.45);
-  font-size: 10px;
-  color: #bcd9ff;
+  font-size: 12px;
+  color: var(--text);
   white-space: nowrap;
 }
 
@@ -825,10 +831,10 @@ dialog.modal-overlay {
   margin-bottom: 8px;
 }
 .layers-title:hover {
-  color: #eaf3ff;
+  color: var(--text);
 }
 .layers-chevron {
-  font-size: 11px;
+  font-size: 12px;
 }
 /* Folded away: just the "Layers ▸" pill for a clean view of the planet. */
 .layers-panel.collapsed {
@@ -958,10 +964,10 @@ dialog.modal-overlay {
 }
 
 .search-badge {
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #05101f;
+  color: var(--bg);
   background: var(--accent);
   border-radius: calc(4px * var(--r-scale));
   padding: 2px 6px;
@@ -1028,7 +1034,7 @@ a.credit-link:focus-visible {
   outline-color: var(--text);
 }
 /* Source and place-data links in the info panel: the same skin-aware ring.
-   The global #7fd0ff ring is 1.5:1 on the Atlas paper; the skin's text colour is
+   The former #7fd0ff ring was 1.5:1 on the Atlas paper; the skin's text colour is
    well over 3:1 on its panel in every skin (WCAG 2.2 AA 1.4.11; checked in
    infoSourceFocus.test.ts). */
 .info-source a:focus-visible {
@@ -1099,7 +1105,7 @@ a.credit-link:focus-visible {
 }
 
 .info-kicker {
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1.2px;
   color: var(--accent);
@@ -1187,7 +1193,7 @@ a.credit-link:focus-visible {
   color: var(--text-dim);
   font-size: 12px;
 }
-/* The skin-aware focus ring, as for the panel's other source links: the global
+/* The skin-aware focus ring, as for the panel's other source links: the former
    #7fd0ff ring is 1.5:1 on the Atlas paper (WCAG 2.2 AA 1.4.11;
    evidenceLabel.test.ts checks it). */
 .evidence-summary:focus-visible,
@@ -1213,7 +1219,7 @@ a.credit-link:focus-visible {
 
 .info-summary {
   margin: 0 0 6px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--text);
 }
@@ -1242,7 +1248,7 @@ a.credit-link:focus-visible {
 .info-wiki-figure .info-thumb { margin-bottom: 4px; }
 .info-credit {
   margin: 0 0 12px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
 }
 .info-credit a { color: inherit; }
@@ -1307,7 +1313,7 @@ a.credit-link:focus-visible {
 }
 
 .related-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
 }
 
@@ -2059,7 +2065,7 @@ a.credit-link:focus-visible {
   position: absolute;
   bottom: 3px;
   left: 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.92);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
@@ -2201,7 +2207,7 @@ a.credit-link:focus-visible {
 }
 
 .zoom-label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-dim);
   min-width: 82px;
   text-align: center;
@@ -3197,7 +3203,7 @@ a.credit-link:focus-visible {
   --border-strong: #26221a;
 
   --text: #26221a;                          /* ink on paper */
-  --text-dim: #6b6353;
+  --text-dim: #554e40;
   --text-bright: #14110c;
   --text-soft: #3a352a;
   --text-mute: #6e6756;  /* AA 4.5:1 on the paper panel */
@@ -3228,7 +3234,7 @@ a.credit-link:focus-visible {
   --border-strong: #d4af6a55;
 
   --text: #ddd8e8;
-  --text-dim: #8d86a8;
+  --text-dim: #b3aacc;
   --text-bright: #f0ecf8;
   --text-soft: #c4bfd4;
   --text-mute: #857ea0;
@@ -3260,7 +3266,7 @@ a.credit-link:focus-visible {
   --rule-weight: 2px;                       /* strata are bedded, not hinted */
 
   --text: #d8cdb6;
-  --text-dim: #94886e;
+  --text-dim: #baa987;
   --text-bright: #e8ddc4;
   --text-soft: #c4b89e;
   --text-mute: #9a8e72;  /* AA 4.5:1 on the dark panel */
