@@ -375,24 +375,9 @@ export default function Timeline({
   const minimapRef = useRef<HTMLDivElement | null>(null);
   /** Re-render after height drags so the mural can claim the new space. */
   const [, setHeightBump] = useState(0);
-  /** Double-click the grip: the timeline folds to a sliver (full-screen
-   * globe), double-click again to bring it back at its previous height. */
   const [collapsed, setCollapsed] = useState(false);
-  const prevHeightRef = useRef('176px');
-  const toggleCollapsed = () => {
-    const root = document.documentElement;
-    setCollapsed((prev) => {
-      if (!prev) {
-        const h = getComputedStyle(root).getPropertyValue('--timeline-height').trim();
-        // Never memorise the collapsed sliver as the height to restore.
-        prevHeightRef.current = h && h !== '18px' ? h : '176px';
-        root.style.setProperty('--timeline-height', '18px');
-        return true;
-      }
-      root.style.setProperty('--timeline-height', prevHeightRef.current);
-      return false;
-    });
-  };
+  const toggleCollapsed = () => setCollapsed(prev => !prev);
+  const toggleLabel = collapsed ? 'Expand timeline' : 'Collapse timeline';
   /** Drag the timeline's top edge to grow/shrink it — the CSS variable drives
    * the whole layout, so the globe reflows with it. */
   const startHeightDrag = (e: React.PointerEvent) => {
@@ -842,6 +827,19 @@ export default function Timeline({
         tabIndex={0}
         onKeyDown={onGripKey}
       />
+      <button
+        type="button"
+        className="timeline-toggle"
+        aria-expanded={!collapsed}
+        aria-label={toggleLabel}
+        title={toggleLabel}
+        onClick={toggleCollapsed}
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+          <path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+        {collapsed && 'Expand timeline'}
+      </button>
       {collapsed ? null : (
       <>
       <div className="timeline-top">
