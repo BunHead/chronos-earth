@@ -2,7 +2,9 @@ import * as Cesium from 'cesium';
 import { fetchData } from '../fetchData';
 import type { BattleScene, BattleTerrainGrid } from '../battleScene';
 import type { BattleView, BattleUnit, BattleArrow } from '../types';
-import { stages, formationsFor } from './presentation';
+import { stages, formationsFor, rankOffsets } from './presentation';
+import { addFieldTerrain, fieldHeight } from '../battleField';
+import type { SceneField } from '../globeBattles';
 
 const base = `${import.meta.env.BASE_URL}data/battle-scenes/`;
 export const HASTINGS_MAP_ID = 'hastings-on-map';
@@ -62,19 +64,8 @@ export function hastingsView(record: BattleScene): BattleView {
   };
 }
 
-export function hastingsHeight(terrain: BattleTerrainGrid, east: number, south: number): number {
-  const { columns, rows, spacingMetres, heightsDm } = terrain;
-  const x = Cesium.Math.clamp(east / spacingMetres + (columns - 1) / 2, 0, columns - 1);
-  const y = Cesium.Math.clamp(south / spacingMetres + (rows - 1) / 2, 0, rows - 1);
-  const i = Math.min(Math.floor(x), columns - 2);
-  const j = Math.min(Math.floor(y), rows - 2);
-  const at = j * columns + i;
-  return Cesium.Math.lerp(
-    Cesium.Math.lerp(heightsDm[at], heightsDm[at + 1], x - i),
-    Cesium.Math.lerp(heightsDm[at + columns], heightsDm[at + columns + 1], x - i),
-    y - j,
-  ) / 10;
-}
+/** Kept for Hastings callers; the sampling is shared by every scene. */
+export const hastingsHeight = fieldHeight;
 
 export function hastingsPosition(east: number, south: number, height: number): Cesium.Cartesian3 {
   return Cesium.Cartesian3.fromDegrees(
@@ -161,44 +152,21 @@ function reliefMap(terrain: BattleTerrainGrid, lite: boolean) {
 }
 
 export function addHastingsTerrain(viewer: Cesium.Viewer, terrain: BattleTerrainGrid, lite: boolean): Cesium.Primitive {
-  const { columns, rows, spacingMetres } = terrain;
-  const positions: number[] = [];
-  const indices: number[] = [];
-  const uv: number[] = [];
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < columns; x++) {
-      const east = (x - (columns - 1) / 2) * spacingMetres;
-      const south = (y - (rows - 1) / 2) * spacingMetres;
-      const p = hastingsPosition(east, south, terrain.heightsDm[y * columns + x] / 10);
-      positions.push(p.x, p.y, p.z);
-      uv.push(x / (columns - 1), 1 - y / (rows - 1));
-      if (x >= columns - 1 || y >= rows - 1) continue;
-      const a = y * columns + x;
-      indices.push(a, a + columns, a + 1, a + 1, a + columns, a + columns + 1);
-    }
-  }
-  const geometry = Cesium.GeometryPipeline.computeNormal(new Cesium.Geometry({
-    attributes: {
-      st: new Cesium.GeometryAttribute({
-        componentDatatype: Cesium.ComponentDatatype.FLOAT, componentsPerAttribute: 2,
-        values: new Float32Array(uv),
-      }),
-      position: new Cesium.GeometryAttribute({
-        componentDatatype: Cesium.ComponentDatatype.DOUBLE, componentsPerAttribute: 3,
-        values: new Float64Array(positions),
-      }),
-    } as Cesium.GeometryAttributes,
-    indices: new Uint16Array(indices),
-    primitiveType: Cesium.PrimitiveType.TRIANGLES,
-    boundingSphere: Cesium.BoundingSphere.fromVertices(positions),
-  }));
-  return viewer.scene.primitives.add(new Cesium.Primitive({
-    geometryInstances: new Cesium.GeometryInstance({ geometry }),
-    appearance: new Cesium.MaterialAppearance({
-      material: Cesium.Material.fromType('Image', { image: reliefMap(terrain, lite) }),
-      translucent: true,
-      flat: true, // The hillshade is already baked into the texture.
-    }),
-    asynchronous: false,
-  }));
+  return addFieldTerrain(viewer, terrain, hastingsPosition, reliefMap(terrain, lite));
+}
+
+/** Hastings as a scene field: its relief, its ranked groups and volley arcs. */
+export function hastingsField(record: BattleScene, terrain: BattleTerrainGrid, still: () => boolean, lite: boolean): SceneField {
+  const formations = formationsFor(record);
+  return {
+    terrain, fieldMetres: HASTINGS_FIELD_M, position: hastingsPosition, still, lite,
+    ground: (viewer) => [addHastingsTerrain(viewer, terrain, lite)],
+    layout: (id) => {
+      const group = formations.find((entry) => entry.id === id);
+      return group && rankOffsets(group, lite);
+    },
+    figureScale: (id) => (formations.find((entry) => entry.id === id)?.lane === 'missile' ? .32 : .45),
+    labelRange: 230,
+    arrowStyle: 'volley',
+  };
 }

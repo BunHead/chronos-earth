@@ -53,6 +53,8 @@ The five shared sets come from the brief: **Roman/ancient, medieval, musket, WW1
 
 ### Musket
 
+*Implemented (December 2026): the Napoleonic part of this set is the shared kit in `src/lib/troops/napoleonic.ts` (unit kinds, regional dress, and line, column, square, skirmish, garrison and battery layouts). Waterloo uses it first; Ayacucho can reuse it with its own dress table.*
+
 - **Napoleonic (Waterloo):** line and light infantry, Imperial Guard, cuirassiers, lancers, dragoons, hussars, foot and horse artillery; British redcoats and riflemen, Highlanders, Household and Union cavalry brigades; Dutch-Belgian, Hanoverian, Brunswick, Nassau and King's German Legion units; Prussian line, *Landwehr*, cavalry, artillery.
 - **Andean independence (Ayacucho):** line infantry battalions, hussars and lancers, mule-drawn mountain guns; both armies largely South American-born soldiers.
 - **American Civil War (Gettysburg):** infantry with rifle-muskets, cavalry, field artillery (12-pounder Napoleons, 3-inch rifles, Parrotts).
