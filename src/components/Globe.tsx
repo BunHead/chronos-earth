@@ -52,11 +52,7 @@ import { isSiteTwin } from '../lib/siteTwin';
 import { warmGlobeShaders } from '../lib/shaderWarmup';
 import { installHorizonCull } from '../lib/horizonCull';
 import { ESRI_IMAGERY_URL, MISSING_TILE_PIXELS, esriMissingTileUrl } from '../lib/esriImagery';
-
-/** A battle marker is visible from its date until this many years after it —
- * battles are moments, so they show while news of them would still be fresh.
- * (Kept in sync with the timeline's red pin flare and the red war borders.) */
-const BATTLE_VISIBLE_YEARS = 3;
+import { BATTLE_LABEL_MAX_M, battlePinRange, battlePinShown } from '../lib/battlePins';
 
 /** Markers clamped to terrain sit exactly on the depth surface, so the depth
  * test would bury them in the ground when viewed from above. Within this
@@ -238,6 +234,12 @@ interface GlobeProps {
   /** Paint real flag artwork inside borders. */
   showFlags: boolean;
   showBattles: boolean;
+  /**
+   * A battle whose on-map reconstruction is staged. Its pin steps aside at
+   * close range so it does not stand over the troops, and returns as soon as
+   * the camera pulls back beyond the field.
+   */
+  stagedSceneBattleId?: string;
   showCampaigns: boolean;
   showFauna: boolean;
   /** Curated video pins — films about a place, shown while their subject is. */
@@ -295,7 +297,7 @@ const DIVE_RADIUS_DEG = 0.45;
 const PALEO_MA = 4;
 
 const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
-  { lifeTrail, trailProgress = 0, intro, paused, onProgress, endIntro, currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
+  { lifeTrail, trailProgress = 0, intro, paused, onProgress, endIntro, currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, stagedSceneBattleId, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -1829,7 +1831,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
           ...readableLabel(),
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           pixelOffset: new Cesium.Cartesian2(0, -32 * PIN),
-          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 6_000_000),
+          distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, BATTLE_LABEL_MAX_M),
         },
       });
       const tagged = entity as Cesium.Entity & { chronosBattle?: Battle; chronosScale?: number };
@@ -1839,16 +1841,32 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     }
   }, [battles]);
 
+  // A staged reconstruction's own pin hides inside the field and is back
+  // whenever the view is wider (lib/battlePins.ts).
+  useEffect(() => {
+    for (const [id, entity] of battleEntitiesRef.current) {
+      const [near, far] = battlePinRange(id, stagedSceneBattleId);
+      if (entity.billboard) {
+        entity.billboard.distanceDisplayCondition = new Cesium.ConstantProperty(
+          near ? new Cesium.DistanceDisplayCondition(near, far) : undefined,
+        );
+      }
+      if (entity.label) {
+        entity.label.distanceDisplayCondition = new Cesium.ConstantProperty(
+          new Cesium.DistanceDisplayCondition(near, BATTLE_LABEL_MAX_M),
+        );
+      }
+    }
+    viewerRef.current?.scene.requestRender();
+  }, [stagedSceneBattleId, battles]);
+
   // A battle is "current" from its year until 10 years later.
   useEffect(() => {
     const year = yearsBPToYear(currentYearsBP);
     for (const battle of battles) {
       const entity = battleEntitiesRef.current.get(battle.id);
       if (!entity) continue;
-      setShownPop(
-        entity,
-        showBattles && year >= battle.year && year <= battle.year + BATTLE_VISIBLE_YEARS,
-      );
+      setShownPop(entity, battlePinShown(battle, year, showBattles));
     }
   }, [currentYearsBP, showBattles, battles]);
 

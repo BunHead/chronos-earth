@@ -1629,13 +1629,46 @@ a.credit-link:focus-visible {
   gap: 8px;
   z-index: 20;
 }
-/* Folded away to a sliver — double-click the grip to bring it back. */
+/* Keep the expanded height on :root so resizing and breakpoints survive folding. */
+.app:has(.timeline.collapsed) {
+  --timeline-height: calc(52px + env(safe-area-inset-bottom, 0px));
+}
+.timeline-toggle {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  background: var(--surface-2);
+  color: var(--text-bright);
+  font: 600 14px var(--font-ui);
+  border: 1px solid var(--text-dim);
+  border-radius: calc(8px * var(--r-scale));
+  cursor: pointer;
+}
+.timeline-toggle:hover { background: var(--surface-hover); }
+.timeline-toggle:focus-visible { outline: 3px solid var(--text-bright); outline-offset: -4px; }
+.timeline.collapsed .timeline-toggle { position: relative; inset: auto; }
+.timeline.collapsed .timeline-toggle svg { transform: rotate(180deg); }
 .timeline.collapsed {
-  padding: 0;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 3px 10px 0;
 }
 .timeline.collapsed .timeline-grip {
+  position: relative;
+  flex: 1;
   top: 0;
+  height: 44px;
+  cursor: default;
 }
+.timeline.collapsed .timeline-grip::after { top: 20px; }
 
 /* Grab the timeline's top edge to grow or shrink it (globe reflows too). */
 .timeline-grip {
@@ -1674,6 +1707,7 @@ a.credit-link:focus-visible {
 }
 
 .timeline-top {
+  padding-right: 52px;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1701,6 +1735,16 @@ a.credit-link:focus-visible {
 .timeline-readout .era b {
   color: var(--text);
   font-weight: 600;
+}
+
+/* On narrow screens only the readout shares a row with the toggle. */
+@media (max-width: 480px) {
+  .timeline-top { padding-right: 0; }
+  .timeline-readout {
+    flex-basis: 100%;
+    min-height: 44px;
+    padding-right: 52px;
+  }
 }
 
 /* Transport controls (play / pause / step / speed) */
@@ -3659,7 +3703,7 @@ a.credit-link:focus-visible {
 
 .bh-extras { display: flex; flex-wrap: wrap; gap: 6px; }
 .bh-extras a { color: inherit; text-decoration: underline; }
-.hastings-map-hud {
+.scene-map-hud {
   max-height: min(46dvh, max(176px, var(--timeline-height)));
   overflow-y: auto;
   width: min(100%, 1080px);
@@ -3667,13 +3711,13 @@ a.credit-link:focus-visible {
   color: #fff;
   background: #0b131c;
 }
-.hastings-map-hud :is(.bh-title, .bh-narration, .bh-sub, .bh-phase-name, .bh-sides) { color: #f0f5ff; }
-.hastings-map-hud button { min-height: 32px; min-width: 32px; }
+.scene-map-hud :is(.bh-title, .bh-narration, .bh-sub, .bh-phase-name, .bh-sides) { color: #f0f5ff; }
+.scene-map-hud button { min-height: 32px; min-width: 32px; }
 
-.hastings-map-hud .bh-extras { font-size: 12px; margin: 6px 0; }
-.hastings-map-hud .bh-header { padding-top: 4px; }
-.hastings-map-hud .bh-sub, .hastings-map-hud .bh-sides { display: inline-flex; flex-wrap: wrap; margin-right: 12px; }
-.hastings-map-hud .bh-phase { position: sticky; top: 0; background: #0b131c; }
+.scene-map-hud .bh-extras { font-size: 12px; margin: 6px 0; }
+.scene-map-hud .bh-header { padding-top: 4px; }
+.scene-map-hud .bh-sub, .scene-map-hud .bh-sides { display: inline-flex; flex-wrap: wrap; margin-right: 12px; }
+.scene-map-hud .bh-phase { position: sticky; top: 0; background: #0b131c; }
 
 
 .view-controls {
