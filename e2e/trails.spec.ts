@@ -34,7 +34,7 @@ test('Text view rewinds, steps within a year and hides stops outside the lifespa
   await trail.getByText('Pause trail').click();
 });
 
-test('globe timeline arrows advance, rewind and hide the route', async ({ page }) => {
+test('globe follows timeline years, rewinds and dismisses without covering the rail', async ({ page }) => {
   test.slow();
   await page.route('https://**', route => route.abort());
   await page.addInitScript(() => {
@@ -49,26 +49,38 @@ test('globe timeline arrows advance, rewind and hide the route', async ({ page }
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Journeys' }).click();
-  await page.getByRole('button', { name: 'Life Trails', exact: true }).click();
-  const trail = page.getByRole('region', { name: 'Life Trails' });
-  await trail.getByRole('combobox').selectOption('q7322');
-  await expect(trail).toContainText('Genoa');
-  const entities = () => page.evaluate(async () => {
+  const jump = async (year: number) => {
+    const search = page.locator('#chronos-search');
+    await search.fill(String(year));
+    await page.getByText('Jump the timeline to this year').click();
+  };
+  const trail = page.locator('.trail-caption');
+  const marker = () => page.evaluate(async () => {
     const { getViewer } = await import('/src/lib/globeModels.ts');
     const viewer = getViewer();
-    const route = viewer.entities.getById('life-trail-route');
-    const marker = viewer.entities.getById('life-trail-location');
-    return [route?.polyline.positions.getValue(viewer.clock.currentTime).length ?? 0, !!marker];
+    const ship = viewer.entities.getById('life-trail-location');
+    return ship?.position.getValue(viewer.clock.currentTime).x ?? null;
   });
-  const slider = page.getByRole('slider', { name: /Timeline —/ });
-  for (let i = 0; i < 3; i++) await slider.press('ArrowRight');
-  await expect(trail).toContainText('Lisbon');
-  await expect.poll(entities).toEqual([2, true]);
-  await slider.press('ArrowLeft');
+  await jump(1451);
   await expect(trail).toContainText('Genoa');
-  await expect.poll(entities).toEqual([0, true]);
+  await expect.poll(marker).not.toBeNull();
+  const start = await marker();
+  await jump(1492);
+  await expect(trail).toContainText('Hispaniola');
+  await expect.poll(marker).not.toBe(start);
+  await jump(1451);
+  await expect.poll(marker).toBe(start);
+  await jump(1000);
+  await expect(trail).toContainText('Vinland');
+  expect((await new AxeBuilder({ page }).include('.trail-caption').analyze()).violations).toEqual([]);
+  await page.setViewportSize({ width: 360, height: 568 });
+  await expect(trail).toBeInViewport({ ratio: 1 });
+  expect(await trail.evaluate(el => el.getBoundingClientRect().bottom <
+    document.querySelector('.timeline')!.getBoundingClientRect().top)).toBe(true);
+  await trail.getByRole('button').press('Enter');
+  await expect.poll(marker).toBeNull();
+  const slider = page.getByRole('slider', { name: /Timeline —/ });
+  await expect(slider).toBeFocused();
   await slider.press('End');
-  await expect(trail).toContainText('Outside this lifetime');
-  await expect.poll(entities).toEqual([0, false]);
+  await expect(trail).toHaveCount(0);
 });

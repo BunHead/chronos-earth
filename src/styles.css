@@ -2169,8 +2169,11 @@ a.credit-link:focus-visible {
  * ------------------------------------------------------------------ */
 /* Grow the timeline and split minimap (top) / ribbon (bottom) so the photo
    circles can rise into the space between. */
+.app:has(.timeline.zoomed) {
+  --zoomed-height: max(320px, var(--timeline-height));
+}
 .timeline.zoomed {
-  height: max(320px, var(--timeline-height));
+  height: var(--zoomed-height);
 }
 .timeline.zoomed .track-wrap {
   justify-content: space-between;
@@ -3723,16 +3726,50 @@ a.credit-link:focus-visible {
   }
 }
 
-.trail-card {
+.trail-space {
   position: absolute;
-  top: 18%;
-  left: 12px;
-  width: min(21rem, calc(100% - 24px));
-  max-height: 48%;
-  overflow: auto;
-  z-index: 15;
+  inset: 0 0 var(--zoomed-height, var(--timeline-height));
+  pointer-events: none;
+  container-type: size;
+  z-index: 19;
 }
-.trail-card, .text-history .life-trail {
+.trail-caption {
+  display: none;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 16px);
+  width: max-content;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 14px;
+  background: #201b18;
+  color: #fff1ce;
+  border: 1px solid #dfbd79;
+  border-radius: 22px;
+  font-size: 14px;
+}
+@container (min-height: 64px) {
+  .trail-caption { display: flex; }
+}
+.trail-caption > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@container (min-height: 100px) {
+  .trail-caption > span { white-space: normal; overflow-wrap: anywhere; line-height: 1.3; max-height: 3.9em; }
+}
+.trail-caption button {
+  pointer-events: auto;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff1ce;
+  color: #201b18;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+.trail-caption button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.text-history .life-trail {
   background: #102239;
   color: #fff;
   border: 1px solid #95adc6;
@@ -3746,7 +3783,7 @@ a.credit-link:focus-visible {
 .life-trail p { margin: 6px 0; }
 .life-trail b, .life-trail a, .text-history .life-trail a { color: #ffe08a; }
 .trail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-.trail-card button, .life-trail select, .text-history .life-trail button {
+.life-trail select, .text-history .life-trail button {
   color: white;
   background: #203e60;
   border: 1px solid #a5bfd9;
@@ -3756,9 +3793,8 @@ a.credit-link:focus-visible {
   padding: 4px 8px;
   cursor: pointer;
 }
-.trail-card > button { margin-top: 8px; }
 .life-trail button:disabled { opacity: .65; cursor: default; }
-.trail-card :focus-visible, .text-history .life-trail :focus-visible {
+.text-history .life-trail :focus-visible {
   outline: 3px solid #ffe08a;
   outline-offset: 2px;
 }

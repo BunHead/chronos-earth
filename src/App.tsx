@@ -1012,16 +1012,21 @@ export default function App() {
     setYearsBP(bp);
   };
 
-  const trail = useLifeTrail(Math.round(yearsBPToYear(yearsBP)), year => {
+  const trail = useLifeTrail(yearsBPToYear(yearsBP), year => {
     setActiveTour(null);
     handlePickYear(year);
     setZoomIdx(0);
   }, isPlaying);
-  const [choosingTrail, setChoosingTrail] = useState(false);
   const selectPanel = (content: PanelContent) => {
     const selectedTrail = trail.pick(content.event?.id);
+    if (selectedTrail) {
+      // Frame the journey once on explicit selection. Scrubbing leaves the camera alone.
+      const bounds = (axis: 'lat' | 'lon') => selectedTrail.stops.map(stop => stop[axis]);
+      const midpoint = (values: number[]) => (Math.min(...values) + Math.max(...values)) / 2;
+      globeRef.current?.flyTo(midpoint(bounds('lon')), midpoint(bounds('lat')), 10500000);
+    }
     setPanel(content);
-    return selectedTrail;
+    return Boolean(selectedTrail);
   };
 
   // Search picks from the imported world: jump the timeline, fly there, open the panel.
@@ -1271,7 +1276,8 @@ export default function App() {
       <Globe
         ref={globeRef}
         currentYearsBP={heavyYearsBP}
-        lifePath={trail.path}
+        lifeTrail={trail.person}
+        trailProgress={trail.progress}
         timelinePlaying={isPlaying}
         cameraLocked={Boolean(timeRift)}
         intro={intro} paused={paused} onProgress={setSeconds} endIntro={endIntro}
@@ -1375,11 +1381,6 @@ export default function App() {
         </div>
         <button ref={textViewButton} className="text-route-button" type="button" onClick={openText}>Text view</button>
         {intro === null && <AppMenu
-          onTrails={() => {
-            closePanel();
-            setChoosingTrail(true);
-            requestAnimationFrame(() => trail.picker.current?.focus());
-          }}
           tours={tours}
           onStartTour={(tour) => { setActiveTour(tour); setTourStep(0); }}
           onShare={() => void shareScene()}
@@ -1658,14 +1659,7 @@ export default function App() {
         )}
       </div>
 
-      {(choosingTrail || trail.id) && !view.hidden && <div className="trail-card">
-        {trail.controls}
-        <button aria-label="Close Life Trails" onClick={() => {
-          trail.open('');
-          setChoosingTrail(false);
-          document.querySelector<HTMLButtonElement>('button[aria-label="Journeys"]')?.focus();
-        }}>Close</button>
-      </div>}
+      {!view.hidden && !activeTour && trail.caption}
       <Tours
         active={activeTour}
         step={tourStep}

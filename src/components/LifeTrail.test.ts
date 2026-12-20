@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { stopAt, type Stop } from './LifeTrail';
+import { routeProgress, stopAt, type Stop } from './LifeTrail';
 import catalog from '../data/trails.json';
 
 const data = import.meta.glob<Stop[]>('../data/trails/*.json', { eager: true, import: 'default' });
@@ -24,3 +24,11 @@ for (const [id, person] of Object.entries(catalog)) {
     }
   });
 }
+
+test('fractional scrubbing traverses same-year landfalls in both directions', () => {
+  const stops = data['../data/trails/q42838.json'];
+  const years = [978, 999, 999.5, 1000, 1020];
+  const positions = [0.5, 2, 3.5, 5, 7];
+  expect(years.map(y => routeProgress(stops, y))).toEqual(positions);
+  expect(years.reverse().map(y => routeProgress(stops, y))).toEqual(positions.reverse());
+});
