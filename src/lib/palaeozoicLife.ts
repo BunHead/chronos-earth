@@ -126,7 +126,7 @@ export const LIFE_MILESTONES: LifeMilestone[] = [
     summary:
       'Trackways in a quarry at Zachełmie, Poland, look like the footprints of a four-legged animal walking about ' +
       '395 million years ago, older than Tiktaalik. Some scientists think a fish could have made them.',
-    wiki: 'Zachełmie trackways',
+    wiki: 'Evolution of tetrapods',
     sourceUrl: 'https://doi.org/10.1038/nature08623',
     sourceLabel: 'Niedźwiedzki et al. 2010, Nature 463:43',
     site: { name: 'Zachełmie quarry, Poland', lon: 20.6906, lat: 50.9692 }, // Wikidata Q9309654
