@@ -16,7 +16,8 @@ import { videoVisibleAt, type VideoPin } from '../lib/videos';
 import { capitalAt, capitalChangeAt, cityProminence, isPlaceRow, pulseAt } from '../lib/capitals';
 import { horizonTest, spreadPick } from '../lib/markerSpread';
 import { yearToYearsBP, yearsBPToYear } from '../lib/timeScale';
-import { loadGlobeModels, updateGlobeModelVisibility, reseatAll } from '../lib/globeModels';
+import { globePinLayer } from '../lib/globeBattles';
+import { setModelSolarLighting, loadGlobeModels, updateGlobeModelVisibility, reseatAll } from '../lib/globeModels';
 import { loadSitePlans, updateSitePlanVisibility, isBuilderActive } from '../lib/sitePlanRender';
 import { buildEventIndex } from '../lib/eventIndex';
 import { withFocusedEvent } from '../lib/focusMarker';
@@ -295,6 +296,12 @@ const DIVE_RADIUS_DEG = 0.45;
 /** Deep time (continents drifting) begins at 4 million years before present. */
 const PALEO_MA = 4;
 
+function removePin(viewer: Cesium.Viewer, pin: Cesium.Entity) {
+  // Cesium keeps a child list independently of the viewer's entity collection.
+  pin.parent = undefined;
+  viewer.entities.remove(pin);
+}
+
 const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   { lifePath, intro, paused, onProgress, endIntro, currentYearsBP, timelinePlaying = false, cameraLocked = false, sites, battles, stagedSceneBattleId, showSites, showBorders, showFlags, showBattles, showCampaigns, showFauna, videos = [], showVideos = true, onPickVideo, showSeaLevel, showRivers, events, enabledEventCats, offSubs, muralEventIds, focusEventId, focusEvent = null, onSelect, onCampaignLabel, onGraphicsLost, onSeek, onDive, onViewRegion, onViewCentre, initialCamera },
   ref,
@@ -467,7 +474,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     const ids = new Set(videos.map((v) => v.id));
     for (const [id, ent] of [...live]) {
       if (!ids.has(id)) {
-        viewer.entities.remove(ent);
+        removePin(viewer, ent);
         live.delete(id);
       }
     }
@@ -478,6 +485,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       if (!ent) {
         if (!shouldShow) continue; // don't build it until it is wanted
         const created = viewer.entities.add({
+          parent: globePinLayer(viewer),
           position: Cesium.Cartesian3.fromDegrees(v.lon, v.lat),
           show: false,
           billboard: {
@@ -611,13 +619,14 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     const have = new Set(eventsRef.current.map((e) => norm(e.name)));
     const fresh = live.filter((ev) => !have.has(norm(ev.name)));
     if (fresh.length === 0) return;
-    for (const old of liveEntitiesRef.current.values()) viewer.entities.remove(old);
+    for (const old of liveEntitiesRef.current.values()) removePin(viewer, old);
     liveEntitiesRef.current.clear();
     liveAnchorRef.current = anchor;
     let order = 0;
     for (const ev of fresh) {
       const scale = fameScale(ev.notability, 0.4);
       const entity = viewer.entities.add({
+        parent: globePinLayer(viewer),
         position: Cesium.Cartesian3.fromDegrees(ev.lon, ev.lat),
         show: false,
         billboard: {
@@ -1019,6 +1028,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     let solarLighting = false;
     setGlobeLighting.current = (solar) => {
       solarLighting = solar;
+      setModelSolarLighting(viewer, solar);
       const softLight = LIVING_GLOBE && !solar && !LITE && !liteLiveRef.current &&
         !lightweight && !isPhone();
       globe.enableLighting = solar || softLight;
@@ -1317,7 +1327,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
           camLat - anchor.lat,
         );
         if (drift > 9 || carto.height > 9_000_000) {
-          for (const ent of liveEntitiesRef.current.values()) viewer.entities.remove(ent);
+          for (const ent of liveEntitiesRef.current.values()) removePin(viewer, ent);
           liveEntitiesRef.current.clear();
           liveAnchorRef.current = null;
         }
@@ -1327,6 +1337,11 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       // its scene opens. One shot — climbing back up re-arms it.
       if (carto.height > DIVE_REARM_HEIGHT) {
         divedRef.current = false;
+      } else if (!globePinLayer(viewer).show) {
+        // Pins are hidden while the camera is close to a staged battle (#272).
+        // Count that as dived, so leaving the battle does not instantly dive
+        // back into the same battlefield while the camera is still low.
+        divedRef.current = true;
       } else if (!divedRef.current && carto.height < DIVE_HEIGHT) {
         const camLon = Cesium.Math.toDegrees(carto.longitude);
         const camLat = Cesium.Math.toDegrees(carto.latitude);
@@ -1334,7 +1349,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
         type DiveKind = 'battle' | 'site' | 'event';
         let best: { kind: DiveKind; id: string; d: number } | null = null;
         const consider = (kind: DiveKind, id: string, lon: number, lat: number, shown: boolean) => {
-          if (!shown) return;
+          if (!shown || !globePinLayer(viewer).show) return;
           const d = Math.hypot((lon - camLon) * coslat, lat - camLat);
           if (d <= DIVE_RADIUS_DEG && (!best || d < best.d)) best = { kind, id, d };
         };
@@ -1780,11 +1795,12 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     const viewer = viewerRef.current;
     if (!viewer) return;
 
-    for (const entity of entitiesRef.current.values()) viewer.entities.remove(entity);
+    for (const entity of entitiesRef.current.values()) removePin(viewer, entity);
     entitiesRef.current.clear();
 
     for (const site of sites) {
       const entity = viewer.entities.add({
+        parent: globePinLayer(viewer),
         position: Cesium.Cartesian3.fromDegrees(site.lon, site.lat),
         billboard: {
           image: siteIcon(site.category),
@@ -1835,11 +1851,12 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     const viewer = viewerRef.current;
     if (!viewer) return;
 
-    for (const entity of battleEntitiesRef.current.values()) viewer.entities.remove(entity);
+    for (const entity of battleEntitiesRef.current.values()) removePin(viewer, entity);
     battleEntitiesRef.current.clear();
 
     for (const battle of battles) {
       const entity = viewer.entities.add({
+        parent: globePinLayer(viewer),
         position: Cesium.Cartesian3.fromDegrees(battle.lon, battle.lat),
         billboard: {
           image: ICONS.battle(),
@@ -1907,6 +1924,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     if (eventPoolRef.current.length === 0) {
       for (let i = 0; i < EVENT_POOL_SIZE; i++) {
         const ent = viewer.entities.add({
+          parent: globePinLayer(viewer),
           position: Cesium.Cartesian3.fromDegrees(0, 0),
           show: false,
           billboard: {

@@ -29,7 +29,7 @@ interface BattleHudProps {
   mapOpen: boolean;
   onToggleMap: () => void;
   /** Present for a directed (on-map) battle. */
-  director?: { def: DirectedBattle; scene: DirectedScene; still: boolean };
+  director?: { def: DirectedBattle; scene: DirectedScene; still: boolean; skyOpen: boolean; toggleSky: () => void };
 }
 
 const PLAY_MS = 6500; // reading time per phase when the battle plays itself
@@ -87,6 +87,10 @@ export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onTo
           <span><i style={{ background: view.sides.b.color }} /> {view.sides.b.name}</span>
         </div>
       )}
+      {director?.def.key === 'hastings' && <button type="button" aria-expanded={director.skyOpen} onClick={() => {
+        setPlaying(false);
+        director.toggleSky();
+      }}>Sky &amp; Weather</button>}
       {director?.def.key === 'hastings' && <AmbienceControls phase={phase} still={Boolean(director.still) || isLite()} />}
       {director && <SceneCameraControls cameras={director.scene.cameras} note={director.def.cameraNote} />}
       <div className="bh-phase">

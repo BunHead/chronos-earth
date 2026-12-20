@@ -343,9 +343,9 @@ function drawHelmet(
  * horseman, a sail. Drawn from the feet up, since the sprite's BOTTOM is
  * what stands on the ground.
  */
-function figureIcon(shape: BattleUnit['shape'], colour: string, helmet: Helmet): HTMLCanvasElement {
+function figureIcon(shape: BattleUnit['shape'], colour: string, helmet: Helmet, simple = false): HTMLCanvasElement {
   const kind = shape ?? 'block';
-  const key = `fig|${kind}|${colour}|${helmet}`;
+  const key = `fig|${kind}|${colour}|${simple ? 'simple' : helmet}`;
   const hit = icons.get(key);
   if (hit) return hit;
 
@@ -373,7 +373,20 @@ function figureIcon(shape: BattleUnit['shape'], colour: string, helmet: Helmet):
     g.stroke();
   };
 
-  if (kind === 'block') {
+  if (simple && manned) {
+    // One broad outline and a solid head survive downsampling to 8–12px.
+    g.lineWidth = 1.6;
+    g.strokeStyle = '#101622';
+    const body = kind === 'cavalry'
+      ? 'M2 10 H7 L8 6 H14 L15 10 L17 4 L21 7 V10 H19 L17 15 V20 H14 L13 16 H7 L6 20 H3 Z'
+      : 'M1 10 L5 7 H10 L14 10 L12 17 H10 L11 21 H4 L5 17 H3 Z';
+    const outline = new Path2D(body);
+    g.fill(outline);
+    g.stroke(outline);
+    g.beginPath();
+    g.arc(cx, 3, 3.5, 0, Math.PI * 2);
+    ink();
+  } else if (kind === 'block') {
     // Foot, as a bold pawn: head, broad shoulders, body tapering to the
     // ground, and a shouldered spear. Legs are deliberately NOT drawn — at
     // this size the gap between them falls below a pixel and fills in, so
@@ -743,6 +756,19 @@ function pumpFrames(): void {
   renderTick = requestAnimationFrame(step);
 }
 
+let stopBattleView: (() => void) | undefined;
+
+// A parent gate keeps timeline visibility and pooled pin assignments intact.
+const pinLayers = new WeakMap<Cesium.Viewer, Cesium.Entity>();
+export function globePinLayer(viewer: Cesium.Viewer) {
+  let layer = pinLayers.get(viewer);
+  if (!layer) {
+    layer = new Cesium.Entity();
+    pinLayers.set(viewer, layer);
+  }
+  return layer;
+}
+
 /** Raise the armies at the real battlefield, standing in phase 0. */
 export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, year = 0, field?: SceneField): void {
   const viewer = getViewer();
@@ -756,6 +782,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
   // the blocks are shared out in proportion to them.
   const fielded = unitFigures(view.units, figureDensity);
   const eraHelmet = headgearForYear(year);
+  const refreshIcons: Array<(simple: boolean) => void> = [];
 
   for (const u of view.units) {
     const colour = u.color ?? view.sides[u.side].color;
@@ -787,6 +814,15 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     // ranks as the whole formation marches. Billboards only — the one
     // primitive this Cesium build renders reliably.
     const figImage = figureIcon(u.shape, colour, helmet);
+    if (!u.shape || u.shape === 'block' || u.shape === 'cavalry') {
+      const silhouette = figureIcon(u.shape, colour, helmet, true);
+      refreshIcons.push(simple => {
+        const image = new Cesium.ConstantProperty(simple ? silhouette : figImage);
+        for (const fig of track.figures) {
+          if (!fig.dead) fig.entity.billboard!.image = image;
+        }
+      });
+    }
     for (const [ox, oy] of offsets) {
       const fig: FigureTrack = {
         entity: null as unknown as Cesium.Entity,
@@ -867,6 +903,25 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     });
     units.set(u.id, track);
   }
+  const centre = Cesium.Cartesian3.fromDegrees(lon, lat);
+  const pins = globePinLayer(viewer);
+  let simple = false;
+  const updateView = () => {
+    const range = Cesium.Cartesian3.distance(viewer.camera.positionWC, centre);
+    pins.show = range > 30_000;
+    // Hysteresis prevents image churn while orbiting near a threshold.
+    const threshold = field ? 220 : 2_000;
+    const next = range > threshold * (simple ? 0.9 : 1);
+    if (next === simple) return;
+    simple = next;
+    for (const refresh of refreshIcons) refresh(simple);
+  };
+  const remove = viewer.scene.preUpdate.addEventListener(updateView);
+  stopBattleView = () => {
+    remove();
+    pins.show = true;
+  };
+  updateView();
   // Living Hastings scenery (campfires, smoke, standards) belongs to Hastings only, not Waterloo.
   if (field && units.has('english-housecarl') && units.has('norman-infantry')) {
     ambience = addAmbience(viewer, field.still, localPosition, sprite);
@@ -1086,6 +1141,8 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
 
 /** The field falls silent — remove every unit, arrow, dust cloud and fire. */
 export function endGlobeBattle(): void {
+  stopBattleView?.();
+  stopBattleView = undefined;
   ambience?.destroy();
   ambience = undefined;
   const viewer = getViewer();
