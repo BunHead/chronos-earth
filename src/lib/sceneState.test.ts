@@ -65,3 +65,15 @@ describe('scene links', () => {
     expect(readSceneState('?cam=a,b,c,d,e').camera).toBeNull(); // not numbers
   });
 });
+
+it('shares a typed selection alongside the time and camera and clears stale selections', () => {
+  const camera = { lon: 12, lat: 45, height: 2000, heading: 30, pitch: -55 };
+  const state = { camera, yearsBP: 800, zoomIdx: 1, layers: [] };
+  const url = buildSceneUrl('https://example.test/', { ...state, feature: 'event:a&b:2' });
+  expect(readSceneState(new URL(url).search)).toMatchObject({
+    camera, yearsBP: 800, feature: 'event:a&b:2',
+  });
+  expect(new URL(buildSceneUrl(url, state)).searchParams.has('feature')).toBe(false);
+  expect(readSceneState('?feature=unknown:42').feature).toBeUndefined();
+  expect(readSceneState('?feature=site:').feature).toBeUndefined();
+});

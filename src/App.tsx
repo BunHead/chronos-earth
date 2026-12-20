@@ -586,6 +586,7 @@ export default function App() {
     if (showBattles) keys.push('battles');
     if (showCampaigns) keys.push('campaigns');
     if (showFauna) keys.push('fauna');
+    if (showVideos) keys.push('videos');
     if (showSeaLevel) keys.push('seas');
     if (showRivers) keys.push('rivers');
     if (showCities) keys.push('cities');
@@ -601,16 +602,17 @@ export default function App() {
       yearsBP,
       zoomIdx,
       layers: enabledLayerKeys(),
+      feature: panel?.feature,
       // Restore WHERE you're looking, not just WHEN — so a link to a battle
       // seen from 300 m up reopens at 300 m over that field, not in orbit.
       camera: globeRef.current?.getCamera() ?? null,
     });
     try {
       await navigator.clipboard.writeText(url);
-      showToast('Scene link copied — anyone opening it will land at this moment.');
+      return 'Link copied';
     } catch {
       window.history.replaceState(null, '', url);
-      showToast('Scene link is ready in the address bar.');
+      return 'Copy the link from the address bar.';
     }
   };
 
@@ -1126,9 +1128,7 @@ export default function App() {
    * into clickable rows, so you can walk from a film about the Picts straight
    * to the battle it turns on without leaving the globe.
    */
-  const handlePickVideo = async (v: VideoPin) => {
-    setIsPlaying(false);
-    setYearsBP(yearToYearsBP(v.year));
+  const videoPanel = async (v: VideoPin): Promise<PanelContent> => {
     // Resolve the cross-reference against the WHOLE globe, not just what is in
     // memory. Both events the Picts film covers sit below the headline tier's
     // cut-off, so checking loaded events alone produced an empty list every
@@ -1147,7 +1147,8 @@ export default function App() {
     const span = v.endYear && v.endYear !== v.year
       ? `${v.year < 0 ? `${-v.year} BCE` : `${v.year} CE`} – ${v.endYear < 0 ? `${-v.endYear} BCE` : `${v.endYear} CE`}`
       : v.year < 0 ? `${-v.year} BCE` : `${v.year} CE`;
-    setPanel({
+    return {
+      feature: `video:${v.id}`,
       kicker: '📺 Video',
       title: v.title,
       date: span,
@@ -1162,9 +1163,66 @@ export default function App() {
       ],
       related: relatedFor(v, resolve, handlePickEvent),
       fly: { lon: v.lon, lat: v.lat, altitude: 600_000 },
-    });
+    };
+  };
+
+  const handlePickVideo = async (v: VideoPin) => {
+    setIsPlaying(false);
+    setYearsBP(yearToYearsBP(v.year));
+    setPanel(await videoPanel(v));
     globeRef.current?.flyTo(v.lon, v.lat, 600_000);
   };
+
+  // Restore only the panel. Normal pick handlers would move the camera and
+  // seek to the feature's date, overwriting the shared view.
+  const pendingFeature = useRef(initialScene.feature);
+  useEffect(() => {
+    const key = pendingFeature.current;
+    if (!key) return;
+    const kind = key.slice(0, key.indexOf(':'));
+    const id = key.slice(kind.length + 1);
+    const open = (content?: PanelContent) => {
+      if (!content || pendingFeature.current !== key) return;
+      pendingFeature.current = undefined;
+      if (content.event) setFocusEvent(content.event);
+      setPanel(content);
+    };
+    if (panel) {
+      pendingFeature.current = undefined;
+    } else if (kind === 'site') {
+      const site = sites.find(s => s.id === id);
+      if (site) open(siteToPanel(site));
+    } else if (kind === 'battle') {
+      const battle = battles.find(b => b.id === id);
+      if (battle) open(battleToPanel(battle));
+    } else if (kind === 'fauna') {
+      const animal = fauna.find(f => f.id === id);
+      if (animal) open(faunaToPanel(animal));
+    } else if (kind === 'event') {
+      const event = eventById.get(id);
+      if (event) open(eventToPanel(event));
+      else if (events.length) {
+        let cancelled = false;
+        void loadSearchIndex(import.meta.env.BASE_URL).then(rows => {
+          if (cancelled) return;
+          const row = rows.find(r => r.id === id);
+          if (row) open(eventToPanel(rowToEvent(row)));
+        }).catch(() => {}); // A streamed event may still arrive offline.
+        return () => { cancelled = true; };
+      }
+    } else if (kind === 'video') {
+      const video = videos.find(v => v.id === id);
+      if (video) void videoPanel(video).then(open).catch(() => {});
+    } else if (kind === 'place' && events.length) {
+      const coords = id.split(',');
+      const [lat, lon] = coords.map(Number);
+      if (coords.length === 2 && coords.every(Boolean) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+        open(globeRef.current?.rebuildDossier(lat, lon));
+      }
+    } else if (kind === 'migration') {
+      void globeRef.current?.migrationPanel(id).then(open);
+    }
+  }, [panel, sites, battles, fauna, videos, eventById, events]);
 
   const handlePickFauna = (f: Fauna) => {
     setIsPlaying(false);
@@ -1392,7 +1450,7 @@ export default function App() {
           }}
           tours={tours}
           onStartTour={(tour) => { setActiveTour(tour); setTourStep(0); }}
-          onShare={() => void shareScene()}
+          onShare={shareScene}
           onAbout={() => setShowAbout(true)}
           onManifest={() => setShowManifest(true)}
           skyOpen={skyOpen}

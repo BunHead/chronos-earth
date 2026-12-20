@@ -318,6 +318,7 @@ export function resolveMonumentModel(site: AncientSite): string | null {
 
 export function siteToPanel(site: AncientSite): PanelContent {
   return {
+    feature: `site:${site.id}`,
     kicker: SITE_KICKER[site.category],
     title: site.name,
     date: site.builtYearLabel,
@@ -364,6 +365,7 @@ const BATTLE_KICKER: Record<NonNullable<Battle['kind']>, string> = {
 
 export function battleToPanel(battle: Battle): PanelContent {
   return {
+    feature: `battle:${battle.id}`,
     kicker: BATTLE_KICKER[battle.kind ?? 'battle'],
     title: battle.name,
     date: battle.dateLabel,
@@ -484,6 +486,7 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
     sections.push({ heading: 'About the date', body: e.dateNote });
   }
   return {
+    feature: `event:${e.id}`,
     kicker: e.attestation === 'legendary' ? 'Legend' : EVENT_KICKER[e.category],
     title: e.name,
     date,
@@ -526,6 +529,7 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
 export function faunaToPanel(f: Fauna): PanelContent {
   const wiki = `https://en.wikipedia.org/wiki/${encodeURIComponent(f.wiki.replace(/ /g, '_'))}`;
   return {
+    feature: `fauna:${f.id}`,
     kicker: 'Prehistoric life',
     title: f.name,
     date: `${f.fromMa}–${f.toMa} million years ago · ${f.region}`,
@@ -607,6 +611,7 @@ export function placeDossierPanel(
     ? `Around ${when}, this spot lay within ${inText}.`
     : `No state is recorded for this spot on our map of ${when}.`;
   return {
+    feature: `place:${lat},${lon}`,
     kicker: `On the map · ${when}`,
     title: polityName ?? 'This place',
     date: fmtCoord(lat, lon),

@@ -29,7 +29,14 @@ export interface CameraState {
   pitch: number;
 }
 
+export type FeatureKey = `${'site' | 'event' | 'battle' | 'fauna' | 'migration' | 'video' | 'place'}:${string}`;
+
+function isFeature(value: string | null): value is FeatureKey {
+  return !!value && /^(site|event|battle|fauna|migration|video|place):[^\s]{1,200}$/.test(value);
+}
+
 export interface SceneState {
+  feature?: FeatureKey;
   yearsBP: number;
   zoomIdx: number;
   layers: Set<SceneLayerKey> | null;
@@ -67,7 +74,8 @@ export function readSceneState(search: string): SceneState {
           .filter((key): key is SceneLayerKey => SCENE_LAYER_KEYS.includes(key as SceneLayerKey)),
       );
 
-  return { yearsBP, zoomIdx, layers, camera: readCamera(params.get('cam')) };
+  const feature = params.get('feature');
+  return { ...(isFeature(feature) && { feature }), yearsBP, zoomIdx, layers, camera: readCamera(params.get('cam')) };
 }
 
 /** Create a link that reconstructs the important parts of the current scene. */
@@ -77,6 +85,7 @@ export function buildSceneUrl(
     yearsBP: number;
     zoomIdx: number;
     layers: Iterable<SceneLayerKey>;
+    feature?: FeatureKey;
     camera?: CameraState | null;
   },
 ): string {
@@ -86,6 +95,7 @@ export function buildSceneUrl(
   url.searchParams.set('time', String(Math.round(clamp(state.yearsBP, 0, OLDEST_BP))));
   url.searchParams.set('zoom', String(Math.round(clamp(state.zoomIdx, 0, ZOOM_SPANS.length - 1))));
   url.searchParams.set('layers', [...state.layers].join(','));
+  if (state.feature) url.searchParams.set('feature', state.feature);
   if (state.camera) {
     const c = state.camera;
     // Trim precision: ~1 m of lon/lat, whole metres of height, 0.1° of angle —
