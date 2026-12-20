@@ -116,7 +116,7 @@ export interface BattleUnit {
   pos: Array<[number, number]>;
   /** Relative size of the block (default 1). */
   size?: number;
-  shape?: 'block' | 'ship' | 'cavalry' | 'vehicle' | 'plane';
+  shape?: 'block' | 'ship' | 'cavalry' | 'vehicle' | 'plane' | 'gun';
   /**
    * Roughly how many MEN (or ships/aircraft) the formation really fielded.
    * When a battle gives these, block sizes are shared out in proportion, so
@@ -129,6 +129,13 @@ export interface BattleUnit {
    * Omitted, a helmet fitting the battle's century is chosen.
    */
   helmet?: Helmet;
+  /**
+   * Whether the formation is on the field in EACH phase (default: always).
+   * A force still marching to the battle is absent, not parked at an edge.
+   */
+  present?: boolean[];
+  /** A legend colour of its own (e.g. a third army); defaults to its side's. */
+  color?: string;
 }
 
 /** The helmets the little figures can wear (see `headgearForYear`). */
@@ -141,6 +148,9 @@ export type Helmet =
   | 'morion' // crested brim, turned up fore and aft (pike-and-shot)
   | 'tricorne' // three-cornered hat
   | 'shako' // tall cylindrical Napoleonic/Victorian shako
+  | 'bearskin' // tall fur cap of Napoleonic grenadiers (the French Imperial Guard)
+  | 'casque' // crested metal helmet with a mane (cuirassiers, dragoons, British heavy cavalry)
+  | 'czapka' // square-topped lancer cap
   | 'pickelhaube' // spiked Prussian helmet
   | 'dish' // wide flat brim (Brodie, and later steel dishes)
   | 'coal' // flared coal-scuttle Stahlhelm
@@ -151,6 +161,8 @@ export interface BattleArrow {
   from: [number, number];
   to: [number, number];
   side?: 'a' | 'b';
+  /** A colour of its own (a third army's attacks); defaults to its side's. */
+  color?: string;
 }
 
 export interface BattlePhase {

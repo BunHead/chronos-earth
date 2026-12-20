@@ -274,122 +274,232 @@
       "terrain": [
         {
           "type": "ridge",
-          "x": 50,
-          "y": 24,
-          "w": 70,
+          "x": 51.0,
+          "y": 23.7,
+          "w": 62.0,
           "h": 5,
+          "points": [
+            [
+              20.0,
+              26.2
+            ],
+            [
+              40.0,
+              26.8
+            ],
+            [
+              46.4,
+              25.6
+            ],
+            [
+              62.0,
+              21.4
+            ],
+            [
+              82.0,
+              18.6
+            ]
+          ],
           "label": "Mont-Saint-Jean ridge"
         },
         {
           "type": "town",
-          "x": 30,
-          "y": 38,
-          "r": 3,
+          "x": 22.0,
+          "y": 47.1,
+          "r": 2.5,
           "label": "Hougoumont"
         },
         {
           "type": "town",
-          "x": 52,
-          "y": 36,
-          "r": 3,
+          "x": 47.0,
+          "y": 30.4,
+          "r": 2.5,
           "label": "La Haye Sainte"
+        },
+        {
+          "type": "town",
+          "x": 78.0,
+          "y": 25.7,
+          "r": 2.5,
+          "label": "Papelotte"
+        },
+        {
+          "type": "town",
+          "x": 71.5,
+          "y": 69,
+          "r": 2.5,
+          "label": "Plancenoit"
         }
       ],
       "phases": [
         {
-          "name": "Deployment",
-          "narration": "Wellington's army holds the ridge of Mont-Saint-Jean, anchored on the farms of Hougoumont and La Haye Sainte. Napoleon masses below. Rain has delayed the French start."
-        },
-        {
-          "name": "French assaults",
-          "narration": "Napoleon attacks Hougoumont as a diversion, then sends d'Erlon's corps against the Allied left-centre. British infantry and a heavy cavalry charge throw them back.",
+          "name": "11:30 · The attack on Hougoumont",
+          "narration": "Reille's II Corps attacks the walled château and farm of Hougoumont on Wellington's right. The fight there lasts all day. Rain overnight has soaked the ground, and the French delayed the attack to let it dry.",
           "arrows": [
             {
               "from": [
-                30,
-                50
+                24.0,
+                53.4
               ],
               "to": [
-                30,
-                41
-              ],
-              "side": "b"
-            },
-            {
-              "from": [
-                55,
-                52
-              ],
-              "to": [
-                55,
-                30
+                22.0,
+                48.9
               ],
               "side": "b"
             }
           ]
         },
         {
-          "name": "Cavalry & crisis",
-          "narration": "Ney launches massed cavalry charges against the Allied squares without infantry support. La Haye Sainte finally falls — but Wellington's line, though battered, holds. Prussians appear in the east.",
+          "name": "13:30 · d'Erlon's attack",
+          "narration": "After the grand battery opens on Wellington's centre-left, d'Erlon's I Corps advances in large columns, some 14,000 men over a front of about 1,000 m. Picton is killed. The Household and Union heavy cavalry brigades charge, break the columns, then ride too far and are cut up.",
           "arrows": [
             {
               "from": [
-                60,
-                52
+                60.4,
+                49.0
               ],
               "to": [
-                60,
-                28
+                56.6,
+                26.6
               ],
               "side": "b"
             },
             {
               "from": [
-                95,
-                55
+                56.6,
+                43.4
               ],
               "to": [
-                78,
-                40
+                56.6,
+                23.8
+              ],
+              "side": "b"
+            },
+            {
+              "from": [
+                50.0,
+                17.8
+              ],
+              "to": [
+                55.2,
+                36.2
               ],
               "side": "a"
             }
           ]
         },
         {
-          "name": "The Guard recoils",
-          "narration": "Napoleon throws in his elite Imperial Guard — and for the first time it is repulsed. As the Guard recoils and the Prussians press the flank, the French army dissolves.",
+          "name": "16:00 · Ney's cavalry charges",
+          "narration": "Ney mistakes casualties moving to the rear for a retreat and sends massed French cavalry up the slope between Hougoumont and La Haye Sainte. The allied infantry forms squares and the charges fail to break them. Bülow's Prussian IV Corps comes out of the Bois de Paris and attacks Lobau at 16:30.",
           "arrows": [
             {
               "from": [
-                50,
-                50
+                41.0,
+                53.0
               ],
               "to": [
-                50,
-                30
+                37.2,
+                29.0
               ],
               "side": "b"
             },
             {
               "from": [
-                50,
-                26
+                89.0,
+                58.0
               ],
               "to": [
-                50,
-                48
+                76.0,
+                60.0
+              ],
+              "side": "a"
+            }
+          ]
+        },
+        {
+          "name": "18:15 · La Haye Sainte falls",
+          "narration": "Rallied troops of d'Erlon's corps take La Haye Sainte when the King's German Legion runs out of ammunition. French skirmishers and horse artillery move up and fire into the squares at close range; Wellington's centre is close to breaking. At Plancenoit the Young Guard is sent against the Prussians.",
+          "arrows": [
+            {
+              "from": [
+                51.2,
+                35.0
+              ],
+              "to": [
+                47.0,
+                31.2
+              ],
+              "side": "b"
+            },
+            {
+              "from": [
+                78.0,
+                67.8
+              ],
+              "to": [
+                72.0,
+                69
               ],
               "side": "a"
             },
             {
               "from": [
-                85,
-                48
+                66.4,
+                69
               ],
               "to": [
-                70,
-                38
+                71.0,
+                69
+              ],
+              "side": "b"
+            }
+          ]
+        },
+        {
+          "name": "19:30 · The Guard is repulsed; the Prussians break through",
+          "narration": "Napoleon commits the Imperial Guard against Wellington's centre-right. Maitland's Foot Guards rise and fire at close range and the 52nd wheels onto the Guard's flank; the Guard falls back. Zieten's Prussian I Corps attacks near Papelotte and the Prussians press at Plancenoit. The cry goes up that the Guard is retreating, and the French army breaks.",
+          "arrows": [
+            {
+              "from": [
+                50.8,
+                49.0
+              ],
+              "to": [
+                38.8,
+                29.0
+              ],
+              "side": "b"
+            },
+            {
+              "from": [
+                37.2,
+                24.6
+              ],
+              "to": [
+                38.0,
+                27.4
+              ],
+              "side": "a"
+            },
+            {
+              "from": [
+                88.0,
+                26.6
+              ],
+              "to": [
+                80.0,
+                26.6
+              ],
+              "side": "a"
+            },
+            {
+              "from": [
+                76.0,
+                69
+              ],
+              "to": [
+                69.6,
+                69
               ],
               "side": "a"
             }
@@ -404,20 +514,24 @@
           "size": 1.3,
           "pos": [
             [
-              45,
-              22
+              32.4,
+              25.6
             ],
             [
-              45,
-              22
+              32.4,
+              25.6
             ],
             [
-              45,
-              24
+              33.6,
+              26.4
             ],
             [
-              45,
-              24
+              34.0,
+              26.4
+            ],
+            [
+              37.6,
+              27.0
             ]
           ]
         },
@@ -427,20 +541,24 @@
           "label": "Allied left",
           "pos": [
             [
-              64,
-              22
+              58.4,
+              21.4
             ],
             [
-              64,
-              24
+              56.6,
+              23.0
             ],
             [
-              66,
-              24
+              58.4,
+              21.4
             ],
             [
-              62,
-              30
+              57.6,
+              21.8
+            ],
+            [
+              57.6,
+              22.2
             ]
           ]
         },
@@ -451,20 +569,24 @@
           "size": 1.1,
           "pos": [
             [
-              98,
-              58
+              88.0,
+              58.0
             ],
             [
-              98,
-              58
+              88.0,
+              58.0
             ],
             [
-              86,
-              46
+              88.0,
+              58.0
             ],
             [
-              72,
-              38
+              76.4,
+              67.8
+            ],
+            [
+              73.0,
+              69
             ]
           ]
         },
@@ -475,20 +597,24 @@
           "size": 1.2,
           "pos": [
             [
-              55,
-              56
+              60.4,
+              51.4
             ],
             [
-              55,
-              32
+              56.6,
+              28.4
             ],
             [
-              55,
-              40
+              61.2,
+              49.0
             ],
             [
-              55,
-              46
+              51.2,
+              32.6
+            ],
+            [
+              55.2,
+              33.4
             ]
           ]
         },
@@ -499,20 +625,24 @@
           "shape": "cavalry",
           "pos": [
             [
-              62,
-              58
+              41.0,
+              58.0
             ],
             [
-              62,
-              50
+              41.0,
+              58.0
             ],
             [
-              60,
-              30
+              37.6,
+              27.8
             ],
             [
-              60,
-              44
+              38.8,
+              40.0
+            ],
+            [
+              41.6,
+              48.0
             ]
           ]
         },
@@ -523,20 +653,24 @@
           "size": 1.1,
           "pos": [
             [
-              44,
-              60
+              50.8,
+              61.0
             ],
             [
-              44,
-              58
+              50.8,
+              61.0
             ],
             [
-              44,
-              52
+              50.8,
+              61.0
             ],
             [
-              46,
-              48
+              51.2,
+              58.0
+            ],
+            [
+              38.8,
+              28.2
             ]
           ]
         }

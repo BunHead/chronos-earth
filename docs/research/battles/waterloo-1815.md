@@ -79,7 +79,7 @@ Waterloo is unusually well timed by eyewitnesses, but witnesses disagree by up t
 | S11 | Collapse | about 20:00 onwards | "The Guard retreats!" The French army breaks. Wellington orders a general advance; the Prussians take Plancenoit. Old Guard squares cover the retreat. | **sourced** |
 | S12 | Wellington meets Blücher | about 21:00 | The two commanders meet near La Belle Alliance. Prussian cavalry pursue through the night. | **sourced** (Wikipedia notes sources differ on the place) |
 
-Sunset at Waterloo on 18 June is late (after 21:00 local mean time), so the last stages are in evening light. **To compute**: use the existing sky code with the Gregorian date.
+Sunset at Waterloo on 18 June 1815 was at about **20:15 local mean time** (19:57 UT), so the Guard's attack at about 19:30 came with the Sun about 5° up in the west-north-west, and the meeting of Wellington and Blücher at about 21:00 was in twilight. **computed** with astronomy-engine for 50.676° N, 4.414° E. *Correction (19 Dec 2026, scene build): an earlier version of this line said "after 21:00 local mean time", which is modern summer time, not 1815 local time.*
 
 ## Terrain sources
 
@@ -112,7 +112,7 @@ Any 3D scene must **rebuild the ridge crest** near the Lion's Mound and **remove
 | `casualties` | "~24,000 Coalition; ~26,000 French" | Matches the infobox (24,000; 25,000–27,000 killed or wounded, plus 8,000 captured). |
 | Battle view phases | Deployment / French assaults / Cavalry & crisis / The Guard recoils | Correct order, but coarse. Missing: the Prussian arrival at Plancenoit (S07) and the fall of La Haye Sainte (S08) as separate beats; the collapse and pursuit (S11–S12). |
 
-No data files changed in this PR.
+No data files changed in this PR. *Update: the on-map scene built from this dossier is `public/data/battle-scenes/waterloo-1815.json` (five stages: 11:30, 13:30, 16:00, 18:15, 19:30), drawn with the shared Napoleonic troop kit in `src/lib/troops/napoleonic.ts`.*
 
 ## Open questions
 

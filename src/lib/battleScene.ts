@@ -7,6 +7,7 @@ const PRECISIONS = ['year', 'month', 'day'] as const;
 const CONFIDENCES = ['documented', 'approximate', 'schematic', 'unknown'] as const;
 const THEATRES = ['land', 'naval', 'mixed'] as const;
 const CAMERA_KINDS = ['overview', 'line-pov', 'free-orbit'] as const;
+const FACINGS = ['north', 'south', 'east', 'west'] as const;
 
 export type EvidenceLabel = typeof EVIDENCE[number];
 export type Evidence = { evidence: EvidenceLabel; sourceUrl?: string; note?: string };
@@ -60,6 +61,18 @@ export interface BattleSceneGroup extends Evidence {
     fileSpacingMetres: number;
     rankSpacingMetres: number;
   }>;
+  /**
+   * Optional: the formation a period troop kit should draw (for example a
+   * Napoleonic line, column or square), which way it faces and its frontage.
+   */
+  formation?: Claim<{ shape: string; facing: typeof FACINGS[number]; frontageMetres: number }>;
+}
+
+/** An attack or movement drawn for one stage, in the scene's metres. */
+export interface BattleSceneArrow {
+  side: string;
+  from: { eastMetres: number; southMetres: number };
+  to: { eastMetres: number; southMetres: number };
 }
 
 export interface BattleCameraPreset extends Evidence {
@@ -83,6 +96,8 @@ export interface BattleSceneStage {
   groups: BattleSceneGroup[];
   cameraPresets: BattleCameraPreset[];
   captions: Claim<string>[];
+  /** Optional attack and movement arrows for this stage. */
+  arrows?: BattleSceneArrow[];
 }
 
 export interface BattleScene {
@@ -201,6 +216,18 @@ function validateGroup(data: Row, path: string, issues: string[]) {
       finite(layout.fileSpacingMetres) && layout.fileSpacingMetres > 0 &&
       finite(layout.rankSpacingMetres) && layout.rankSpacingMetres !== 0;
   });
+  if (data.formation !== undefined) {
+    requireClaim(data.formation, `${path}.formation`, issues, (value) => {
+      const formation = row(value);
+      return !!formation && id(formation.shape) && FACINGS.some(facing => facing === formation.facing) &&
+        finite(formation.frontageMetres) && formation.frontageMetres > 0;
+    });
+  }
+}
+
+function metres(value: unknown): boolean {
+  const point = row(value);
+  return !!point && finite(point.eastMetres) && finite(point.southMetres);
 }
 
 function validateCamera(data: Row, path: string, issues: string[]) {
@@ -273,6 +300,15 @@ export function validateBattleScene(input: unknown, catalogueIds: ReadonlySet<st
       validateCamera(camera, itemPath, issues);
     });
     validateRows(stage.captions, `${path}.captions`, issues, (caption, itemPath) => requireClaim(caption, itemPath, issues, text));
+    if (stage.arrows !== undefined) {
+      if (!Array.isArray(stage.arrows)) issues.push(`${path}.arrows: expected a list`);
+      else for (const [index, entry] of stage.arrows.entries()) {
+        const arrow = row(entry);
+        if (!arrow || !id(arrow.side) || !metres(arrow.from) || !metres(arrow.to)) {
+          issues.push(`${path}.arrows[${index}]: expected a side key and from/to metres`);
+        }
+      }
+    }
   });
   if (!Array.isArray(data.todo) || !data.todo.every(text)) issues.push('todo: expected a list of editorial follow-ups');
   return issues;
