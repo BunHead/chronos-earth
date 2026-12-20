@@ -1674,6 +1674,8 @@ export default function App() {
       />
 
       <InfoPanel
+        year={Math.round(yearsBPToYear(yearsBP))}
+        onSeekYear={year => seekEvent(yearToYearsBP(year))}
         content={panel}
         tone={tone}
         onClose={closePanel}

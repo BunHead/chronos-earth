@@ -1,3 +1,4 @@
+import ConstructionStory from './ConstructionStory';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import MakerRow from './MakerRow';
 import type { ExternalLink, MergedRecord, PanelContent } from '../lib/types';
@@ -20,6 +21,8 @@ import { fetchWikiSummary, pictureAlt, wikiImageTitleFor, wikiPageUrl } from '..
 import CommanderFaces from './CommanderFaces';
 
 interface InfoPanelProps {
+  year: number;
+  onSeekYear: (year: number) => void;
   content: PanelContent | null;
   /** The reader's chosen register — Explorer, Scholar or Curious Reader. */
   tone: ToneId;
@@ -137,7 +140,7 @@ function MergedRecords({ records, onZoom }: { records: MergedRecord[]; onZoom: (
   );
 }
 
-export default function InfoPanel({ content: rawContent, tone, onClose, onFly, onZoomToBattle, onViewMonument, atlantis, battleMap, onPopOutMap }: InfoPanelProps) {
+export default function InfoPanel({ year, onSeekYear, content: rawContent, tone, onClose, onFly, onZoomToBattle, onViewMonument, atlantis, battleMap, onPopOutMap }: InfoPanelProps) {
   // Skeleton-loaded events arrive without their heavy fields (sides, deaths,
   // the war they belong to…). `content.hydrate` carries the source event; we
   // fetch its per-cell detail lazily and rebuild the panel when it lands. The
@@ -302,6 +305,7 @@ export default function InfoPanel({ content: rawContent, tone, onClose, onFly, o
           {/* How sure this is, and where to check it (lib/evidence.ts). */}
           {/* Keyed to the record, so its "Why?" starts closed on each new one. */}
           {content.evidence && <EvidenceLabel key={`${content.title}|${content.date ?? ''}`} evidence={content.evidence} />}
+          {content.event && <ConstructionStory eventId={content.event.id} year={year} onSeek={onSeekYear} />}
 
           {content.flag &&
             (() => {
