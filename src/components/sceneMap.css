@@ -1,0 +1,82 @@
+.scene-map-hud.battle-hud {
+  max-height: min(46dvh, 290px);
+  scroll-padding-top: 42px;
+}
+.scene-map-hud .ridge-camera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  font-size: 13px;
+}
+.ridge-camera button {
+  background: #20374b;
+  border: 1px solid #93b6cd;
+  border-radius: 6px;
+  padding: 4px 9px;
+  color: white;
+  cursor: pointer;
+}
+.ridge-camera button:hover { background: #365470; }
+.scene-map-hud :is(button, a):focus-visible {
+  outline: 3px solid #ffdc80;
+  outline-offset: 1px;
+}
+
+/* Battle Director: legend, battle clock and landmarks. Text stays #f0f5ff
+   or #c9d6e6 on #0b131c (contrast above 10:1); targets are at least 24 px. */
+.scene-map-hud .bh-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 6px;
+  gap: 4px 14px;
+}
+.scene-map-hud .bh-legend li { display: inline-flex; align-items: center; gap: 5px; }
+.bh-clock {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2px 10px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #f0f5ff;
+}
+.bh-clock label { font-weight: 700; }
+.bh-clock input[type='range'] {
+  width: 100%;
+  min-height: 24px;
+  accent-color: #ffdc80;
+}
+.bh-clock input[type='range']:focus-visible {
+  outline: 3px solid #ffdc80;
+  outline-offset: 2px;
+}
+.bh-clock-ticks {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #c9d6e6;
+  font-variant-numeric: tabular-nums;
+}
+.bh-clock-ticks .is-current { color: #ffdc80; font-weight: 700; }
+.bh-clock-note { grid-column: 1 / -1; margin: 0; color: #c9d6e6; }
+.bh-landmarks { margin: 6px 0; font-size: 12px; color: #f0f5ff; }
+.bh-landmarks summary { cursor: pointer; min-height: 24px; font-weight: 700; }
+.bh-landmarks summary:focus-visible { outline: 3px solid #ffdc80; outline-offset: 1px; }
+.bh-landmarks ul { margin: 4px 0 0; padding-left: 18px; line-height: 1.5; }
+.bh-landmarks li { margin-bottom: 4px; }
+.bh-landmarks a { color: #f0f5ff; text-decoration: underline; }
+.bh-landmarks button {
+  margin-left: 6px;
+  background: #20374b;
+  border: 1px solid #93b6cd;
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: #fff;
+  cursor: pointer;
+}
+.bh-evidence { color: #c9d6e6; font-style: italic; }

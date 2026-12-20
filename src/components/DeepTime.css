@@ -8,9 +8,24 @@
   border-radius: 10px 0 0 10px;
 }
 .formation-strip span {
-  flex: 1;
-  background: url('./deep-time.webp') no-repeat;
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Extend each sprite cell into its neighbours. Fade only the incoming
+   image over the opaque one beneath it to avoid dim seams. */
+.formation-strip span::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 140%;
+  margin-left: -20%;
+  background-position: inherit;
+  background-image: url('./deep-time.webp');
+  background-repeat: no-repeat;
   background-size: 400% 200%;
+}
+.formation-strip span + span::before {
+  mask-image: linear-gradient(to right, transparent, black 28.57%);
 }
 .timeline[data-outer=true] .rail { border-radius: 0 10px 10px 0; }
 .timeline[data-outer=true] .track { touch-action: none; }
@@ -49,7 +64,7 @@
   }
   /* Keep the controls in Tab order. The first touch lands on the container
      alone so revealing it cannot also skip or seek. */
-  :root:not([data-reduce-motion]) .app[data-forming=true]:has(.timeline[data-playing=true][data-tapped=false]):not(:has(.timeline:hover, .brand:hover, .timeline:focus-within, .brand:focus-within)) :is(.timeline, .brand) {
+  :root:not([data-reduce-motion]) .app[data-forming=true]:has(.timeline:not(.collapsed)[data-playing=true][data-tapped=false]):not(:has(.timeline:hover, .brand:hover, .timeline:focus-within, .brand:focus-within)) :is(.timeline, .brand) {
     opacity: 0;
     & > * { pointer-events: none; }
   }

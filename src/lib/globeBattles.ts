@@ -22,8 +22,8 @@ import { getViewer } from './globeModels';
 import { clampDensity, headgearForYear, keepFraction, unitFigures } from './battleMath';
 import type { Helmet } from './types';
 import type { BattleTerrainGrid } from './battleScene';
-import { rankOffsets, type Formation } from './hastings/presentation';
-import { addHastingsTerrain, HASTINGS_FIELD_M, hastingsHeight, hastingsPosition } from './hastings/mapScene';
+import { addAmbience } from './hastings/ambience';
+import { fieldHeight, type FieldPosition } from './battleField';
 
 /** Real ground the 100-wide choreography grid spans (metres). */
 const FIELD_M = 3000;
@@ -97,6 +97,7 @@ const FIGURE_BOX: Record<NonNullable<BattleUnit['shape']> | 'block', [number, nu
   ship: [24, 24],
   vehicle: [22, 17],
   plane: [24, 22],
+  gun: [22, 15],
 };
 
 /** Spare canvas above a man's head, for whatever he is wearing on it. */
@@ -234,6 +235,44 @@ function drawHelmet(
       g.lineTo(hx + r + 0.4, hy + 0.2);
       g.lineTo(hx + r + 0.2, hy + 1.1);
       g.lineTo(hx - r - 1.4, hy + 1.1);
+      g.closePath();
+      ink();
+      break;
+    case 'bearskin':
+      // A tall rounded fur cap, wider than the head and taller than a shako.
+      g.beginPath();
+      g.moveTo(hx - r - 0.6, hy + 0.4);
+      g.quadraticCurveTo(hx - r - 1.6, hy - r - 4.2, hx, hy - r - 5.2);
+      g.quadraticCurveTo(hx + r + 1.6, hy - r - 4.2, hx + r + 0.6, hy + 0.4);
+      g.closePath();
+      ink();
+      break;
+    case 'casque':
+      // Crested metal helmet: a dome, a high comb and a mane down the back.
+      dome(0.5, 0.6);
+      g.beginPath();
+      g.moveTo(hx - r * 0.9, hy - r - 0.4);
+      g.quadraticCurveTo(hx + 0.4, hy - r - 3.4, hx + r + 0.6, hy - r * 0.6);
+      g.lineTo(hx + r + 1.8, hy + r * 0.9);
+      g.lineTo(hx + r + 0.6, hy + r * 0.9);
+      g.lineTo(hx + r * 0.2, hy - r * 0.2);
+      g.closePath();
+      ink();
+      break;
+    case 'czapka':
+      // Lancer cap: a skull cap under a flaring square top.
+      g.beginPath();
+      g.moveTo(hx - r * 0.7, hy - 0.2);
+      g.lineTo(hx + r * 0.7, hy - 0.2);
+      g.lineTo(hx + r * 0.5, hy - r - 1.4);
+      g.lineTo(hx - r * 0.5, hy - r - 1.4);
+      g.closePath();
+      ink();
+      g.beginPath();
+      g.moveTo(hx - r - 1.2, hy - r - 1.4);
+      g.lineTo(hx + r + 1.2, hy - r - 1.4);
+      g.lineTo(hx + r + 0.8, hy - r - 3.2);
+      g.lineTo(hx - r - 0.8, hy - r - 3.2);
       g.closePath();
       ink();
       break;
@@ -455,6 +494,31 @@ function figureIcon(shape: BattleUnit['shape'], colour: string, helmet: Helmet, 
     g.lineTo(cx + 3, h - 10.8);
     g.closePath();
     ink();
+  } else if (kind === 'gun') {
+    // Muzzle-loading field gun in profile: trail to the ground, a spoked
+    // wheel and the barrel pointing forward.
+    g.beginPath(); // trail
+    g.moveTo(1.5, h - 1.2);
+    g.lineTo(cx, h - 7.2);
+    g.lineTo(cx + 1.2, h - 5.8);
+    g.lineTo(3, h - 0.2);
+    g.closePath();
+    ink();
+    g.beginPath(); // barrel
+    g.moveTo(cx - 2.5, h - 8.6);
+    g.lineTo(w - 1, h - 9.6);
+    g.lineTo(w - 1, h - 7.4);
+    g.lineTo(cx - 2.5, h - 6.4);
+    g.closePath();
+    ink();
+    g.beginPath(); // wheel
+    g.arc(cx + 1, h - 5.6, 5, 0, Math.PI * 2);
+    ink();
+    g.beginPath();
+    g.arc(cx + 1, h - 5.6, 1.2, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(0,0,0,0.55)';
+    g.fill();
+    g.fillStyle = colour;
   } else {
     // Aircraft from above: fuselage, swept wings, tailplane.
     g.beginPath();
@@ -566,6 +630,9 @@ interface FigureTrack {
   oy: number;
   from: Cesium.Cartesian3;
   to: Cesium.Cartesian3;
+  /** On a scene field: the offset he is moving from, so formations can change shape. */
+  fromOx: number;
+  fromOy: number;
   /** Once he falls he stays down, and stays where he fell. */
   dead: boolean;
 }
@@ -584,42 +651,76 @@ interface UnitTrack {
   t0: number; // performance.now() when the current move started
   fromGrid: [number, number];
   toGrid: [number, number];
+  /** On the field in the current phase (a force still marching is not). */
+  present: boolean;
+}
+
+/**
+ * A reconstruction staged on its own relief rather than the globe's surface
+ * (Hastings, Waterloo). The scene module owns its ground and formations; this
+ * file owns the figures, the moves between stages and the arrows.
+ *
+ * Every stage's state is a pure function of the stage index: the formations
+ * march from wherever they stand towards it, and still mode lands on it at
+ * once. So scrubbing forwards or backwards always ends on the same scene.
+ */
+export interface SceneField {
+  terrain: BattleTerrainGrid;
+  /** Real ground the 100-wide choreography grid spans, in metres. */
+  fieldMetres: number;
+  position: FieldPosition;
+  /** Lay the scene's own ground (relief, buildings); removed on exit. */
+  ground: (viewer: Cesium.Viewer) => Cesium.Primitive[];
+  still: () => boolean;
+  lite: boolean;
+  /** Figure offsets in grid units for a unit in a stage; the same length in every stage. */
+  layout: (unitId: string, phase: number) => [number, number][] | undefined;
+  /** Display scale of a unit's figures. */
+  figureScale: (unitId: string) => number;
+  /** Camera distance within which unit names are drawn, in metres. */
+  labelRange: number;
+  /** 'volley': arcing missile paths. 'attack': arrows along the ground. */
+  arrowStyle: 'volley' | 'attack';
+  /** Named places drawn as ground labels (the HUD lists them for screen readers). */
+  places?: { name: string; east: number; south: number }[];
+  /** Standing powder smoke for a stage, as [east, south] metres. Not drawn in Lite. */
+  smoke?: (phase: number) => [number, number][];
+  /** How long a move between stages takes, in milliseconds. */
+  moveMs?: number;
 }
 
 let units = new Map<string, UnitTrack>();
 let arrows: Cesium.Entity[] = [];
 let fires: Cesium.Entity[] = [];
+let places: Cesium.Entity[] = [];
 let site: { lat: number; lon: number } | null = null;
 let renderTick = 0;
-let terrainPatch: Cesium.Primitive | undefined;
-interface HastingsField {
-  terrain: BattleTerrainGrid;
-  formations: Formation[];
-  still: () => boolean;
-  lite: boolean;
-}
-let hastingsField: HastingsField | undefined;
+let groundPrimitives: Cesium.Primitive[] = [];
+let sceneField: SceneField | undefined;
+let ambience: ReturnType<typeof addAmbience> | undefined;
+export function pauseAmbience(paused: boolean) { ambience?.pause(paused); }
 
 function localPosition(gx: number, gy: number, lift = 0.8): Cesium.Cartesian3 {
-  const east = (gx - 50) * HASTINGS_FIELD_M / 100;
-  const south = (gy - 35) * HASTINGS_FIELD_M / 100;
-  return hastingsPosition(east, south, hastingsHeight(hastingsField!.terrain, east, south) + lift);
+  const field = sceneField!;
+  const east = (gx - 50) * field.fieldMetres / 100;
+  const south = (gy - 35) * field.fieldMetres / 100;
+  return field.position(east, south, fieldHeight(field.terrain, east, south) + lift);
 }
 
-function trackPosition(track: UnitTrack, ox = 0, oy = 0): Cesium.Cartesian3 {
+function trackPosition(track: UnitTrack, fig?: FigureTrack): Cesium.Cartesian3 {
   const p = moveProgress(track);
   return localPosition(
-    Cesium.Math.lerp(track.fromGrid[0], track.toGrid[0], p) + ox,
-    Cesium.Math.lerp(track.fromGrid[1], track.toGrid[1], p) + oy,
+    Cesium.Math.lerp(track.fromGrid[0], track.toGrid[0], p) + (fig ? Cesium.Math.lerp(fig.fromOx, fig.ox, p) : 0),
+    Cesium.Math.lerp(track.fromGrid[1], track.toGrid[1], p) + (fig ? Cesium.Math.lerp(fig.fromOy, fig.oy, p) : 0),
   );
 }
 
 function groundReference() {
-  return hastingsField ? Cesium.HeightReference.NONE : Cesium.HeightReference.CLAMP_TO_GROUND;
+  return sceneField ? Cesium.HeightReference.NONE : Cesium.HeightReference.CLAMP_TO_GROUND;
 }
 
 function gridToPosition(gx: number, gy: number): Cesium.Cartesian3 {
-  if (hastingsField) return localPosition(gx, gy);
+  if (sceneField) return localPosition(gx, gy);
   const { lat, lon } = site!;
   const mPerDeg = 111_320;
   const eastM = (gx - 50) * (FIELD_M / 100);
@@ -631,8 +732,8 @@ function gridToPosition(gx: number, gy: number): Cesium.Cartesian3 {
 }
 
 function moveProgress(t: UnitTrack): number {
-  if (hastingsField?.still()) return 1;
-  const k = Math.min(1, (performance.now() - t.t0) / (hastingsField ? 3200 : ANIM_MS));
+  if (sceneField?.still()) return 1;
+  const k = Math.min(1, (performance.now() - t.t0) / (sceneField ? sceneField.moveMs ?? 3200 : ANIM_MS));
   return k * k * (3 - 2 * k); // smoothstep — accelerate, then settle
 }
 
@@ -642,12 +743,12 @@ function pumpFrames(): void {
   const viewer = getViewer();
   if (!viewer) return;
   cancelAnimationFrame(renderTick);
-  const deadline = performance.now() + 3450;
+  const deadline = performance.now() + (sceneField?.moveMs ?? 3200) + 250;
   let last = -Infinity;
   const step = (now: number) => {
     if (!site) return;
-    if (hastingsField && now > deadline) { viewer.scene.requestRender(); return; }
-    if (hastingsField && now - last < 42) { renderTick = requestAnimationFrame(step); return; }
+    if (sceneField && now > deadline) { viewer.scene.requestRender(); return; }
+    if (sceneField && now - last < 42) { renderTick = requestAnimationFrame(step); return; }
     last = now;
     viewer.scene.requestRender();
     renderTick = requestAnimationFrame(step);
@@ -669,13 +770,13 @@ export function globePinLayer(viewer: Cesium.Viewer) {
 }
 
 /** Raise the armies at the real battlefield, standing in phase 0. */
-export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, year = 0, field?: HastingsField): void {
+export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, year = 0, field?: SceneField): void {
   const viewer = getViewer();
   if (!viewer) return;
   endGlobeBattle();
   site = { lat, lon };
-  hastingsField = field;
-  if (field) terrainPatch = addHastingsTerrain(viewer, field.terrain, field.lite);
+  sceneField = field;
+  if (field) groundPrimitives = field.ground(viewer);
 
   // One allocation for the whole battle: where the view gives real strengths,
   // the blocks are shared out in proportion to them.
@@ -684,12 +785,11 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
   const refreshIcons: Array<(simple: boolean) => void> = [];
 
   for (const u of view.units) {
-    const colour = view.sides[u.side].color;
+    const colour = u.color ?? view.sides[u.side].color;
     const start = gridToPosition(u.pos[0][0], u.pos[0][1]);
-    const formation = field?.formations.find((group) => group.id === u.id);
-    const offsets = formation ? rankOffsets(formation, !!field?.lite)
-      : formationOffsets(u.shape, fielded.get(u.id) ?? 1);
+    const offsets = field?.layout(u.id, 0) ?? formationOffsets(u.shape, fielded.get(u.id) ?? 1);
     const helmet: Helmet = u.helmet ?? eraHelmet;
+    const present = u.present?.[0] ?? true;
     const track: UnitTrack = {
       entity: null as unknown as Cesium.Entity,
       dust: null as unknown as Cesium.Entity,
@@ -703,6 +803,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
       t0: 0,
       fromGrid: u.pos[0],
       toGrid: u.pos[0],
+      present,
     };
     const position = new Cesium.CallbackPositionProperty(
       () => field ? trackPosition(track) : Cesium.Cartesian3.lerp(track.from, track.to, moveProgress(track), new Cesium.Cartesian3()),
@@ -727,13 +828,16 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
         entity: null as unknown as Cesium.Entity,
         ox,
         oy,
+        fromOx: ox,
+        fromOy: oy,
         from: gridToPosition(u.pos[0][0] + ox, u.pos[0][1] + oy),
         to: gridToPosition(u.pos[0][0] + ox, u.pos[0][1] + oy),
         dead: false,
       };
       fig.entity = viewer.entities.add({
+        show: present,
         position: new Cesium.CallbackPositionProperty(
-          () => field ? trackPosition(track, fig.ox, fig.oy) : Cesium.Cartesian3.lerp(fig.from, fig.to, moveProgress(track), new Cesium.Cartesian3()),
+          () => field ? trackPosition(track, fig) : Cesium.Cartesian3.lerp(fig.from, fig.to, moveProgress(track), new Cesium.Cartesian3()),
           false,
         ),
         billboard: {
@@ -742,7 +846,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
           // The sprite is drawn oversized for detail; show it at its real size.
-          scale: (formation ? (formation.lane === 'missile' ? .32 : .45) : 1) / FIGURE_SS,
+          scale: (field ? field.figureScale(u.id) : 1) / FIGURE_SS,
           scaleByDistance: new Cesium.NearFarScalar(2_000, 1, 25_000, 0.5),
         },
       });
@@ -753,6 +857,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     // own now — the men are the marker).
     track.entity = viewer.entities.add({
       id: `gb-unit-${u.id}`,
+      show: present,
       position,
       label: {
         text: u.label,
@@ -762,7 +867,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
         pixelOffset: new Cesium.Cartesian2(0, 12),
         heightReference: groundReference(),
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
-        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, field ? 230 : 25_000),
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, field ? field.labelRange : 25_000),
       },
     });
     // The dust (or wake) trails a beat behind the unit and only shows while
@@ -788,7 +893,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
         translucencyByDistance: fxFadeByDistance(),
         scale: new Cesium.CallbackProperty(() => {
           const p = moveProgress(track);
-          return p >= 1 || field?.lite ? 0 : 0.45 + p * 0.7;
+          return p >= 1 || field?.lite || !track.present ? 0 : 0.45 + p * 0.7;
         }, false) as unknown as Cesium.Property,
         color: new Cesium.CallbackProperty(() => {
           const p = moveProgress(track);
@@ -817,6 +922,26 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
     pins.show = true;
   };
   updateView();
+  // Living Hastings scenery (campfires, smoke, standards) belongs to Hastings only, not Waterloo.
+  if (field && units.has('english-housecarl') && units.has('norman-infantry')) {
+    ambience = addAmbience(viewer, field.still, localPosition, sprite);
+  }
+  for (const place of field?.places ?? []) {
+    places.push(viewer.entities.add({
+      position: field!.position(place.east, place.south, fieldHeight(field!.terrain, place.east, place.south) + 22),
+      label: {
+        text: place.name,
+        font: '700 13px sans-serif',
+        fillColor: Cesium.Color.fromCssColorString('#fff3cf'),
+        ...readableLabel(),
+        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+        // Above the place, clear of the name of any unit standing in it.
+        pixelOffset: new Cesium.Cartesian2(0, -14),
+        disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 12_000),
+      },
+    }));
+  }
   setGlobeBattlePhase(view, 0);
   if (!field) pumpFrames();
   if (import.meta.env.DEV) {
@@ -825,7 +950,7 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
       locations: () => Object.fromEntries([...units].map(([id, track]) => {
         const point = track.entity.position?.getValue(Cesium.JulianDate.now());
         const location = point && Cesium.Cartographic.fromCartesian(point);
-        return [id, location && { lon: location.longitude, lat: location.latitude, height: location.height }];
+        return [id, location && { lon: location.longitude, lat: location.latitude, height: location.height, shown: track.present }];
       })),
       /** The drawn figure sprites, for checking they read as men not dots. */
       sprites: () => [...icons.entries()].map(([k, c]) => [k, c.toDataURL()]),
@@ -834,6 +959,15 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
         [...units.entries()].map(([id, t]) => [id, t.figures.filter((f) => !f.dead).length, t.fullCount]),
     };
   }
+}
+
+/** Where an attack arrow runs on a scene field, lifted clear of the ground. */
+function fieldArrowPath(a: { from: [number, number]; to: [number, number] }, arc: number) {
+  return (p: number) => localPosition(
+    Cesium.Math.lerp(a.from[0], a.to[0], p),
+    Cesium.Math.lerp(a.from[1], a.to[1], p),
+    2 + Math.sin(p * Math.PI) * arc,
+  );
 }
 
 /** March every unit to its place in phase `idx`, draw that phase's arrows,
@@ -851,14 +985,34 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
     const p = u.pos[Math.min(idx, u.pos.length - 1)];
     // Freeze wherever the unit currently stands, then march from there.
     const held = moveProgress(track);
-    track.from = Cesium.Cartesian3.lerp(track.from, track.to, held, new Cesium.Cartesian3());
+    const present = u.present?.[Math.min(idx, u.present.length - 1)] ?? true;
+    // A force arriving on the field appears where it enters, rather than
+    // marching in from wherever it was parked while absent.
+    const arriving = !track.present && present;
+    track.from = arriving ? gridToPosition(p[0], p[1]) : Cesium.Cartesian3.lerp(track.from, track.to, held, new Cesium.Cartesian3());
     track.to = gridToPosition(p[0], p[1]);
-    track.fromGrid = [
+    track.fromGrid = arriving ? p : [
       Cesium.Math.lerp(track.fromGrid[0], track.toGrid[0], held),
       Cesium.Math.lerp(track.fromGrid[1], track.toGrid[1], held),
     ];
     track.toGrid = p;
     track.t0 = now;
+    track.present = present;
+    track.entity.show = present;
+
+    if (sceneField) {
+      // Formations change shape between stages (line, column, square).
+      const shape = sceneField.layout(u.id, idx);
+      track.figures.forEach((fig, i) => {
+        const [ox, oy] = shape?.[i] ?? [fig.ox, fig.oy];
+        fig.fromOx = arriving ? ox : Cesium.Math.lerp(fig.fromOx, fig.ox, held);
+        fig.fromOy = arriving ? oy : Cesium.Math.lerp(fig.fromOy, fig.oy, held);
+        fig.ox = ox;
+        fig.oy = oy;
+        fig.entity.show = present;
+      });
+      continue;
+    }
 
     // BATTLES COST MEN. The living march on to the new position; the fallen
     // drop where they stood and stay there, so the ground each side gave up
@@ -871,7 +1025,7 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
       const fig = track.figures[i];
       if (fig.dead) continue; // he is where he fell, and stays there
       const here = Cesium.Cartesian3.lerp(fig.from, fig.to, held, new Cesium.Cartesian3());
-      if (!hastingsField && i >= standing) {
+      if (i >= standing) {
         fig.dead = true;
         fig.from = here;
         fig.to = here;
@@ -889,19 +1043,20 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
   fires = [];
   const phaseArrows = view.phases[idx]?.arrows ?? [];
   for (const a of phaseArrows) {
-    const colour = a.side ? Cesium.Color.fromCssColorString(view.sides[a.side].color) : Cesium.Color.WHITE;
-    if (hastingsField) {
-      const path = (p: number) => localPosition(
-        Cesium.Math.lerp(a.from[0], a.to[0], p),
-        Cesium.Math.lerp(a.from[1], a.to[1], p),
-        2 + Math.sin(p * Math.PI) * 13,
-      );
+    const colour = Cesium.Color.fromCssColorString(a.color ?? (a.side ? view.sides[a.side].color : '#ffffff'));
+    if (sceneField) {
+      const volley = sceneField.arrowStyle === 'volley';
+      const path = fieldArrowPath(a, volley ? 13 : 3);
       arrows.push(viewer.entities.add({
-        polyline: { positions: Array.from({ length: 13 }, (_, j) => path(j / 12)), width: 2,
-          material: Cesium.Color.fromCssColorString('#fff0bd').withAlpha(.65),
-          arcType: Cesium.ArcType.NONE },
+        polyline: volley
+          ? { positions: Array.from({ length: 13 }, (_, j) => path(j / 12)), width: 2,
+            material: Cesium.Color.fromCssColorString('#fff0bd').withAlpha(.65),
+            arcType: Cesium.ArcType.NONE }
+          : { positions: Array.from({ length: 17 }, (_, j) => path(j / 16)), width: 12,
+            material: new Cesium.PolylineArrowMaterialProperty(colour.withAlpha(0.92)),
+            arcType: Cesium.ArcType.NONE },
       }));
-      if (!hastingsField.still()) for (let i = 0; i < 4; i++) {
+      if (!sceneField.still()) for (let i = 0; i < 4; i++) {
         const progress = () => Math.max(0, Math.min(1, (performance.now() - now - i * 230) / 1050));
         arrows.push(viewer.entities.add({
           position: new Cesium.CallbackPositionProperty(() => path(progress()), false),
@@ -965,18 +1120,35 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
       }),
     );
   }
-  if (hastingsField && !hastingsField.still()) pumpFrames();
-  else if (hastingsField) viewer.scene.requestRender();
+  // Standing powder smoke: static sprites (no motion), and none in Lite.
+  if (sceneField?.smoke && !sceneField.lite) {
+    for (const [east, south] of sceneField.smoke(idx)) {
+      fires.push(viewer.entities.add({
+        position: sceneField.position(east, south, fieldHeight(sceneField.terrain, east, south) + 14),
+        billboard: {
+          image: sprite('smoke'),
+          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          scale: 1.6,
+          scaleByDistance: new Cesium.NearFarScalar(600, 1.6, 6_000, 0.7),
+          color: Cesium.Color.WHITE.withAlpha(0.32),
+        },
+      }));
+    }
+  }
+  if (sceneField && !sceneField.still()) pumpFrames();
+  else if (sceneField) viewer.scene.requestRender();
 }
 
 /** The field falls silent — remove every unit, arrow, dust cloud and fire. */
 export function endGlobeBattle(): void {
   stopBattleView?.();
   stopBattleView = undefined;
+  ambience?.destroy();
+  ambience = undefined;
   const viewer = getViewer();
   cancelAnimationFrame(renderTick);
   if (viewer) {
-    if (terrainPatch) viewer.scene.primitives.remove(terrainPatch);
+    for (const primitive of groundPrimitives) viewer.scene.primitives.remove(primitive);
     for (const t of units.values()) {
       viewer.entities.remove(t.entity);
       viewer.entities.remove(t.dust);
@@ -984,33 +1156,39 @@ export function endGlobeBattle(): void {
     }
     for (const a of arrows) viewer.entities.remove(a);
     for (const f of fires) viewer.entities.remove(f);
+    for (const p of places) viewer.entities.remove(p);
     viewer.scene.requestRender();
   }
   units = new Map();
   arrows = [];
   fires = [];
+  places = [];
   site = null;
-  terrainPatch = undefined;
-  hastingsField = undefined;
+  groundPrimitives = [];
+  sceneField = undefined;
 }
 
-// Each overview press advances one arc, with no ongoing motion to stop.
-export function focusHastings(preset: 'overview' | 'english' | 'norman', angle: number) {
+/** A camera preset on a scene field: look at (east, south) from a heading, pitch and range. */
+export interface FieldView {
+  east: number;
+  south: number;
+  heading: number;
+  pitch: number;
+  range: number;
+}
+
+/** Fly to a preset; instant in still mode. Each press is one move, with no ongoing motion. */
+export function focusField({ east, south, heading, pitch, range }: FieldView): void {
   const viewer = getViewer();
-  if (!viewer || !hastingsField) return;
-  const [east, south, heading, pitch, range] = {
-    overview: [0, 42, angle, -51, 310],
-    english: [0, -10, 156, -24, 128],
-    norman: [19, 60, -12, -21, 149],
-  }[preset];
-  const height = hastingsHeight(hastingsField.terrain, east, south);
-  const centre = hastingsPosition(east, south, height);
+  if (!viewer || !sceneField) return;
+  const height = fieldHeight(sceneField.terrain, east, south);
+  const centre = sceneField.position(east, south, height);
   const aspect = viewer.canvas.clientWidth / Math.max(1, viewer.canvas.clientHeight);
   viewer.camera.cancelFlight();
   viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(centre, 1), {
     offset: new Cesium.HeadingPitchRange(Cesium.Math.toRadians(heading),
       Cesium.Math.toRadians(pitch), range * Math.max(1, aspect / 1.65)),
-    duration: hastingsField.still() ? 0 : 1.15,
+    duration: sceneField.still() ? 0 : 1.15,
     easingFunction: Cesium.EasingFunction.CUBIC_IN_OUT,
   });
 }

@@ -56,3 +56,26 @@ test('zoom out and drag through the Cambrian in both directions', async ({ page 
   await expect(bar).toHaveAttribute('data-intro', 'true');
   await page.mouse.up();
 });
+
+test('fold and restore the resized timeline without losing keyboard focus', async ({ page }) => {
+  await page.goto('/?time=538800000');
+  const bar = page.locator('.timeline');
+  await bar.getByRole('separator').press('ArrowUp');
+  const height = await bar.evaluate(el => el.offsetHeight);
+  const toggle = bar.locator('.timeline-toggle');
+  await expect(toggle).toHaveAccessibleName('Collapse timeline');
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAccessibleName('Expand timeline');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+  await expect(bar.getByRole('slider')).toHaveCount(0);
+  expect(await bar.evaluate(el => el.offsetHeight)).toBeLessThan(60);
+  const audit = await new AxeBuilder({ page }).include('.timeline')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(audit.violations).toEqual([]);
+  await toggle.press('Space');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(toggle).toBeFocused();
+  await expect(bar.getByRole('slider')).toBeVisible();
+  expect(await bar.evaluate(el => el.offsetHeight)).toBe(height);
+});
