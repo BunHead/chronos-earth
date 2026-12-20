@@ -190,6 +190,13 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               point reconstruction, PALEOMAP model (matching the relief maps).
             </li>
             <li>
+              <b>Deep Time life milestones</b> (Cambrian explosion to the Great Dying): dates from
+              the published studies each panel cites by DOI, on the ICS chronostratigraphic chart;
+              pictures are each article's lead image from{' '}
+              <a href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a>{' '}
+              (the credit link opens the article and its image licence).
+            </li>
+            <li>
               <b>Historical battle maps:</b>{' '}
               <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>{' '}
               (public domain / Creative Commons — each map shows its credit and links to the original

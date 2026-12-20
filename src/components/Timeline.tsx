@@ -17,6 +17,8 @@ import {
 import { eraLabelBoxes } from '../lib/eraLabels';
 import type { Battle, Fauna, PanelContent, TimelineEvent } from '../lib/types';
 import { eventToPanel, faunaToPanel } from '../lib/panel';
+import { faunaMidMa, trackPos } from '../lib/faunaTrack';
+import { LIFE_MILESTONES, lifeMilestonesAt, lifeToPanel } from '../lib/palaeozoicLife';
 import { ELSEWHERE, laneRegionFor, greatCircleKm, viewReachKm } from '../lib/laneRegions';
 import { eventPasses } from '../lib/subLayers';
 import { clampTimelineHeight, gripKeyHeight, keyboardClick } from '../lib/keyboard';
@@ -88,6 +90,8 @@ const CAT_COLOR: Record<string, string> = {
   battle: '#ff6b6b', monument: '#f0c860', city: '#6cc0ff', disaster: '#ff9f43', invention: '#7ef08a', discovery: '#c08aff', person: '#5fd0bb', event: '#d4b483',
 };
 const FAUNA_COLOR = '#9ad36b';
+/** Turning points of Deep Time life (lib/palaeozoicLife): warm gold, apart from the green animals. */
+const LIFE_COLOR = '#ffd27f';
 
 /**
  * Where each era's name sits on the log minimap, and how much room it may use.
@@ -132,6 +136,9 @@ interface MuralSource {
   emoji: string;
   color: string;
   toPanel: () => PanelContent;
+  /** Worldwide (a mass extinction): no single place, so it belongs in every
+   * region's story and has nowhere to fly to. */
+  global?: boolean;
 }
 
 /** In-memory cache of Wikipedia lead-image thumbnails, keyed by article title. */
@@ -314,7 +321,7 @@ function MuralCircle({
           animationDelay: `${Math.min(index * 70, 900)}ms`,
         } as React.CSSProperties
       }
-      title={`${item.title} — double-click to fly there`}
+      title={item.global ? item.title : `${item.title} — double-click to fly there`}
       aria-label={item.title}
       onPointerDown={(e) => {
         e.stopPropagation();
@@ -323,7 +330,7 @@ function MuralCircle({
       onClick={keyboardClick(() => onSelect(item.toPanel()))}
       onDoubleClick={(e) => {
         e.stopPropagation();
-        onFlyTo?.(item.lon, item.lat);
+        if (!item.global) onFlyTo?.(item.lon, item.lat);
       }}
     >
       <span className="mc-disc" style={{ borderColor: item.color }}>
@@ -558,23 +565,55 @@ export default function Timeline({
         })),
     [events, enabledEventCats, offSubs],
   );
+  // The moment a circle is clicked, read at click time (not when the mural
+  // was built), so the panel's "Fly here" finds the animal where it stands.
+  const yearsRef = useRef(yearsBP);
+  yearsRef.current = yearsBP;
   const faunaItems = useMemo<MuralSource[]>(
     () =>
-      (showFauna ? fauna : []).map((f) => ({
-        id: 'f-' + f.id,
-        title: f.name,
-        olderBP: f.fromMa * 1_000_000,
-        youngerBP: f.toMa * 1_000_000,
-        lat: f.lat,
-        lon: f.lon,
-        wikiTitle: f.wiki,
-        notability: 45,
-        cat: 'fauna',
-        emoji: f.emoji,
-        color: FAUNA_COLOR,
-        toPanel: () => faunaToPanel(f),
-      })),
+      (showFauna ? fauna : []).map((f) => {
+        // Its find site where it lay at the middle of its time, so the
+        // region lanes and double-click fly match the drifting globe.
+        const [lon, lat] = trackPos(f, faunaMidMa(f));
+        return {
+          id: 'f-' + f.id,
+          title: f.name,
+          olderBP: f.fromMa * 1_000_000,
+          youngerBP: f.toMa * 1_000_000,
+          lat,
+          lon,
+          wikiTitle: f.wiki,
+          notability: 45,
+          cat: 'fauna',
+          emoji: f.emoji,
+          color: FAUNA_COLOR,
+          toPanel: () => faunaToPanel(f, yearsRef.current / 1_000_000),
+        };
+      }),
     [fauna, showFauna],
+  );
+  // Deep Time's turning points ride with the Prehistoric life layer.
+  const lifeItems = useMemo<MuralSource[]>(
+    () =>
+      (showFauna ? LIFE_MILESTONES : []).map((m) => {
+        const at = m.paleo ?? m.site;
+        return {
+          id: 'l-' + m.id,
+          title: m.label,
+          olderBP: m.startBP,
+          youngerBP: m.endBP,
+          lat: at?.lat ?? 0,
+          lon: at?.lon ?? 0,
+          global: !at,
+          wikiTitle: m.wiki,
+          notability: 300,
+          cat: 'life',
+          emoji: m.emoji,
+          color: LIFE_COLOR,
+          toPanel: () => lifeToPanel(m),
+        };
+      }),
+    [showFauna],
   );
 
   // A taller timeline holds more mural rows — expand it and the wall fills.
@@ -598,11 +637,11 @@ export default function Timeline({
     };
     if (!zoomedIn) return none;
     const REGION_MIN = 10; // fewer region events than this in-window → widen out
-    const windowed = [...eventItems, ...faunaItems]
+    const windowed = [...eventItems, ...faunaItems, ...lifeItems]
       .map((it) => {
         const lp = bpToWindowPos(it.olderBP, win);
         const rp = bpToWindowPos(it.youngerBP, win);
-        return { it, lp, rp, anchor: clamp((lp + rp) / 2, 0.02, 0.98), regionHit: !region || inRegion(it.lat, it.lon) };
+        return { it, lp, rp, anchor: clamp((lp + rp) / 2, 0.02, 0.98), regionHit: !region || !!it.global || inRegion(it.lat, it.lon) };
       })
       .filter((c) => c.rp > -0.05 && c.lp < 1.05);
     // Region mode tells the place's own story — but if that's too sparse in this
@@ -637,7 +676,7 @@ export default function Timeline({
     if (maxRows >= 3) {
       const counts = new Map<string, number>();
       for (const c of candidates) {
-        const name = laneRegionFor(c.it.lat, c.it.lon);
+        const name = c.it.global ? ELSEWHERE : laneRegionFor(c.it.lat, c.it.lon);
         counts.set(name, (counts.get(name) ?? 0) + 1);
       }
       const ranked = [...counts.entries()]
@@ -659,7 +698,7 @@ export default function Timeline({
     for (const c of candidates) {
       let row = -1;
       if (lanes.length > 0) {
-        const name = laneRegionFor(c.it.lat, c.it.lon);
+        const name = c.it.global ? ELSEWHERE : laneRegionFor(c.it.lat, c.it.lon);
         const r = laneRow.get(name) ?? laneRow.get(ELSEWHERE)!;
         if (free(r, c.anchor)) row = r;
       } else {
@@ -684,7 +723,7 @@ export default function Timeline({
     }
     return { items: out, lanes, regionActive: !!(region && regionCount >= REGION_MIN) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [zoomedIn, win.centerBP, win.span, eventItems, faunaItems, maxRows, region, inRegion]);
+  }, [zoomedIn, win.centerBP, win.span, eventItems, faunaItems, lifeItems, maxRows, region, inRegion]);
   const muralItems = mural.items;
 
   // In region mode the mural's own photos become the frame's backdrop — the
@@ -813,7 +852,11 @@ export default function Timeline({
     [stepTime, onChange, scrub],
   );
   const timeLabel = chapter ? chapter[1] : yearsBP === OLDEST_BP ? "538.8 Mya" : formatTime(yearsBP);
-  const valueText = chapter ? `${chapter[1]}, ${chapter[2]}` : `${timeLabel}${era ? `, ${era.name} ${era.kind === 'geological' ? 'era' : 'age'}` : ''}`;
+  // The turning point of Deep Time life under the playhead, if any: the
+  // shortest (most specific) when two overlap.
+  const life = forming ? undefined : lifeMilestonesAt(yearsBP)
+    .sort((a, b) => (a.startBP - a.endBP) - (b.startBP - b.endBP))[0];
+  const valueText = chapter ? `${chapter[1]}, ${chapter[2]}` : `${timeLabel}${era ? `, ${era.name} ${era.kind === 'geological' ? 'era' : 'age'}` : ''}${life ? `, ${life.label}` : ''}`;
 
   return (
     <div
@@ -859,6 +902,17 @@ export default function Timeline({
               'Unknown era'
             )}
           </span>
+          {life && (
+            <button
+              type="button"
+              className="life-chip"
+              title={`${life.label}: open the details`}
+              aria-label={`Life milestone: ${life.label}. Open the details`}
+              onClick={() => onSelect(lifeToPanel(life))}
+            >
+              <span aria-hidden="true">{life.emoji}</span> {life.label}
+            </button>
+          )}
         </div>
 
         <div className="transport">

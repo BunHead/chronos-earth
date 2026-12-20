@@ -57,6 +57,7 @@ import { fetchByName } from './lib/liveFetch';
 import { loadLiveCache, addToLiveCache } from './lib/liveCache';
 import { initPortraits } from './lib/portraits';
 import { battleToPanel, siteToPanel, eventToPanel, faunaToPanel, BATTLE_FLY_ALTITUDE } from './lib/panel';
+import { faunaMidMa } from './lib/faunaTrack';
 import { synthesizeBattleView } from './lib/synthBattle';
 import { buildSceneUrl, readSceneState, type SceneLayerKey } from './lib/sceneState';
 import { registerReset } from './lib/gpuRecovery';
@@ -1159,9 +1160,11 @@ export default function App() {
 
   const handlePickFauna = (f: Fauna) => {
     setIsPlaying(false);
-    setYearsBP(((f.fromMa + f.toMa) / 2) * 1_000_000);
-    setPanel(faunaToPanel(f));
-    globeRef.current?.flyTo(f.lon, f.lat, 6_000_000);
+    setYearsBP(faunaMidMa(f) * 1_000_000);
+    const panel = faunaToPanel(f);
+    setPanel(panel);
+    // Where the marker stands at that moment, not the modern find site.
+    if (panel.fly) globeRef.current?.flyTo(panel.fly.lon, panel.fly.lat, panel.fly.altitude);
   };
 
   // Apply the current tour stop: move the timeline, fly the camera, open panels.
