@@ -22,6 +22,7 @@ import { getViewer } from './globeModels';
 import { clampDensity, headgearForYear, keepFraction, unitFigures } from './battleMath';
 import type { Helmet } from './types';
 import type { BattleTerrainGrid } from './battleScene';
+import { addAmbience } from './hastings/ambience';
 import { fieldHeight, type FieldPosition } from './battleField';
 
 /** Real ground the 100-wide choreography grid spans (metres). */
@@ -683,6 +684,8 @@ let site: { lat: number; lon: number } | null = null;
 let renderTick = 0;
 let groundPrimitives: Cesium.Primitive[] = [];
 let sceneField: SceneField | undefined;
+let ambience: ReturnType<typeof addAmbience> | undefined;
+export function pauseAmbience(paused: boolean) { ambience?.pause(paused); }
 
 function localPosition(gx: number, gy: number, lift = 0.8): Cesium.Cartesian3 {
   const field = sceneField!;
@@ -863,6 +866,10 @@ export function showBattleOnGlobe(lat: number, lon: number, view: BattleView, ye
       },
     });
     units.set(u.id, track);
+  }
+  // Living Hastings scenery (campfires, smoke, standards) belongs to Hastings only, not Waterloo.
+  if (field && units.has('english-housecarl') && units.has('norman-infantry')) {
+    ambience = addAmbience(viewer, field.still, localPosition, sprite);
   }
   for (const place of field?.places ?? []) {
     places.push(viewer.entities.add({
@@ -1079,6 +1086,8 @@ export function setGlobeBattlePhase(view: BattleView, idx: number): void {
 
 /** The field falls silent — remove every unit, arrow, dust cloud and fire. */
 export function endGlobeBattle(): void {
+  ambience?.destroy();
+  ambience = undefined;
   const viewer = getViewer();
   cancelAnimationFrame(renderTick);
   if (viewer) {

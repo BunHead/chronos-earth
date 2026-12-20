@@ -17,6 +17,11 @@ test('Hastings camera and manual playback with reduced motion', async ({ page })
   await page.getByText('Zoom to battle').click();
   const hud = page.locator('.hastings-map-hud');
   const button = (name: string) => hud.getByRole('button', { name });
+  const sound = button("Battle sound");
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await expect(button("Pause scenery")).toHaveCount(0);
+  await sound.press("Enter");
+  await expect(sound).toHaveAttribute("aria-pressed", "true");
   await expect(button('Play the battle through')).toBeDisabled();
   for (const [name, caption] of [['Overview orbit', '0°'], ['Overview orbit', '45°'],
     ['English line', 'downhill'], ['Norman charge', 'uphill']]) {
@@ -25,6 +30,8 @@ test('Hastings camera and manual playback with reduced motion', async ({ page })
   }
   await button('Next phase').press('Space');
   await expect(hud.locator('.bh-phase-name')).toContainText('2/6');
+  await sound.press("Space");
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
   await button('Previous phase').press('Enter');
   await expect(hud.locator('.bh-phase-name')).toContainText('1/6');
   const audit = await new AxeBuilder({ page }).include('.hastings-map-hud')

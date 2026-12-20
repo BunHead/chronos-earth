@@ -1,3 +1,5 @@
+import { AmbienceControls } from '../lib/hastings/AmbienceControls';
+import { isLite } from '../lib/liteMode';
 /**
  * BattleHud — the story strip for a battle fought on the globe.
  *
@@ -85,6 +87,7 @@ export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onTo
           <span><i style={{ background: view.sides.b.color }} /> {view.sides.b.name}</span>
         </div>
       )}
+      {director?.def.key === 'hastings' && <AmbienceControls phase={phase} still={Boolean(director.still) || isLite()} />}
       {director && <SceneCameraControls cameras={director.scene.cameras} note={director.def.cameraNote} />}
       <div className="bh-phase">
         <button onClick={() => onPhase(Math.max(0, phase - 1))} disabled={phase === 0} aria-label="Previous phase">‹</button>
