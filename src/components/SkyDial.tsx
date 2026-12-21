@@ -9,7 +9,9 @@ import {
 import { startDrag } from '../lib/windowDrag';
 import { stepSolarHours } from '../lib/keyboard';
 
-const DEG = Math.PI / 180;
+// Clockwise from dawn on the left, through noon at the top.
+const HOUR_ANGLE = Math.PI / 12;
+const dialAngle = (hours: number) => (hours - 6) * HOUR_ANGLE;
 const REF_YEAR = 2026; // the sun's path depends only on day-of-year, not the year
 
 export interface SkyMark {
@@ -140,8 +142,8 @@ export default function SkyDial({ date, solarHours, auto, moonPhase, temperature
   const dragCloud = useRef(false);
 
   const cx = 80, cy = 80, R = 58;
-  const theta = (solarHours - 6) * 15 * DEG; // CCW from +X (right = 06:00, top = noon)
-  const sunX = cx + R * Math.cos(theta);
+  const theta = dialAngle(solarHours);
+  const sunX = cx - R * Math.cos(theta);
   const sunY = cy - R * Math.sin(theta);
   const { altitude } = sunPosition(date, solarHours, latitude);
   const daytime = altitude > 0;
@@ -154,8 +156,8 @@ export default function SkyDial({ date, solarHours, auto, moonPhase, temperature
   // phase changes. Clicking it steps through the eight phases.
   const mp = Number.isFinite(moonPhase) ? moonPhase : 0.5;
   const moonHours = ((solarHours + mp * 24) % 24 + 24) % 24;
-  const moonTheta = (moonHours - 6) * 15 * DEG;
-  const moonX = cx + (R - 12) * Math.cos(moonTheta);
+  const moonTheta = dialAngle(moonHours);
+  const moonX = cx - (R - 12) * Math.cos(moonTheta);
   const moonY = cy - (R - 12) * Math.sin(moonTheta);
   const moonIdx = (((Math.round(mp * 8) % 8) + 8) % 8);
   const cycleMoon = () => onChange({ moonPhase: (mp + 0.125) % 1 });
@@ -172,7 +174,7 @@ export default function SkyDial({ date, solarHours, auto, moonPhase, temperature
 
   const pointerAngle = (e: React.PointerEvent): number => {
     const { px, py } = pointerXY(e);
-    return Math.atan2(cy - py, px - cx); // radians, CCW from +X
+    return Math.atan2(cy - py, cx - px); // clockwise from the left
   };
 
   // The weather bars: half-length of each track, knob positions from values.
@@ -191,7 +193,7 @@ export default function SkyDial({ date, solarHours, auto, moonPhase, temperature
 
   const setFromPointer = (e: React.PointerEvent) => {
     const ang = pointerAngle(e);
-    let hours = 6 + (ang / DEG) / 15;
+    let hours = 6 + ang / HOUR_ANGLE;
     hours = ((hours % 24) + 24) % 24;
     onChange({ solarHours: hours, auto: false });
   };
@@ -345,8 +347,8 @@ export default function SkyDial({ date, solarHours, auto, moonPhase, temperature
         {/* armillary: outer ring + the WORKING weather bars + hub */}
         <circle cx={cx} cy={cy} r={R} className="ring-band" />
         {[6, 12, 18, 0].map((hr) => {
-          const a = (hr - 6) * 15 * DEG;
-          return <circle key={hr} cx={cx + R * Math.cos(a)} cy={cy - R * Math.sin(a)} r="1.6" className="ring-tick" />;
+          const a = dialAngle(hr);
+          return <circle key={hr} cx={cx - R * Math.cos(a)} cy={cy - R * Math.sin(a)} r="1.6" className="ring-tick" />;
         })}
         {/* temperature — the vertical bar: red hot, white at freezing, blue below */}
         <line x1={cx} y1={cy - BAR} x2={cx} y2={cy + BAR} stroke="url(#tempGrad)" strokeWidth="4" strokeLinecap="round" opacity="0.9" />

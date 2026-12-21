@@ -221,7 +221,9 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
 
           <h3 className="info-h3">A note on accuracy</h3>
           <p className="info-summary">
-            Geography comes from real open datasets — we don't invent coastlines or borders. The
+            Geography comes from real open datasets — we don't invent coastlines or borders.
+            Automated historical entries come from open sources such as Wikidata and Pleiades and
+            may occasionally contain errors. The
             battle and site write-ups were authored for teaching and simplified for clarity; always
             follow the links for deeper, sourced detail. Fringe or contested ideas (such as Graham
             Hancock's "lost Ice Age civilization") are shown only in clearly-labelled
