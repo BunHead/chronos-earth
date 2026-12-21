@@ -24,7 +24,7 @@ interface AppMenuProps {
   onTrails: () => void;
   tours: Tour[];
   onStartTour: (t: Tour) => void;
-  onShare: () => void;
+  onShare: () => Promise<string>;
   onAbout: () => void;
   onManifest: () => void;
   skyOpen: boolean;
@@ -54,7 +54,11 @@ interface AppMenuProps {
  * More settings (themes/skins, captions, text size) slot in here as they land.
  */
 export default function AppMenu({ onTrails, tours, onStartTour, onShare, onAbout, onManifest, skyOpen, onToggleSky, compassOpen, onToggleCompass, seaOpen, onToggleSea, reduceMotion, onReduceMotion, gpuBorderCache, onGpuBorderCache, figureDensity, onFigureDensity, skin, onSkin, tone, onTone }: AppMenuProps) {
+  const [status, setStatus] = useState('');
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) setStatus('');
+  }, [open]);
   const [view, setView] = useState<'root' | 'tours' | 'settings'>('root');
   const ref = useRef<HTMLDivElement>(null);
   const [maker] = useState(getLocalMaker);
@@ -125,7 +129,7 @@ export default function AppMenu({ onTrails, tours, onStartTour, onShare, onAbout
               </a>
               {/* ── For Everyone ──────────────────────────────────────────
                   Alphabetical by label, ignoring the emoji: About, Compass,
-                  Sea Level, Share, Ship's Manifest, Sky and Weather, Story Tours. Labels are
+                  Copy link, Sea Level, Ship's Manifest, Sky and Weather, Story Tours. Labels are
                   Title Case throughout the site (the Captain's house style),
                   which is also why "Sky and Weather" reads as it does — under
                   its old name, "Weather & Sky", it sorted to the very bottom.
@@ -135,10 +139,17 @@ export default function AppMenu({ onTrails, tours, onStartTour, onShare, onAbout
               <button className="app-menu-item" onClick={() => { close(); onToggleCompass(); }}>
                 <Glyph name="compass" /> Compass {compassOpen ? '✓' : ''}
               </button>
+              <button className="app-menu-item" onClick={async () => {
+                setStatus('');
+                try { setStatus(await onShare()); }
+                catch { setStatus('Could not copy link.'); }
+              }}>
+                <Glyph name="share" /> Copy link
+              </button>
+              <div className="copy-status" role="status">{status}</div>
               <button className="app-menu-item" onClick={() => { close(); onToggleSea(); }}>
                 <Glyph name="seas" /> Sea Level {seaOpen ? '✓' : ''}
               </button>
-              <button className="app-menu-item" onClick={() => { close(); onShare(); }}><Glyph name="share" /> Share This Moment</button>
               <button className="app-menu-item" onClick={() => { close(); onManifest(); }}><Glyph name="heart" /> Ship&rsquo;s Manifest</button>
               <button className="app-menu-item" onClick={() => { close(); onToggleSky(); }}>
                 <Glyph name="sky" /> Sky and Weather {skyOpen ? '✓' : ''}

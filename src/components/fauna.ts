@@ -238,6 +238,7 @@ export class FaunaController {
   panelFor(entry: FaunaEntry): PanelContent {
     const [lon, lat] = trackPos(entry, this.lastMa);
     return {
+      feature: `fauna:${entry.id}`,
       kicker: 'Prehistoric life',
       title: `${entry.emoji} ${entry.name}`,
       date: `${maLabel(entry.fromMa)} – ${maLabel(entry.toMa)}`,

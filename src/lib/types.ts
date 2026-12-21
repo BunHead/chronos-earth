@@ -398,6 +398,7 @@ export interface RelatedItem {
 }
 
 export interface PanelContent {
+  feature?: import('./sceneState').FeatureKey;
   /** Small label above the title, e.g. "Ancient monument" or "Battle". */
   kicker: string;
   title: string;

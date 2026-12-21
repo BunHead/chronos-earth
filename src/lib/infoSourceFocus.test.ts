@@ -1,7 +1,7 @@
 /**
  * The info panel's source links ("Source: ...", "Place data: ...") must show a
  * keyboard focus ring with at least 3:1 contrast against the panel in every
- * skin (WCAG 2.2 AA 1.4.11). The global ring (#7fd0ff) measured 1.51:1 on the
+ * skin (WCAG 2.2 AA 1.4.11). The former global ring (#7fd0ff) measured 1.51:1 on the
  * Atlas paper, so these links use the skin's text colour instead.
  */
 import { describe, it, expect } from 'vitest';
@@ -59,4 +59,22 @@ describe('info panel source links: keyboard focus ring (WCAG 2.2 AA 1.4.11)', ()
     const atlas = blocks().find(([s]) => s === 'atlas')![1];
     expect(ratio(parse('#7fd0ff'), over(parse(prop(atlas, '--panel')!), parse(prop(atlas, '--bg')!)))).toBeLessThan(3);
   });
+});
+
+it('keeps captions and keyboard outlines legible on menu and panel surfaces in every skin', () => {
+  expect(css).toMatch(/\[role='button'\]:focus-visible\s*\{\s*outline: 3px solid var\(--text\)/);
+  const base = blocks()[0][1];
+  for (const [skin, block] of blocks()) {
+    const token = (name: string) => parse(prop(block, name) ?? prop(base, name)!);
+    const backdrop = skin === 'atlas' ? '#000000' : '#ffffff';
+    const surfaces = [
+      over(token('--panel'), parse(backdrop)),
+      token('--panel-solid'),
+      token('--surface-hover'),
+    ];
+    for (const surface of surfaces) {
+      expect(ratio(token('--text-dim'), surface), skin).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(token('--text'), surface), skin).toBeGreaterThanOrEqual(3);
+    }
+  }
 });

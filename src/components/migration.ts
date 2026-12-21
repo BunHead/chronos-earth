@@ -68,12 +68,13 @@ export class MigrationController {
   private pending: { yearsBP: number; show: boolean } | undefined;
   /** Sites reached and switched on at the moment shown (before the horizon). */
   private live = new Set<string>();
+  private readonly ready: Promise<void>;
   private offCamera: () => void;
 
   constructor(viewer: Cesium.Viewer, baseUrl: string) {
     this.viewer = viewer;
     this.offCamera = onCameraTurn(viewer, () => this.applyHorizon());
-    void this.init(baseUrl);
+    this.ready = this.init(baseUrl);
   }
 
   private async init(baseUrl: string) {
@@ -189,10 +190,17 @@ export class MigrationController {
   }
 
   /** Build the info panel for a clicked site, area or line. */
+  async panelById(id: string, yearsBP: number) {
+    await this.ready;
+    const site = this.sites.find(s => s.id === id);
+    return site && this.panelFor(site, yearsBP);
+  }
+
   panelFor(site: MigrationSite, yearsBP: number): PanelContent {
     const from = this.sites.find((o) => o.id === FOLLOWS[site.id]);
     const reached = this.reached(Math.min(yearsBP, site.yearsAgo));
     return {
+      feature: `migration:${site.id}`,
       kicker: 'Out of Africa — early modern humans',
       title: `${site.name}, ${site.region}`,
       date: agoLabel(site.yearsAgo),

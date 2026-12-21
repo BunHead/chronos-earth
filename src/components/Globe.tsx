@@ -213,6 +213,7 @@ export interface GlobeHandle {
   /** `polityHint` names the country when the caller already knows it (a search
    * pick) and the border snapshot has not finished loading yet. The snapshot
    * wins whenever it can answer. */
+  migrationPanel: (id: string) => Promise<PanelContent | undefined>;
   rebuildDossier: (lat: number, lon: number, polityHint?: string) => PanelContent;
 }
 
@@ -906,7 +907,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     paleoRef.current?.setGpuCache(on);
   };
 
-  useImperativeHandle(ref, () => ({ flyTo, flyToEvent, flyToMonument, setSunTime, setSunLighting, getHeading, getCamera, resetNorth, orbit, setManualSea, captureFrame, rebuildDossier, setGpuBorderCache, setEclipseShadow, eclipseObscurationHere, playEclipse, stopEclipse }));
+  useImperativeHandle(ref, () => ({ migrationPanel: async (id: string) => migrationRef.current?.panelById(id, yearsBPRef.current), flyTo, flyToEvent, flyToMonument, setSunTime, setSunLighting, getHeading, getCamera, resetNorth, orbit, setManualSea, captureFrame, rebuildDossier, setGpuBorderCache, setEclipseShadow, eclipseObscurationHere, playEclipse, stopEclipse }));
 
   // --- Create the viewer once. -------------------------------------------
   useEffect(() => {
