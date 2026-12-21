@@ -1,3 +1,4 @@
+import { impactEffects } from './impact';
 import { globeEase, reducedMotion } from './motion';
 import * as C from 'cesium';
 import { duration, stageAt } from './deepTime';
@@ -19,18 +20,19 @@ czm_material czm_getMaterial(czm_materialInput m) {
   if (t < 16. &&
       dot(p,normalize(czm_viewerPositionWC)) < 1. - growth*1.2 + n*.025) discard;
   float heat = smoothstep(12.,21.,t) - smoothstep(27.,41.,t);
-  float lava = 1.-smoothstep(.03,.09+heat*.8,abs(n));
-  vec3 crust = vec3(.21,.14,.12) + n*.056;
-  vec3 fire = mix(vec3(.82,.13,.015),vec3(1.,.87,.32),lava);
-  float impact = smoothstep(18.9,19.25,t) * (1.-smoothstep(19.25,22.,t));
-  vec3 land = mix(crust,fire,heat*(.35+.65*lava));
-  land = mix(land,vec3(1.,.85,.48),impact*smoothstep(.25,.96,dot(p,normalize(vec3(.408,.913,.45)))));
+  float grit = sin(q.x*2.7)*cos(q.z*3.2)+sin(q.y*5.);
+  float vein = abs(n+.09*grit);
+  float lava = exp(-vein*21.) + .25*exp(-vein*3.);
+  vec3 crust = vec3(.09,.055,.05) + .022*n + .028*grit;
+  float impact = smoothstep(18.85,19.25,t) * (1.-smoothstep(19.6,22.,t));
+  float d = distance(p,normalize(vec3(.54,.67,.52)));
+  float rim = pow(1.-abs(dot(p,normalize(czm_viewerPositionWC-p*6378137.))),4.);
+  vec3 land = crust + heat*(vec3(1.5,.37,.025)*lava + vec3(1.8,.46,.05)*rim);
+  land += impact * (vec3(1.7,.4,.04)*exp(-d*d*3.) + vec3(2.,1.6,.65)*exp(-d*d*14.));
   float sea = smoothstep(38.,48.,t);
   float water = smoothstep(-.3,.2,sea*3.-1.4-n);
   vec3 ocean = mix(vec3(.015,.11,.26),vec3(.04,.52,.57),smoothstep(-2.,1.,n));
   ocean += smoothstep(49.,54.,t)*smoothstep(.45,1.,n)*vec3(.12,.32,.02);
-  float flash = impact * smoothstep(.72,.995,dot(p,normalize(vec3(.408,.913,.45))));
-  rock.emission = flash * vec3(1.,.8,.48);
   rock.diffuse = mix(land,ocean,water*sea);
   // Let the underlying Cambrian geography emerge along the cooling crust.
   rock.alpha = 1.-smoothstep(54.,58.,t-clamp(n+1.,0.,2.));
@@ -47,6 +49,7 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
   scene.globe.material = material;
   const dust = scene.primitives.add(new C.PointPrimitiveCollection()) as C.PointPrimitiveCollection;
   const { globe, skyAtmosphere } = scene;
+  const effects = impactEffects(scene);
   const capVisibility = polarCaps.map(cap => cap.show);
   polarCaps.forEach(cap => { cap.show = false; });
   const globeVisible = globe.show;
@@ -65,7 +68,6 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
   const whiteHot = C.Color.fromCssColorString('#fff8cc');
   const scratch = new C.Cartesian3();
   const tint = new C.Color();
-  const tau = Math.PI * 2;
   function ease(x: number) {
     const u = C.Math.clamp(x, 0, 1);
     return u*u*(3-2*u);
@@ -83,13 +85,13 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
     });
   const sun = body(() => C.Cartesian3.ZERO, 2200000, gold);
   // Theia grazes the upper limb at 19s. Match the shader hotspot above.
-  const impactAngle = 1.15;
-  const theia = body(() => orbit(impactAngle + (19-t)*.35, 1.18+(19-t)*.52, .53), 1900000, ember);
+  const impactAngle = .89;
+  const theia = body(() => orbit(impactAngle + (19-t)*.35, 1.12+(19-t)*.43, .69), 1900000, gold);
   const moonAngle = () => impactAngle - (t-19)*.48;
   const moon = body(() => orbit(moonAngle(), 1.53, .28), 1100000, C.Color.SILVER);
   const moonRadii = new C.ConstantProperty(new C.Cartesian3());
   moon.ellipsoid!.radii = moonRadii;
-  const stills = [4, 13, 21, 27, 36, 46, 53];
+  const stills = [4, 13, 19.35, 27, 36, 46, 53];
   let elapsed = start;
   let lastStage = -1;
   function point(grain: C.PointPrimitive, a: number, r: number, z: number, size: number, color: C.Color, alpha: number) {
@@ -106,6 +108,7 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
     t = quiet ? stills[stage] : elapsed;
     showEarth(stage !== 0);
     material.uniforms.seconds = t;
+    effects.update(t, ease((t-18.85)/.4)*(1-ease((t-19.6)/2.4)));
     sun.show = stage === 0;
     theia.show = t >= 16 && t < 20;
     moon.show = t > 22 && t < 55;
@@ -137,14 +140,16 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
           tail === 0 ? whiteHot : tail < 5 ? gold : ember, (1-tail/16)*ease(u*5));
       } else if (t >= 19 && t < 24) {
         const age = t-19;
-        const gather = ease((age-2.25)/2.75);
-        const lift = ease(age/(1.1+f*1.2));
-        // Spread along the orbit, then close on the Moon without crossing Earth.
-        const arc = (f-.5)*tau*lift*(1-gather);
-        const plume = Math.sin(Math.PI*lift);
-        point(grain, moonAngle()+arc, .94+.59*lift + spread*(.24*plume+.055)*(1-gather),
-          .42-.14*lift + plume*(.55+.28*spread) + .045*spread*(1-gather),
-          2+i%5+plume*4, i%7 ? (i%3 ? gold : ember) : whiteHot, .85*(1-gather));
+        const gather = ease((age-1)/3.5);
+        const reach = (1-Math.exp(-age*4))*f*f;
+        const scatter = Math.sin(i*i*31.7)*(.045+.32*reach);
+        const angle = .89 + reach*.42 + spread*.18;
+        point(grain, angle+(moonAngle()-angle)*gather,
+          1.02+reach*1.32+(.51-reach*1.32)*gather,
+          .28+(.29+.37*reach+scatter)*(1-gather),
+          (i%8 ? 1+i%3 : 8+f*12)*(1-.7*gather),
+          f<.45 ? whiteHot : i%3 ? ember : gold,
+          (i%8 ? .95 : .1)*(1-ease((age-4))));
       } else {
         grain.show = false;
       }
@@ -158,9 +163,11 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
           { duration: 480, easing: 'ease-out' });
       }
       // Frame the wide disc and lunar debris, then move closer as Earth cools.
-      const heights = [32, 24, 28, 24, 22, 20, 18];
+      const aspect = viewer.canvas.clientWidth / viewer.canvas.clientHeight || 1;
+      const heights = [32, 24, Math.max(30, 29/aspect), 24, 22, 20, 18];
       viewer.camera?.flyTo({
-        destination: C.Cartesian3.fromDegrees(10 + stage * 4, 25, heights[stage] * 1e6),
+        destination: C.Cartesian3.fromDegrees(
+          stage === 2 ? 0 : 10 + stage * 4, stage === 2 ? 0 : 25, heights[stage] * 1e6),
         duration: quiet ? 0 : 1.2,
         easingFunction: globeEase,
       });
@@ -200,6 +207,7 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
     polarCaps.forEach((cap, i) => { cap.show = capVisibility[i]; });
     showEarth(true);
     scene.globe.material = previous;
+    effects.destroy();
     scene.primitives.remove(dust);
     for (const entity of [sun, theia, moon]) viewer.entities.remove(entity);
     scene.requestRender();
