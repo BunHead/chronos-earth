@@ -38,11 +38,20 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   // Sahure 78.75 m; Senusret III 105 m), so the court scales with them.
   { match: 'pyramid of sahure', widthM: genericPyramidWidth(78.75), facingDeg: 0 },
   { match: 'senusret iii', widthM: genericPyramidWidth(105), facingDeg: 0 },
-  { match: 'amphitheater of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 0 },
-  { match: 'amphitheatre of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 0 },
-  { match: 'arena of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 0 },
-  { match: 'el jem', widthM: AMPH_ELJEM.extentM, facingDeg: 0 },
-  { match: 'el djem', widthM: AMPH_ELJEM.extentM, facingDeg: 0 },
+  // The great stone amphitheatres, each lying along its own ruins: the long
+  // axis was measured on satellite imagery (audit, 21 Dec 2026) and the model's
+  // long axis runs east-west at facing 0, so facing = 90 − the axis's bearing
+  // (as the Colosseum's −19.5 for 109.5°). Sizes are the published long axis:
+  // Pula 132 m and Capua 170 m (Wikipedia); Verona's 152 m is measured on the
+  // same imagery.
+  { match: 'amphitheater of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 30 },
+  { match: 'amphitheatre of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 30 },
+  { match: 'arena of nîmes', widthM: AMPH_NIMES.extentM, facingDeg: 30 },
+  { match: 'el jem', widthM: AMPH_ELJEM.extentM, facingDeg: 22 },
+  { match: 'el djem', widthM: AMPH_ELJEM.extentM, facingDeg: 22 },
+  { match: 'pula arena', widthM: 132, facingDeg: 68 },
+  { match: 'verona arena', widthM: 152, facingDeg: -56 },
+  { match: 'capua vetere', widthM: 170, facingDeg: 86 },
   // Maiden Castle, Dorset: 19 ha inside its ramparts (Sharples 1991, as given
   // by Wikipedia), about 2.2 times as long as it is wide. Its long axis with
   // the ramparts comes to roughly 850 m — an estimate from the area, stated.

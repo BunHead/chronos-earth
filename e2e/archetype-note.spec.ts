@@ -40,3 +40,16 @@ test('a generic castle says it is a generic representation', async ({ page }) =>
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(audit.violations).toEqual([]);
 });
+
+// Dec 2026: the card said 30 BCE and only flat satellite showed under the pin.
+// The model's file must be asked for once the visitor goes there.
+test('El Jem is dated 238 CE and its 3D amphitheatre loads on the globe', async ({ page }) => {
+  await open(page, 'El Jem', /El Jem/);
+  await expect(page.locator('.archetype-note')).toContainText('El Jem');
+  const panel = page.getByRole('complementary').filter({ hasText: 'Amphitheatre of El Jem' }).first();
+  await expect(panel).toContainText('238 CE');
+  await expect(panel).toContainText('Built around AD 238');
+  const model = page.waitForRequest(/amphitheatre-great[^/]*\.glb/, { timeout: 90_000 });
+  await page.getByRole('button', { name: /Visit on the globe/ }).click();
+  await model;
+});

@@ -269,6 +269,18 @@ export function packColumns(rows) {
   return cols;
 }
 
+/**
+ * A coordinate for the search index. A result opened from search, or from a
+ * shared ?feature= link, is built from this row alone, and "Visit on the globe"
+ * stands the 3D model on it: at 2 decimals the amphitheatre of El Jem stood
+ * 490 m from its ruins (Dec 2026). So the categories that can carry a model
+ * (eventToPanel: monument, event) keep 4 decimals, ~10 m; +23 KB gzipped. The
+ * rest only fly the camera, and 2 decimals (~1 km) is ample.
+ */
+export function searchCoord(e, deg) {
+  return +deg.toFixed(e.category === 'monument' || e.category === 'event' ? 4 : 2);
+}
+
 /** The fields the skeleton carries — everything else is flesh. */
 const SKELETON_KEYS = new Set([
   'id', 'name', 'lat', 'lon', 'startYear', 'endYear', 'category', 'notability', 'wikiTitle',
@@ -426,15 +438,15 @@ async function main() {
   // lean (no notability, wiki title, cell or attestation: 367 KB gzipped against
   // 470 KB if it reused the skeleton shape) and is NOT on the critical path —
   // the app fetches it when the visitor first focuses the search box, so anyone
-  // who never searches never pays for it. Coordinates go to 2 decimals, which
-  // is ~1 km: ample to fly the camera, and the real row arrives with its cell.
+  // who never searches never pays for it. Coordinates go to 2 decimals (~1 km)
+  // except where a 3D model may stand on them: see searchCoord.
   const searchRows = [...events].sort((a, b) => a.startYear - b.startYear);
   const search = { v: 1, id: [], name: [], lat: [], lon: [], year: [], category: [] };
   for (const e of searchRows) {
     search.id.push(e.id);
     search.name.push(e.name);
-    search.lat.push(+e.lat.toFixed(2));
-    search.lon.push(+e.lon.toFixed(2));
+    search.lat.push(searchCoord(e, e.lat));
+    search.lon.push(searchCoord(e, e.lon));
     search.year.push(e.startYear);
     search.category.push(e.category);
   }
@@ -452,8 +464,8 @@ async function main() {
   for (const e of top) {
     searchTop.id.push(e.id);
     searchTop.name.push(e.name);
-    searchTop.lat.push(+e.lat.toFixed(2));
-    searchTop.lon.push(+e.lon.toFixed(2));
+    searchTop.lat.push(searchCoord(e, e.lat));
+    searchTop.lon.push(searchCoord(e, e.lon));
     searchTop.year.push(e.startYear);
     searchTop.category.push(e.category);
   }

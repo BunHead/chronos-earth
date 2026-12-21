@@ -27,7 +27,8 @@ import { fetchData } from './fetchData';
  *
  * Deliberately lean: no notability, wiki title, cell or attestation (that shape
  * would cost 470 KB). Coordinates are rounded to 2 decimals — about a kilometre,
- * ample to fly the camera, and the full row arrives with its cell anyway.
+ * ample to fly the camera — except for monuments, whose 3D model is stood on
+ * them: those keep 4 (searchCoord in scripts/build-core-index.mjs).
  */
 import type { EventCategory, TimelineEvent } from './types';
 import { cellKey } from './eventIndex';

@@ -141,6 +141,10 @@ export const CURATED_FOLDS = new Map([
   // Cova Dones: the dated discovery row replaces its undated Pleiades copy,
   // which the nightly harvest kept bringing back (Oct 2026).
   ['pl652043992', 'cur-cova-dones'],
+  // El Jem (Thysdrus): one amphitheatre, two pins. The Wikidata row carries the
+  // building date (AD 238); the Pleiades copy only the period start, 30 BC,
+  // which is what the visitor read on the card (Dec 2026).
+  ['pl136366606', 'q2914326'],
   // A hand-added row and its Wikidata twin, both on the globe (data quality
   // round 4, Oct 2026). The curated row stays (it rides the headline tier)
   // and takes the Wikidata id; Leningrad's checked panel moves with it

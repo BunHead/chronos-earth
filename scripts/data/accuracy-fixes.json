@@ -12938,6 +12938,945 @@
       "startYear": 2022,
       "why": "Accuracy sweep 08/12/2026 (Worf queue 2): wrong year (2020). Wikidata gives only the decade \"2020s\" as its point in time, and the harvest read that as the year 2020. This fighting began on 3 October 2022, during the Russian invasion of Ukraine (Wikidata P580).",
       "source": "https://en.wikipedia.org/wiki/Battle_of_Svatove; https://www.wikidata.org/wiki/Q114566556"
+    },
+    "q2914326": {
+      "name": "Amphitheatre of El Jem",
+      "startYear": 238,
+      "dateNote": "Built around AD 238, when Thysdrus was one of the richest cities of Roman Africa. It was the third amphitheatre on or near this spot.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the date is right but the panel did not say so; its undated Pleiades twin (30 BC) is folded in by dedupe-places.mjs",
+      "source": "https://en.wikipedia.org/wiki/Amphitheatre_of_El_Jem; https://www.wikidata.org/wiki/Q2914326 (P571 238)"
+    },
+    "pl121654605": {
+      "lat": 47.56761,
+      "lon": 19.04792,
+      "startYear": 250,
+      "dateNote": "Built between about AD 250 and 300.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the two Aquincum amphitheatres had each other's pins, 3.9 km apart; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://www.wikidata.org/wiki/Q774585 (P625); https://pleiades.stoa.org/places/121654605"
+    },
+    "pl379316151": {
+      "lat": 47.53278,
+      "lon": 19.03889,
+      "startYear": 145,
+      "dateNote": "Built in the reign of Antoninus Pius (AD 138-161), about 145.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the two Aquincum amphitheatres had each other's pins, 3.9 km apart; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Aquincum_Military_Amphitheatre; https://www.wikidata.org/wiki/Q774580 (P625); https://pleiades.stoa.org/places/379316151"
+    },
+    "pl588236457": {
+      "startYear": 150,
+      "dateNote": "Built in the reign of Antoninus Pius (AD 138-161); the timeline uses 150. It was repaired under Constantius Chlorus.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/588236457"
+    },
+    "pl989985175": {
+      "startYear": 80,
+      "dateNote": "First built in the late 70s AD with the fortress, about 80, and rebuilt later. The Pleiades gazetteer dates it to the 2nd century.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Chester_Roman_Amphitheatre; https://pleiades.stoa.org/places/989985175"
+    },
+    "pl172058377": {
+      "lat": 51.71168,
+      "lon": -1.97218,
+      "startYear": 100,
+      "dateNote": "Built in the early 2nd century AD; the timeline uses 100.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 130 m off, outside the earthwork; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Cirencester_Amphitheatre; https://www.wikidata.org/wiki/Q5121861 (P625); https://pleiades.stoa.org/places/172058377"
+    },
+    "pl353133530": {
+      "startYear": 100,
+      "dateNote": "Built about AD 100, at the end of the 1st century or the start of the 2nd. It was renovated under Elagabalus (218-222).",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Tarragona_Amphitheatre; https://pleiades.stoa.org/places/353133530"
+    },
+    "pl642665249": {
+      "startYear": 90,
+      "dateNote": "Built around AD 90, about 16 years after the legionary fortress of Isca was founded.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://cadw.gov.wales/visit/places-to-visit/caerleon-roman-amphitheatre; https://pleiades.stoa.org/places/642665249"
+    },
+    "pl540685097": {
+      "startYear": 150,
+      "dateNote": "Probably built in the 2nd century AD; the exact year is not known, so the timeline uses 150.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/540685097"
+    },
+    "pl266589967": {
+      "startYear": 100,
+      "dateNote": "Built in the reign of Trajan (AD 98-117); the timeline uses 100.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/266589967"
+    },
+    "pl867812307": {
+      "startYear": 250,
+      "dateNote": "Built during the 3rd and 4th centuries AD, on top of an earlier theatre; the timeline uses 250.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/867812307"
+    },
+    "pl605704005": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the timeline uses 50. It was enlarged in the 2nd century.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Tours_Amphitheatre; https://pleiades.stoa.org/places/605704005"
+    },
+    "pl998834783": {
+      "startYear": 50,
+      "dateNote": "Built about the middle of the 1st century AD; the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Ivrea_Roman_Amphitheatre; https://pleiades.stoa.org/places/998834783"
+    },
+    "pl127640903": {
+      "lat": 45.77056,
+      "lon": 4.83056,
+      "startYear": 19,
+      "dateNote": "Built in AD 19, by an inscription found on the site. The Pleiades summary says 19 BC, which is a slip.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 20 m off; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Amphitheatre_of_the_Three_Gauls; https://www.wikidata.org/wiki/Q3124 (P571 19); https://www.wikidata.org/wiki/Q3124 (P625); https://pleiades.stoa.org/places/127640903"
+    },
+    "pl909329997": {
+      "startYear": 124,
+      "dateNote": "Built between AD 124 and 130.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/909329997"
+    },
+    "pl93820013": {
+      "dateNote": "Begun under Augustus (27 BC to AD 14), after a colony was settled here, and restored under Hadrian and Antoninus Pius in the 2nd century. The exact first year is not known.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://en.wikipedia.org/wiki/Amphitheatre_of_ancient_Capua; https://pleiades.stoa.org/places/93820013"
+    },
+    "pl977841705": {
+      "startYear": 80,
+      "dateNote": "Built about AD 80, in the Flavian period.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/977841705"
+    },
+    "pl823168612": {
+      "startYear": 117,
+      "dateNote": "Built in the reign of Hadrian (AD 117-138); the timeline uses 117, its first year.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/823168612"
+    },
+    "pl82696741": {
+      "lat": 47.4763,
+      "lon": 8.2136,
+      "startYear": 14,
+      "dateNote": "Built in the reign of Tiberius (AD 14-37); the timeline uses 14, its first year.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 45 m off; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://www.wikidata.org/wiki/Q475005 (P625); https://pleiades.stoa.org/places/82696741"
+    },
+    "pl747857719": {
+      "startYear": 98,
+      "dateNote": "Probably built in the reign of Trajan (AD 98-117); the timeline uses 98, its first year.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/747857719"
+    },
+    "pl16231781": {
+      "lat": 43.61478,
+      "lon": 1.39769,
+      "startYear": 40,
+      "dateNote": "Built about AD 40.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 50 m off; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://www.wikidata.org/wiki/Q2844425 (P625); https://pleiades.stoa.org/places/16231781"
+    },
+    "pl969838059": {
+      "startYear": 69,
+      "dateNote": "Built in the Flavian period (AD 69-96); the timeline uses 69, its first year.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/969838059"
+    },
+    "pl825677263": {
+      "startYear": 55,
+      "dateNote": "Built in timber between about AD 55 and 75; the timeline uses 55. It was rebuilt in stone later.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/825677263"
+    },
+    "pl659746118": {
+      "startYear": 75,
+      "dateNote": "Built in the second half of the 1st century AD; the timeline uses 75.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/659746118"
+    },
+    "pl463189757": {
+      "startYear": 75,
+      "dateNote": "Built in the second half of the 1st century AD; the timeline uses 75.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/463189757"
+    },
+    "pl850009332": {
+      "startYear": 75,
+      "dateNote": "Built in the later 1st century AD; the timeline uses 75.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/850009332"
+    },
+    "pl594242502": {
+      "startYear": 75,
+      "dateNote": "Built in the later 1st century AD; the timeline uses 75.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/594242502"
+    },
+    "pl698411340": {
+      "lat": 48.11,
+      "lon": 16.85094,
+      "startYear": 175,
+      "dateNote": "Built in the later 2nd century AD; the timeline uses 175. It probably fell out of use by the 4th century.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 35 m off; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://www.wikidata.org/wiki/Q2844399 (P625); https://pleiades.stoa.org/places/698411340"
+    },
+    "pl708445364": {
+      "startYear": 150,
+      "dateNote": "Built in the 2nd century AD, perhaps in the Antonine period; the timeline uses 150.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/708445364"
+    },
+    "pl700097745": {
+      "startYear": 100,
+      "dateNote": "Built in the early 2nd century AD; the timeline uses 100. Its ruins are called the Palais Gallien.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/700097745"
+    },
+    "pl558037429": {
+      "startYear": 100,
+      "dateNote": "Built in the early 2nd century AD; the timeline uses 100.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/558037429"
+    },
+    "pl442563575": {
+      "startYear": 100,
+      "dateNote": "Built in the late 1st and early 2nd centuries AD; the timeline uses 100.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/442563575"
+    },
+    "pl569006287": {
+      "startYear": -50,
+      "dateNote": "Built about 50 BC, one of the earliest amphitheatres still standing.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/569006287"
+    },
+    "pl828428388": {
+      "startYear": -50,
+      "dateNote": "Built in the Late Republic, before 27 BC; the timeline uses 50 BC.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/828428388"
+    },
+    "pl356540351": {
+      "startYear": -50,
+      "dateNote": "Built in the 1st century BC; the timeline uses 50 BC, the middle of the century.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/356540351"
+    },
+    "pl835084118": {
+      "startYear": 30,
+      "dateNote": "Built in the reign of Tiberius, probably in AD 30 or 32.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/835084118"
+    },
+    "pl95066748": {
+      "startYear": 14,
+      "dateNote": "Built in the Julio-Claudian period (up to AD 68); the timeline uses 14, near the middle.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/95066748"
+    },
+    "pl820932073": {
+      "startYear": -27,
+      "dateNote": "Probably cut in the reign of Augustus (27 BC to AD 14); the timeline uses 27 BC, its first year.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/820932073"
+    },
+    "pl593911178": {
+      "startYear": -27,
+      "dateNote": "Built in the Augustan period (27 BC to AD 14); the timeline uses 27 BC, its first year.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/593911178"
+    },
+    "pl130863949": {
+      "dateNote": "Built in the late 1st century BC; the exact year is not known.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/130863949"
+    },
+    "pl740280236": {
+      "dateNote": "Built in the early Imperial period; the exact year is not known.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/740280236"
+    },
+    "pl473876126": {
+      "startYear": 50,
+      "dateNote": "In use from the 1st to the 3rd century AD. When it was built is not known exactly; the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/473876126"
+    },
+    "pl102529957": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD and altered in the 2nd; the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/102529957"
+    },
+    "pl52124866": {
+      "startYear": 100,
+      "dateNote": "Built after the Jewish revolt of AD 66-70; the exact year is not known, so the timeline uses 100.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/52124866"
+    },
+    "pl577627990": {
+      "startYear": 90,
+      "dateNote": "A timber amphitheatre, in use from the 1st to the 5th century AD. The first year is not known; the timeline uses 90.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/577627990"
+    },
+    "pl95537454": {
+      "dateNote": "The bank is a Neolithic henge from about 2500 BC. The Romans later cut an amphitheatre into it for the town of Durnovaria. 30 BC is only the start of the Roman period in the Pleiades gazetteer.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://en.wikipedia.org/wiki/Maumbury_Rings; https://pleiades.stoa.org/places/95537454"
+    },
+    "pl877655066": {
+      "startYear": 78,
+      "dateNote": "Beside the Roman fort founded about AD 78 and left about 140; the amphitheatre belongs to those years.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (43), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Tomen_y_Mur; https://pleiades.stoa.org/places/877655066"
+    },
+    "pl526188175": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/526188175"
+    },
+    "pl318023996": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/318023996"
+    },
+    "pl787581330": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/787581330"
+    },
+    "pl262385625": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/262385625"
+    },
+    "pl226040114": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/226040114"
+    },
+    "pl179717289": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/179717289"
+    },
+    "pl480038469": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/480038469"
+    },
+    "pl86666894": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/86666894"
+    },
+    "pl465932145": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/465932145"
+    },
+    "pl821182910": {
+      "startYear": 50,
+      "dateNote": "Built in the 1st century AD; the exact year is not known, so the timeline uses 50.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/821182910"
+    },
+    "pl485222842": {
+      "lat": 42.1301,
+      "lon": 3.11741,
+      "startYear": 150,
+      "dateNote": "Built in the 2nd century AD; the exact year is not known, so the timeline uses 150.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 30 m off; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://www.wikidata.org/wiki/Q29001113 (P625); https://pleiades.stoa.org/places/485222842"
+    },
+    "pl393453384": {
+      "lat": 46.38345,
+      "lon": 6.24129,
+      "startYear": 150,
+      "dateNote": "Built in the 2nd century AD; the exact year is not known, so the timeline uses 150.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 30 m off; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "Esri World Imagery (server.arcgisonline.com), measured on the ruins; https://pleiades.stoa.org/places/393453384"
+    },
+    "pl939662554": {
+      "startYear": 150,
+      "dateNote": "Built in the 2nd century AD; the exact year is not known, so the timeline uses 150.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/939662554"
+    },
+    "pl393959242": {
+      "startYear": 150,
+      "dateNote": "Built in the 2nd century AD; the exact year is not known, so the timeline uses 150.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/393959242"
+    },
+    "pl248553771": {
+      "startYear": 150,
+      "dateNote": "Built in the 2nd century AD; the exact year is not known, so the timeline uses 150.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/248553771"
+    },
+    "pl43994933": {
+      "startYear": 150,
+      "dateNote": "Built in the 2nd century AD and enlarged in the 3rd; the timeline uses 150.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/43994933"
+    },
+    "pl109297": {
+      "startYear": 90,
+      "dateNote": "The first fort here, of wood and earth, went up about AD 90. The larger cohort fort followed about 135.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Saalburg; https://www.wikidata.org/wiki/Q542329 (P571 90); https://pleiades.stoa.org/places/109297"
+    },
+    "pl89282": {
+      "lat": 55.9978,
+      "lon": -3.856,
+      "startYear": 143,
+      "dateNote": "A fort of the Antonine Wall, built about AD 143.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was in the annexe, not the fort; checked on satellite imagery; wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Rough_Castle_Fort; https://www.wikidata.org/wiki/Q7370801 (P625); https://pleiades.stoa.org/places/89282"
+    },
+    "pl933587195": {
+      "startYear": 140,
+      "endYear": 165,
+      "dateNote": "Built about AD 140 to guard the western end of the Antonine Wall.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/933587195"
+    },
+    "pl126777409": {
+      "startYear": 142,
+      "endYear": 165,
+      "dateNote": "Belongs to the Antonine Wall, built from AD 142 and given up about 165.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (43), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/126777409"
+    },
+    "pl800131926": {
+      "startYear": 142,
+      "endYear": 165,
+      "dateNote": "Belongs to the Antonine Wall, built from AD 142 and given up about 165.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/800131926"
+    },
+    "pl89321": {
+      "startYear": 142,
+      "endYear": 165,
+      "dateNote": "Belongs to the Antonine Wall, built from AD 142 and given up about 165.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/89321"
+    },
+    "pl89287": {
+      "startYear": 142,
+      "endYear": 165,
+      "dateNote": "Belongs to the Antonine Wall, built from AD 142 and given up about 165.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/89287"
+    },
+    "pl325648990": {
+      "startYear": 142,
+      "endYear": 165,
+      "dateNote": "Belongs to the Antonine Wall, built from AD 142 and given up about 165.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (43), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/325648990"
+    },
+    "pl89309": {
+      "startYear": 142,
+      "endYear": 165,
+      "dateNote": "Belongs to the Antonine Wall, built from AD 142 and given up about 165.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/89309"
+    },
+    "pl463220209": {
+      "startYear": 142,
+      "endYear": 165,
+      "dateNote": "Built in connection with the Antonine Wall, about AD 142 to 165.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (43), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/463220209"
+    },
+    "pl100271079": {
+      "lat": 51.75137,
+      "lon": -3.37753,
+      "startYear": 75,
+      "dateNote": "Built about AD 75 (between 74 and 78) and left by the first third of the 2nd century.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 50 m off; checked on satellite imagery; wrong year (43), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Penydarren; https://www.wikidata.org/wiki/Q133869009 (P625); https://pleiades.stoa.org/places/100271079"
+    },
+    "pl79578": {
+      "startYear": 75,
+      "endYear": 120,
+      "dateNote": "Built about AD 75 and left about 120.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Luentinum; https://pleiades.stoa.org/places/79578"
+    },
+    "pl515107188": {
+      "startYear": 106,
+      "dateNote": "Built under Trajan, after Rome took over the Nabataean kingdom in AD 106.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/515107188"
+    },
+    "pl108744": {
+      "startYear": 4,
+      "endYear": 6,
+      "dateNote": "A camp of the campaigns of Tiberius in Germany, about AD 4 to 6.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/108744"
+    },
+    "pl573484325": {
+      "startYear": 103,
+      "dateNote": "Built in the reign of Trajan, about AD 103, beside his bridge over the Danube.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/573484325"
+    },
+    "pl89102": {
+      "startYear": 90,
+      "dateNote": "Built about AD 90 and rebuilt about 130.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/89102"
+    },
+    "pl600065939": {
+      "startYear": 44,
+      "dateNote": "Built about AD 44, just after the Claudian invasion.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (43), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/600065939"
+    },
+    "pl92179": {
+      "startYear": 83,
+      "endYear": 87,
+      "dateNote": "Begun about AD 83 and pulled down unfinished in 86 or 87.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://en.wikipedia.org/wiki/Inchtuthil; https://canmore.org.uk/site/28592; https://pleiades.stoa.org/places/92179"
+    },
+    "pl79542": {
+      "startYear": 77,
+      "dateNote": "Built in the campaigns of Agricola, AD 77 or 78, and held into the 4th century.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/79542"
+    },
+    "pl118697": {
+      "startYear": 80,
+      "dateNote": "Built about AD 80.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/118697"
+    },
+    "pl79389": {
+      "startYear": 75,
+      "dateNote": "Built about AD 75.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/79389"
+    },
+    "pl42633537": {
+      "startYear": 75,
+      "dateNote": "Held in the late 1st and early 2nd centuries AD; the timeline uses 75.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/42633537"
+    },
+    "pl79616": {
+      "startYear": 75,
+      "dateNote": "Built in the Flavian period (AD 69-96); the timeline uses 75.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/79616"
+    },
+    "pl79605": {
+      "startYear": 75,
+      "dateNote": "Built in the Flavian period (AD 69-96); the timeline uses 75. It was left about 120 and rebuilt by 154.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/79605"
+    },
+    "pl344313": {
+      "startYear": 290,
+      "dateNote": "An outpost of the late 3rd century AD; the timeline uses 290.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/344313"
+    },
+    "pl697737": {
+      "startYear": 212,
+      "dateNote": "Began as a Roman frontier fort under Caracalla (AD 211-217); the timeline uses 212. The desert palace came later.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-30), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/697737"
+    },
+    "pl24547397": {
+      "endYear": 122,
+      "dateNote": "Part of the Stanegate frontier, so older than Hadrian's Wall (AD 122). The start year is not known: AD 43 is only the start of the Roman period in Britain.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/24547397"
+    },
+    "pl491444300": {
+      "startYear": -30,
+      "dateNote": "Not precisely dated. 30 BC is the start of Roman rule in Egypt, not a building date.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong year (-330), the start of a period bucket in the Pleiades gazetteer, not a building date",
+      "source": "https://pleiades.stoa.org/places/491444300"
+    },
+    "pl614847257": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/614847257"
+    },
+    "pl614847258": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/614847258"
+    },
+    "pl755162813": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/755162813"
+    },
+    "pl502577472": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/502577472"
+    },
+    "pl396674383": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/396674383"
+    },
+    "pl993194702": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/993194702"
+    },
+    "pl347507191": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/347507191"
+    },
+    "pl216741": {
+      "dateNote": "Not precisely dated. Rome held this part of Dacia from the wars of Trajan (AD 101-106); 30 BC is only the start of the Roman period in the Pleiades gazetteer.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/216741"
+    },
+    "pl435476404": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/435476404"
+    },
+    "pl227495941": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/227495941"
+    },
+    "pl853249147": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/853249147"
+    },
+    "pl471357300": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/471357300"
+    },
+    "pl521439681": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/521439681"
+    },
+    "pl80154394": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/80154394"
+    },
+    "pl723135880": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/723135880"
+    },
+    "pl408993113": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/408993113"
+    },
+    "pl437050931": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/437050931"
+    },
+    "pl157403317": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/157403317"
+    },
+    "pl20481513": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/20481513"
+    },
+    "pl908291906": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/908291906"
+    },
+    "pl18540341": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/18540341"
+    },
+    "pl475432743": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/475432743"
+    },
+    "pl199339871": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/199339871"
+    },
+    "pl212586562": {
+      "lat": 46.698,
+      "lon": 14.367,
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 24 m off; checked on satellite imagery; the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://www.wikidata.org/wiki/Q28970912 (P625); https://pleiades.stoa.org/places/212586562"
+    },
+    "pl630573187": {
+      "lat": 42.00654,
+      "lon": 13.62741,
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 40 m off; checked on satellite imagery; the year is only a Pleiades period, and the panel did not say so",
+      "source": "Esri World Imagery (server.arcgisonline.com), measured on the ruins; https://pleiades.stoa.org/places/630573187"
+    },
+    "pl411612163": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/411612163"
+    },
+    "pl55568842": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/55568842"
+    },
+    "pl823615780": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/823615780"
+    },
+    "pl861903338": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/861903338"
+    },
+    "pl997994574": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/997994574"
+    },
+    "pl893570731": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/893570731"
+    },
+    "pl249792106": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/249792106"
+    },
+    "pl827074678": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/827074678"
+    },
+    "pl533171569": {
+      "lat": 44.706,
+      "lon": 8.868,
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 45 m off; checked on satellite imagery; the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://www.wikidata.org/wiki/Q18640104 (P625); https://pleiades.stoa.org/places/533171569"
+    },
+    "pl153271174": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/153271174"
+    },
+    "pl994042997": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/994042997"
+    },
+    "pl35858006": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/35858006"
+    },
+    "pl808098069": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/808098069"
+    },
+    "pl584887994": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/584887994"
+    },
+    "pl74064979": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/74064979"
+    },
+    "pl38100986": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/38100986"
+    },
+    "pl423813718": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/423813718"
+    },
+    "pl883384682": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/883384682"
+    },
+    "pl611814584": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/611814584"
+    },
+    "pl233803923": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/233803923"
+    },
+    "pl853733571": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/853733571"
+    },
+    "pl157983949": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/157983949"
+    },
+    "pl395695982": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/395695982"
+    },
+    "pl181951763": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/181951763"
+    },
+    "pl914767313": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/914767313"
+    },
+    "pl937974282": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/937974282"
+    },
+    "pl314954960": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/314954960"
+    },
+    "pl536995786": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/536995786"
+    },
+    "pl490374098": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/490374098"
+    },
+    "pl271347289": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/271347289"
+    },
+    "pl764638886": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/764638886"
+    },
+    "pl348176410": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/348176410"
+    },
+    "pl263157373": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/263157373"
+    },
+    "pl610922895": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/610922895"
+    },
+    "pl497388377": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/497388377"
+    },
+    "pl612749290": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/612749290"
+    },
+    "pl635129231": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/635129231"
+    },
+    "pl971703785": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/971703785"
+    },
+    "pl537062868": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/537062868"
+    },
+    "pl327104177": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/327104177"
+    },
+    "pl535279842": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/535279842"
+    },
+    "pl597515849": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/597515849"
+    },
+    "pl177101519": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/177101519"
+    },
+    "pl138554": {
+      "dateNote": "Not precisely dated. 30 BC is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/138554"
+    },
+    "pl160823659": {
+      "dateNote": "Not precisely dated. AD 43 is the start of the Roman period in the Pleiades gazetteer, not the year it was built.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): the year is only a Pleiades period, and the panel did not say so",
+      "source": "https://pleiades.stoa.org/places/160823659"
+    },
+    "q474998": {
+      "lat": 44.87322,
+      "lon": 13.85022,
+      "dateNote": "Built between 27 BC and AD 68; the timeline uses the first year.",
+      "why": "Roman amphitheatre and fort audit (21 Dec 2026): wrong pin: the pin was about 30 m off the middle of the arena; checked on satellite imagery; the panel did not say the date is a range",
+      "source": "https://en.wikipedia.org/wiki/Pula_Arena; Esri World Imagery (server.arcgisonline.com), measured on the ruins"
     }
   }
 }
