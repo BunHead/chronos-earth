@@ -12,6 +12,7 @@
  * the globe container (free drama, no GPU cost).
  */
 import * as Cesium from 'cesium';
+import { LIFE_MILESTONES } from '../lib/palaeozoicLife';
 
 export type DisasterKind = 'impact' | 'eruption' | 'quake' | 'tsunami';
 
@@ -26,6 +27,12 @@ export const CURATED_DISASTERS: Array<{
   radiusKm: number;
   flash?: boolean;
 }> = [
+  // The Great Dying: the Siberian Traps erupt where they lay on Pangaea
+  // (lib/palaeozoicLife's reconstructed point), at the dated extinction.
+  ...LIFE_MILESTONES.filter((m) => m.fx && m.paleo).map((m) => ({
+    name: m.label, lon: m.paleo!.lon, lat: m.paleo!.lat, bp: m.startBP,
+    kind: m.fx!, radiusKm: 900,
+  })),
   { name: 'Chicxulub impact', lon: -89.5, lat: 21.3, bp: 66_000_000, kind: 'impact', radiusKm: 1500, flash: true },
   { name: 'Toba supereruption', lon: 98.8, lat: 2.7, bp: 74_000, kind: 'eruption', radiusKm: 500, flash: true },
   { name: 'Vesuvius buries Pompeii', lon: 14.43, lat: 40.82, bp: 0, kind: 'eruption', radiusKm: 60 },

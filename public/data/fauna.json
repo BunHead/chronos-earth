@@ -4512,6 +4512,736 @@
       ],
       "sourceUrl": "https://phys.org/news/2026-12-madagascar-extinct-dwarf-hippos-evolutionary.html",
       "paperUrl": "https://doi.org/10.1016/j.isci.2026.118394"
+    },
+    {
+      "id": "marrella",
+      "name": "Marrella",
+      "emoji": "🦐",
+      "wikidata": "Q12015622",
+      "lat": 51.4388,
+      "lon": -116.471,
+      "fromMa": 510,
+      "toMa": 505,
+      "region": "Burgess Shale (Walcott Quarry), British Columbia, Canada",
+      "wiki": "Marrella",
+      "blurb": "The \"lace crab\": a small arthropod with sweeping head spines, and the commonest animal in the Burgess Shale. It was the first fossil Charles Walcott collected there, in 1909.",
+      "track": [
+        {
+          "ma": 505,
+          "lon": -79.51,
+          "lat": 1.31
+        },
+        {
+          "ma": 510,
+          "lon": -80.64,
+          "lat": 1.62
+        }
+      ]
+    },
+    {
+      "id": "pikaia",
+      "name": "Pikaia",
+      "emoji": "🐟",
+      "wikidata": "Q132401",
+      "lat": 51.4388,
+      "lon": -116.471,
+      "fromMa": 510,
+      "toMa": 505,
+      "region": "Burgess Shale (Walcott Quarry), British Columbia, Canada",
+      "wiki": "Pikaia",
+      "blurb": "A finger-length swimmer with a stiff rod along its back: one of the earliest known chordates, the group that includes fish and us.",
+      "track": [
+        {
+          "ma": 505,
+          "lon": -79.51,
+          "lat": 1.31
+        },
+        {
+          "ma": 510,
+          "lon": -80.64,
+          "lat": 1.62
+        }
+      ]
+    },
+    {
+      "id": "kerygmachela",
+      "name": "Kerygmachela",
+      "emoji": "🐛",
+      "wikidata": "Q138450",
+      "lat": 82.79333333,
+      "lon": -42.245,
+      "fromMa": 519,
+      "toMa": 516,
+      "region": "Sirius Passet, Peary Land, North Greenland",
+      "wiki": "Kerygmachela",
+      "blurb": "A gilled swimmer with stubby lobed legs and two long spiny claws, from Greenland's far north. It is a cousin of Anomalocaris and of the arthropods.",
+      "track": [
+        {
+          "ma": 516,
+          "lon": -50.14,
+          "lat": -20.51
+        },
+        {
+          "ma": 519,
+          "lon": -50.38,
+          "lat": -22.5
+        }
+      ]
+    },
+    {
+      "id": "aegirocassis",
+      "name": "Aegirocassis",
+      "emoji": "🦐",
+      "wikidata": "Q19652298",
+      "lat": 30.218055555,
+      "lon": -5.606111111,
+      "fromMa": 481,
+      "toMa": 478,
+      "region": "Fezouata Formation, near Zagora, Morocco (pinned at Fezouata)",
+      "wiki": "Aegirocassis",
+      "blurb": "A two-metre cousin of Anomalocaris that sieved plankton from the water with comb-like limbs: the earliest giant filter-feeder known.",
+      "track": [
+        {
+          "ma": 478,
+          "lon": 107.84,
+          "lat": -75.49
+        },
+        {
+          "ma": 480,
+          "lon": 108.64,
+          "lat": -74.8
+        },
+        {
+          "ma": 481,
+          "lon": 109.02,
+          "lat": -74.46
+        }
+      ]
+    },
+    {
+      "id": "sacabambaspis",
+      "name": "Sacabambaspis",
+      "emoji": "🐟",
+      "wikidata": "Q7396551",
+      "lat": -17.8175,
+      "lon": -65.778611111,
+      "fromMa": 468,
+      "toMa": 453,
+      "region": "Anzaldo Formation, Sacabamba, Bolivia",
+      "wiki": "Sacabambaspis",
+      "blurb": "A jawless fish with an armoured head, a tiny tail fin and eyes at the very front, like headlamps. It lived in shallow seas off the southern supercontinent Gondwana.",
+      "track": [
+        {
+          "ma": 453,
+          "lon": -128.19,
+          "lat": -44.06
+        },
+        {
+          "ma": 460,
+          "lon": -127.28,
+          "lat": -45.44
+        },
+        {
+          "ma": 468,
+          "lon": -126.35,
+          "lat": -47.04
+        }
+      ]
+    },
+    {
+      "id": "promissum",
+      "name": "Promissum",
+      "emoji": "🐟",
+      "wikidata": "Q3004909",
+      "lat": -32.16666667,
+      "lon": 18.86666667,
+      "fromMa": 445.2,
+      "toMa": 443.8,
+      "region": "Soom Shale, Cederberg, South Africa",
+      "wiki": "Promissum",
+      "blurb": "An eel-like conodont about 40 cm long, from the cold seas at the end of the Ordovician ice age. Rare fossils from the 1990s show its soft body around the tiny teeth.",
+      "track": [
+        {
+          "ma": 443.8,
+          "lon": -154.71,
+          "lat": -27.1
+        },
+        {
+          "ma": 445.2,
+          "lon": -154.38,
+          "lat": -27.16
+        }
+      ]
+    },
+    {
+      "id": "cooksonia",
+      "name": "Cooksonia",
+      "emoji": "🌿",
+      "wikidata": "Q131986",
+      "lat": 52.0614,
+      "lon": -2.58923,
+      "fromMa": 433.4,
+      "toMa": 393.3,
+      "region": "Perton, Herefordshire, England",
+      "wiki": "Cooksonia",
+      "blurb": "A plant a few centimetres tall: forked stems tipped with spore cases, and no leaves or roots. It is the oldest known plant with a stem that carries water.",
+      "track": [
+        {
+          "ma": 393.3,
+          "lon": 1.98,
+          "lat": -26.95
+        },
+        {
+          "ma": 400,
+          "lon": 2.81,
+          "lat": -28.84
+        },
+        {
+          "ma": 410,
+          "lon": -2.6,
+          "lat": -28.08
+        },
+        {
+          "ma": 420,
+          "lon": -11.65,
+          "lat": -23.75
+        },
+        {
+          "ma": 430,
+          "lon": -15.17,
+          "lat": -25.41
+        },
+        {
+          "ma": 433.4,
+          "lon": -15.36,
+          "lat": -28.51
+        }
+      ]
+    },
+    {
+      "id": "pneumodesmus",
+      "name": "Pneumodesmus",
+      "emoji": "🐛",
+      "wikidata": "Q24521381",
+      "lat": 56.971361111,
+      "lon": -2.2025,
+      "fromMa": 423,
+      "toMa": 410.8,
+      "region": "Cowie, near Stonehaven, Scotland",
+      "wiki": "Pneumodesmus",
+      "blurb": "A small millipede with breathing holes for air: one of the oldest animals known to have lived on land. A bus driver and amateur fossil hunter, Mike Newman, found it in 2004.",
+      "track": [
+        {
+          "ma": 410.8,
+          "lon": -5.26,
+          "lat": -23.18
+        },
+        {
+          "ma": 420,
+          "lon": -12.7,
+          "lat": -18.94
+        },
+        {
+          "ma": 423,
+          "lon": -14.93,
+          "lat": -17.35
+        }
+      ]
+    },
+    {
+      "id": "guiyu",
+      "name": "Guiyu",
+      "emoji": "🐟",
+      "wikidata": "Q18642893",
+      "lat": 25.51018,
+      "lon": 103.80287,
+      "fromMa": 426.5,
+      "toMa": 424.8,
+      "region": "Kuanti Formation, Qujing, Yunnan, China (pinned at Qujing)",
+      "wiki": "Guiyu oneiros",
+      "blurb": "The oldest bony fish known from a nearly complete skeleton, with a mix of features from lobe-finned and ray-finned fish. Its name means \"ghost fish\".",
+      "track": [
+        {
+          "ma": 424.8,
+          "lon": 129.99,
+          "lat": 8.98
+        },
+        {
+          "ma": 426.5,
+          "lon": 129.58,
+          "lat": 9.43
+        }
+      ]
+    },
+    {
+      "id": "aglaophyton",
+      "name": "Aglaophyton",
+      "emoji": "🌿",
+      "wikidata": "Q18642916",
+      "lat": 57.3367,
+      "lon": -2.84139,
+      "fromMa": 410.8,
+      "toMa": 407.6,
+      "region": "Rhynie chert, Aberdeenshire, Scotland",
+      "wiki": "Aglaophyton",
+      "blurb": "A leafless land plant about 20 cm tall, preserved cell by cell in the hot-spring rock of Rhynie. Fungi lived in its stems and helped it feed, a partnership most plants still rely on.",
+      "track": [
+        {
+          "ma": 407.6,
+          "lon": -2.98,
+          "lat": -24.22
+        },
+        {
+          "ma": 410,
+          "lon": -5.07,
+          "lat": -23.3
+        },
+        {
+          "ma": 410.8,
+          "lon": -5.76,
+          "lat": -22.98
+        }
+      ]
+    },
+    {
+      "id": "wattieza",
+      "name": "Wattieza",
+      "emoji": "🌲",
+      "wikidata": "Q2712762",
+      "lat": 42.396938888,
+      "lon": -74.452177777,
+      "fromMa": 387.7,
+      "toMa": 382.7,
+      "region": "Gilboa, New York State, USA",
+      "wiki": "Wattieza",
+      "blurb": "One of the first trees: about 8 metres tall, with a crown of fern-like branches and no true leaves. Its stumps, the \"Gilboa forest\", had been known since 1870 before its crown was found.",
+      "track": [
+        {
+          "ma": 382.7,
+          "lon": -22.63,
+          "lat": -36.86
+        },
+        {
+          "ma": 387.7,
+          "lon": -22.29,
+          "lat": -38.58
+        }
+      ]
+    },
+    {
+      "id": "eusthenopteron",
+      "name": "Eusthenopteron",
+      "emoji": "🐟",
+      "wikidata": "Q133383",
+      "lat": 48.110556,
+      "lon": -66.369444,
+      "fromMa": 383.7,
+      "toMa": 372.2,
+      "region": "Miguasha, Quebec, Canada",
+      "wiki": "Eusthenopteron",
+      "blurb": "A lobe-finned fish whose fin bones match the bones of our own arm: one upper-arm bone, then two forearm bones. Miguasha has yielded thousands of them.",
+      "track": [
+        {
+          "ma": 372.2,
+          "lon": -15.94,
+          "lat": -28.23
+        },
+        {
+          "ma": 380,
+          "lon": -15.35,
+          "lat": -30.82
+        },
+        {
+          "ma": 383.7,
+          "lon": -15.04,
+          "lat": -32.05
+        }
+      ]
+    },
+    {
+      "id": "materpiscis",
+      "name": "Materpiscis",
+      "emoji": "🐟",
+      "wikidata": "Q131787",
+      "lat": -18.3,
+      "lon": 126.5,
+      "fromMa": 382,
+      "toMa": 378,
+      "region": "Gogo Formation, Kimberley, Western Australia",
+      "wiki": "Materpiscis",
+      "blurb": "The \"mother fish\": an armoured fish found in 2005 with an unborn baby still joined to it by an umbilical cord. It is the oldest known animal to give birth to live young.",
+      "track": [
+        {
+          "ma": 378,
+          "lon": 128.12,
+          "lat": -18.63
+        },
+        {
+          "ma": 380,
+          "lon": 129.91,
+          "lat": -18.32
+        },
+        {
+          "ma": 382,
+          "lon": 131.68,
+          "lat": -17.97
+        }
+      ]
+    },
+    {
+      "id": "cladoselache",
+      "name": "Cladoselache",
+      "emoji": "🦈",
+      "wikidata": "Q139096",
+      "lat": 39.4,
+      "lon": -83.6,
+      "fromMa": 372.2,
+      "toMa": 358.9,
+      "region": "Cleveland Shale, Ohio, USA",
+      "wiki": "Cladoselache",
+      "blurb": "One of the earliest shark-like fish, with a streamlined body like a modern mako. Some fossils still hold their last meal, swallowed tail first.",
+      "track": [
+        {
+          "ma": 358.9,
+          "lon": -32.25,
+          "lat": -28.19
+        },
+        {
+          "ma": 360,
+          "lon": -32.31,
+          "lat": -28.92
+        },
+        {
+          "ma": 370,
+          "lon": -32.31,
+          "lat": -33.36
+        },
+        {
+          "ma": 372.2,
+          "lon": -32.27,
+          "lat": -34.13
+        }
+      ]
+    },
+    {
+      "id": "pulmonoscorpius",
+      "name": "Pulmonoscorpius",
+      "emoji": "🦂",
+      "wikidata": "Q19888319",
+      "lat": 55.903975,
+      "lon": -3.616536,
+      "fromMa": 346.7,
+      "toMa": 330.9,
+      "region": "East Kirkton Quarry, West Lothian, Scotland",
+      "wiki": "Pulmonoscorpius",
+      "blurb": "One of the largest scorpions ever, over 70 cm long, hunting on land beside a volcanic lake. Like scorpions today, it breathed with book lungs.",
+      "track": [
+        {
+          "ma": 330.9,
+          "lon": 2.21,
+          "lat": -1.94
+        },
+        {
+          "ma": 340,
+          "lon": -0.51,
+          "lat": -4.63
+        },
+        {
+          "ma": 346.7,
+          "lon": -1.69,
+          "lat": -7.34
+        }
+      ]
+    },
+    {
+      "id": "lepidodendron",
+      "name": "Lepidodendron",
+      "emoji": "🌲",
+      "wikidata": "Q25539017",
+      "lat": 55.8767,
+      "lon": -4.3382,
+      "fromMa": 358.9,
+      "toMa": 251.9,
+      "region": "Fossil Grove, Victoria Park, Glasgow, Scotland",
+      "wiki": "Lepidodendron",
+      "blurb": "A \"scale tree\" of the coal forests, its bark covered in diamond-shaped leaf scars. At Glasgow's Fossil Grove, eleven stumps still stand where they grew about 330 million years ago.",
+      "track": [
+        {
+          "ma": 251.9,
+          "lon": 11.66,
+          "lat": 18.72
+        },
+        {
+          "ma": 260,
+          "lon": 13.65,
+          "lat": 18.17
+        },
+        {
+          "ma": 270,
+          "lon": 15.05,
+          "lat": 17.04
+        },
+        {
+          "ma": 280,
+          "lon": 13.61,
+          "lat": 14.06
+        },
+        {
+          "ma": 290,
+          "lon": 11.07,
+          "lat": 10.25
+        },
+        {
+          "ma": 300,
+          "lon": 9.65,
+          "lat": 6.91
+        },
+        {
+          "ma": 310,
+          "lon": 8.17,
+          "lat": 4.08
+        },
+        {
+          "ma": 320,
+          "lon": 5.11,
+          "lat": 1.18
+        },
+        {
+          "ma": 330,
+          "lon": 2.09,
+          "lat": -1.75
+        },
+        {
+          "ma": 340,
+          "lon": -0.91,
+          "lat": -4.72
+        },
+        {
+          "ma": 350,
+          "lon": -2.44,
+          "lat": -8.95
+        },
+        {
+          "ma": 358.9,
+          "lon": -3.15,
+          "lat": -13.07
+        }
+      ]
+    },
+    {
+      "id": "tullimonstrum",
+      "name": "Tully monster",
+      "emoji": "🐛",
+      "wikidata": "Q134944",
+      "lat": 41.321,
+      "lon": -88.346,
+      "fromMa": 315.2,
+      "toMa": 303.7,
+      "region": "Mazon Creek, Illinois, USA",
+      "wiki": "Tullimonstrum",
+      "blurb": "A soft-bodied sea animal with eyes on a crossbar and a long snout ending in a toothed claw. Francis Tully found it in 1955; scientists still argue over what kind of animal it was.",
+      "track": [
+        {
+          "ma": 303.7,
+          "lon": -21.55,
+          "lat": -2.89
+        },
+        {
+          "ma": 310,
+          "lon": -22.94,
+          "lat": -4.44
+        },
+        {
+          "ma": 315.2,
+          "lon": -24.55,
+          "lat": -5.95
+        }
+      ]
+    },
+    {
+      "id": "petrolacosaurus",
+      "name": "Petrolacosaurus",
+      "emoji": "🦎",
+      "wikidata": "Q132525",
+      "lat": 38.2828,
+      "lon": -95.2408,
+      "fromMa": 303,
+      "toMa": 301,
+      "region": "Garnett, Kansas, USA",
+      "wiki": "Petrolacosaurus",
+      "blurb": "A lizard-sized reptile, and one of the first with two openings behind each eye: the skull plan later shared by dinosaurs, crocodiles, lizards and birds.",
+      "track": [
+        {
+          "ma": 301,
+          "lon": -27.47,
+          "lat": -2.5
+        },
+        {
+          "ma": 303,
+          "lon": -27.61,
+          "lat": -2.78
+        }
+      ]
+    },
+    {
+      "id": "mesosaurus",
+      "name": "Mesosaurus",
+      "emoji": "🦎",
+      "wikidata": "Q132822",
+      "lat": -25.5,
+      "lon": -50.7,
+      "fromMa": 283.5,
+      "toMa": 273,
+      "region": "Irati Formation, southern Brazil",
+      "wiki": "Mesosaurus",
+      "blurb": "A slender swimming reptile with needle-like teeth, found in both Brazil and southern Africa. Alfred Wegener used it as evidence that the two continents were once joined.",
+      "track": [
+        {
+          "ma": 273,
+          "lon": -25.33,
+          "lat": -41.59
+        },
+        {
+          "ma": 280,
+          "lon": -27.92,
+          "lat": -44.23
+        },
+        {
+          "ma": 283.5,
+          "lon": -29.31,
+          "lat": -45.53
+        }
+      ]
+    },
+    {
+      "id": "glossopteris",
+      "name": "Glossopteris",
+      "emoji": "🌿",
+      "wikidata": "Q1801472",
+      "lat": -84.96666667,
+      "lon": 163.93333333,
+      "fromMa": 298.9,
+      "toMa": 251.9,
+      "region": "Mount Buckley, Beardmore Glacier, Antarctica",
+      "wiki": "Glossopteris",
+      "blurb": "A seed-bearing tree with tongue-shaped leaves that covered the southern supercontinent Gondwana. Captain Scott's polar party carried its fossils from Mount Buckley in 1912: proof that Antarctica was once green.",
+      "track": [
+        {
+          "ma": 251.9,
+          "lon": 70.79,
+          "lat": -81.4
+        },
+        {
+          "ma": 260,
+          "lon": 57.17,
+          "lat": -84.85
+        },
+        {
+          "ma": 270,
+          "lon": 19.77,
+          "lat": -87.63
+        },
+        {
+          "ma": 280,
+          "lon": -164.98,
+          "lat": -89.1
+        },
+        {
+          "ma": 290,
+          "lon": -179.15,
+          "lat": -84.93
+        },
+        {
+          "ma": 298.9,
+          "lon": -173.54,
+          "lat": -81.73
+        }
+      ]
+    },
+    {
+      "id": "moschops",
+      "name": "Moschops",
+      "emoji": "🦎",
+      "wikidata": "Q130737",
+      "lat": -32.35,
+      "lon": 22.583333333,
+      "fromMa": 264.4,
+      "toMa": 260,
+      "region": "Karoo Basin near Beaufort West, South Africa",
+      "wiki": "Moschops",
+      "blurb": "A stocky plant-eater with a very thick skull, perhaps for head-butting rivals. It was a therapsid, part of the group that later gave rise to mammals.",
+      "track": [
+        {
+          "ma": 260,
+          "lon": -32.53,
+          "lat": -59.97
+        },
+        {
+          "ma": 264.4,
+          "lon": -34.67,
+          "lat": -59.3
+        }
+      ]
+    },
+    {
+      "id": "gorgonops",
+      "name": "Gorgonops",
+      "emoji": "🦎",
+      "wikidata": "Q131690",
+      "lat": -32.949,
+      "lon": 25.816,
+      "fromMa": 260,
+      "toMa": 256.8,
+      "region": "Teekloof Formation, Karoo Basin, South Africa",
+      "wiki": "Gorgonops",
+      "blurb": "The first gorgonopsian ever named: a sabre-toothed hunter of the Permian Karoo, distant kin of the mammals. Gorgonopsians vanished in the Great Dying.",
+      "track": [
+        {
+          "ma": 256.8,
+          "lon": -29.97,
+          "lat": -63.18
+        },
+        {
+          "ma": 260,
+          "lon": -31.83,
+          "lat": -62.74
+        }
+      ]
+    },
+    {
+      "id": "astraspis",
+      "name": "Astraspis",
+      "emoji": "🐟",
+      "wikidata": "Q3014818",
+      "lat": 38.4467,
+      "lon": -105.228,
+      "fromMa": 467,
+      "toMa": 443,
+      "region": "Harding Sandstone, near Cañon City, Colorado, USA",
+      "wiki": "Astraspis",
+      "blurb": "A jawless fish in armour studded with star-shaped bumps: its name means \"star shield\". Charles Walcott named it in 1892, among the oldest fish fossils then known.",
+      "track": [
+        {
+          "ma": 443,
+          "lon": -68.99,
+          "lat": -13.88
+        },
+        {
+          "ma": 450,
+          "lon": -71.76,
+          "lat": -14.17
+        },
+        {
+          "ma": 460,
+          "lon": -75.74,
+          "lat": -14.22
+        },
+        {
+          "ma": 467,
+          "lon": -78.52,
+          "lat": -14
+        }
+      ]
     }
   ]
 }
