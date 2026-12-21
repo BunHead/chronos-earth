@@ -11,7 +11,16 @@ function play(start: number, reduced = false) {
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { tick = callback; return 1; });
   vi.stubGlobal('cancelAnimationFrame', vi.fn());
   vi.stubGlobal('window', { matchMedia: () => ({ matches: reduced }) });
-  vi.stubGlobal('document', { hidden: false, documentElement: { hasAttribute: () => false } });
+  const gradient = () => ({ addColorStop() {} });
+  const context = {
+    createRadialGradient: gradient, createLinearGradient: gradient,
+    scale() {}, translate() {}, rotate() {}, save() {}, restore() {},
+    beginPath() {}, moveTo() {}, lineTo() {}, fill() {}, fillRect() {},
+  };
+  vi.stubGlobal('document', {
+    hidden: false, documentElement: { hasAttribute: () => false },
+    createElement: () => ({ getContext: () => context }),
+  });
   const globe = { show: true, showGroundAtmosphere: true, material: undefined };
   const skyAtmosphere = { show: true };
   const primitives = new C.PrimitiveCollection();
@@ -22,9 +31,10 @@ function play(start: number, reduced = false) {
   const viewer = { camera, canvas, scene, entities, isDestroyed: () => false } as unknown as C.Viewer;
   const stages: number[] = [];
   const caps = [new C.Primitive(), new C.Primitive()];
-  const stop = formEarth(viewer, start, () => false, i => stages.push(i), vi.fn(), caps);
+  const seek = { current: null as ((seconds: number) => void) | null };
+  const stop = formEarth(viewer, start, () => false, i => stages.push(i), vi.fn(), caps, undefined, seek);
   return {
-    camera, canvas, caps, stages, stop, entities, scene,
+    camera, canvas, caps, seek, stages, stop, entities, scene,
     visibility: () => [globe.show, globe.showGroundAtmosphere, skyAtmosphere.show],
     advance(seconds: number) {
       for (let i = 0; i < seconds; i++) tick(now += 1000);
@@ -82,4 +92,20 @@ it('reframes only on stage changes and stops the flight on skip', () => {
   expect(intro.canvas.animate).toHaveBeenCalledTimes(2);
   intro.stop();
   expect(intro.camera.cancelFlight).toHaveBeenCalledOnce();
+});
+
+it('reuses one impact batch across seeks and releases it on exit', () => {
+  const intro = play(19.35);
+  const batch = intro.scene.primitives.get(1) as C.BillboardCollection;
+  const count = batch.length;
+  expect(batch.show).toBe(true);
+  intro.seek.current!(26);
+  expect(batch.show).toBe(false);
+  intro.seek.current!(19.35);
+  expect(intro.scene.primitives.get(1)).toBe(batch);
+  expect(batch.length).toBe(count);
+  expect(batch.show).toBe(true);
+  intro.stop();
+  expect(batch.isDestroyed()).toBe(true);
+  expect(intro.seek.current).toBeNull();
 });
