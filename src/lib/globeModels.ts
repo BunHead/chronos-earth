@@ -22,6 +22,8 @@ import WESTMINSTER_PLAN from '../data/westminster-plan.json';
 import BUCKINGHAM_PLAN from '../data/buckingham-plan.json';
 import { periodGround, periodTrees, PERIOD_GROUND_UNTIL } from './buckinghamGround';
 import * as Cesium from 'cesium';
+import { isRemadeArchetype } from './archetypeNote';
+import { embedMetres, footingHeight } from './archetypeGround';
 import { fitFor, curatedCovers } from './monumentFit';
 import { eclipseLightFactor } from './eclipseDim';
 import { yearToYearsBP, yearsBPToYear } from './timeScale';
@@ -705,6 +707,10 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
   if (!viewer || viewer.isDestroyed() || viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider) return;
   const id = entity.id;
   grounding.add(id);
+  const remade = isRemadeArchetype(p);
+  const terrain = viewer.terrainProvider;
+  // Do not flash a second pyramid on the summit while the ring loads.
+  if (remade && entity.model && !entity.model.show) entity.model.show = new Cesium.ConstantProperty(false);
   try {
     const widthM = fitFor(p.title, p.model).widthM;
     // A landform-sized model (Atlantis, 2.5 km) carries its own ground; it
@@ -713,7 +719,7 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
       baseGround.set(id, null);
       return;
     }
-    const R = p.baseRingM ?? widthM / 2 + 40;
+    const R = p.baseRingM ?? (remade ? widthM * .72 + 5 : widthM / 2 + 40);
     const dLat = 1 / 111_320;
     const dLon = 1 / (111_320 * Math.cos((p.lat * Math.PI) / 180));
     const cartos = [Cesium.Cartographic.fromDegrees(p.lon, p.lat)];
@@ -721,7 +727,22 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
       const a = (i / 12) * Math.PI * 2;
       cartos.push(Cesium.Cartographic.fromDegrees(p.lon + Math.cos(a) * R * dLon, p.lat + Math.sin(a) * R * dLat));
     }
-    const terrain = viewer.terrainProvider;
+    if (remade) {
+      // ArcGIS may fail individual tiles or the entire availability request.
+      // Use resident terrain for missing samples, never a default zero height.
+      const sampled = await Cesium.sampleTerrainMostDetailed(terrain, cartos).catch(() => undefined);
+      if (viewer.isDestroyed() || viewer.terrainProvider !== terrain) return;
+      const heights = cartos.map((c, i) => {
+        const h = sampled?.[i].height;
+        return h != null && Number.isFinite(h) ? h : viewer.scene.globe.getHeight(c) ?? NaN;
+      });
+      const ground = footingHeight(heights[0], heights.slice(1));
+      if (ground != null) {
+        baseGround.set(id, ground);
+        seat(entity, p);
+      }
+      return;
+    }
     const sampled = await Cesium.sampleTerrainMostDetailed(terrain, cartos);
     if (viewer.isDestroyed() || viewer.terrainProvider !== terrain) return; // era changed meanwhile
     const ring = sampled.slice(1).map((c) => c.height).filter(Number.isFinite).sort((a, b) => a - b);
@@ -735,6 +756,11 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
     /* terrain unavailable — the clamp stands */
   } finally {
     grounding.delete(id);
+    if (remade && entity.model && !viewer.isDestroyed()) {
+      entity.model.show = new Cesium.ConstantProperty(true);
+      if (viewer.terrainProvider !== terrain && entity.show) gate(entity, p);
+      viewer.scene.requestRender();
+    }
   }
 }
 
@@ -786,7 +812,8 @@ function seat(entity: Cesium.Entity, p: Placement): void {
   const mPerDeg = 111_320;
   const lat = p.lat + (t.northM ?? 0) / mPerDeg;
   const lon = p.lon + (t.eastM ?? 0) / (mPerDeg * Math.cos((p.lat * Math.PI) / 180));
-  const up = (t.upM ?? 0) - (p.sinkM ?? 0);
+  const embed = isRemadeArchetype(p) ? embedMetres(widthM) : 0;
+  const up = (t.upM ?? 0) - (p.sinkM ?? 0) - embed;
   const base = baseGround.get(entity.id);
   const position = Cesium.Cartesian3.fromDegrees(lon, lat, (base ?? 0) + up);
   entity.position = new Cesium.ConstantPositionProperty(position);
@@ -797,6 +824,7 @@ function seat(entity: Cesium.Entity, p: Placement): void {
   entity.model.scale = new Cesium.ConstantProperty((widthM / info.footprint) * (t.scale ?? 1));
   entity.model.heightReference = new Cesium.ConstantProperty(
     base != null ? Cesium.HeightReference.NONE
+      : embed ? Cesium.HeightReference.RELATIVE_TO_TERRAIN
       : up !== 0 ? Cesium.HeightReference.RELATIVE_TO_GROUND : Cesium.HeightReference.CLAMP_TO_GROUND,
   );
   syncSeat(entity);
@@ -838,7 +866,7 @@ export function reseatAll(): void {
   for (const { entity, p } of entities) {
     if (isDrapedModel(p.model)) entity.show = false;
     seat(entity, p);
-    if (isDrapedModel(p.model)) gate(entity, p);
+    if (isDrapedModel(p.model) || isRemadeArchetype(p)) gate(entity, p);
   }
   // The Ming wall's line samples the new terrain itself (lib/mingWallLine.ts).
   gateMingWall();

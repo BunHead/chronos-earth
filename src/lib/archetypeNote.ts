@@ -69,11 +69,14 @@ const NOTES: Record<string, string> = {
 
 /** The note for a model shown in the info panel, or null if it has none here. */
 export function archetypeNote(monument: { model: string; title?: string } | null | undefined): string | null {
-  if (!monument) return null;
+  return monument && isRemadeArchetype(monument) ? NOTES[monument.model] : null;
+}
+
+export function isRemadeArchetype(monument: { model: string; title?: string }): boolean {
   // The Giza pyramids' own pins carry their own note (InfoPanel), and on the
   // globe their curated true-metre models stand in place of the generic one.
-  if (monument.model === 'pyramid' && /\bgiza\b|khufu|khafre|menkaure/i.test(monument.title ?? '')) return null;
-  return NOTES[monument.model] ?? null;
+  if (monument.model === 'pyramid' && /\bgiza\b|khufu|khafre|menkaure/i.test(monument.title ?? '')) return false;
+  return Object.prototype.hasOwnProperty.call(NOTES, monument.model);
 }
 
 /** The models this note covers (for the tests). */

@@ -98,6 +98,7 @@ it('reuses one impact batch across seeks and releases it on exit', () => {
   const intro = play(19.35);
   const batch = intro.scene.primitives.get(1) as C.BillboardCollection;
   const count = batch.length;
+  expect(count).toBeLessThan(64);
   expect(batch.show).toBe(true);
   intro.seek.current!(26);
   expect(batch.show).toBe(false);
@@ -108,4 +109,16 @@ it('reuses one impact batch across seeks and releases it on exit', () => {
   intro.stop();
   expect(batch.isDestroyed()).toBe(true);
   expect(intro.seek.current).toBeNull();
+});
+
+it('forms a quarter-width Moon outside the Roche limit, clear of the +X view of Earth', () => {
+  const intro = play(24);
+  const moon = intro.entities.values[2];
+  const time = C.JulianDate.now();
+  const centre = moon.position!.getValue(time)!;
+  const earth = C.Ellipsoid.WGS84.maximumRadius;
+  expect(C.Cartesian3.magnitude(centre) / earth).toBeCloseTo(3.49, 2);
+  expect(centre.x).toBe(0);
+  expect(moon.ellipsoid!.radii!.getValue(time).x / earth).toBeCloseTo(.2724, 4);
+  intro.stop();
 });

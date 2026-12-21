@@ -1,4 +1,4 @@
-import { impactEffects } from './impact';
+import { ejecta, impactEffects, moonCentre, moonRadius } from './impact';
 import { globeEase, reducedMotion } from './motion';
 import * as C from 'cesium';
 import { duration, stageAt } from './deepTime';
@@ -87,11 +87,10 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
   // Theia grazes the upper limb at 19s. Match the shader hotspot above.
   const impactAngle = .89;
   const theia = body(() => orbit(impactAngle + (19-t)*.35, 1.12+(19-t)*.43, .69), 1900000, gold);
-  const moonAngle = () => impactAngle - (t-19)*.48;
-  const moon = body(() => orbit(moonAngle(), 1.53, .28), 1100000, C.Color.SILVER);
+  const moon = body(() => moonCentre, moonRadius, C.Color.SILVER);
   const moonRadii = new C.ConstantProperty(new C.Cartesian3());
   moon.ellipsoid!.radii = moonRadii;
-  const stills = [4, 13, 19.35, 27, 36, 46, 53];
+  const stills = [4, 13, 19.85, 27, 36, 46, 53];
   let elapsed = start;
   let lastStage = -1;
   function point(grain: C.PointPrimitive, a: number, r: number, z: number, size: number, color: C.Color, alpha: number) {
@@ -113,7 +112,7 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
     theia.show = t >= 16 && t < 20;
     moon.show = t > 22 && t < 55;
     if (moon.show) {
-      const radius = 1100000 * ease((t-22)/2);
+      const radius = moonRadius * ease((t-22)/2);
       moonRadii.setValue(C.Cartesian3.fromElements(radius, radius, radius, scratch));
     }
     function drawGrain(grain: C.PointPrimitive, i: number) {
@@ -139,17 +138,12 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
         point(grain, angle, radius, z, tail ? 9-tail*.5 : 8+flare*10,
           tail === 0 ? whiteHot : tail < 5 ? gold : ember, (1-tail/16)*ease(u*5));
       } else if (t >= 19 && t < 24) {
-        const age = t-19;
-        const gather = ease((age-1)/3.5);
-        const reach = (1-Math.exp(-age*4))*f*f;
-        const scatter = Math.sin(i*i*31.7)*(.045+.32*reach);
-        const angle = .89 + reach*.42 + spread*.18;
-        point(grain, angle+(moonAngle()-angle)*gather,
-          1.02+reach*1.32+(.51-reach*1.32)*gather,
-          .28+(.29+.37*reach+scatter)*(1-gather),
-          (i%8 ? 1+i%3 : 8+f*12)*(1-.7*gather),
-          f<.45 ? whiteHot : i%3 ? ember : gold,
-          (i%8 ? .95 : .1)*(1-ease((age-4))));
+        grain.show = true;
+        grain.position = ejecta(t, f, spread, scratch);
+        const halo = i % 8 === 0;
+        grain.pixelSize = halo ? 12 + f*13 : 2 + i%3;
+        const heat = halo ? ember : Math.abs(spread) < .35 ? whiteHot : i%3 ? ember : gold;
+        grain.color = C.Color.fromAlpha(heat, (halo ? .12 : .95)*(1-ease(t-23)), tint);
       } else {
         grain.show = false;
       }
@@ -162,12 +156,12 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
         arrival = viewer.canvas?.animate([{ opacity: .65 }, { opacity: 1 }],
           { duration: 480, easing: 'ease-out' });
       }
-      // Frame the wide disc and lunar debris, then move closer as Earth cools.
+      // Keep the lunar orbit broadside. On portrait screens width limits the view.
       const aspect = viewer.canvas.clientWidth / viewer.canvas.clientHeight || 1;
-      const heights = [32, 24, Math.max(30, 29/aspect), 24, 22, 20, 18];
+      const height = stage < 2 ? [32, 24][stage] : Math.max(37, 37/aspect);
       viewer.camera?.flyTo({
         destination: C.Cartesian3.fromDegrees(
-          stage === 2 ? 0 : 10 + stage * 4, stage === 2 ? 0 : 25, heights[stage] * 1e6),
+          stage >= 2 ? 0 : 10 + stage * 4, stage >= 2 ? 0 : 25, height * 1e6),
         duration: quiet ? 0 : 1.2,
         easingFunction: globeEase,
       });

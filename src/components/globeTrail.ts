@@ -22,25 +22,45 @@ export function drawTrail(viewer: C.Viewer, { stops, vehicle }: GlobeTrail, init
     <circle cx="24" cy="24" r="26" fill="#ffedbb"/>${vehicles[vehicle]}</svg>`;
   const marker = viewer.entities.add({
     id: 'life-trail-location',
-    billboard: { image: 'data:image/svg+xml,' + encodeURIComponent(svg), width: 44, height: 44 },
+    billboard: { image: 'data:image/svg+xml,' + encodeURIComponent(svg), width: 44, height: 44, pixelOffset: new C.Cartesian2(0, -33) },
   });
-  const dots = viewer.scene.primitives.add(new C.PointPrimitiveCollection()) as C.PointPrimitiveCollection;
+  const lines = viewer.scene.primitives.add(new C.PolylineCollection()) as C.PolylineCollection;
+  const crosses = viewer.scene.primitives.add(new C.BillboardCollection()) as C.BillboardCollection;
+  const cross = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32"
+    fill="none" stroke-linecap="round">
+    <path id="x" d="M6 5Q14 15 26 26M5 25Q16 17 25 6" stroke="white" stroke-width="8"/>
+    <path d="M6 5Q14 15 26 26M5 25Q16 17 25 6" stroke="#961421" stroke-width="5"/>
+  </svg>`;
   const coords = stops.map(s => C.Cartographic.fromDegrees(s.lon, s.lat));
   const legs = coords.slice(1).map((end, i) => new C.EllipsoidGeodesic(coords[i], end));
-  const samples: { at: number; dot: C.PointPrimitive }[] = [];
   function position(at: number) {
     const i = Math.floor(at);
-    const p = legs[i]?.surfaceDistance ? legs[i].interpolateUsingFraction(at - i) : coords[i];
-    return C.Cartesian3.fromRadians(p.longitude, p.latitude, 8000);
+    const leg = legs[i];
+    const u = at - i;
+    const p = leg?.surfaceDistance && u ? leg.interpolateUsingFraction(u) : coords[i];
+    const surface = C.Cartesian3.fromRadians(p.longitude, p.latitude, 8000);
+    if (!u || !leg.surfaceDistance) return surface;
+    // Bow smoothly across the great-circle plane. The ship follows the same ink.
+    const normal = C.Cartesian3.cross(C.Cartesian3.fromRadians(coords[i].longitude, coords[i].latitude),
+      C.Cartesian3.fromRadians(coords[i+1].longitude, coords[i+1].latitude), new C.Cartesian3());
+    C.Cartesian3.normalize(normal, normal);
+    C.Cartesian3.multiplyByScalar(normal, .065 * leg.surfaceDistance * Math.sin(Math.PI*u), normal);
+    const bowed = C.Cartographic.fromCartesian(C.Cartesian3.add(surface, normal, surface));
+    return C.Cartesian3.fromRadians(bowed.longitude, bowed.latitude, 8000);
   }
+  const marks = stops.map((_, i) => crosses.add({
+    position: position(i), image: 'data:image/svg+xml,' + encodeURIComponent(cross), width: 22, height: 22,
+  }));
+  const ink = () => C.Material.fromType('PolylineOutline', {
+    color: C.Color.fromCssColorString('#961421'), outlineColor: C.Color.WHITE, outlineWidth: 2,
+  });
+  const dashes: { at: number; line: C.Polyline }[] = [];
   legs.forEach((leg, i) => {
-    const count = Math.ceil(leg.surfaceDistance / 140000);
+    const count = Math.ceil(leg.surfaceDistance / 245000);
     for (let j = 0; j < count; j++) {
-      const at = i + j / count;
-      samples.push({ at, dot: dots.add({
-        position: position(at), pixelSize: 6, color: C.Color.fromCssColorString('#b62119'),
-        outlineColor: C.Color.fromCssColorString('#fff1bf'), outlineWidth: 2,
-      }) });
+      const at = i + (j + .5) / count;
+      const positions = [-.33, 0, .33].map(offset => position(at + offset/count));
+      dashes.push({ at, line: lines.add({ positions, width: 5, material: ink() }) });
     }
   });
 
@@ -49,7 +69,8 @@ export function drawTrail(viewer: C.Viewer, { stops, vehicle }: GlobeTrail, init
   function paint(at: number) {
     current = at;
     marker.position = new C.ConstantPositionProperty(position(at));
-    for (const { dot, at: threshold } of samples) dot.show = threshold < at;
+    for (const dash of dashes) dash.line.show = dash.at <= at;
+    marks.forEach((mark, i) => { mark.show = i <= at; });
     viewer.scene.requestRender();
   }
   paint(initial);
@@ -72,7 +93,8 @@ export function drawTrail(viewer: C.Viewer, { stops, vehicle }: GlobeTrail, init
       cancelAnimationFrame(frame);
       if (viewer.isDestroyed()) return;
       viewer.entities.remove(marker);
-      viewer.scene.primitives.remove(dots);
+      viewer.scene.primitives.remove(lines);
+      viewer.scene.primitives.remove(crosses);
       viewer.scene.requestRender();
     },
   };
