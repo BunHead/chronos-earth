@@ -1,6 +1,7 @@
 import { stages } from '../lib/deepTime';
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { formatTime, OLDEST_BP, parseYear, posToYearsBP, yearToYearsBP, yearsBPToPos, yearsBPToYear } from '../lib/timeScale';
+import { formatTime, getEra, OLDEST_BP, parseYear, posToYearsBP, yearToYearsBP, yearsBPToPos, yearsBPToYear } from '../lib/timeScale';
+import { lifeDateLabel, lifeMilestoneBP, lifeMilestonesAt, lifeMilestonesBetween } from '../lib/palaeozoicLife';
 import type { Fauna, TimelineEvent } from '../lib/types';
 
 export class GlobeBoundary extends Component<{ children: ReactNode; onFailure: () => void }, { failed: boolean }> {
@@ -53,6 +54,11 @@ export function TextHistory({ trails, yearsBP, onChange, events, fauna, onGlobe,
     e.startYear <= year + margin && (e.endYear ?? e.startYear) >= year - margin
   ).sort((a, b) => Math.abs(a.startYear - year) - Math.abs(b.startYear - year) || a.name.localeCompare(b.name)), [events, year, margin]);
   const creatures = fauna.filter(f => yearsBP / 1e6 <= f.fromMa && yearsBP / 1e6 >= f.toMa);
+  // Deep Time's turning points across the whole geological period shown, so
+  // the Great Dying is listed (and one button away) anywhere in the Permian.
+  const era = getEra(yearsBP);
+  const lifeHere = era?.kind === 'geological' ? lifeMilestonesBetween(era.startBP, era.endBP) : [];
+  const lifeNow = new Set(lifeMilestonesAt(yearsBP).map(m => m.id));
   const [limit, setLimit] = useState(50);
   const change = (bp: number) => { setLimit(50); onChange(bp); };
 
@@ -98,6 +104,11 @@ export function TextHistory({ trails, yearsBP, onChange, events, fauna, onGlobe,
         {e.wikidataId && <> · <a href={'https://www.wikidata.org/wiki/' + encodeURIComponent(e.wikidataId)}>Wikidata record for {e.name}</a></>}
       </li>)}</ul>}
     {nearby.length > limit && <button type="button" onClick={() => setLimit(n => n + 50)}>Show 50 more events</button>}
-    {creatures.length > 0 && <><h2>Prehistoric life at this time</h2><ul>{creatures.map(f => <li key={f.id}>{f.name} — {f.region}</li>)}</ul></>}
+    {lifeHere.length > 0 && era && <><h2>Turning points of life in the {era.name}</h2><ul>{lifeHere.map(m => <li key={m.id}>
+      <strong>{m.label}</strong>{lifeNow.has(m.id) && <> (now)</>} — {lifeDateLabel(m)}. {m.summary}{' '}
+      <button type="button" onClick={() => change(lifeMilestoneBP(m))}>Go to {m.label}</button>{' '}
+      <a href={m.sourceUrl}>Source: {m.sourceLabel}</a>
+    </li>)}</ul></>}
+    {creatures.length > 0 && <><h2>Prehistoric life at this time</h2><ul>{creatures.map(f => <li key={f.id}>{f.name} — {f.region} ({f.fromMa} to {f.toMa} million years ago)</li>)}</ul></>}
   </main>;
 }

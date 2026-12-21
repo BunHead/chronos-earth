@@ -79,3 +79,40 @@ test('fold and restore the resized timeline without losing keyboard focus', asyn
   await expect(bar.getByRole('slider')).toBeVisible();
   expect(await bar.evaluate(el => el.offsetHeight)).toBe(height);
 });
+
+test('pre-dinosaur life: the Great Dying, scrubbed both ways and in the text view', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?time=251941000');
+  const bar = page.locator('.timeline');
+  const slider = bar.getByRole('slider', { name: /Timeline —/ });
+  const chip = bar.getByRole('button', { name: /Life milestone: The Great Dying/ });
+  await expect(chip).toBeVisible();
+  await expect(slider).toHaveAttribute('aria-valuetext', /Permian era, The Great Dying/);
+  // The readout row the life chip joins. (The minimap's battle pins predate
+  // this and crowd the recent end of the bar below the WCAG 2.2 target size;
+  // they are left for their own change.)
+  const wcag = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
+  const audit = await new AxeBuilder({ page }).include('.timeline-top').withTags(wcag).analyze();
+  expect(audit.violations).toEqual([]);
+
+  // Back into the Carboniferous and forward again: the milestone leaves and returns.
+  await slider.focus();
+  await slider.press('ArrowLeft');
+  await expect(slider).not.toHaveAttribute('aria-valuetext', /Great Dying/);
+  await expect(chip).toBeHidden();
+  await slider.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuetext', /The Great Dying/);
+
+  await chip.click();
+  await expect(page.getByRole('heading', { name: /The Great Dying/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Burgess, Bowring & Shen 2014/ }).first()).toBeVisible();
+  const panelAudit = await new AxeBuilder({ page }).include('.info-panel').withTags(wcag).analyze();
+  expect(panelAudit.violations).toEqual([]);
+
+  await page.getByRole('button', { name: 'Text view' }).click();
+  await expect(page.getByRole('heading', { name: 'Turning points of life in the Permian' })).toBeVisible();
+  await expect(page.getByText(/Glossopteris — Mount Buckley/)).toBeVisible();
+  await page.getByRole('button', { name: 'Go to The Great Dying' }).click();
+  await expect(page.getByRole('listitem').filter({ hasText: 'The Great Dying' })).toContainText('(now)');
+  await expect(page.getByText("Timeline: 252 Mya")).toBeVisible();
+});

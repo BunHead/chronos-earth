@@ -1762,6 +1762,38 @@ a.credit-link:focus-visible {
   }
 }
 
+/* The turning point of Deep Time life under the playhead (lib/palaeozoicLife).
+   A real button: it opens the milestone's panel. 24px tall at least (WCAG 2.2
+   target size); gold border and text on the dark bar, never colour alone —
+   the emoji and the words say what it is. */
+.timeline-readout .life-chip {
+  align-self: flex-start;
+  margin-top: 4px;
+  min-height: 24px;
+  max-width: 260px;
+  padding: 2px 8px;
+  border: 1px solid #ffd27f;
+  border-radius: 12px;
+  background: rgba(255, 210, 127, 0.12);
+  color: #ffe2a8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.timeline-readout .life-chip:hover {
+  background: rgba(255, 210, 127, 0.24);
+}
+
+.timeline-readout .life-chip:focus-visible {
+  outline: 2px solid #ffe2a8;
+  outline-offset: 2px;
+}
+
 /* Transport controls (play / pause / step / speed) */
 .transport {
   display: flex;

@@ -18,12 +18,7 @@ import { readableLabel } from '../lib/labelStyle';
 import type { PanelContent } from '../lib/types';
 import { faunaIcon } from '../lib/markerIcons';
 import { horizonCheck, onCameraTurn } from '../lib/horizon';
-
-interface TrackPoint {
-  ma: number;
-  lon: number;
-  lat: number;
-}
+import { trackPos } from '../lib/faunaTrack';
 
 export interface FaunaEntry {
   id: string;
@@ -40,35 +35,13 @@ export interface FaunaEntry {
   wiki: string;
   /** Wikidata Q-id of the animal (newer rows only). */
   wikidata?: string;
-  track?: TrackPoint[];
+  track?: Array<{ ma: number; lon: number; lat: number }>;
 }
 
 /** "0.01" Ma -> "10,000 years ago"; "66" -> "66 million years ago". */
 function maLabel(ma: number): string {
   if (ma >= 1) return `${Math.round(ma)} million years ago`;
   return `${Math.round(ma * 1_000_000).toLocaleString()} years ago`;
-}
-
-/** Interpolate the reconstructed position at `ma` along the animal's track. */
-function trackPos(entry: FaunaEntry, ma: number): [number, number] {
-  const track = entry.track;
-  if (!track || track.length === 0) return [entry.lon, entry.lat];
-  if (ma <= track[0].ma) return [track[0].lon, track[0].lat];
-  const last = track[track.length - 1];
-  if (ma >= last.ma) return [last.lon, last.lat];
-  for (let i = 0; i < track.length - 1; i++) {
-    const a = track[i];
-    const b = track[i + 1];
-    if (ma >= a.ma && ma <= b.ma) {
-      const f = (ma - a.ma) / (b.ma - a.ma || 1);
-      // Take the short way around if the segment crosses the dateline.
-      let dLon = b.lon - a.lon;
-      if (dLon > 180) dLon -= 360;
-      if (dLon < -180) dLon += 360;
-      return [a.lon + dLon * f, a.lat + (b.lat - a.lat) * f];
-    }
-  }
-  return [entry.lon, entry.lat];
 }
 
 /** A steady colour per animal, so its range and its border match. */

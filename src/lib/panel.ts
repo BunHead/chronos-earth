@@ -2,6 +2,7 @@
  * panel.ts — convert domain objects (sites, polities, battles) into the generic
  * PanelContent shape the InfoPanel renders.
  */
+import { faunaMidMa, trackPos } from './faunaTrack';
 import type { AncientSite, Battle, EventCategory, Fauna, PanelContent, PanelSection, TimelineEvent } from './types';
 import { evidenceForBattle, evidenceForEvent, evidenceForSite } from './evidence';
 import { isBattleRejected, isModelRejected } from './review';
@@ -580,8 +581,15 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
 }
 
 /** Convert a prehistoric creature into panel content (live Wikipedia photo + text). */
-export function faunaToPanel(f: Fauna): PanelContent {
+/**
+ * `ma` is the moment shown (millions of years ago): "Fly here" goes to where
+ * the find site lay THEN, where the globe marker stands, not to the modern
+ * spot on a planet whose continents have since moved. Defaults to the middle
+ * of the animal's range, where a search pick sets the timeline.
+ */
+export function faunaToPanel(f: Fauna, ma: number = faunaMidMa(f)): PanelContent {
   const wiki = `https://en.wikipedia.org/wiki/${encodeURIComponent(f.wiki.replace(/ /g, '_'))}`;
+  const [lon, lat] = trackPos(f, Math.min(f.fromMa, Math.max(f.toMa, ma)));
   return {
     feature: `fauna:${f.id}`,
     kicker: 'Prehistoric life',
@@ -590,7 +598,7 @@ export function faunaToPanel(f: Fauna): PanelContent {
     wikiTitle: f.wiki,
     summary: f.blurb,
     links: [{ label: `Read about ${f.name} on Wikipedia`, url: wiki }],
-    fly: { lon: f.lon, lat: f.lat, altitude: 6_000_000 },
+    fly: { lon, lat, altitude: 6_000_000 },
   };
 }
 
