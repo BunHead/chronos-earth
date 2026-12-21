@@ -1,4 +1,5 @@
 import { startWindowDrag } from '../lib/windowDrag';
+import { SCAN_CREDITS } from '../lib/scanCredits';
 import { PATREON_URL } from '../lib/manifest';
 import { useModalDialog } from '../lib/modalDialog';
 
@@ -199,6 +200,18 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               <b>Monument stone &amp; ground textures:</b>{' '}
               <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven</a>{' '}
               (CC0 — large_sandstone_blocks, old_stone_wall, dry_ground_01).
+            </li>
+            <li>
+              <b>Third-party 3D models</b> (each also credited in its info panel), all{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+              , simplified for the globe:
+              <ul>
+                {SCAN_CREDITS.map((c) => (
+                  <li key={c.href}>
+                    <a href={c.href} target="_blank" rel="noopener noreferrer">'{c.title}'</a> by {c.author} ({c.use})
+                  </li>
+                ))}
+              </ul>
             </li>
           </ul>
 

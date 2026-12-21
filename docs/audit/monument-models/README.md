@@ -12,6 +12,7 @@ or models. Everything it adds lives under `docs/audit/monument-models/`.
 | 3. Contact sheets with 1–5 scores and a rubric | [Section 3](#3-scoring-rubric) (rubric), [Section 4](#4-contact-sheets) (sheets) |
 | 4. Top 15 models to redo, with rationale | [Section 6](#6-top-15-models-to-redo) |
 | 5. Reusable remake brief template | [`remake-brief-template.md`](remake-brief-template.md) |
+| Follow-up: the top three remade | [Section 9](#9-follow-up-the-top-three-remade-19-december-2026) and [`briefs/`](briefs/) |
 
 ## Summary
 
@@ -549,6 +550,25 @@ dated stages, evidence labels), architectural detail, scale and proportions (wit
 for each documented dimension), free and open assets only, WCAG 2.2 AA, the performance
 budget, and the review gates. Copy it to `briefs/<model-id>.md` and have it reviewed
 before building.
+
+## 9. Follow-up: the top three remade (19 December 2026)
+
+Acted on in branch `claude/nice-wright-1uwx6h`. The scores in sections 5 and 6 are left as
+audited: re-scoring is the reviewer's job ([brief, section 8](remake-brief-template.md#8-review-gates-all-must-pass)).
+
+![Before and after, 3/4 view from the south-east. Pyramids: the old three identical cones beside the new generic Fifth Dynasty complex, the six-step Step Pyramid of Djoser, the Bent Pyramid with its change of slope, the Red Pyramid, the steep marble Pyramid of Cestius and a row of steep Nubian pyramids at Meroë. Castles: the old 17 m toy castle beside a moated stone enclosure castle with a keep, an oval Iron Age hill fort with two ramparts and roundhouses, and a Roman fort with red-roofed barracks. Amphitheatres: the old Colosseum clone beside a low earth-banked amphitheatre, the two-storey Arena of Nîmes and three-storey El Jem. Routing: the ziggurat Sacré-Cœur used to get, beside its own domed basilica.](contact-sheets/remake-2026-12.jpg)
+
+| Audit item | What changed | Where |
+| --- | --- | --- |
+| Rank 1, `pyramid` | Six true-metre models: the generic complex (Sahure-sized), Djoser, Bent, Red, Cestius, a Meroë row. One piece each. | [`briefs/pyramid.md`](briefs/pyramid.md), `src/components/pyramids.ts` |
+| Rank 2, `castle` | Three forms: stone enclosure castle (120 m), Iron Age hill fort, Roman fort. Palaces and walls get no model. | [`briefs/castle.md`](briefs/castle.md), `src/components/castles.ts` |
+| Rank 3, `amphitheatre` | Three forms: earth-banked (generic), Nîmes (two storeys), El Jem (three). Real arches. The unused stage files retired. | [`briefs/amphitheatre.md`](briefs/amphitheatre.md), `src/components/amphitheatres.ts` |
+| 7.1 routing | Every row in the table fixed, in `panel.ts` and `monument-archetype.mjs` together. Sacré-Cœur gets its own domed basilica (`sacreCoeur.ts`); Cœur Défense gets none. The megalith default is gone. | `src/lib/archetypeRemake.test.ts` |
+| 7.2 piece budget | Fleet **1,799 → 1,772** of the `< 1,800` cap, with no superseded model retired. | `src/lib/modelFiles.test.ts` |
+| 7.3 credits | The six CC BY 4.0 models are in `NOTICE` and on the About panel (`lib/scanCredits.ts`). | `NOTICE` |
+| 7.4 accessibility | Every remade model has an info-panel note saying what it shows and whether it is generic, in full-strength text; axe (WCAG 2.2 AA) passes on it. | `lib/archetypeNote.ts`, `e2e/archetype-note.spec.ts` |
+
+Still open: geo renders on the real sites, reviewer scoring, and the rest of the top 15.
 
 ## Appendix: reproducing this audit
 
