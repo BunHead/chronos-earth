@@ -1,0 +1,67 @@
+.impact-review {
+  height: 100dvh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(380px, 37vw);
+  background: #070b12;
+  color: #fafafa;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+.impact-review section {
+  padding: 3vw;
+  align-self: center;
+}
+.impact-review strong {
+  color: #ffbe81;
+  letter-spacing: .1em;
+  font-size: .8rem;
+  text-transform: uppercase;
+}
+.impact-review :is(h1,h2) {
+  margin: .3rem 0 1rem;
+  line-height: 1.2;
+  color: inherit;
+}
+.impact-review h1 { font-size: clamp(1.6rem, 3vw, 3rem); }
+.impact-review img { display: block; width: 100%; border-radius: 10px; }
+.impact-review section img { max-height: 72dvh; object-fit: contain; }
+.impact-review .info-panel.open {
+  position: static;
+  width: auto;
+  max-width: none;
+  overflow: visible;
+  padding: clamp(16px, 2vw, 32px);
+  background: #121b28;
+  transform: none;
+  transition: none;
+  overflow-wrap: anywhere;
+}
+.impact-review .impact-detail {
+  overflow: hidden; border-radius: 8px;
+  margin-bottom: 24px;
+  aspect-ratio: 2;
+}
+.impact-review .impact-detail img {
+  transform: scale(2.2);
+}
+.impact-review p { color: #cbd7e7; }
+.impact-steps { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 12px; }
+.impact-review button {
+  width: 100%;
+  flex: 1 1 7rem;
+  min-height: 48px;
+  background: #1d3046;
+  color: white;
+  border: 1px solid #92a7bf;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+.impact-review button[aria-pressed=true] { background: #ffbe81; color: #141923; }
+.impact-review button:hover { text-decoration: underline; }
+.impact-review button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .impact-review { display: block; }
+  .impact-review section { padding: 16px; }
+  .impact-review .impact-detail { display: none; }
+}
