@@ -17,6 +17,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Hastings header, keyboard controls and fullscreen restoration', async ({ page }) => {
+  test.setTimeout(600_000); // Software WebGL can take several minutes on shared runners.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const search = page.getByRole('combobox', { name: /Search people/ });
   await search.fill('Hastings');
@@ -41,8 +43,24 @@ test('Hastings header, keyboard controls and fullscreen restoration', async ({ p
   await page.keyboard.press('Enter');
   await expect(page.locator('.battle-hud')).toBeHidden();
   await expect(page.locator('.border-legend')).toBeHidden();
-  await page.getByRole('button', {name:'Sky & Weather'}).click();
-  await expect(page.getByRole('slider', { name: /Time of day/ })).toBeVisible();
+  const sky = page.getByRole('button', {name:'Sky & Weather'});
+  const dial = page.getByRole('slider', { name: /Time of day/ });
+  await expect(sky).toHaveAttribute('aria-expanded', 'true');
+  await expect(dial).toBeVisible();
+  const box = (await dial.boundingBox())!;
+  // Click just outside the track to avoid grabbing the moon handle.
+  for (const [x, y, hour] of [[12,80,6], [80,12,12], [148,80,18], [80,148,0]]) {
+    await page.mouse.click(box.x + x * box.width / 160, box.y + y * box.height / 160);
+    await expect.poll(async () => Math.round(Number(await dial.getAttribute('aria-valuenow'))) % 24).toBe(hour);
+    const sun = dial.locator('.ring-sun');
+    for (const [axis, coordinate] of [['cx', x], ['cy', y]] as const) {
+      const expected = 80 + (coordinate - 80) * 58 / 68;
+      expect(Math.abs(Number(await sun.getAttribute(axis)) - expected)).toBeLessThan(2);
+    }
+  }
+  await sky.press('Space');
+  await expect(dial).toBeHidden();
+  await expect(sky).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('button', {name:'Exit fullscreen'}).click();
   await expect(page.locator('.battle-hud')).toBeVisible();
   await expect(search).toBeHidden();
@@ -93,6 +111,7 @@ test('browser fullscreen follows display mode and permits restoring the UI', asy
   await expect(header).toBeVisible();
   await display(true);
   await expect(header).toBeHidden();
+  await expect(page.getByRole('button', {name:'Sky & Weather'})).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('button', {name: /Restore controls/}).click();
   await expect(header).toBeVisible();
   await display(false);

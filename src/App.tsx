@@ -374,6 +374,10 @@ export default function App() {
   const [skyOpen, setSkyOpen] = useState(false);
   const toggleSky = () => setSkyOpen(open => !open);
   const view = useGlobeView(skyOpen, toggleSky);
+  const immersiveBattle = view.immersive && globeBattle !== null;
+  useEffect(() => {
+    if (immersiveBattle) setSkyOpen(true);
+  }, [immersiveBattle]);
   // Refit whenever the header returns (including after Intro or Text view).
   const brandRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
