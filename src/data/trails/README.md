@@ -1,9 +1,10 @@
 # Life Trails
 
 Add an entry to ../trails.json keyed by the person's existing core index event ID.
-Use their display name and first year. Put the ordered stop array in a matching
-ID.json file here. Vite builds each file as a separate chunk, fetched only when
-selected. No tile rebuild or Cesium changes are needed.
+Include name, start year and vehicle key (longship or caravel). Add new SVGs to
+the vehicles map in src/components/globeTrail.ts. Put the stops in a matching
+ID.json file here. The small stop arrays are bundled for immediate timeline
+scrubbing. No tile rebuild is needed.
 
 Each stop has a calendar year (integer), lat and lon (decimal degrees), place,
 short plain English label, evidence ("Fact" or "Theory"), source citation and

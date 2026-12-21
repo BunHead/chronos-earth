@@ -1049,16 +1049,22 @@ export default function App() {
     setYearsBP(bp);
   };
 
-  const trail = useLifeTrail(Math.round(yearsBPToYear(yearsBP)), year => {
+  const trail = useLifeTrail(yearsBPToYear(yearsBP), year => {
     setActiveTour(null);
     handlePickYear(year);
     setZoomIdx(0);
-  }, isPlaying);
-  const [choosingTrail, setChoosingTrail] = useState(false);
+  }, isPlaying || !!panel || !!activeTour || view.hidden, textMode || globeFailed, stops => {
+    // Only explicit selections move the camera. Scrubbing leaves it alone.
+    const bounds = (axis: 'lat' | 'lon') => stops.map(stop => stop[axis]);
+    const midpoint = (values: number[]) => (Math.min(...values) + Math.max(...values)) / 2;
+    globeRef.current?.flyTo(midpoint(bounds('lon')), midpoint(bounds('lat')), 10500000);
+  });
+  const showTrail = !!trail.person && !panel && !view.hidden && !activeTour && !textMode && !globeFailed;
+  useEscape(trail.close, showTrail);
   const selectPanel = (content: PanelContent) => {
-    const selectedTrail = trail.pick(content.event?.id);
+    if (trail.pick(content.event?.id)) return true;
     setPanel(content);
-    return selectedTrail;
+    return false;
   };
 
   // Search picks from the imported world: jump the timeline, fly there, open the panel.
@@ -1364,7 +1370,8 @@ export default function App() {
       <Globe
         ref={globeRef}
         currentYearsBP={heavyYearsBP}
-        lifePath={trail.path}
+        lifeTrail={trail.person}
+        trailProgress={trail.progress}
         timelinePlaying={isPlaying}
         cameraLocked={Boolean(timeRift)}
         intro={intro} paused={paused} onProgress={setSeconds} endIntro={endIntro}
@@ -1471,7 +1478,7 @@ export default function App() {
         {intro === null && <AppMenu
           onTrails={() => {
             closePanel();
-            setChoosingTrail(true);
+            trail.pick(trail.person?.id ?? 'q42838');
             requestAnimationFrame(() => trail.picker.current?.focus());
           }}
           tours={tours}
@@ -1752,14 +1759,6 @@ export default function App() {
         )}
       </div>
 
-      {(choosingTrail || trail.id) && !view.hidden && <div className="trail-card">
-        {trail.controls}
-        <button aria-label="Close Life Trails" onClick={() => {
-          trail.open('');
-          setChoosingTrail(false);
-          document.querySelector<HTMLButtonElement>('button[aria-label="Journeys"]')?.focus();
-        }}>Close</button>
-      </div>}
       <Tours
         active={activeTour}
         step={tourStep}
@@ -1768,11 +1767,12 @@ export default function App() {
       />
 
       <InfoPanel
+        trail={showTrail ? trail.controls : null}
         year={Math.round(yearsBPToYear(yearsBP))}
         onSeekYear={year => seekEvent(yearToYearsBP(year))}
         content={panel}
         tone={tone}
-        onClose={closePanel}
+        onClose={showTrail ? trail.close : closePanel}
         onFly={(c) => {
           if (!c.fly) return;
           // Flying to an event always shows its pin, however quiet it is.

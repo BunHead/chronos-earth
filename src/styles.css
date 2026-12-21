@@ -2228,8 +2228,11 @@ a.credit-link:focus-visible {
  * ------------------------------------------------------------------ */
 /* Grow the timeline and split minimap (top) / ribbon (bottom) so the photo
    circles can rise into the space between. */
+.app:has(.timeline.zoomed) {
+  --zoomed-height: max(320px, var(--timeline-height));
+}
 .timeline.zoomed {
-  height: max(320px, var(--timeline-height));
+  height: var(--zoomed-height);
 }
 .timeline.zoomed .track-wrap {
   justify-content: space-between;
@@ -3791,16 +3794,14 @@ a.credit-link:focus-visible {
   }
 }
 
-.trail-card {
-  position: absolute;
-  top: 18%;
-  left: 12px;
-  width: min(21rem, calc(100% - 24px));
-  max-height: 48%;
-  overflow: auto;
-  z-index: 15;
-}
-.trail-card, .text-history .life-trail {
+.info-panel:has(.trail-panel) { bottom: var(--zoomed-height, var(--timeline-height)); }
+.trail-panel { font-size: max(1rem, 16px); }
+.trail-panel .info-title { padding-right: 36px; }
+.life-trail figure { margin: 0 0 12px; }
+.life-trail img { display: block; width: 100%; height: min(28vh, 270px); object-fit: contain; background: #091728; }
+.life-trail small { font-size: .9375rem; }
+.life-trail {
+  overflow-wrap: anywhere;
   background: #102239;
   color: #fff;
   border: 1px solid #95adc6;
@@ -3814,7 +3815,7 @@ a.credit-link:focus-visible {
 .life-trail p { margin: 6px 0; }
 .life-trail b, .life-trail a, .text-history .life-trail a { color: #ffe08a; }
 .trail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-.trail-card button, .life-trail select, .text-history .life-trail button {
+.life-trail select, .life-trail button {
   color: white;
   background: #203e60;
   border: 1px solid #a5bfd9;
@@ -3824,9 +3825,8 @@ a.credit-link:focus-visible {
   padding: 4px 8px;
   cursor: pointer;
 }
-.trail-card > button { margin-top: 8px; }
 .life-trail button:disabled { opacity: .65; cursor: default; }
-.trail-card :focus-visible, .text-history .life-trail :focus-visible {
+.life-trail :focus-visible {
   outline: 3px solid #ffe08a;
   outline-offset: 2px;
 }

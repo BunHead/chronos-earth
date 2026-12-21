@@ -23,6 +23,7 @@ import CommanderFaces from './CommanderFaces';
 interface InfoPanelProps {
   year: number;
   onSeekYear: (year: number) => void;
+  trail?: React.ReactNode;
   content: PanelContent | null;
   /** The reader's chosen register — Explorer, Scholar or Curious Reader. */
   tone: ToneId;
@@ -140,7 +141,7 @@ function MergedRecords({ records, onZoom }: { records: MergedRecord[]; onZoom: (
   );
 }
 
-export default function InfoPanel({ year, onSeekYear, content: rawContent, tone, onClose, onFly, onZoomToBattle, onViewMonument, atlantis, battleMap, onPopOutMap }: InfoPanelProps) {
+export default function InfoPanel({ trail, year, onSeekYear, content: rawContent, tone, onClose, onFly, onZoomToBattle, onViewMonument, atlantis, battleMap, onPopOutMap }: InfoPanelProps) {
   // Skeleton-loaded events arrive without their heavy fields (sides, deaths,
   // the war they belong to…). `content.hydrate` carries the source event; we
   // fetch its per-cell detail lazily and rebuild the panel when it lands. The
@@ -267,10 +268,15 @@ export default function InfoPanel({ year, onSeekYear, content: rawContent, tone,
   return (
     <aside
       ref={panelRef}
-      className={`info-panel ${content ? 'open' : ''}`}
-      aria-hidden={!content}
+      className={`info-panel ${content || trail ? 'open' : ''}`}
+      aria-hidden={!content && !trail}
       style={panelWidth !== null ? { width: `${panelWidth}px` } : undefined}
     >
+      {trail && <div className="info-inner trail-panel">
+        <button className="info-close" onClick={onClose} aria-label="Close Life Trails">×</button>
+        <h2 className="info-title">Life Trails</h2>
+        {trail}
+      </div>}
       {content && (
         <div className="info-inner">
           {/* Top pill — drag it to move the whole panel anywhere. */}

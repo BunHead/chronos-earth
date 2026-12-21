@@ -1,10 +1,12 @@
 {
   "q42838": {
     "name": "Leif Erikson",
-    "start": 970
+    "start": 970,
+    "vehicle": "longship"
   },
   "q7322": {
     "name": "Christopher Columbus",
-    "start": 1451
+    "start": 1451,
+    "vehicle": "caravel"
   }
 }
