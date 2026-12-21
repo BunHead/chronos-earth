@@ -371,9 +371,14 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
         aria-label="Search people, places, battles and eras"
         placeholder="🔍 Search people, places, battles, eras…"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => { setFocused(true); setQuery(e.target.value); }}
         onFocus={() => { setFocused(true); wantIndex(); }}
-        onBlur={() => setTimeout(() => setFocused(false), 150)}
+        onBlur={({ currentTarget }) => {
+          // A second trail-year jump can refocus the input before this delay expires.
+          setTimeout(() => {
+            if (document.activeElement !== currentTarget) setFocused(false);
+          }, 150);
+        }}
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={open}

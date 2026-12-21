@@ -102,7 +102,7 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
       play(false);
     } else if (playing) {
       if (index === stops.length - 1) return play(false);
-      const timer = window.setTimeout(() => go(index + 1), 4000);
+      const timer = window.setTimeout(() => go(index + 1), Math.max(6000, stops[index].label.split(/\s+/).length * 300));
       return () => window.clearTimeout(timer);
     }
   }, [stepping, step, playing, stops, index]);

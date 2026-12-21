@@ -1,6 +1,22 @@
 import * as C from 'cesium';
 
 const R = 6378137;
+export const moonRadius = .2724 * R;
+// Keep the forming Moon in the impact camera's sky plane, beyond the
+// fluid Roche limit. Coordinates below are in Earth radii.
+export const moonCentre = new C.Cartesian3(0, 3.2 * R, 1.4 * R);
+
+// A common rising crest for sparks and solid fragments. Phase spreads the
+// launch times, then the trailing edge catches up as the Moon accretes.
+export function ejecta(t: number, phase: number, spread: number, out: C.Cartesian3) {
+  const age = C.Math.clamp((t - 19) / 5, 0, 1);
+  const u = 1 - (1 - age) ** (1 + 5 * phase);
+  const fan = 4 * u * (1 - u);
+  return C.Cartesian3.fromElements(
+    R * (.54 * (1-u) + fan * spread * .18),
+    R * (.67 * (1-u) + fan * spread * .12) + moonCentre.y * u,
+    R * (.52 * (1-u) + fan * (.72 + spread * .35)) + moonCentre.z * u, out);
+}
 const tau = Math.PI * 2;
 
 // Small generated textures share one Cesium atlas for the entire introduction.
@@ -59,7 +75,6 @@ export function impactEffects(scene: C.Scene) {
   });
   const fire = texture(256, ctx => glow(ctx,['white','white','#ffffae','#ffb314ed','#ff540089','#ff350000']));
   const streak = texture(128, ctx => glow(ctx,['white','#fffacf','#ffac5499','#ff852600']));
-  const mist = texture(64, ctx => glow(ctx,['#fff','#ffffffcc','#ffffff00']));
   const rocks = Array.from({length:12}, () => texture(48, ctx => {
     const edge = ctx.createLinearGradient(-.45,-.55,.36,.6);
     edge.addColorStop(0,'#def5ff');
@@ -100,32 +115,21 @@ export function impactEffects(scene: C.Scene) {
   const flash = sprite(fire,1.04,.67,.52,1.55);
   const jet = sprite(spray,.98,1.42,.76,1.66);
   const flare = sprite(streak,1.05,.67,.52,4,.048);
-  const ring = Array.from({length:1200}, (_,i) => {
-    const dust = i%3 === 0;
-    const radius = 1.42+(i%5 === 0 ? .48 : 0)+random()*.42;
-    const size = dust ? .21 : .012+.15*random()**5;
-    const item = sprite(dust ? mist : rocks[i%rocks.length],0,0,0,size);
-    return {item,dust,radius,angle:random()*tau,height:(random()-.5)*(dust ? .09 : .32)};
-  });
+  const fragments = Array.from({length: 48}, (_, i) => ({
+    item: sprite(rocks[i % rocks.length], 0, 0, 0, .016 + .055 * random()**2),
+    phase: random(), spread: random()*2 - 1,
+  }));
   const position = new C.Cartesian3();
   const tint = new C.Color();
   function update(t: number, strength: number) {
     batch.show = t>=16 && t<24;
     if (!batch.show) return;
     jet.color = flash.color = flare.color = C.Color.fromAlpha(C.Color.WHITE,strength,tint);
-    const opacity = Math.min(1,(24-t)*.7,(t-16)*1.5);
-    for (const {item,dust,radius,angle,height} of ring) {
-      const a = angle+(t-19)*.58/radius**1.5;
-      const x = radius*Math.cos(a), y = radius*Math.sin(a);
-      item.position = C.Cartesian3.fromElements(.93*x*R,(.94*y+.11*x)*R,
-        (.34*y-.31*x+height)*R,position);
-      const light = Math.max(0,1-Math.abs(x-.45)*.85);
-      const blue = dust ? .62+.38*light : .38+.62*light;
-      tint.red = .77*blue;
-      tint.green = .9*blue;
-      tint.blue = blue;
-      tint.alpha = opacity*(dust ? .04+.43*light**3 : 1);
-      item.color = tint;
+    for (const {item, phase, spread} of fragments) {
+      item.show = t > 19;
+      if (!item.show) continue;
+      item.position = ejecta(t, phase, spread, position);
+      item.color = C.Color.fromAlpha(C.Color.WHITE, Math.min(1, (t-19)*4, 24-t), tint);
     }
   };
   return {update, destroy: () => scene.primitives.remove(batch)};
