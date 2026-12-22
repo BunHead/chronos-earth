@@ -32,6 +32,15 @@ test('Text view rewinds, steps within a year and hides stops outside the lifespa
   await trail.getByText('Play trail').click();
   await expect(trail).toContainText('Helluland');
   await trail.getByText('Pause trail').click();
+  await trail.getByRole('combobox').selectOption({ label: 'Hannibal Barca' });
+  await expect(trail).toContainText('c. 247 BCE · Carthage');
+  await jump(-210);
+  await expect(trail).toContainText('Last known stop by 210 BCE');
+  await jump(-216);
+  await expect(trail).toContainText('Capua');
+  await trail.getByText('Previous').press('Enter');
+  await expect(trail).toContainText('216 BCE · Cannae');
+  expect((await new AxeBuilder({ page }).include('.life-trail').analyze()).violations).toEqual([]);
 });
 
 test('globe follows timeline years, rewinds and dismisses without covering the rail', async ({ page }) => {
