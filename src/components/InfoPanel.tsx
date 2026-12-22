@@ -576,7 +576,7 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
             </p>
           )}
           {content.credit && (
-            <p className="info-source info-credit-line" style={{ fontSize: '0.75em', opacity: 0.8 }}>
+            <p className="info-source info-credit-line" style={{ fontSize: '0.75em' }}>
               Place data:{' '}
               <a href={content.credit.url} target="_blank" rel="noopener noreferrer">
                 {content.credit.label}
