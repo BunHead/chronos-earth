@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import * as C from 'cesium';
 import { formEarth } from './formation';
+import { ejecta, orbitCameraHeight } from './impact';
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
@@ -111,14 +112,59 @@ it('reuses one impact batch across seeks and releases it on exit', () => {
   expect(intro.seek.current).toBeNull();
 });
 
-it('forms a quarter-width Moon outside the Roche limit, clear of the +X view of Earth', () => {
+it('sweeps across the upper limb and reaches contact at 19 seconds', () => {
+  const intro = play(18);
+  const theia = intro.entities.values[1];
+  const time = C.JulianDate.now();
+  const earth = C.Ellipsoid.WGS84.maximumRadius;
+  const before = theia.position!.getValue(time)!;
+  expect(Math.atan2(before.y, before.x)).toBeCloseTo(1.50);
+  intro.advance(1);
+  const contact = theia.position!.getValue(time)!;
+  expect(Math.atan2(contact.y, contact.x)).toBeCloseTo(1.15);
+  expect(Math.hypot(contact.x, contact.y) / earth).toBeCloseTo(1.18);
+  expect(contact.z / earth).toBeCloseTo(.53);
+  expect(C.Cartesian3.magnitude(contact) / earth).toBeCloseTo(1 + 1900000 / earth);
+  intro.stop();
+});
+
+it('orbits at constant scale and speed through playback, stage changes and rewinds', () => {
   const intro = play(24);
   const moon = intro.entities.values[2];
   const time = C.JulianDate.now();
-  const centre = moon.position!.getValue(time)!;
   const earth = C.Ellipsoid.WGS84.maximumRadius;
-  expect(C.Cartesian3.magnitude(centre) / earth).toBeCloseTo(3.49, 2);
-  expect(centre.x).toBe(0);
+  const position = () => moon.position!.getValue(time)!;
+  const start = position();
+  const angle = Math.atan2(start.z, start.y);
   expect(moon.ellipsoid!.radii!.getValue(time).x / earth).toBeCloseTo(.2724, 4);
+  for (let i = 1; i <= 30; i++) {
+    intro.advance(1);
+    const p = position();
+    expect(moon.show).toBe(true);
+    expect(p.x).toBe(0);
+    expect(p.y / earth).toBeCloseTo(3.2 * Math.cos(angle - .48*i), 6);
+    expect(p.z / earth).toBeCloseTo(3.2 * Math.sin(angle - .48*i), 6);
+  }
+  intro.seek.current!(24);
+  expect(position()).toEqual(start);
   intro.stop();
+});
+
+it('gathers every debris stream at the Moon after a scrub to 24 seconds', () => {
+  const intro = play(19);
+  intro.seek.current!(24);
+  const moon = intro.entities.values[2].position!.getValue(C.JulianDate.now())!;
+  for (const phase of [0, .5, 1]) {
+    const end = ejecta(24, phase, 1, new C.Cartesian3());
+    expect(C.Cartesian3.distance(end, moon)).toBeLessThan(.001);
+  }
+  intro.stop();
+});
+
+it.each([16/9, 1, 9/16])('fits the full orbit at aspect ratio %f', aspect => {
+  const earth = C.Ellipsoid.WGS84.maximumRadius;
+  const distance = orbitCameraHeight(aspect) + earth;
+  const halfSpan = distance * Math.tan(Math.PI/6) * Math.min(aspect, 1/aspect);
+  expect(halfSpan / earth).toBeGreaterThan(3.2 + .2724);
+  expect(halfSpan / earth).toBeLessThan(4);
 });

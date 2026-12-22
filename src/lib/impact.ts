@@ -1,23 +1,50 @@
 import * as C from 'cesium';
 
-const R = 6378137;
-export const moonRadius = .2724 * R;
-// Keep the forming Moon in the impact camera's sky plane, beyond the
-// fluid Roche limit. Coordinates below are in Earth radii.
-export const moonCentre = new C.Cartesian3(0, 3.2 * R, 1.4 * R);
-
-// A common rising crest for sparks and solid fragments. Phase spreads the
-// launch times, then the trailing edge catches up as the Moon accretes.
-export function ejecta(t: number, phase: number, spread: number, out: C.Cartesian3) {
-  const age = C.Math.clamp((t - 19) / 5, 0, 1);
-  const u = 1 - (1 - age) ** (1 + 5 * phase);
-  const fan = 4 * u * (1 - u);
-  return C.Cartesian3.fromElements(
-    R * (.54 * (1-u) + fan * spread * .18),
-    R * (.67 * (1-u) + fan * spread * .12) + moonCentre.y * u,
-    R * (.52 * (1-u) + fan * (.72 + spread * .35)) + moonCentre.z * u, out);
-}
+const R = C.Ellipsoid.WGS84.maximumRadius;
 const tau = Math.PI * 2;
+
+export function ease(x: number) {
+  const u = C.Math.clamp(x, 0, 1);
+  return u*u*(3-2*u);
+}
+
+export const moonRadius = .2724 * R;
+export const impactAngle = 1.15;
+const orbitRadius = 3.2;
+
+// Cesium's 60° field of view spans the longer dimension. Leave room
+// around the Moon at both extremes of the shorter dimension.
+export function orbitCameraHeight(aspect: number) {
+  const halfSpan = orbitRadius * R + moonRadius * 2;
+  return halfSpan * Math.max(aspect, 1/aspect) / Math.tan(Math.PI/6) - R;
+}
+
+// Project the original grazing contact onto the +X camera's sky plane.
+const launchAngle = Math.atan2(.53, 1.18 * Math.sin(impactAngle));
+function lunarAngle(t: number) {
+  return launchAngle - (t - 19) * .48;
+}
+
+function polar(angle: number, radius: number, x: number, out: C.Cartesian3) {
+  return C.Cartesian3.fromElements(x * R, Math.cos(angle) * radius * R,
+    Math.sin(angle) * radius * R, out);
+}
+
+export function moonCentre(t: number) {
+  return polar(lunarAngle(t), orbitRadius, 0, new C.Cartesian3());
+}
+
+// Spread around the orbit and gather on the moving Moon. Interpolating
+// angles keeps the debris outside Earth even as the Moon rounds the limb.
+export function ejecta(t: number, phase: number, spread: number, out: C.Cartesian3) {
+  const age = t - 19;
+  const lift = ease(age / (1.1 + phase * 1.2));
+  const gather = ease((age - 2.25) / 2.75);
+  const arc = (phase - .5) * tau * lift * (1 - gather);
+  const plume = Math.sin(Math.PI * lift);
+  const radius = .92 + (orbitRadius - .92) * lift + spread * .24 * plume * (1 - gather);
+  return polar(lunarAngle(t) + arc, radius, .42 * (1 - lift) + plume * .55, out);
+}
 
 // Small generated textures share one Cesium atlas for the entire introduction.
 export function impactEffects(scene: C.Scene) {
@@ -112,9 +139,9 @@ export function impactEffects(scene: C.Scene) {
   // +X faces the impact camera. The far field stays behind the orbital plane.
   sprite(sky,-5,0,0,16);
   sprite(sun,-1,2.9,-.85,2.5);
-  const flash = sprite(fire,1.04,.67,.52,1.55);
-  const jet = sprite(spray,.98,1.42,.76,1.66);
-  const flare = sprite(streak,1.05,.67,.52,4,.048);
+  const flash = sprite(fire,.55,.84,.41,1.55);
+  const jet = sprite(spray,.55,1.59,.65,1.66);
+  const flare = sprite(streak,.56,.84,.41,4,.048);
   const fragments = Array.from({length: 48}, (_, i) => ({
     item: sprite(rocks[i % rocks.length], 0, 0, 0, .016 + .055 * random()**2),
     phase: random(), spread: random()*2 - 1,
