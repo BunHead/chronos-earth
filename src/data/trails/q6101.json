@@ -1,0 +1,258 @@
+[
+  {
+    "year": 1254,
+    "lat": 45.44,
+    "lon": 12.33,
+    "place": "Venice",
+    "label": "Probably born in Venice into a merchant family. No birth record survives. His year of birth is worked out from his book, which makes him 15 in 1269.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Marco Polo",
+    "url": "https://en.wikipedia.org/wiki/Marco_Polo",
+    "approximate": true
+  },
+  {
+    "year": 1271,
+    "lat": 45.44,
+    "lon": 12.33,
+    "place": "Venice",
+    "label": "Set out for Asia at about 17 with his father Niccolò and uncle Maffeo. The older men had already met Kublai Khan and were returning with his messages.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636"
+  },
+  {
+    "year": 1271,
+    "lat": 32.93,
+    "lon": 35.08,
+    "place": "Acre",
+    "label": "Met the churchman Tedaldo Visconti in this Crusader port. Soon afterwards he was elected Pope Gregory X and gave the Polos letters for Kublai Khan.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636"
+  },
+  {
+    "year": 1272,
+    "lat": 27.1,
+    "lon": 56.45,
+    "place": "Hormuz",
+    "label": "Reached the Persian Gulf hoping to continue by sea. Polo called the ships there wretched, and the family turned inland. The route and date are reconstructed from his book.",
+    "evidence": "Theory",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636",
+    "approximate": true
+  },
+  {
+    "year": 1273,
+    "lat": 36.76,
+    "lon": 66.9,
+    "place": "Balkh",
+    "label": "His book describes a great city still ruined by Mongol armies. His own visit and its date are inferred from the route across northern Afghanistan.",
+    "evidence": "Theory",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636",
+    "approximate": true
+  },
+  {
+    "year": 1274,
+    "lat": 39.47,
+    "lon": 75.99,
+    "place": "Kashgar",
+    "label": "Came down from the Pamir mountains to this Silk Road market, known for its gardens and vineyards. The date is estimated from the length of the journey.",
+    "evidence": "Theory",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636",
+    "approximate": true
+  },
+  {
+    "year": 1274,
+    "lat": 40.14,
+    "lon": 94.66,
+    "place": "Dunhuang",
+    "label": "His book calls this desert-edge town Sachiu. Travellers rested near here after crossing the Lop Desert. The date of his visit is an estimate.",
+    "evidence": "Theory",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636",
+    "approximate": true
+  },
+  {
+    "year": 1275,
+    "lat": 42.36,
+    "lon": 116.19,
+    "place": "Shangdu",
+    "label": "Reached Kublai Khan’s summer capital, the Xanadu of later poetry. The journey had taken about three and a half years. Marco was about 21.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636",
+    "approximate": true
+  },
+  {
+    "year": 1275,
+    "lat": 39.93,
+    "lon": 116.4,
+    "place": "Khanbaliq · Beijing",
+    "label": "Entered the khan’s service and used his new capital as a base. His book marvels at its straight streets, its busy trade and its paper money.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636",
+    "approximate": true
+  },
+  {
+    "year": 1280,
+    "lat": 25.68,
+    "lon": 100.3,
+    "place": "Dali, Yunnan",
+    "label": "Described a mission to the far southwest, including a region he called Carajan. The year is a rough estimate and no other record confirms this visit.",
+    "evidence": "Theory",
+    "source": "The Book of Ser Marco Polo, vol. 2, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12410",
+    "approximate": true
+  },
+  {
+    "year": 1282,
+    "lat": 32.39,
+    "lon": 119.41,
+    "place": "Yangzhou",
+    "label": "Some copies of his book say he governed this city for three years. No Chinese record confirms it. He may simply have lived here or held a lesser post.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Marco Polo",
+    "url": "https://en.wikipedia.org/wiki/Marco_Polo",
+    "approximate": true
+  },
+  {
+    "year": 1285,
+    "lat": 30.27,
+    "lon": 120.15,
+    "place": "Hangzhou",
+    "label": "He called it Kinsay and thought it the finest city in the world, praising its lake and bridges. The dates of his visits are unknown.",
+    "evidence": "Theory",
+    "source": "The Book of Ser Marco Polo, vol. 2, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12410",
+    "approximate": true
+  },
+  {
+    "year": 1292,
+    "lat": 24.87,
+    "lon": 118.68,
+    "place": "Quanzhou",
+    "label": "Sailed from the great port he knew as Zayton, escorting the Mongol princess Kököchin to Persia. Some historians date the departure to 1291.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636",
+    "approximate": true
+  },
+  {
+    "year": 1292,
+    "lat": 5.19,
+    "lon": 97.14,
+    "place": "Northern Sumatra",
+    "label": "Waited five months for the winds to change in a kingdom he called Samara. It was probably near Samudera Pasai, but the exact place is uncertain.",
+    "evidence": "Theory",
+    "source": "The Book of Ser Marco Polo, vol. 2, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12410",
+    "approximate": true
+  },
+  {
+    "year": 1293,
+    "lat": 8.89,
+    "lon": 76.59,
+    "place": "Kollam, India",
+    "label": "His book describes the pepper and ginger trade at Coilum on the Malabar Coast. A stop on this voyage is likely but not certain.",
+    "evidence": "Theory",
+    "source": "The Book of Ser Marco Polo, vol. 2, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12410",
+    "approximate": true
+  },
+  {
+    "year": 1293,
+    "lat": 27.1,
+    "lon": 56.45,
+    "place": "Hormuz",
+    "label": "Landed in Persia after a voyage of about two years. Most of the travelling party had died. The princess went on to marry the Mongol prince Ghazan.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marco Polo",
+    "url": "https://en.wikipedia.org/wiki/Marco_Polo",
+    "approximate": true
+  },
+  {
+    "year": 1294,
+    "lat": 38.07,
+    "lon": 46.3,
+    "place": "Tabriz",
+    "label": "Made a long stop in this trading city before turning for home. Merchants came here from Italy, Persia and India to buy silk and precious stones.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636",
+    "approximate": true
+  },
+  {
+    "year": 1295,
+    "lat": 41.01,
+    "lon": 39.72,
+    "place": "Trebizond · Trabzon",
+    "label": "Reached the Black Sea after crossing the mountains from Persia. From here the family could travel by ship towards Constantinople.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636"
+  },
+  {
+    "year": 1295,
+    "lat": 41.01,
+    "lon": 28.98,
+    "place": "Constantinople",
+    "label": "Passed through the Byzantine capital on the way home. The Polo family had traded here before Marco was born.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636"
+  },
+  {
+    "year": 1295,
+    "lat": 45.44,
+    "lon": 12.33,
+    "place": "Venice",
+    "label": "Came home after 24 years away. A later story says that relatives did not recognise the three travellers until they cut jewels from the seams of their ragged coats.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636"
+  },
+  {
+    "year": 1296,
+    "lat": 36.77,
+    "lon": 35.79,
+    "place": "Laiazzo · Yumurtalık",
+    "label": "Probably captured by Genoese ships near this port during a war with Venice. An older account places his capture at the Battle of Curzola in 1298.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Marco Polo",
+    "url": "https://en.wikipedia.org/wiki/Marco_Polo",
+    "approximate": true
+  },
+  {
+    "year": 1298,
+    "lat": 44.41,
+    "lon": 8.93,
+    "place": "Genoa",
+    "label": "Told his story in prison to the romance writer Rustichello of Pisa. Together they created the book now known as The Travels of Marco Polo.",
+    "evidence": "Fact",
+    "source": "The Book of Ser Marco Polo, vol. 1, trans. Henry Yule, rev. Henri Cordier (1903) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10636"
+  },
+  {
+    "year": 1299,
+    "lat": 45.44,
+    "lon": 12.33,
+    "place": "Venice",
+    "label": "Freed in August and returned to Venice. He became a successful merchant, married Donata Badoer and probably never went back to Asia.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marco Polo",
+    "url": "https://en.wikipedia.org/wiki/Marco_Polo"
+  },
+  {
+    "year": 1324,
+    "lat": 45.44,
+    "lon": 12.33,
+    "place": "Venice",
+    "label": "Died in January, soon after making his will. In it he freed Peter, his Tartar servant. He asked to be buried at the church of San Lorenzo.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marco Polo",
+    "url": "https://en.wikipedia.org/wiki/Marco_Polo"
+  }
+]

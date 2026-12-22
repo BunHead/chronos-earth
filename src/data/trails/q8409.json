@@ -1,0 +1,386 @@
+[
+  {
+    "year": -356,
+    "lat": 40.765,
+    "lon": 22.518,
+    "place": "Pella, Macedon",
+    "label": "Born in July to King Philip II and Olympias. Pella was the capital of Macedon, a growing kingdom in the north of Greece.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Alexander the Great",
+    "url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+  },
+  {
+    "year": -343,
+    "lat": 40.645,
+    "lon": 22.123,
+    "place": "Mieza",
+    "label": "Taught here by the philosopher Aristotle from about the age of 13. His classmates included some of his future commanders.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Alexander the Great",
+    "url": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+    "approximate": true
+  },
+  {
+    "year": -338,
+    "lat": 38.495,
+    "lon": 22.848,
+    "place": "Chaeronea",
+    "label": "Fought beside his father against Thebes and Athens at 18. Their victory made Macedon the strongest power in Greece.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Alexander the Great",
+    "url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+  },
+  {
+    "year": -336,
+    "lat": 40.48,
+    "lon": 22.32,
+    "place": "Aigai · Vergina",
+    "label": "Became king at 20 after a bodyguard murdered Philip at a royal wedding. The army quickly backed Alexander.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Alexander the Great",
+    "url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+  },
+  {
+    "year": -335,
+    "lat": 38.32,
+    "lon": 23.32,
+    "place": "Thebes",
+    "label": "Destroyed the city after it rebelled. Thousands were killed or sold into slavery. The attack was a warning to the rest of Greece.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 1.7–9, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -334,
+    "lat": 39.96,
+    "lon": 26.24,
+    "place": "Troy",
+    "label": "Crossed into Asia with his army and honoured the heroes of the Trojan War. He admired Achilles and claimed him as an ancestor.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 1.11–12, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -334,
+    "lat": 40.293,
+    "lon": 27.237,
+    "place": "Granicus River",
+    "label": "Won his first major battle against Persian forces. Cleitus saved his life in the fighting. The battle is certain, but the exact field is debated.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 1.13–16, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -334,
+    "lat": 38.49,
+    "lon": 28.04,
+    "place": "Sardis",
+    "label": "Took the wealthy capital of Persian Lydia without a fight. The Persian commander came out to surrender the citadel and its treasure.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 1.17, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -334,
+    "lat": 37.04,
+    "lon": 27.42,
+    "place": "Halicarnassus · Bodrum",
+    "label": "Captured the city after a hard siege, though defenders held on to its strongholds. He gave power in the region to Ada, a Carian queen.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 1.20–23, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -333,
+    "lat": 39.65,
+    "lon": 31.98,
+    "place": "Gordium",
+    "label": "Faced a famous knot said to promise power over Asia to whoever undid it. Some writers say he cut it with his sword. Others say he removed a pin.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 2.3, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -333,
+    "lat": 36.92,
+    "lon": 34.9,
+    "place": "Tarsus",
+    "label": "Fell dangerously ill, perhaps after swimming in a cold river. He trusted his doctor Philip despite a letter warning of poison.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 2.4, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -333,
+    "lat": 36.75,
+    "lon": 36.19,
+    "place": "Issus",
+    "label": "Defeated King Darius III, who fled and left his family behind. The battle is certain, but the river where it was fought is debated.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 2.8–11, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -332,
+    "lat": 33.27,
+    "lon": 35.2,
+    "place": "Tyre",
+    "label": "Took this island city after a long siege by building a road through the sea. Thousands of its people were killed or enslaved.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 2.16–24, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -332,
+    "lat": 31.51,
+    "lon": 34.46,
+    "place": "Gaza",
+    "label": "Captured the walled city after a siege and was badly wounded in the shoulder. The men were killed and the women and children enslaved.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 2.25–27, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -332,
+    "lat": 29.85,
+    "lon": 31.26,
+    "place": "Memphis, Egypt",
+    "label": "Entered Egypt without a major battle. He made offerings to the sacred bull Apis, showing respect for Egyptian religion.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 3.1, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -331,
+    "lat": 31.2,
+    "lon": 29.89,
+    "place": "Alexandria",
+    "label": "Planned a new port on the Mediterranean. Ancient writers disagree about whether this was before or after his desert journey. It became a great centre of learning.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 3.1–2, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -331,
+    "lat": 29.21,
+    "lon": 25.52,
+    "place": "Siwa Oasis",
+    "label": "Crossed the desert to consult the oracle of Ammon. He said he had heard what he wished, but the question and answer were kept private.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 3.3–4, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -331,
+    "lat": 36.573,
+    "lon": 43.494,
+    "place": "Gaugamela",
+    "label": "Defeated Darius again on a plain east of the Tigris and broke Persian power. The battle is certain, but its exact site is still discussed.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 3.8–15, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -331,
+    "lat": 32.54,
+    "lon": 44.42,
+    "place": "Babylon",
+    "label": "Welcomed into one of the largest cities in the world. He ordered temples to be rebuilt and kept a Persian as governor.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 3.16, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -331,
+    "lat": 32.19,
+    "lon": 48.26,
+    "place": "Susa",
+    "label": "Took over the royal treasury in this Persian capital. He sent home statues that a Persian king had carried off from Athens.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 3.16, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -330,
+    "lat": 29.935,
+    "lon": 52.89,
+    "place": "Persepolis",
+    "label": "Seized the ceremonial capital of Persia. Its palaces burned during his stay, either as planned revenge or after a drunken party.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Alexander the Great",
+    "url": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+  },
+  {
+    "year": -330,
+    "lat": 34.81,
+    "lon": 48.52,
+    "place": "Ecbatana · Hamadan",
+    "label": "Chased Darius north and sent many Greek troops home. Darius was soon murdered by his own nobles, and Alexander claimed the empire.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 3.19, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -330,
+    "lat": 34.34,
+    "lon": 62.2,
+    "place": "Herat region",
+    "label": "Turned back to crush a revolt in Aria. He is linked with founding Alexandria in Aria. That city was probably at or near modern Herat.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 3.25, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976",
+    "approximate": true
+  },
+  {
+    "year": -329,
+    "lat": 34.94,
+    "lon": 69.26,
+    "place": "Alexandria in the Caucasus",
+    "label": "Founded a city before crossing the snowy Hindu Kush. It was probably near Bagram in Afghanistan, but the site is not proven.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 3.28, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976",
+    "approximate": true
+  },
+  {
+    "year": -329,
+    "lat": 36.76,
+    "lon": 66.9,
+    "place": "Bactra · Balkh",
+    "label": "Captured this major city while hunting Bessus, who had killed Darius and called himself king. Bessus was later caught and put to death.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 3.29, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -329,
+    "lat": 40.265,
+    "lon": 69.641,
+    "place": "Alexandria Eschate · Khujand",
+    "label": "Founded “Alexandria the Farthest” by the Syr Darya river to guard the frontier. Modern Khujand is the generally accepted site.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 4.1–4, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -328,
+    "lat": 39.65,
+    "lon": 66.98,
+    "place": "Maracanda · Samarkand",
+    "label": "Killed his friend Cleitus with a spear during a drunken quarrel. Ancient writers say he was overcome with guilt and refused food.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 4.8–9, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -326,
+    "lat": 33.746,
+    "lon": 72.815,
+    "place": "Taxila",
+    "label": "Welcomed by the local ruler, who supplied soldiers and elephants. His army was now east of the Indus River.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 5.3, 5.8, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -326,
+    "lat": 32.83,
+    "lon": 73.64,
+    "place": "Hydaspes · Jhelum River",
+    "label": "Defeated King Porus and his war elephants after a night crossing, then let him keep his kingdom. The exact battlefield is uncertain.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 5.9–19, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -326,
+    "lat": 31.15,
+    "lon": 74.98,
+    "place": "Hyphasis · Beas River",
+    "label": "Turned back when his tired army refused to go farther. He built twelve great altars on the bank. Their exact location has never been found.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 5.25–29, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -325,
+    "lat": 30.2,
+    "lon": 71.47,
+    "place": "Multan region",
+    "label": "Nearly killed by an arrow while storming a stronghold of the Malli people. It was probably in this region, but the site is uncertain.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 6.8–11, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976",
+    "approximate": true
+  },
+  {
+    "year": -325,
+    "lat": 24.722,
+    "lon": 68.065,
+    "place": "Patala",
+    "label": "Reached the city where the Indus divided near the sea. Ships were prepared to sail west. The marker near Thatta is a possible location.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 6.17–20, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -325,
+    "lat": 27.2,
+    "lon": 60.45,
+    "place": "Pura, Gedrosia",
+    "label": "Reached this town after about 60 days in the desert. Heat, hunger and thirst killed many followers. Pura was probably near modern Bampur.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 6.22–27, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -324,
+    "lat": 30.2,
+    "lon": 53.18,
+    "place": "Pasargadae",
+    "label": "Found that the tomb of Cyrus the Great had been robbed. He ordered repairs to honour the founder of the Persian Empire.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 6.29, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -324,
+    "lat": 32.19,
+    "lon": 48.26,
+    "place": "Susa",
+    "label": "Married a daughter of Darius and arranged Persian marriages for about 80 of his companions. He hoped to join the two ruling groups.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 7.4, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -324,
+    "lat": 33.184,
+    "lon": 44.702,
+    "place": "Opis",
+    "label": "Faced an angry protest by Macedonian soldiers and later held a great feast of peace. The town stood on the Tigris, but its exact site is uncertain.",
+    "evidence": "Theory",
+    "source": "Arrian, Anabasis 7.8–11, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -324,
+    "lat": 34.81,
+    "lon": 48.52,
+    "place": "Ecbatana · Hamadan",
+    "label": "Lost his closest friend, Hephaestion, to a sudden fever. Alexander mourned for days and ordered a costly funeral.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 7.14, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  },
+  {
+    "year": -323,
+    "lat": 32.54,
+    "lon": 44.42,
+    "place": "Babylon",
+    "label": "Died in June after a fever, aged 32. The cause is unknown. He left no agreed adult heir, and his generals fought over the empire.",
+    "evidence": "Fact",
+    "source": "Arrian, Anabasis 7.25–28, trans. E. J. Chinnock (1884) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46976"
+  }
+]

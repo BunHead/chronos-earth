@@ -8,5 +8,30 @@
     "name": "Christopher Columbus",
     "start": 1451,
     "vehicle": "caravel"
+  },
+  "q6101": {
+    "name": "Marco Polo",
+    "start": 1254,
+    "vehicle": "camel"
+  },
+  "q1035": {
+    "name": "Charles Darwin",
+    "start": 1809,
+    "vehicle": "brig"
+  },
+  "q8409": {
+    "name": "Alexander the Great",
+    "start": -356,
+    "vehicle": "horse"
+  },
+  "q1496": {
+    "name": "Ferdinand Magellan",
+    "start": 1480,
+    "vehicle": "carrack"
+  },
+  "q7331": {
+    "name": "Ibn Battuta",
+    "start": 1304,
+    "vehicle": "dhow"
   }
 }
