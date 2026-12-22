@@ -66,8 +66,15 @@ describe('the shipped data', () => {
     expect(pl.filter((e) => !e.dateApprox && !e.dateNote).map((e) => e.id)).toEqual([]);
   });
 
+  it('a city that took its date from a Pleiades period is flagged too', () => {
+    const all = read('public/data/imported/events.json').events as TimelineEvent[];
+    const noted = all.filter((e) => /is a period from the Pleiades gazetteer/.test(e.dateNote ?? ''));
+    expect(noted.length).toBeGreaterThan(10);
+    expect(noted.filter((e) => !e.dateApprox).map((e) => e.id)).toEqual([]);
+  });
+
   it('every flagged card says "approximate" or that the year is not known', () => {
-    const silent = pl.filter((e) => e.dateApprox && !/approximate|not (precisely|exactly) dated|not known|only the start of/i.test(about(e) ?? ''));
+    const silent = pl.filter((e) => e.dateApprox && !/approximate|not (precisely|exactly) dated|not an exact|not known|only the start of/i.test(about(e) ?? ''));
     expect(silent.map((e) => e.id)).toEqual([]);
   });
 

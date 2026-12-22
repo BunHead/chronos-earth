@@ -22,7 +22,7 @@ export function approxBasis(e: Dated): TimelineEvent['dateApprox'] {
 }
 
 /** A hand-written note that already says the year is not exact. */
-const ALREADY_SAID = /not (precisely|exactly) dated|\bnot known\b|\bapproximate|only the start of/i;
+const ALREADY_SAID = /not (precisely|exactly) dated|not an exact|\bnot known\b|\bapproximate|only the start of/i;
 
 /** The "About the date" text: the row's own note, plus the approximate notice when it is needed. */
 export function dateNoteFor(e: Dated): string | undefined {

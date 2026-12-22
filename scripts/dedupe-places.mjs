@@ -87,7 +87,7 @@ const CURATED_DROPS = new Map([
  * A note becomes the panel's "About the date", so a reader sees where a date
  * that differs from Wikidata came from.
  */
-const PERIOD_NOTE =
+export const PERIOD_NOTE =
   'The earliest date here is a period from the Pleiades gazetteer of ancient places, which records a settlement on this spot by then. It is not an exact founding year.';
 const RULED_6_OCT = 'the Captain\'s ruling, 6 Oct 2026 (docs/decisions)';
 const CURATED_DATES = new Map([
@@ -452,6 +452,7 @@ async function main() {
       redated++;
     }
     if (ruling[2] && e.dateNote !== ruling[2]) e.dateNote = ruling[2];
+    if (ruling[2] === PERIOD_NOTE) e.dateApprox = 'period';
   }
   // Corrections where Wikidata itself is wrong (scripts/data/accuracy-fixes.json):
   // a pin hundreds of km out, a wrong year, a typo. Re-applied every run so
@@ -561,7 +562,10 @@ async function main() {
         const earliest = [keep, ...group].reduce((a, b) => ((b.startYear ?? Infinity) < (a.startYear ?? Infinity) ? b : a));
         if (earliest !== keep && !CURATED_DATES.has(keep.id) && earliest.startYear < keep.startYear) {
           keep.startYear = earliest.startYear;
-          if (isPleiades(earliest) && !keep.dateNote) keep.dateNote = PERIOD_NOTE;
+          if (isPleiades(earliest)) {
+            keep.dateNote ??= PERIOD_NOTE;
+            keep.dateApprox ??= 'period'; // the card then says so (lib/approxDate.ts)
+          }
           // An end before the new start would be nonsense: drop it.
           if (keep.endYear !== undefined && keep.endYear < keep.startYear) delete keep.endYear;
         }

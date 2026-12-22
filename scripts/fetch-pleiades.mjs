@@ -67,7 +67,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { coreName, knownIds } from './dedupe-places.mjs';
+import { PERIOD_NOTE, coreName, knownIds } from './dedupe-places.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FILE = join(__dirname, '..', 'public', 'data', 'imported', 'events.json');
@@ -271,7 +271,7 @@ export function flagApproxDate(row, minD, text) {
   if (text && row.startYear === text.startYear) {
     row.dateApprox = text.quote ? 'description' : 'period';
     if (text.quote) row.dateBasis = text.quote;
-  } else if (!row.dateNote || row.startYear === minD) {
+  } else if (!row.dateNote || row.startYear === minD || row.dateNote === PERIOD_NOTE) {
     row.dateApprox = 'period';
   }
   return `${row.dateApprox}|${row.dateBasis}` !== before;
