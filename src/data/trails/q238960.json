@@ -1,0 +1,104 @@
+[
+  {
+    "year": 1788,
+    "lat": 45.17,
+    "lon": -113.881,
+    "place": "Lemhi Valley, Idaho",
+    "label": "Probably born among the Lemhi Shoshone near modern Salmon, although Hidatsa oral tradition says she was Hidatsa by birth.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Sacagawea",
+    "url": "https://en.wikipedia.org/wiki/Sacagawea",
+    "approximate": true
+  },
+  {
+    "year": 1800,
+    "lat": 47.354,
+    "lon": -101.386,
+    "place": "Knife River villages, North Dakota",
+    "label": "According to her husband’s account, Hidatsa raiders captured her at about 12 and brought her to their villages.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Sacagawea",
+    "url": "https://en.wikipedia.org/wiki/Sacagawea",
+    "approximate": true
+  },
+  {
+    "year": 1805,
+    "lat": 47.298,
+    "lon": -101.087,
+    "place": "Fort Mandan",
+    "label": "Gave birth to Jean Baptiste on 11 February, two months before joining Lewis and Clark’s journey west.",
+    "evidence": "Fact",
+    "source": "The Journals of Lewis and Clark (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/8419"
+  },
+  {
+    "year": 1805,
+    "lat": 45,
+    "lon": -112.857,
+    "place": "Camp Fortunate, Montana",
+    "label": "Recognised the Shoshone chief Cameahwait as her brother in August while helping the expedition to seek horses.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Sacagawea",
+    "url": "https://en.wikipedia.org/wiki/Sacagawea"
+  },
+  {
+    "year": 1805,
+    "lat": 46.134,
+    "lon": -123.88,
+    "place": "Fort Clatsop, Oregon",
+    "label": "Reached the Pacific coast and spent the winter at the expedition’s fort.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Fort Clatsop",
+    "url": "https://en.wikipedia.org/wiki/Fort_Clatsop"
+  },
+  {
+    "year": 1806,
+    "lat": 45.918,
+    "lon": -123.98,
+    "place": "Ecola Creek, Oregon",
+    "label": "Insisted on joining Clark’s January trip to see the ocean and a beached whale.",
+    "evidence": "Fact",
+    "source": "The Journals of Lewis and Clark (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/8419"
+  },
+  {
+    "year": 1806,
+    "lat": 45.667,
+    "lon": -110.808,
+    "place": "Bozeman Pass, Montana",
+    "label": "Advised Clark in July to take this route through the mountains to the Yellowstone River.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Sacagawea",
+    "url": "https://en.wikipedia.org/wiki/Sacagawea"
+  },
+  {
+    "year": 1806,
+    "lat": 47.354,
+    "lon": -101.386,
+    "place": "Knife River villages, North Dakota",
+    "label": "Left the expedition with her husband and son on 17 August.",
+    "evidence": "Fact",
+    "source": "The Journals of Lewis and Clark (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/8419"
+  },
+  {
+    "year": 1809,
+    "lat": 38.627,
+    "lon": -90.199,
+    "place": "St. Louis",
+    "label": "Moved to the city with her family after Clark offered to help educate her son.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Sacagawea",
+    "url": "https://en.wikipedia.org/wiki/Sacagawea"
+  },
+  {
+    "year": 1812,
+    "lat": 45.858,
+    "lon": -100.46,
+    "place": "Fort Manuel, near Kenel, South Dakota",
+    "label": "Probably died here on 20 December, although some Shoshone and Hidatsa traditions say she lived for decades longer.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Fort Lisa (North Dakota)",
+    "url": "https://en.wikipedia.org/wiki/Fort_Lisa_(North_Dakota)"
+  }
+]
