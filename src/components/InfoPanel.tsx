@@ -129,6 +129,7 @@ function MergedRecords({ records, onZoom }: { records: MergedRecord[]; onZoom: (
             <span className="record-text">
               <span className="related-label">{r.name}</span>
               <span className="related-sub">
+                {r.source === 'Pleiades' && 'c. '}
                 {r.endYear !== undefined ? `${yearLabel(r.startYear)} – ${yearLabel(r.endYear)}` : yearLabel(r.startYear)} · {r.source}
               </span>
             </span>

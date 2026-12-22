@@ -315,6 +315,16 @@ export interface TimelineEvent {
    * is. Required alongside `attestation` — a traditional date with no
    * explanation is exactly the quiet false precision we are avoiding. */
   dateNote?: string;
+  /**
+   * The start (and end) year is approximate, and on what basis:
+   *   • 'period'      — the start of the earliest period Pleiades lists;
+   *   • 'description' — read by hand from the words in `dateBasis`, which are
+   *     quoted from the place's own Pleiades description.
+   * Set by scripts/fetch-pleiades.mjs; the panel always says so.
+   */
+  dateApprox?: 'period' | 'description';
+  /** The words an approximate year was read from ("fifth century BCE"). */
+  dateBasis?: string;
   /** Rows merged into this pin (scripts/dedupe-places.mjs — "one pin for all
    * duplicates", the Captain, 11 Oct 2026): each keeps its own name, dates,
    * position, article and source, so the panel can list and fly to them. */

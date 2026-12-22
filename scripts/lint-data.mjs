@@ -170,6 +170,12 @@ console.log(`\nlinted ${total} rows across ${jobs.length} files`);
     ...checkQids(ev.events), ...checkNameYearDupes(ev.events, 'startYear'), ...checkCuratedTwins(ev.events),
   ]);
 
+  // Pleiades dates are periods: a row must say its year is approximate, or
+  // carry a curator's own note about it (scripts/fetch-pleiades.mjs).
+  run('imported/events.json', 'error', ev.events
+    .filter((r) => /^pl\d+$/.test(r.id) && !r.dateApprox && !r.dateNote)
+    .map((r) => ({ id: r.id, rule: 'approx-date', msg: `"${r.name}" has a Pleiades period date but no dateApprox flag` })));
+
   // One Q-id, two places: a curated pin and its harvested twin should agree.
   run('', 'warn', checkQidCoords([
     { file: 'battles.json', rows: b.battles }, { file: 'ancient-sites.json', rows: s.sites },

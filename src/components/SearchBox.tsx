@@ -5,7 +5,7 @@ import { loadSearchIndex, loadSearchTop, rowToEvent, type SearchRow } from '../l
 import type { VideoPin } from '../lib/videos';
 import { loadCountryIndex, relatedNames, spanLabel, type CountryIndex, type CountryRow } from '../lib/countryIndex';
 import { buildFuzzyIndex, didYouMean, fuzzySearch, matchTier } from '../lib/searchRank';
-import { yearLabel } from '../lib/panel';
+import { startYearLabel, yearLabel } from '../lib/panel';
 
 interface SearchBoxProps {
   sites: AncientSite[];
@@ -190,7 +190,7 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
         }
       }
       for (const e of events.filter((ev) => ev.startYear === year && !taken.has(norm(ev.name))).slice(0, 6)) {
-        out.push({ key: `evy-${e.id}`, label: e.name, sub: yearLabel(e.startYear), badge: EVENT_BADGE[e.category] ?? 'Event', run: () => onPickEvent(e) });
+        out.push({ key: `evy-${e.id}`, label: e.name, sub: startYearLabel(e), badge: EVENT_BADGE[e.category] ?? 'Event', run: () => onPickEvent(e) });
       }
       return out.slice(0, 9);
     }
@@ -300,13 +300,12 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
         out.push({ key: `b-${b.id}`, label: b.name, sub: b.dateLabel, badge: '⚔️ Battle', run: () => onPickBattle(b) });
         continue;
       }
-      const startYear = m.ev ? m.ev.startYear : m.row!.startYear;
       const src = m.ev ?? m.row!;
       const category = m.ev ? m.ev.category : m.row!.category;
       out.push({
         key: m.ev ? `ev-${m.ev.id}` : `ix-${m.row!.id}`,
         label: m.name,
-        sub: yearLabel(startYear),
+        sub: startYearLabel(m.ev ?? rowToEvent(m.row!)),
         badge: EVENT_BADGE[category] ?? 'Event',
         run: m.ev ? () => onPickEvent(m.ev!) : () => onPickEvent(rowToEvent(m.row!)),
         at: { lat: src.lat, lon: src.lon },
