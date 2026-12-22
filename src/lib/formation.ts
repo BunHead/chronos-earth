@@ -1,4 +1,4 @@
-import { ejecta, impactEffects, moonCentre, moonRadius } from './impact';
+import { ease, ejecta, impactAngle, impactEffects, moonCentre, moonRadius, orbitCameraHeight } from './impact';
 import { globeEase, reducedMotion } from './motion';
 import * as C from 'cesium';
 import { duration, stageAt } from './deepTime';
@@ -25,7 +25,7 @@ czm_material czm_getMaterial(czm_materialInput m) {
   float lava = exp(-vein*21.) + .25*exp(-vein*3.);
   vec3 crust = vec3(.09,.055,.05) + .022*n + .028*grit;
   float impact = smoothstep(18.85,19.25,t) * (1.-smoothstep(19.6,22.,t));
-  float d = distance(p,normalize(vec3(.54,.67,.52)));
+  float d = distance(p,normalize(vec3(.408,.913,.45)));
   float rim = pow(1.-abs(dot(p,normalize(czm_viewerPositionWC-p*6378137.))),4.);
   vec3 land = crust + heat*(vec3(1.5,.37,.025)*lava + vec3(1.8,.46,.05)*rim);
   land += impact * (vec3(1.7,.4,.04)*exp(-d*d*3.) + vec3(2.,1.6,.65)*exp(-d*d*14.));
@@ -68,26 +68,21 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
   const whiteHot = C.Color.fromCssColorString('#fff8cc');
   const scratch = new C.Cartesian3();
   const tint = new C.Color();
-  function ease(x: number) {
-    const u = C.Math.clamp(x, 0, 1);
-    return u*u*(3-2*u);
-  }
   // Cylindrical coordinates in Earth radii.
   function orbit(angle: number, r: number, z = 0, out = new C.Cartesian3()) {
     return C.Cartesian3.fromElements(Math.cos(angle)*r*6378137, Math.sin(angle)*r*6378137, z*6378137, out);
   }
   let t = start;
-  const body = (position: () => C.Cartesian3, radius: number, color: C.Color) =>
+  const body = (id: string, position: () => C.Cartesian3, radius: number, color: C.Color) =>
     viewer.entities.add({
-      position: new C.CallbackPositionProperty(position, false),
+      id, position: new C.CallbackPositionProperty(position, false),
       ellipsoid: { radii: new C.Cartesian3(radius, radius, radius), material: color,
         stackPartitions: 24, slicePartitions: 32 },
     });
-  const sun = body(() => C.Cartesian3.ZERO, 2200000, gold);
+  const sun = body('formation-sun', () => C.Cartesian3.ZERO, 2200000, gold);
   // Theia grazes the upper limb at 19s. Match the shader hotspot above.
-  const impactAngle = .89;
-  const theia = body(() => orbit(impactAngle + (19-t)*.35, 1.12+(19-t)*.43, .69), 1900000, gold);
-  const moon = body(() => moonCentre, moonRadius, C.Color.SILVER);
+  const theia = body('formation-theia', () => orbit(impactAngle + (19-t)*.35, 1.18+(19-t)*.52, .53), 1900000, ember);
+  const moon = body('formation-moon', () => moonCentre(t), moonRadius, C.Color.SILVER);
   const moonRadii = new C.ConstantProperty(new C.Cartesian3());
   moon.ellipsoid!.radii = moonRadii;
   const stills = [4, 13, 19.85, 27, 36, 46, 53];
@@ -156,12 +151,11 @@ export function formEarth(viewer: C.Viewer, start: number, paused: () => boolean
         arrival = viewer.canvas?.animate([{ opacity: .65 }, { opacity: 1 }],
           { duration: 480, easing: 'ease-out' });
       }
-      // Keep the lunar orbit broadside. On portrait screens width limits the view.
       const aspect = viewer.canvas.clientWidth / viewer.canvas.clientHeight || 1;
-      const height = stage < 2 ? [32, 24][stage] : Math.max(37, 37/aspect);
+      const height = stage < 2 ? [32e6, 24e6][stage] : orbitCameraHeight(aspect);
       viewer.camera?.flyTo({
         destination: C.Cartesian3.fromDegrees(
-          stage >= 2 ? 0 : 10 + stage * 4, stage >= 2 ? 0 : 25, height * 1e6),
+          stage >= 2 ? 0 : 10 + stage * 4, stage >= 2 ? 0 : 25, height),
         duration: quiet ? 0 : 1.2,
         easingFunction: globeEase,
       });

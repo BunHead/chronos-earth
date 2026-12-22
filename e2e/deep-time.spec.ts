@@ -116,3 +116,42 @@ test('pre-dinosaur life: the Great Dying, scrubbed both ways and in the text vie
   await expect(page.getByRole('listitem').filter({ hasText: 'The Great Dying' })).toContainText('(now)');
   await expect(page.getByText("Timeline: 252 Mya")).toBeVisible();
 });
+
+test('Theia grazes Earth and the Moon keeps orbiting after formation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/?intro=1');
+  const bar = page.locator('.timeline');
+  const slider = bar.getByRole('slider');
+  async function sample(body: string) {
+    return page.evaluate(async id => {
+      const { getViewer } = await import('/src/lib/globeModels.ts');
+      const viewer = getViewer();
+      const entity = viewer?.entities.getById('formation-' + id);
+      if (!entity?.show) return null;
+      const time = viewer.clock.currentTime;
+      const { x, y, z } = entity.position.getValue(time);
+      const earth = viewer.scene.globe.ellipsoid.maximumRadius;
+      return { x: x/earth, y: y/earth, z: z/earth,
+        radius: entity.ellipsoid.radii.getValue(time).x/earth };
+    }, body);
+  }
+  await slider.press('ArrowRight');
+  await slider.press('ArrowRight');
+  await expect.poll(() => sample('theia')).toMatchObject({ z: expect.closeTo(.53) });
+  const approach = (await sample('theia'))!;
+  expect(approach.x).toBeLessThan(0);
+  await bar.getByRole('button', { name: 'Play' }).click();
+  await expect.poll(async () => (await sample('theia'))?.x).toBeGreaterThan(0);
+  await slider.press('ArrowRight');
+  await expect.poll(() => sample('moon')).toMatchObject({ radius: expect.closeTo(.2724, 4) });
+  const moon = (await sample('moon'))!;
+  expect(Math.hypot(moon.y, moon.z)).toBeCloseTo(3.2);
+  await bar.getByRole('button', { name: 'Play' }).click();
+  await expect.poll(async () => {
+    const p = await sample('moon');
+    return p && Math.hypot(p.y - moon.y, p.z - moon.z);
+  }).toBeGreaterThan(.3);
+  await slider.press('ArrowLeft');
+  await slider.press('ArrowRight');
+  await expect.poll(() => sample('moon')).toEqual(moon);
+});
