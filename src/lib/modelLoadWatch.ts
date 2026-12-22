@@ -42,7 +42,9 @@ export const PUMP_MS = 50;
 /** A model still not done after this long stops holding frames. */
 export const GIVE_UP_MS = 60_000;
 /** Cesium reports FAILED before it has even started an entity's model, so a
- * FAILED only counts once the load has had this long to begin. */
+ * FAILED only counts once the load has had this long to begin: from when it was
+ * shown, or from when it was last pending (a model held back while its ground
+ * is measured only starts to load when it is let go). */
 const FAILED_GRACE_MS = 3_000;
 
 export interface WatchDeps {
@@ -73,6 +75,8 @@ export function createModelLoadWatch(deps: WatchDeps): ModelLoadWatch {
   const loading = new Map<string, ModelLoad>();
   /** id → the uri already seen done, so a re-show costs nothing. */
   const settled = new Map<string, string>();
+  /** id → when it was last seen pending. */
+  const pendingAt = new Map<string, number>();
   let timer: number | null = null;
 
   const stop = () => {
@@ -88,17 +92,22 @@ export function createModelLoadWatch(deps: WatchDeps): ModelLoadWatch {
       const age = t - rec.shownMs;
       if (s === 'hidden') {
         loading.delete(id);
+        pendingAt.delete(id);
         finished = true;
         continue;
       }
       if (s === 'done') {
         rec.readyMs = t;
-      } else if ((s === 'failed' && age > FAILED_GRACE_MS) || age > GIVE_UP_MS) {
+      } else if (
+        (s === 'failed' && t - (pendingAt.get(id) ?? rec.shownMs) > FAILED_GRACE_MS) || age > GIVE_UP_MS
+      ) {
         rec.failed = true;
       } else {
+        if (s === 'pending') pendingAt.set(id, t);
         continue;
       }
       loading.delete(id);
+      pendingAt.delete(id);
       settled.set(id, rec.uri);
       finished = true;
     }
@@ -111,12 +120,14 @@ export function createModelLoadWatch(deps: WatchDeps): ModelLoadWatch {
     forget(id) {
       settled.delete(id);
       loading.delete(id);
+      pendingAt.delete(id);
       if (!loading.size) stop();
     },
     watch(id, uri) {
       if (settled.get(id) === uri || loading.get(id)?.uri === uri) return;
       const rec: ModelLoad = { id, uri, shownMs: deps.now(), readyMs: null };
       loading.set(id, rec);
+      pendingAt.delete(id);
       deps.log?.push(rec);
       deps.requestFrame(); // at once — no idle wait, no timeout
       if (timer === null) timer = deps.setInterval(step, PUMP_MS);
@@ -126,6 +137,7 @@ export function createModelLoadWatch(deps: WatchDeps): ModelLoadWatch {
     dispose: () => {
       stop();
       loading.clear();
+      pendingAt.clear();
     },
   };
 }

@@ -47,7 +47,9 @@ true-metre model with its own stages) and are retired: 28 pieces back to the bud
 ### 2.3 Evidence labels
 
 All in `lib/archetypeNote.ts`: the generic form says it is generic; Arles, Verona and Pula
-are said to be shown at Nîmes's size and form; Capua at El Jem's.
+are said to be shown in Nîmes's form and Capua in El Jem's, each at its own length where known.
+Since 21 Dec 2026 Nîmes, El Jem, Pula, Verona and Capua also lie along their real long axis
+(`lib/monumentFit.ts`), measured on satellite imagery.
 
 ## 3. Architectural detail
 

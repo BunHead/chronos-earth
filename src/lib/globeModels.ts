@@ -23,7 +23,7 @@ import BUCKINGHAM_PLAN from '../data/buckingham-plan.json';
 import { periodGround, periodTrees, PERIOD_GROUND_UNTIL } from './buckinghamGround';
 import * as Cesium from 'cesium';
 import { isRemadeArchetype } from './archetypeNote';
-import { embedMetres, footingHeight } from './archetypeGround';
+import { embedMetres, finishesWithin, footingHeight, GROUND_WAIT_MS } from './archetypeGround';
 import { fitFor, curatedCovers } from './monumentFit';
 import { eclipseLightFactor } from './eclipseDim';
 import { yearToYearsBP, yearsBPToYear } from './timeScale';
@@ -36,6 +36,7 @@ import { budgetTier } from './renderTier';
 import { isLite, lightModelName, preferSmallModels } from './liteMode';
 import { startMingWall, updateMingWall } from './mingWallLine';
 import { estuaryRibbon } from './atlantisVision';
+import { shareModel } from './shareModel';
 import { createModelLoadWatch, type LoadState, type ModelLoad, type ModelLoadWatch } from './modelLoadWatch';
 
 /** Calibration trim for the heading conversion — adjust ONCE, off Westminster. */
@@ -544,6 +545,8 @@ function modelState(id: string): LoadState {
   const entity = v && !v.isDestroyed() ? rendered.get(id) : undefined;
   if (!v || !entity) return 'failed';
   if (!entity.isShowing) return 'hidden';
+  // Held back while findBase measures its ground: still to come, not a failure.
+  if (entity.model?.show?.getValue(v.clock.currentTime) === false) return 'pending';
   // Cesium's own readiness test (what viewer.zoomTo waits on) — present at
   // runtime but left out of its typings. BoundingSphereState: 0 DONE, 1 PENDING.
   const display = v.dataSourceDisplay as unknown as {
@@ -711,6 +714,11 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
   const terrain = viewer.terrainProvider;
   // Do not flash a second pyramid on the summit while the ring loads.
   if (remade && entity.model && !entity.model.show) entity.model.show = new Cesium.ConstantProperty(false);
+  const reveal = () => {
+    if (!remade || !entity.model || viewer.isDestroyed()) return;
+    entity.model.show = new Cesium.ConstantProperty(true);
+    viewer.scene.requestRender();
+  };
   try {
     const widthM = fitFor(p.title, p.model).widthM;
     // A landform-sized model (Atlantis, 2.5 km) carries its own ground; it
@@ -730,8 +738,17 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
     if (remade) {
       // ArcGIS may fail individual tiles or the entire availability request.
       // Use resident terrain for missing samples, never a default zero height.
-      const sampled = await Cesium.sampleTerrainMostDetailed(terrain, cartos).catch(() => undefined);
-      if (viewer.isDestroyed() || viewer.terrainProvider !== terrain) return;
+      const sampling = Cesium.sampleTerrainMostDetailed(terrain, cartos).catch(() => undefined);
+      const stale = () => viewer.isDestroyed() || viewer.terrainProvider !== terrain;
+      if (!(await finishesWithin(sampling, GROUND_WAIT_MS))) {
+        // Too slow: show it on Cesium's own terrain clamp, which sharpens as
+        // tiles arrive. The coarse tiles on screen are no floor to fix it to:
+        // at El Jem they read 65 m under the ground.
+        if (stale()) return;
+        reveal();
+      }
+      const sampled = await sampling;
+      if (stale()) return;
       const heights = cartos.map((c, i) => {
         const h = sampled?.[i].height;
         return h != null && Number.isFinite(h) ? h : viewer.scene.globe.getHeight(c) ?? NaN;
@@ -756,11 +773,8 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
     /* terrain unavailable — the clamp stands */
   } finally {
     grounding.delete(id);
-    if (remade && entity.model && !viewer.isDestroyed()) {
-      entity.model.show = new Cesium.ConstantProperty(true);
-      if (viewer.terrainProvider !== terrain && entity.show) gate(entity, p);
-      viewer.scene.requestRender();
-    }
+    reveal();
+    if (remade && !viewer.isDestroyed() && viewer.terrainProvider !== terrain && entity.show) gate(entity, p);
   }
 }
 
@@ -1226,8 +1240,8 @@ function gate(entity: Cesium.Entity, p: Placement): void {
       id: `${entity.id}:${++generation}`,
       position: entity.position,
       orientation: entity.orientation,
-      model: entity.model,
     });
+    shareModel(next, entity);
     rendered.set(entity.id, next);
     const uri = entity.model.uri?.getValue(viewer.clock.currentTime);
     if (uri) loadWatch?.watch(entity.id, uri);

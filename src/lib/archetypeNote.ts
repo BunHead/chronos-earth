@@ -55,11 +55,11 @@ const NOTES: Record<string, string> = {
   'amphitheatre-masonry':
     'A two-storey stone amphitheatre after the Arena of Nîmes: 133 × 101 m, the arena 68 × 38 m, a 21 m facade of two ' +
     'storeys of 60 arches under an attic (Wikipedia, from the city of Nîmes). Other amphitheatres of this kind (Arles, ' +
-    'Verona, Pula) are shown at Nîmes\'s size and form unless their own size is known. Shown as built.',
+    'Verona, Pula) are shown in Nîmes\'s form, at their own length where it is known. Shown as built.',
   'amphitheatre-great':
     'A three-storey stone amphitheatre after El Jem (Thysdrus): 148 × 122 m (Wikipedia), three arcaded storeys about ' +
-    '36 m high. The arena\'s size and the number of bays are judged. Capua\'s amphitheatre is shown in this form and at ' +
-    'this size. Shown as built.',
+    '36 m high. The arena\'s size and the number of bays are judged. Capua\'s amphitheatre is shown in this form, ' +
+    'at its own length of 170 m. Shown as built.',
   'sacre-coeur':
     'The Basilica of the Sacré-Cœur (1875-1914), Montmartre: 85 m long and 35 m wide, the great ovoid dome 83 m high, ' +
     'four smaller domes, the three-arched portico facing south over Paris and the bell tower at the north end, all in ' +

@@ -134,5 +134,16 @@ describe('model load watch — hidden models', () => {
     expect(r.timers.size).toBe(0);
     expect(r.log[0].failed).toBeUndefined();
   });
-});
 
+  it('a model held back while its ground is measured still loads when let go', () => {
+    const r = rig();
+    r.watch.watch('el-jem', './models/amphitheatre-great.glb');
+    r.advance(10_000); // held: pending
+    r.states.set('el-jem', 'failed'); // Cesium says FAILED until the load begins
+    r.advance(1000);
+    expect(r.log[0].failed).toBeUndefined();
+    r.states.set('el-jem', 'done');
+    r.advance(PUMP_MS);
+    expect(r.log[0].readyMs).not.toBeNull();
+  });
+});

@@ -210,10 +210,11 @@ export function monumentModelForName(name: string): string | null {
   if (/leaning tower|torre di pisa/.test(n)) return 'leaning-tower';
   // Amphitheatres in true metres (amphitheatres.ts): Nîmes's two arcaded
   // storeys (Arles and Verona are its kind), El Jem's three (Capua's too),
-  // and the earth-banked provincial kind for every other.
+  // and the earth-banked provincial kind for every other, French and Italian
+  // names included ("Amphithéâtre Gallo-Romain", "Anfiteatro di Bleso").
   if (/^(?=.*(amphithea|arena|ar[eè]nes))(?=.*(n[iî]mes|\barles\b|verona|\bpula\b))/.test(n)) return 'amphitheatre-masonry';
   if (/^(?=.*(amphithea|colise))(?=.*(el d?jem|thysdrus|capua))/.test(n)) return 'amphitheatre-great';
-  if (/colosseum|colise|amphitheatre|amphitheater/.test(n)) return 'amphitheatre';
+  if (/colosseum|colise|amphith[eé][aâ]t(re|er)|\banfiteatro\b|ar[eè]nes de cimiez/.test(n)) return 'amphitheatre';
   // London landmarks — matched BEFORE the generic castle/palace bucket below, so
   // "Buckingham Palace" and "Palace of Westminster" get their own facades.
   if (/london eye|millennium wheel/.test(n)) return 'london-eye';
@@ -332,7 +333,7 @@ export function monumentModelForName(name: string): string | null {
   // small for the fort plan; Gorgan's forts are Sasanian, not Roman.
   if (/\bfortlet\b|great wall of gorgan/.test(n)) return null;
   if (/\bhill ?fort\b|^(maiden|barbury|maesbury|ch[uû]n) castle$/.test(n.trim())) return 'hillfort';
-  if (/\broman (auxiliary )?fort\b|\bauxiliary fort\b|^saalburg\b|^rough castle$|^unnamed fort\b/.test(n.trim())) return 'roman-fort';
+  if (/\broman (auxiliary )?fort\b|\bauxiliary fort\b|^saalburg\b|^rough castle$|^unnamed fort\b|^castra of\b/.test(n.trim())) return 'roman-fort';
   // Palaces are not castles (audit finding 7.1): a palace has no keep and no
   // curtain, so "palace"/"palais" no longer call the castle up.
   if (/\b(castle|castel|fort|citadel|alc[aá]zar|ch[aâ]teau|kremlin)\b|alhambra/.test(n))
