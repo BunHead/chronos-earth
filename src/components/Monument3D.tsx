@@ -13,6 +13,7 @@ import PhaseBar, { type PhaseChip } from './PhaseBar';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildMesoTemple, type MesoTemple } from './mesoTemple';
 import { buildAtlantis } from './atlantisCity';
+import { Kit, rnd as kitRnd } from './wonderKit';
 import { buildRoundBarrow, buildStonehengeSite, stonehengeStage } from './stonehengeSite';
 import { buildWestminsterSite, westminsterStage } from './westminsterSite';
 import { buildBuckinghamSite, buckinghamStage } from './buckinghamSite';
@@ -1817,34 +1818,198 @@ export function buildModel(
     group.add(block(1.4, 2.6, 0.3, 0, 1.3, mainD / 2 + 0.02, '#3a2f26')); // grand door
     for (const s of [-1, 1] as const) group.add(block(0.8, 1.6, 0.8, s * 3.5, mainH + 1.3, 0, '#b8a888')); // chimneys
   } else if (model === 'temple-tower') {
-    // A South / South-East Asian temple (Prambanan, Konark, Preah Vihear): a
-    // tall tapering spire (shikhara / candi) of stacked receding tiers on a
-    // raised platform, flanked by lesser spires — not a nondescript stone pile.
+    // A South / South-East Asian spired temple, drawn after the three great
+    // shrines of Prambanan (Java, 9th century): Shiva's in the middle, 47 m
+    // high on a base 34 m square, with four stairs; Brahma's and Vishnu's
+    // beside it, 33 m high and 20 m square, with one stair each. They stand in
+    // a north-south row and open EAST (x = east, z = south). Those sizes are
+    // the published ones; the gaps between the shrines, the heights of the
+    // stages and the number of finials are judged. Built in metres, then
+    // scaled so the court keeps the archetype's 12-unit footprint.
     ground = '#6c7a45';
-    const stone = '#8f7f62';
-    const alt = '#9a8a6a';
-    group.add(block(12, 1.0, 12, 0, 0.5, 0, stone)); // platform (jagati)
-    group.add(block(10.4, 0.7, 10.4, 0, 1.35, 0, alt));
-    const spire = (cx: number, cz: number, base: number, tiers: number, tierH: number) => {
-      // The sanctuary body, then receding tiers narrowing to a crowning stone.
-      group.add(block(base * 1.3, tierH * 1.4, base * 1.3, cx, 1.7 + tierH * 0.7, cz, stone));
-      let y = 1.7 + tierH * 1.4;
-      let w = base;
-      for (let i = 0; i < tiers; i++) {
-        const t = block(w, tierH, w, cx, y + tierH / 2, cz, i % 2 ? alt : stone);
-        weather(t, 0.04);
-        group.add(t);
-        y += tierH;
-        w *= 0.8;
-      }
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(w * 0.95, 10, 8), stoneLike({ color: '#b7a06f' }));
-      cap.position.set(cx, y + w * 0.5, cz);
-      group.add(cap);
+    const kit = new Kit();
+    const stone = '#7a7367'; // grey andesite
+    const pale = '#92897a'; // mouldings and cornices, catching the light
+    const dark = '#59534a'; // niches and re-entrant corners
+    const shadow = '#211d1a'; // the unlit chamber behind a doorway
+    const courtL = 80;
+
+    // The court, with a paved edge.
+    kit.masonry(46, courtL, 0, 0, 0, 1.2, '#7f786b', 0.6, 'matte', 3);
+    kit.masonry(43.6, courtL - 2.4, 0, 0, 1.2, 1.7, '#918a7c', 0.5, 'matte', 4);
+
+    // A ratna: the ribbed bell and spike that crowns every ledge at Prambanan.
+    const ratnaGeo = new THREE.LatheGeometry(
+      ([[0.5, 0], [0.5, 0.12], [0.37, 0.19], [0.44, 0.32], [0.38, 0.68], [0.12, 0.88], [0, 1.5]] as const)
+        .map(([r, y]) => new THREE.Vector2(r, y)), 8);
+    const ratna = (x: number, y: number, z: number, s: number, c = pale) => kit.put(ratnaGeo, c, 'matte', x, y, z, 0, 0, 0, s, s * 1.15, s);
+
+    /** One storey on a stepped (redented) cross plan: a square core, and two
+     * arms that carry each face outwards, so every corner is notched. */
+    const cross = (cx: number, cz: number, w: number, reach: number, armW: number, y0: number, y1: number, c: string, seed: number) => {
+      const course = Math.max(0.9, (y1 - y0) / 6);
+      kit.masonry(w, w, cx, cz, y0, y1, c, course, 'matte', seed);
+      // The middle step of the notch, between the core and the bay.
+      const mw = (w + armW) / 2, mr = (w + reach) / 2;
+      const lift = 0.05; // no two tops share a plane
+      kit.masonry(mr, mw, cx, cz, y0, y1 + lift, c, course, 'matte', seed + 1);
+      kit.masonry(mw, mr, cx, cz, y0, y1 + lift, c, course, 'matte', seed + 1);
+      kit.masonry(reach, armW, cx, cz, y0, y1 + lift * 2, c, course, 'matte', seed + 2);
+      kit.masonry(armW, reach, cx, cz, y0, y1 + lift * 2, c, course, 'matte', seed + 2);
     };
-    spire(0, 0, 3.2, 6, 0.9); // central tower — tallest
-    spire(-4.2, -0.2, 1.7, 4, 0.65); // flanking lesser towers
-    spire(4.2, -0.2, 1.7, 4, 0.65);
-    spire(0, -4.4, 1.5, 3, 0.6);
+
+    /** A shrine `W` metres across and `H` high. `stairs` = the faces with a
+     * stair (0 east, 1 north, 2 west, 3 south); every face has a doorway bay. */
+    const candi = (cz: number, W: number, H: number, stairs: readonly number[], seed: number) => {
+      const g0 = 1.7;
+      const Y = (k: number) => g0 + H * k;
+      /** Place a box in the frame of face f: `out` metres from the middle, `side` along the face. */
+      const onFace = (f: number, w: number, h: number, d: number, side: number, y: number, out: number, c: string) => {
+        const a = (f * Math.PI) / 2;
+        kit.box(w, h, d, Math.cos(a) * out + Math.sin(a) * side, y, cz - Math.sin(a) * out + Math.cos(a) * side, c, 'matte', a + Math.PI / 2);
+      };
+      const faceRatna = (f: number, side: number, y: number, out: number, s: number) => {
+        const a = (f * Math.PI) / 2;
+        ratna(Math.cos(a) * out + Math.sin(a) * side, y, cz - Math.sin(a) * out + Math.cos(a) * side, s);
+      };
+
+      // THE TERRACE: a moulded foot, a panelled wall, a cornice, and the
+      // gallery parapet with its row of ratnas.
+      const tw = W * 0.74, tr = W * 0.88, ta = W * 0.44;
+      cross(0, cz, tw + 0.9, tr + 0.9, ta + 0.9, g0, Y(0.022), pale, seed);
+      cross(0, cz, tw, tr, ta, Y(0.022), Y(0.095), stone, seed + 3);
+      cross(0, cz, tw + 0.7, tr + 0.7, ta + 0.7, Y(0.095), Y(0.112), pale, seed + 6);
+      const top = Y(0.112);
+      const para = H * 0.035;
+      for (let f = 0; f < 4; f++) {
+        const stair = stairs.includes(f);
+        // Panels round the terrace wall.
+        for (const s of [-1, 1]) {
+          for (const k of [0.13, 0.33]) onFace(f, W * 0.075, H * 0.045, 0.3, s * W * k * 0.88, Y(0.058), (k < 0.2 ? tr : tw) / 2 + 0.05, dark);
+        }
+        // The parapet: the bay's front (open where a stair arrives) and the
+        // corner lengths each side of it.
+        const gap = stair ? W * 0.17 : 0;
+        const run = (ta - gap) / 2;
+        for (const s of [-1, 1]) {
+          onFace(f, run, para, 0.55, s * (gap / 2 + run / 2), top + para / 2, tr / 2 - 0.1, stone);
+          faceRatna(f, s * (gap / 2 + 0.35), top + para, tr / 2 - 0.1, W * 0.055);
+          faceRatna(f, s * (ta / 2 - 0.35), top + para, tr / 2 - 0.1, W * 0.055);
+          const cr = (tw - ta) / 2;
+          onFace(f, cr, para, 0.55, s * (ta / 2 + cr / 2), top + para / 2, tw / 2 - 0.1, stone);
+          faceRatna(f, s * (tw / 2 - 0.1), top + para, tw / 2 - 0.1, W * 0.06);
+        }
+        if (stair) {
+          // A stair between two solid cheeks, up through the parapet.
+          const n = 8, runM = W * 0.13, rise = top - g0;
+          for (let i = 0; i < n; i++) {
+            const h = (rise * (n - i)) / n;
+            onFace(f, W * 0.17, h, runM / n + 0.02, 0, g0 + h / 2, tr / 2 + (runM * (i + 0.5)) / n, i % 2 ? stone : pale);
+          }
+          for (const s of [-1, 1]) {
+            onFace(f, W * 0.035, rise * 0.62, runM + 0.3, s * W * 0.1, g0 + rise * 0.31, tr / 2 + runM / 2, stone);
+            faceRatna(f, s * W * 0.1, g0 + rise * 0.62, tr / 2 + runM - 0.3, W * 0.05);
+          }
+        }
+      }
+
+      // THE BODY: a tall cella with a shrine bay projecting from every face.
+      const bw = W * 0.46, br = W * 0.52, ba = W * 0.3;
+      cross(0, cz, bw + 1, br + 1, ba + 1, top, Y(0.145), pale, seed + 9);
+      cross(0, cz, bw, br, ba, Y(0.145), Y(0.4), stone, seed + 12);
+      cross(0, cz, bw + 0.5, br + 0.5, ba + 0.5, Y(0.262), Y(0.274), pale, seed + 15); // the belt between the two rows of niches
+      cross(0, cz, bw + 0.7, br + 0.7, ba + 0.7, Y(0.4), Y(0.418), pale, seed + 18);
+      cross(0, cz, bw + 1.5, br + 1.5, ba + 1.5, Y(0.418), Y(0.436), stone, seed + 21);
+      const front = W * 0.355; // how far a bay's front stands from the middle
+      const back = br / 2 + 0.06; // the wall behind the doorway
+      const deep = front - back;
+      const bayW = W * 0.25, doorW = W * 0.095, sill = Y(0.145), doorH = H * 0.125;
+      for (let f = 0; f < 4; f++) {
+        const jamb = (bayW - doorW) / 2;
+        const mid = back + deep / 2;
+        // Two jambs and a head round a real recess: the door is the dark
+        // chamber wall at the back of it, not a panel on the front.
+        onFace(f, bayW + 0.8, sill - top, deep + 0.5, 0, (top + sill) / 2, mid + 0.2, pale);
+        for (const s of [-1, 1]) {
+          onFace(f, jamb, H * 0.175, deep, s * (doorW + jamb) / 2, sill + H * 0.0875, mid, stone);
+          onFace(f, W * 0.022, doorH, 0.4, s * (doorW / 2 + W * 0.011), sill + doorH / 2, front + 0.1, pale); // the makara frame
+          onFace(f, W * 0.05, W * 0.035, 0.6, s * (doorW / 2 + W * 0.025), sill + W * 0.0175, front + 0.2, pale);
+        }
+        onFace(f, doorW + 0.02, H * 0.05, deep - 0.02, 0, sill + H * 0.15, mid - 0.01, stone);
+        onFace(f, doorW, doorH, 0.12, 0, sill + doorH / 2, back + 0.04, shadow);
+        onFace(f, W * 0.13, H * 0.018, 0.5, 0, sill + doorH + H * 0.009, front + 0.12, pale);
+        onFace(f, W * 0.075, H * 0.03, 0.7, 0, sill + doorH + H * 0.033, front + 0.12, pale); // the kala head over the door
+        // The bay's own little stepped roof, against the cella wall.
+        let y = sill + H * 0.175;
+        for (const [w, h, d] of [[1.12, 0.014, 1.1], [0.9, 0.026, 0.88], [1, 0.01, 0.98], [0.62, 0.024, 0.64], [0.72, 0.009, 0.72]] as const) {
+          onFace(f, bayW * w, H * h, deep * d, 0, y + (H * h) / 2, back + (deep * d) / 2, h < 0.02 ? pale : stone);
+          y += H * h;
+        }
+        faceRatna(f, 0, y, back + deep * 0.36, W * 0.085);
+        for (const s of [-1, 1]) {
+          faceRatna(f, s * bayW * 0.46, sill + H * 0.189, front - 0.6, W * 0.045);
+          // Statue niches on the cella wall beside the bay, in two rows.
+          for (const k of [0.205, 0.335]) {
+            onFace(f, W * 0.05, H * 0.062, 0.3, s * W * 0.185, Y(k), bw / 2 + 0.06, dark);
+            onFace(f, W * 0.066, H * 0.01, 0.6, s * W * 0.185, Y(k + 0.036), bw / 2 + 0.1, pale);
+          }
+        }
+      }
+
+      // THE CROWN: storeys that repeat the body in little, each ringed with
+      // ratnas, up to the great ratna on the top. A ruin has lost all but the first.
+      const tiers = [[0.42, 0.436, 0.535], [0.345, 0.535, 0.625], [0.27, 0.625, 0.71], [0.195, 0.71, 0.785], [0.125, 0.785, 0.845]] as const;
+      const standing = ruined ? 1 : tiers.length;
+      for (let i = 0; i < standing; i++) {
+        const [k, a, b] = tiers[i];
+        const w = W * k * 0.86, reach = W * k, arm = W * k * 0.46, h = b - a;
+        const s = seed + 30 + i * 9;
+        cross(0, cz, w + 0.5, reach + 0.5, arm + 0.5, Y(a), Y(a + h * 0.14), pale, s);
+        cross(0, cz, w, reach, arm, Y(a + h * 0.14), Y(a + h * 0.76), stone, s + 3);
+        cross(0, cz, w + 0.8, reach + 0.8, arm + 0.8, Y(a + h * 0.76), Y(b), pale, s + 6);
+        const next = tiers[i + 1]?.[0] ?? 0.07;
+        const size = Math.min(W * 0.075, W * (k - next) * 0.92) * (1 - i * 0.04);
+        const base = i === 0 ? W * 0.52 : W * tiers[i - 1][0]; // the ledge below this storey
+        const ledge = Y(a);
+        for (let f = 0; f < 4; f++) {
+          onFace(f, arm * 0.42, H * h * 0.4, 0.3, 0, Y(a + h * 0.42), reach / 2 + 0.04, dark); // a false niche on each face
+          for (const m of [-1, 0, 1]) faceRatna(f, m * base * 0.2, ledge, base / 2 - size * 0.32, size * (m ? 0.86 : 1.1));
+          faceRatna(f, base * 0.43 - size * 0.25, ledge, base * 0.43 - size * 0.25, size * 1.1); // the corner
+        }
+      }
+      if (!ruined) {
+        // The great ratna: a round lotus base, the ribbed bell, the spike.
+        const y = Y(0.845), top1 = H * 0.155;
+        kit.shaft(W * 0.075, W * 0.068, y, y + top1 * 0.14, 16, 0, cz, pale);
+        const bell = new THREE.LatheGeometry(
+          ([[0.056, 0], [0.064, 0.06], [0.066, 0.16], [0.063, 0.32], [0.053, 0.44], [0.034, 0.51], [0.022, 0.54], [0.03, 0.58], [0.018, 0.64], [0.012, 0.8], [0, 1]] as const)
+            .map(([r, t]) => new THREE.Vector2(W * r, top1 * 0.86 * t)), 32);
+        const p = bell.getAttribute('position');
+        for (let i = 0; i < p.count; i++) { // cut the bell's vertical ribs
+          const rib = 1 + 0.05 * Math.cos(Math.atan2(p.getZ(i), p.getX(i)) * 16);
+          p.setX(i, p.getX(i) * rib);
+          p.setZ(i, p.getZ(i) * rib);
+        }
+        bell.computeVertexNormals();
+        kit.put(bell, stone, 'matte', 0, y + top1 * 0.14, cz);
+      } else {
+        // What fell lies close to the foot of the shrine.
+        for (let i = 0; i < 26; i++) {
+          const a = kitRnd(i, seed) * Math.PI * 2;
+          const r = W * (0.5 + kitRnd(i, seed + 1) * 0.12);
+          const s = 0.7 + kitRnd(i, seed + 2) * 1.1;
+          kit.put(new THREE.BoxGeometry(s * 1.4, s * 0.8, s), i % 2 ? stone : dark, 'matte', Math.cos(a) * r, g0 + s * 0.3, THREE.MathUtils.clamp(cz + Math.sin(a) * r, 2 - courtL / 2, courtL / 2 - 2), 0.2, a, 0.15);
+        }
+      }
+    };
+    candi(0, 34, 47, [0, 1, 2, 3], 11);
+    candi(-28.5, 20, 33, [0], 211); // Vishnu, to the north
+    candi(28.5, 20, 33, [0], 411); // Brahma, to the south
+    const row = new THREE.Group();
+    row.scale.setScalar(12 / courtL);
+    kit.flush(row);
+    group.add(row);
+    if (ruined) group.userData.selfRuined = true; // one merged piece: the generic pass cannot break it
   } else if (model === 'ziggurat') {
     // A MESOPOTAMIAN ZIGGURAT, built for Eridu — and `buildFrac` here walks
     // something no other model in the fleet does: not one building going up,
@@ -2763,30 +2928,101 @@ export function buildModel(
     // citadel on it), ringed by a rubble apron. It handles its own collapse.
     ground = '#6a6f63';
     if (!ruined) {
-      const tower = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.4, 2.3, 9.5, 14),
-        stoneLike({ color: '#d8d2c4' }),
+      // A 19th-century masonry sea light, in metres, on a round landing
+      // platform 25 m across (which keeps the archetype's footprint). The
+      // proportions follow the great British rock towers (Eddystone's, 1882,
+      // is about 49 m); the details are generic, not one lighthouse's.
+      const kit = new Kit();
+      const tower = '#ddd8cb', trim = '#f0ece2', granite = '#8f8b82', iron = '#2f3a40', rail = '#e9e6de', opening = '#262b30';
+      const ring = (r: number, t: number, y: number, c: string, segs = 48) =>
+        kit.put(new THREE.TorusGeometry(r, t, 5, segs), c, 'matte', 0, y, 0, Math.PI / 2);
+      /** A box standing on a circle of radius r at bearing a, its depth radial. */
+      const radial = (w: number, h: number, d: number, r: number, y: number, a: number, c: string) =>
+        kit.box(w, h, d, Math.sin(a) * r, y, Math.cos(a) * r, c, 'matte', a);
+
+      // The platform, and the solid drum the tower rises from.
+      kit.shaft(12.5, 12.2, 0, 1.4, 48, 0, 0, granite, 0.7, 'matte', 1, 0);
+      kit.shaft(11.4, 11.2, 1.4, 1.9, 48, 0, 0, '#a19c91');
+      kit.shaft(7.2, 7, 1.9, 4.6, 40, 0, 0, granite, 0.9, 'matte', 2);
+
+      // The tower: a curved sweep, wide at the foot and near upright at the
+      // top (Smeaton's oak-trunk profile), its courses shaded in turn.
+      const y0 = 4.6, y1 = 35, courses = 34;
+      const radiusAt = (y: number) => 3.05 + 3.15 * Math.pow(1 - (y - y0) / (y1 - y0), 2.4);
+      kit.add(
+        new THREE.LatheGeometry(Array.from({ length: courses + 1 }, (_, i) => {
+          const y = y0 + ((y1 - y0) * i) / courses;
+          return new THREE.Vector2(radiusAt(y), y);
+        }), 40),
+        tower, 'matte', undefined,
+        (_t, c) => 0.92 + kitRnd(Math.floor(((c.y - y0) / (y1 - y0)) * courses + 1e-6), 5) * 0.15,
       );
-      tower.position.y = 4.75;
-      group.add(tower);
-      group.add(block(3.4, 0.5, 3.4, 0, 9.75, 0, '#8a8478')); // gallery
-      const lamp = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.9, 0.9, 1.5, 10),
-        new THREE.MeshStandardMaterial({
-          color: '#fff2c4',
-          emissive: '#ffca4a',
-          emissiveIntensity: 1.4,
-        }),
+      // The door on the drum, up a short stair, and the stair windows.
+      for (let i = 0; i < 9; i++) kit.box(2.6, 0.3 * (9 - i), 0.42, 0, 1.9 + 0.15 * (9 - i), 7.1 + i * 0.4, i % 2 ? granite : '#a19c91');
+      radial(2.3, 3.7, 0.9, radiusAt(6.4) - 0.1, 6.4, 0, trim);
+      radial(1.4, 2.9, 1, radiusAt(6.4) - 0.05, 6.05, 0, opening);
+      for (const [y, a] of [[13, 0], [19.5, Math.PI / 2], [19.5, -Math.PI / 2], [26, 0], [26, Math.PI], [31.5, Math.PI / 2], [31.5, -Math.PI / 2]] as const) {
+        radial(1.35, 2.1, 0.7, radiusAt(y) - 0.18, y, a, trim);
+        radial(0.75, 1.5, 0.8, radiusAt(y) - 0.13, y, a, opening);
+      }
+
+      // THE GALLERY: a deck carried well out past the wall on stone brackets.
+      ring(3.12, 0.22, 33.2, trim);
+      const deckR = 5.1, deckY = 35.6;
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * Math.PI * 2;
+        radial(0.36, 0.75, 1.75, 3.85, 34.85, a, trim);
+        radial(0.36, 0.8, 0.95, 3.45, 34.1, a, trim);
+      }
+      kit.shaft(deckR - 0.25, deckR, 35.2, deckY, 48, 0, 0, trim);
+      // THE GUARDRAIL: open — slim posts and three rails, daylight between.
+      const railR = deckR - 0.2;
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        kit.put(new THREE.CylinderGeometry(0.055, 0.055, 1.3, 6), rail, 'matte', Math.sin(a) * railR, deckY + 0.65, Math.cos(a) * railR);
+      }
+      ring(railR, 0.045, deckY + 0.45, rail);
+      ring(railR, 0.045, deckY + 0.88, rail);
+      ring(railR, 0.075, deckY + 1.3, rail);
+
+      // THE LANTERN: a low wall, a glazed room with the lens in it, a dome.
+      const sides = 12, glassR = 2.3, g0 = deckY + 2, g1 = g0 + 3.7;
+      kit.shaft(2.6, 2.6, deckY, g0 - 0.2, 32, 0, 0, trim);
+      radial(0.95, 1.65, 0.3, 2.55, deckY + 0.85, Math.PI, opening); // the hatch to the gallery
+      kit.shaft(2.75, 2.75, g0 - 0.2, g0, 32, 0, 0, iron);
+      for (let i = 0; i < sides; i++) { // upright glazing bars at the corners of the panes
+        const a = (i / sides) * Math.PI * 2;
+        radial(0.13, g1 - g0, 0.16, glassR, (g0 + g1) / 2, a, iron);
+      }
+      for (const k of [1 / 3, 2 / 3]) { // and two rings of cross bars, straight between them
+        for (let i = 0; i < sides; i++) {
+          const a = ((i + 0.5) / sides) * Math.PI * 2;
+          radial(2 * glassR * Math.sin(Math.PI / sides), 0.09, 0.11, glassR * Math.cos(Math.PI / sides), g0 + (g1 - g0) * k, a, iron);
+        }
+      }
+      // The lens: a ribbed barrel of glass on its pedestal, lit from within.
+      kit.shaft(0.55, 0.4, g0 - 0.2, g0 + 0.75, 16, 0, 0, iron);
+      const lens = [0.55, 0.8, 0.74, 0.95, 0.88, 1.05, 1.05, 0.88, 0.95, 0.74, 0.8, 0.55];
+      kit.put(new THREE.LatheGeometry(lens.map((r, i) => new THREE.Vector2(r, (i / (lens.length - 1)) * 2.2)), 24), '#ffe9ad', 'glow', 0, g0 + 0.75, 0);
+      // The roof: an eaves ring, a dome, the ventilator ball and its rod.
+      kit.shaft(2.75, 2.75, g1, g1 + 0.3, 32, 0, 0, iron);
+      kit.put(new THREE.SphereGeometry(2.6, 32, 10, 0, Math.PI * 2, 0, Math.PI / 2), iron, 'matte', 0, g1 + 0.3, 0, 0, 0, 0, 1, 0.72, 1);
+      kit.shaft(0.42, 0.36, g1 + 2.05, g1 + 2.5, 16, 0, 0, iron);
+      kit.put(new THREE.SphereGeometry(0.55, 16, 12), iron, 'matte', 0, g1 + 2.9, 0);
+      kit.shaft(0.07, 0.03, g1 + 3.3, g1 + 5.4, 6, 0, 0, iron);
+
+      const light = new THREE.Group();
+      light.scale.setScalar(4.6 / 25);
+      kit.flush(light);
+      // The panes themselves: thin, clear and drawn from both sides.
+      const glass = new THREE.Mesh(
+        new THREE.CylinderGeometry(glassR - 0.02, glassR - 0.02, g1 - g0, sides, 1, true),
+        new THREE.MeshStandardMaterial({ color: '#cfe6ee', transparent: true, opacity: 0.22, roughness: 0.08, metalness: 0, side: THREE.DoubleSide, depthWrite: false }),
       );
-      lamp.userData.noShadow = true;
-      lamp.position.y = 10.75;
-      group.add(lamp);
-      const cap = new THREE.Mesh(
-        new THREE.ConeGeometry(1.2, 1.1, 10),
-        stoneLike({ color: '#7c4a3a' }),
-      );
-      cap.position.y = 12.1;
-      group.add(cap);
+      glass.name = 'lantern-glass';
+      glass.position.y = (g0 + g1) / 2;
+      light.add(glass);
+      group.add(light);
     } else {
       group.userData.selfRuined = true;
       const rnd = (i: number, k = 0) => {
@@ -5640,30 +5876,136 @@ export function buildModel(
     ground = model === 'pompeys-pillar' ? '#b8a27c' : '#8a8a78';
   } else {
     // The honest generic ruin — megaliths, stone circles, and anything
-    // without a handcrafted model: weathered standing stones and a fallen
-    // slab on a low platform. (The old fallback was three stacked tiers,
-    // which quietly turned every unmodelled monument into a ziggurat —
-    // the Captain kept meeting them and finally caught it.)
-    group.add(block(11, 0.7, 8, 0, 0.35, 0, STONE));
-    const n = 7;
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      const s = block(
-        1.1,
-        2.6 + (i % 3) * 0.5,
-        0.8,
-        Math.cos(a) * 3.4,
-        2.0,
-        Math.sin(a) * 2.6,
-        '#9a8f80',
-        -a,
+    // without a handcrafted model: seven weathered uprights and a fallen slab,
+    // standing in the ground itself. (It has been a stack of tiers, then a set
+    // of stones on a rectangular plinth; both read as something built that
+    // never was.) Nothing here is random: every build is the same.
+    const kit = new Kit();
+    const EDGE = 5.5; // keeps the archetype's 11-unit footprint
+    /** Uneven turf: a low swell, broken by hollows and tussocks, that dies
+     * away to nothing at its wandering edge. */
+    const rim = (a: number) => {
+      const wander = 0.8 + 0.05 * Math.sin(a * 3 + 1) + 0.04 * Math.sin(a * 5 + 2.4) + 0.025 * Math.sin(a * 9);
+      return THREE.MathUtils.lerp(wander, 1, Math.pow(Math.abs(Math.cos(a)), 14)); // the east and west ends reach the full width
+    };
+    const turf = (x: number, z: number) => {
+      const a = Math.atan2(z / 0.8, x);
+      const t = Math.min(1, Math.hypot(x, z / 0.8) / (EDGE * rim(a)));
+      const swell = Math.pow(1 - t * t, 1.3);
+      const lumps = 0.5 + 0.2 * Math.sin(x * 1.3 + 0.6) * Math.cos(z * 1.6) + 0.12 * Math.sin(x * 2.9 - z * 2.1) + 0.05 * Math.sin(x * 5.3 + z * 4.7);
+      return Math.max(0, swell * lumps);
+    };
+    // The seven uprights: where each stands, and its own size and lean.
+    const stones = Array.from({ length: 7 }, (_, i) => {
+      const a = (i / 7) * Math.PI * 2 + (kitRnd(i, 1) - 0.5) * 0.16;
+      return {
+        a, x: Math.cos(a) * 3.3, z: Math.sin(a) * 2.45,
+        h: 1.45 + (i % 3) * 0.32 + kitRnd(i, 2) * 0.2, w: 0.72 + kitRnd(i, 3) * 0.3, d: 0.34 + kitRnd(i, 4) * 0.14,
+        leanX: (kitRnd(i, 5) - 0.5) * 0.16, leanZ: (kitRnd(i, 6) - 0.5) * 0.2,
+      };
+    });
+    const fallen = { x: 0.7, z: 0.3, ry: 0.5 };
+    // The ground mesh: rings and spokes, coloured turf, with bare earth worn
+    // round the foot of every stone.
+    {
+      const spokes = 72, rings = 22;
+      const pos: number[] = [], idx: number[] = [];
+      for (let r = 0; r <= rings; r++) {
+        for (let s = 0; s < spokes; s++) {
+          const a = (s / spokes) * Math.PI * 2;
+          const R = (r / rings) * EDGE * rim(a);
+          const x = Math.cos(a) * R, z = Math.sin(a) * R * 0.8;
+          pos.push(x, r === rings ? 0 : turf(x, z), z);
+          if (r === rings) continue;
+          const n = (s + 1) % spokes, p = r * spokes, q = p + spokes;
+          if (r > 0) idx.push(p + s, p + n, q + s);
+          idx.push(p + n, q + n, q + s);
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      const near = (c: THREE.Vector3) => Math.min(
+        Math.hypot(c.x - fallen.x, c.z - fallen.z) - 0.5,
+        ...stones.map((s) => Math.hypot(c.x - s.x, c.z - s.z)),
       );
-      weather(s, 0.12);
-      group.add(s);
+      // Two passes over the same mesh, each keeping its own triangles.
+      const pick = (earth: boolean) => {
+        const src = g.toNonIndexed();
+        const p = src.getAttribute('position'), nn = src.getAttribute('normal');
+        const P: number[] = [], N: number[] = [];
+        const c = new THREE.Vector3();
+        for (let t = 0; t < p.count; t += 3) {
+          c.set(0, 0, 0);
+          for (let v = 0; v < 3; v++) c.add(new THREE.Vector3().fromBufferAttribute(p, t + v));
+          c.multiplyScalar(1 / 3);
+          if ((near(c) < 0.62 + kitRnd(t, 8) * 0.22) !== earth) continue;
+          for (let v = 0; v < 3; v++) {
+            P.push(p.getX(t + v), p.getY(t + v), p.getZ(t + v));
+            N.push(nn.getX(t + v), nn.getY(t + v), nn.getZ(t + v));
+          }
+        }
+        const o = new THREE.BufferGeometry();
+        o.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+        o.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+        return o;
+      };
+      const mottle = (t: number) => 0.88 + kitRnd(t, 9) * 0.24;
+      kit.add(pick(false), '#4f5d38', 'matte', undefined, mottle);
+      kit.add(pick(true), '#5f543d', 'matte', undefined, mottle);
     }
-    const fallen = block(2.6, 0.6, 1.0, 1.2, 1.05, 0.4, '#8a7f70');
-    fallen.rotation.z = 0.15;
-    group.add(fallen);
+    /** A rough, unshaped slab standing on y = 0: tapered, its top broken on
+     * the slant, every face hewn by nature rather than cut. */
+    const boulder = (w: number, h: number, d: number, seed: number, slant: number) => {
+      const small = Math.min(1, h / 0.7); // a packing stone is broken less, not crumpled
+      const g = small < 1 ? new THREE.BoxGeometry(w, h, d, 2, 2, 2) : new THREE.BoxGeometry(w, h, d, 4, 7, 3);
+      g.translate(0, h / 2, 0);
+      const p = g.getAttribute('position');
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = y / h;
+        // Hashed on the corner's own place, so faces that meet stay joined.
+        const at = Math.round(x * 97) + Math.round(y * 89) * 13 + Math.round(z * 83) * 7;
+        const j = (n: number) => kitRnd(at, seed + n) - 0.5;
+        const taper = 1 - 0.3 * k * k + 0.08 * Math.sin(k * 5 + seed);
+        const nip = Math.abs(x) > w * 0.49 && Math.abs(z) > d * 0.49 ? 0.86 : 1; // worn arrises
+        p.setXYZ(i, x * taper * nip + j(1) * 0.07 * small, y + (k * k * slant * x) + (k > 0 ? j(2) * 0.08 * small : 0), z * taper * nip + j(3) * 0.06 * small);
+      }
+      g.deleteAttribute('normal');
+      const flat = g.toNonIndexed(); // faceted, so the hewn faces catch the light
+      flat.computeVertexNormals();
+      return flat;
+    };
+    const lichen = (seed: number) => (t: number) => 0.84 + kitRnd(t >> 1, seed) * 0.26;
+    const place = (x: number, y: number, z: number, rx: number, ry: number, rz: number) =>
+      new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1));
+    stones.forEach((s, i) => {
+      // Each stone goes down through the turf: its foot is at the base of the
+      // ground, so none can hover over a hollow.
+      kit.add(boulder(s.w, s.h + turf(s.x, s.z), s.d, 20 + i * 7, (kitRnd(i, 7) - 0.5) * 0.7), i % 2 ? '#8f897d' : '#9b9385', 'matte',
+        place(s.x, 0.05, s.z, s.leanX, -s.a + Math.PI / 2, s.leanZ), lichen(40 + i));
+      // Packing stones wedged at the foot.
+      for (let k = 0; k < 4; k++) {
+        const b = kitRnd(i * 5 + k, 11) * Math.PI * 2, r = 0.42 + kitRnd(i * 5 + k, 12) * 0.2;
+        const x = s.x + Math.cos(b) * r, z = s.z + Math.sin(b) * r, q = 0.14 + kitRnd(i * 5 + k, 13) * 0.12;
+        kit.add(boulder(q * 1.5, q, q * 1.1, 90 + i * 5 + k, 0), '#857e71', 'matte', place(x, turf(x, z) - q * 0.4, z, 0, b, 0.12));
+      }
+    });
+    // The eighth stone, fallen inside the ring. It lies flat on the slope
+    // between its two ends, half sunk, with its foot deeper than its top.
+    {
+      const len = 2.3, thick = 0.46;
+      const end = (k: number) => [fallen.x + Math.cos(fallen.ry) * len * k, fallen.z - Math.sin(fallen.ry) * len * k] as const;
+      const foot = turf(...end(-0.5)), head = turf(...end(0.5));
+      const m = new THREE.Matrix4().makeRotationY(fallen.ry)
+        .multiply(new THREE.Matrix4().makeRotationZ(-Math.PI / 2 + Math.atan2(head - foot + 0.14, len)))
+        .multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)); // its broad face down
+      const swell = Math.max(0, turf(fallen.x, fallen.z) - (foot + head) / 2) * 0.6; // clear of the rise under its middle
+      m.setPosition(end(-0.5)[0], foot + 0.02 + swell, end(-0.5)[1]);
+      kit.add(boulder(0.95, len, thick, 77, 0.3), '#8a8275', 'matte', m, lichen(60));
+    }
+    kit.flush(group);
+    if (ruined) group.userData.selfRuined = true; // already a ruin, and one merged piece
   }
 
   return { group, ground };
