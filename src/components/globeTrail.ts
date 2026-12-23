@@ -52,6 +52,34 @@ export const vehicles: Record<string, string> = {
   horse: `<g transform="translate(2.9 2.9) scale(.88)"><path d="M10 22L8 44h4l5-13h12l3 13h4l-2-18 4-9 6 3 2-4-7-9V3l-4 4q-6 3-8 13H15q-8-2-11 13" fill="#8a4a25"/>
     <path d="M17 19h9v9h-9Z" fill="#bb3025"/>
     <path stroke="#ffd573" d="M17 25h9"/></g>`,
+  'spirit-of-st-louis': `<path d="M20 19h8l-1 19-3 5-3-5Z" fill="#c3ccd4"/>
+    <path d="M1 15h46v8H1Z" fill="#c3ccd4"/><path d="M15 37h18v5H15Z" fill="#c3ccd4"/>
+    <path d="M20 8h8v11h-8Z" fill="#d9a22b"/><path d="M14 6h20" stroke-width="3"/>`,
+  'lunar-module': `<path d="M14 7h20l5 7-3 10H12L9 14Z" fill="#c3ccd4"/>
+    <path d="M14 14l6-3v6Zm20 0-6-3v6Z" fill="#231b16"/><path d="M10 24h28v9H10Z" fill="#d9a22b"/>
+    <path d="M12 32 8 41m28-9 4 9M5 41h7m24 0h7" fill="none" stroke-width="3"/><path d="M20 33h8l3 6H17Z" fill="#72361c"/>`,
+  sledge: `<path d="M4 34h34q7 0 7-8M9 34v-6m12 6v-6m12 6v-6" fill="none" stroke="#72361c" stroke-width="4"/>
+    <path d="M6 18h13v10H6Z" fill="#c98b45"/><path d="M19 14h16v14H19Z" fill="#8d95a0"/>
+    <path d="M25 14V3" fill="none"/><path d="M25 3h13l-3 4 3 4H25Z" fill="#bb3025"/>`,
+  gripsack: `<path d="M16 16q0-10 8-10t8 10" fill="none" stroke-width="4"/>
+    <path d="M10 16h28l6 25H4Z" fill="#72361c"/><path d="M10 16h28l1 6H9Z" fill="#bb3025"/>
+    <path d="M20 19h8v7h-8Z" fill="#ffd573"/>`,
+  banner: `<path d="M11 45V3" fill="none" stroke-width="4"/>
+    <path d="M12 6h32l-9 9 9 9H12Z" fill="white"/>
+    <path d="M23 9q-4 5 0 11 4-6 0-11M17 13q0 5 6 5 6 0 6-5M19 20h8" fill="#d9a22b"/>`,
+  'eagle-standard': `<path d="M24 45V22" fill="none" stroke="#72361c" stroke-width="4"/>
+    <path d="M24 9Q13 1 4 7q2 11 16 13l4 4 4-4Q42 18 44 7 35 1 24 9Z" fill="#d9a22b"/>
+    <path d="M21 9q0-6 6-5l3 3-4 2" fill="#d9a22b"/><path d="M14 26h20v10H14Z" fill="#bb3025"/>`,
+  bicorne: `<path d="M2 34Q6 10 24 8q18 2 22 26-10-7-22-7T2 34Z" fill="#2c3a57"/>
+    <path d="M4 32q8-8 20-8t20 8" fill="none" stroke="#d9a22b" stroke-width="3"/>
+    <circle cx="32" cy="17" r="5" fill="#bb3025"/><circle cx="32" cy="17" r="2" fill="white"/>`,
+  'montgomery-bus': `<path d="M3 11h38q4 0 4 5v21H3Z" fill="#d9a22b"/>
+    <path d="M7 16h7v8H7Zm10 0h7v8h-7Zm10 0h7v8h-7Zm10 0h6v8h-6Z" fill="white"/>
+    <path d="M4 29h40" stroke="#bb3025" stroke-width="3"/>
+    <circle cx="13" cy="37" r="5" fill="#8d95a0"/><circle cx="35" cy="37" r="5" fill="#8d95a0"/>`,
+  'turkish-lamp': `<path d="M17 11q0-7 7-7t7 7" fill="none"/><path d="M15 11h18v5H15Z" fill="#72361c"/>
+    <path d="M15 16h18l3 19H12Z" fill="#ffd573"/><path d="M14 22h20M13 29h22" fill="none"/>
+    <path d="M24 19q-5 7 0 12 5-5 0-12Z" fill="#bb3025"/><path d="M11 35h26v7H11Z" fill="#72361c"/>`,
 };
 
 export interface GlobeTrail { stops: Stop[]; vehicle: string }

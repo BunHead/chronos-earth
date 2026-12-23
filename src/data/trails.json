@@ -73,5 +73,50 @@
     "name": "Ibn Battuta",
     "start": 1304,
     "vehicle": "dhow"
+  },
+  "q1618": {
+    "name": "Charles Lindbergh",
+    "start": 1902,
+    "vehicle": "spirit-of-st-louis"
+  },
+  "q1615": {
+    "name": "Neil Armstrong",
+    "start": 1930,
+    "vehicle": "lunar-module"
+  },
+  "q102527": {
+    "name": "Robert Falcon Scott",
+    "start": 1868,
+    "vehicle": "sledge"
+  },
+  "q230299": {
+    "name": "Nellie Bly",
+    "start": 1864,
+    "vehicle": "gripsack"
+  },
+  "q7226": {
+    "name": "Joan of Arc",
+    "start": 1412,
+    "vehicle": "banner"
+  },
+  "q1048": {
+    "name": "Julius Caesar",
+    "start": -100,
+    "vehicle": "eagle-standard"
+  },
+  "q517": {
+    "name": "Napoleon Bonaparte",
+    "start": 1769,
+    "vehicle": "bicorne"
+  },
+  "q8027": {
+    "name": "Martin Luther King Jr.",
+    "start": 1929,
+    "vehicle": "montgomery-bus"
+  },
+  "cur-florence-nightingale": {
+    "name": "Florence Nightingale",
+    "start": 1820,
+    "vehicle": "turkish-lamp"
   }
 }
