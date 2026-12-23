@@ -231,6 +231,10 @@ export async function wikiArticlesFor(ids, fetchImpl = fetch) {
   return out;
 }
 
+/** The article of a Pleiades twin folded into this row (Tatev), or null. */
+export const foldedArticle = (row) =>
+  row.merged?.find((m) => /^pl\d+$/.test(m.id) && m.wikiTitle)?.wikiTitle ?? null;
+
 /** A new monument this close to a sourced one is the same monument. */
 const SAME_SITE_KM = 0.15;
 
@@ -277,6 +281,29 @@ export function flagApproxDate(row, minD, text) {
   return `${row.dateApprox}|${row.dateBasis}` !== before;
 }
 
+/**
+ * A year from the dump, or null when the cell is blank. Number('') is 0, not NaN,
+ * so a bare Number() turned "no end date" into year 0 ("c. 0 CE" on the card).
+ */
+export function dumpYear(cell) {
+  const s = String(cell ?? '').trim();
+  const n = s === '' ? NaN : Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * A new row's end year, or undefined when none is known. maxDate 2100 is
+ * Pleiades' way of saying "still there", which is not an end date. Nor is 1799,
+ * 1899 or 1999: a last period of "nineteenth century" means it was recorded
+ * then, as with isModernOnly (a hand-read end date may be).
+ */
+export function endYearFor(maxDateCell, startYear, text) {
+  const end = text?.endYear ?? dumpYear(maxDateCell);
+  if (end === null || end <= startYear) return undefined;
+  if (text?.endYear === undefined && end >= MODERN_ONLY_FROM) return undefined;
+  return Math.round(end);
+}
+
 /** Rough great-circle km — plenty at the scale that matters here. */
 export function km(aLat, aLon, bLat, bLon) {
   return Math.hypot((aLat - bLat) * 111, (aLon - bLon) * 111 * Math.cos((aLat * Math.PI) / 180));
@@ -297,7 +324,10 @@ async function main() {
   console.log(`  ${data.length} places in the dump`);
 
   const textDates = JSON.parse(await readFile(TEXT_DATES, 'utf8')).places;
-  const minDate = new Map(data.map((r) => [`pl${r[ix.id]}`, r[ix.minDate] === '' ? null : Math.round(Number(r[ix.minDate]))]));
+  const minDate = new Map(data.map((r) => {
+    const y = dumpYear(r[ix.minDate]);
+    return [`pl${r[ix.id]}`, y === null ? null : Math.round(y)];
+  }));
 
   // Refresh the text of every Pleiades row already on the globe.
   const desc = new Map(data.map((r) => [`pl${r[ix.id]}`, r[ix.description] ?? '']));
@@ -310,7 +340,7 @@ async function main() {
   }
   let refreshed = 0;
   for (const e of plRows) {
-    const text = refreshPleiadesRow(e, desc.get(e.id) ?? '', wiki ? wiki.get(e.id) ?? null : undefined);
+    const text = refreshPleiadesRow(e, desc.get(e.id) ?? '', wiki ? wiki.get(e.id) ?? foldedArticle(e) : undefined);
     const flag = flagApproxDate(e, minDate.get(e.id), textDates[e.id]);
     if (text || flag) refreshed++;
   }
@@ -350,8 +380,8 @@ async function main() {
       if (/^untitled$/i.test(title) || /^(withdrawn|unnamed)\b/i.test(title)) { skipped++; continue; }
       const id = `pl${r[ix.id]}`;
       const text = textDates[id];
-      const minD = text ? text.startYear : r[ix.minDate] === '' ? null : Number(r[ix.minDate]);
-      if (!Number.isFinite(lat) || !Number.isFinite(lon) || !title || minD === null || !Number.isFinite(minD)) { skipped++; continue; }
+      const minD = text ? text.startYear : dumpYear(r[ix.minDate]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || !title || minD === null) { skipped++; continue; }
       const category = text ? categoryForTextDate(r[ix.featureTypes]) : categoryFor(r[ix.featureTypes]);
       if (!category) { skipped++; continue; }
       // Pleiades carries a handful of geological outliers (-2,600,000). This is
@@ -388,18 +418,13 @@ async function main() {
         continue;
       }
 
-      // maxDate 2100 is Pleiades' way of saying "still there", which is not an
-      // end date. Anything else is a real terminal date and worth keeping.
-      // Nor is 1799, 1899 or 1999: a last period of "nineteenth century" means it
-      // was recorded then, as with isModernOnly (a hand-read end date may be).
-      const maxD = text?.endYear ?? Number(r[ix.maxDate]);
-      const endYear = Number.isFinite(maxD) && (text?.endYear !== undefined || maxD < MODERN_ONLY_FROM) && maxD > minD ? maxD : undefined;
+      const endYear = endYearFor(r[ix.maxDate], minD, text);
 
       const row = {
         id,
         name: title,
         startYear: Math.round(minD),
-        ...(endYear !== undefined ? { endYear: Math.round(endYear) } : {}),
+        ...(endYear !== undefined ? { endYear } : {}),
         lat: +lat.toFixed(4),
         lon: +lon.toFixed(4),
         category,

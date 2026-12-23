@@ -6,7 +6,7 @@ import { evidenceForEvent } from './evidence';
 import { approxBasis, dateNoteFor } from './approxDate';
 import type { TimelineEvent } from './types';
 // @ts-expect-error — plain .mjs script, no types
-import { categoryFor, categoryForTextDate, flagApproxDate } from '../../scripts/fetch-pleiades.mjs';
+import { categoryFor, categoryForTextDate, dumpYear, endYearFor, flagApproxDate, foldedArticle } from '../../scripts/fetch-pleiades.mjs';
 
 // Spencer's rule (Dec 2026): a rounded or century-only year is fine when the
 // exact one is unknown, as long as the card says it is approximate.
@@ -86,5 +86,48 @@ describe('the shipped data', () => {
       expect(e.dateBasis, e.id).toBe(table[e.id].quote);
     }
     for (const [id, t] of Object.entries(table)) expect(!!t.quote !== !!t.period, id).toBe(true);
+  });
+});
+
+// PR review, Dec 2026: Number('') is 0, so 21 sites with no end date said "c. 0 CE".
+describe('a blank bound in the Pleiades dump is absent, not year 0', () => {
+  it('dumpYear reads a blank cell as null and keeps BCE years', () => {
+    expect(['', '  ', undefined, 'x'].map(dumpYear)).toEqual([null, null, null, null]);
+    expect(dumpYear('-330')).toBe(-330);
+  });
+
+  it('a BCE site with a blank maxDate has no end year, and its card shows none', () => {
+    const endYear = endYearFor('', -7000, { startYear: -7000 });
+    expect(endYear).toBeUndefined();
+    expect(eventToPanel({ ...base, startYear: -7000, endYear, dateApprox: 'period' }).date).not.toMatch(/\b0 B?CE/);
+  });
+
+  it('real end dates still count; "still there", modern and backwards ones do not', () => {
+    expect(endYearFor('-30', -330)).toBe(-30);
+    expect(endYearFor('2100', -330)).toBeUndefined();
+    expect(endYearFor('1899', -330)).toBeUndefined();
+    expect(endYearFor('-400', -330)).toBeUndefined();
+    expect(endYearFor('', 1000, { startYear: 1000, endYear: 1850 })).toBe(1850);
+  });
+
+  it('no Pleiades row on the globe starts or ends in year 0', () => {
+    const rows = read('public/data/imported/events.json').events as TimelineEvent[];
+    expect(rows.filter((e) => /^pl/.test(e.id) && (e.startYear === 0 || e.endYear === 0)).map((e) => e.id)).toEqual([]);
+  });
+});
+
+describe('Tatev and Coaña are one pin each, and keep both Pleiades ids', () => {
+  const rows = read('public/data/imported/events.json').events as TimelineEvent[];
+  it.each([['pl71701517', 'pl874798111'], ['pl565617320', 'pl236435']])('%s absorbs %s', (keep, drop) => {
+    expect(rows.some((e) => e.id === drop)).toBe(false);
+    const pin = rows.find((e) => e.id === keep);
+    expect(pin?.source).toMatch(/^Pleiades/);
+    expect(pin?.merged).toContainEqual(expect.objectContaining({ id: drop, source: 'Pleiades' }));
+  });
+
+  it('Tatev keeps its article, and the nightly refresh can find it again', () => {
+    const tatev = rows.find((e) => e.id === 'pl71701517');
+    expect(tatev?.wikiArticle).toBe('Tatev Monastery');
+    expect(foldedArticle(tatev)).toBe('Tatev Monastery');
   });
 });

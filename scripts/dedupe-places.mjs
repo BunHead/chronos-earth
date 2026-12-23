@@ -145,6 +145,11 @@ export const CURATED_FOLDS = new Map([
   // building date (AD 238); the Pleiades copy only the period start, 30 BC,
   // which is what the visitor read on the card (Dec 2026).
   ['pl136366606', 'q2914326'],
+  // Two Pleiades entries for one site, which the merge rules leave alone (Dec
+  // 2026). Tatev: the 850 row stays, since the other's 640 period start
+  // contradicts its own "ninth-century monastery". Coaña: the row with a
+  // description stays. The other Pleiades id is kept in `merged`.
+  ['pl874798111', 'pl71701517'], ['pl236435', 'pl565617320'],
   // A hand-added row and its Wikidata twin, both on the globe (data quality
   // round 4, Oct 2026). The curated row stays (it rides the headline tier)
   // and takes the Wikidata id; Leningrad's checked panel moves with it
@@ -196,7 +201,7 @@ export function recordOf(e) {
     id: e.id, name: e.name, startYear: e.startYear,
     ...(e.endYear !== undefined ? { endYear: e.endYear } : {}),
     lat: e.lat, lon: e.lon,
-    ...(e.wikiTitle ? { wikiTitle: e.wikiTitle } : {}),
+    ...(e.wikiTitle ?? e.wikiArticle ? { wikiTitle: e.wikiTitle ?? e.wikiArticle } : {}),
     source: SOURCE_OF(e.id),
   };
 }
@@ -417,6 +422,8 @@ async function main() {
     for (const k of ['wikidataId', 'wikiTitle', 'capitalOf']) {
       if (keep[k] === undefined && drop[k] !== undefined) keep[k] = drop[k];
     }
+    // A Pleiades twin's article moves too (fetch-pleiades keeps it: foldedArticle).
+    if (isPleiades(keep) && isPleiades(drop) && !keep.wikiArticle && drop.wikiArticle) keep.wikiArticle = drop.wikiArticle;
     addMerged(keep, drop);
     ruledOut.add(dropId);
     console.log(`  ${String(keep.name).slice(0, 28).padEnd(30)} keep ${keepId} · drop ${dropId} (his ruling)`);
