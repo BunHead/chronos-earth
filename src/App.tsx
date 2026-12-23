@@ -30,7 +30,7 @@ import CompassFrame from './components/CompassFrame';
 import WeatherOverlay from './components/WeatherOverlay';
 import SeaLevelFrame from './components/SeaLevelFrame';
 import { ensurePlacement, setAtlantisVision } from './lib/globeModels';
-import { atlantisSeaSteps, ATLANTIS_SEA_M, ATLANTIS_VIEW_M } from './lib/atlantisVision';
+import { atlantisSeaSteps, ATLANTIS_PITCH_DEG, ATLANTIS_SEA_M, ATLANTIS_VIEW_M } from './lib/atlantisVision';
 import {
   showBattleOnGlobe,
   setGlobeBattlePhase,
@@ -923,7 +923,7 @@ export default function App() {
       atlantisTimers.current.push(window.setTimeout(() => globeRef.current?.setManualSea(sea), t0 + i * STEP_MS));
     });
     atlantisTimers.current.push(window.setTimeout(() => {
-      globeRef.current?.flyToMonument(m.lon, m.lat, ATLANTIS_VIEW_M);
+      globeRef.current?.flyToMonument(m.lon, m.lat, ATLANTIS_VIEW_M, ATLANTIS_PITCH_DEG);
     }, t0 + steps.length * STEP_MS + 1200));
   };
   const stopAtlantis = () => {

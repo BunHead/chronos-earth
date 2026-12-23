@@ -196,9 +196,9 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // (lines, scarp and hills overlay), giving the published ~66 m wingspan.
   'nazca-hummingbird-scan': { widthM: 121.812, facingDeg: 0 },
   // Plato's Atlantis, imagined (components/atlantisCity.ts): TRUE scale — the
-  // exported footprint is 2491.1 units of 10 m. facingDeg −90 turns the
-  // canal (local +Z) to bearing 270°: due west, toward the Atlantic.
-  rings: { widthM: 24911, facingDeg: -90 },
+  // footprint of both builds is 2349.5 units of 10 m (2 × PLAIN_R). facingDeg
+  // −90 turns the canal (local +Z) to bearing 270°: due west, toward the Atlantic.
+  rings: { widthM: 23495, facingDeg: -90 },
   // Seven Wonders of the Ancient World — real footprints (m) of what stood.
   // The Hanging Gardens (components/hangingGardens.ts), a representation in
   // true metres: Diodorus' 4 plethra (120 m) on a 128 m ground slab.

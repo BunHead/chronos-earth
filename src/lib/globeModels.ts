@@ -1178,14 +1178,16 @@ let estuary: Cesium.Entity[] = [];
 function showEstuary(on: boolean): void {
   if (!theViewer) return;
   if (on && !estuary.length) {
-    const sea = Cesium.Color.fromCssColorString('#2f6f9c');
-    // Lite gets fewer quads; either way a few KB, draped on the real terrain.
+    const water = Cesium.Color.fromCssColorString('#2b6f8c');
+    const margin = Cesium.Color.fromCssColorString('#7c8a58'); // damp, green banks
+    // Lite gets fewer lengths; either way a few KB, draped on the real terrain.
     const segs = estuaryRibbon(budgetTier() === 'software' ? 5 : 10);
     estuary = segs.map((g) => theViewer!.entities.add({
       polygon: {
         hierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(g.ring.flat())),
-        material: sea.withAlpha(g.alpha),
+        material: (g.band === 'water' ? water : margin).withAlpha(g.alpha),
         classificationType: Cesium.ClassificationType.TERRAIN,
+        zIndex: g.band === 'water' ? 1 : 0,
       },
     }));
   }
