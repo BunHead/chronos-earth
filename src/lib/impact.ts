@@ -48,7 +48,7 @@ export function ejecta(t: number, phase: number, spread: number, out: C.Cartesia
 
 // Small generated textures share one Cesium atlas for the entire introduction.
 export function impactEffects(scene: C.Scene) {
-  let seed = 91;
+  let seed = 2925063391; // Preserve the sun and debris sequence after removing the starfield.
   let textureId = 0;
   function random() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -70,24 +70,6 @@ export function impactEffects(scene: C.Scene) {
     ctx.fillStyle = gradient;
     ctx.fillRect(-1,-1,2,2);
   }
-  const sky = texture(1024, ctx => {
-    ctx.fillStyle = '#030915';
-    ctx.fillRect(-1,-1,2,2);
-    for (let i=0; i<220; i++) {
-      ctx.save();
-      const x = random()*2-1;
-      ctx.translate(x, .22*Math.sin(x*8)+random()*.35-.18);
-      ctx.scale(.04+random()*.17,.08);
-      glow(ctx,['#467cb016','#296daa08','#19466400']);
-      ctx.restore();
-    }
-    for (let i=0; i<14500; i++) {
-      const size = .001+random()**6*.003;
-      ctx.globalAlpha = .18+random()*.8;
-      ctx.fillStyle = i%6 ? '#c2e2ff' : '#ffd9af';
-      ctx.fillRect(random()*2-1,random()*2-1,size,size);
-    }
-  });
   const sun = texture(256, ctx => {
     glow(ctx,['white','white','#fff','#99d6ffdc','#488cff55','#387bda00']);
     for (let i=0; i<48; i++) {
@@ -136,8 +118,6 @@ export function impactEffects(scene: C.Scene) {
     item.setImage(image.id, image);
     return item;
   }
-  // +X faces the impact camera. The far field stays behind the orbital plane.
-  sprite(sky,-5,0,0,16);
   sprite(sun,-1,2.9,-.85,2.5);
   const flash = sprite(fire,.55,.84,.41,1.55);
   const jet = sprite(spray,.55,1.59,.65,1.66);

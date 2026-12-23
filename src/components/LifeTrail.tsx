@@ -34,6 +34,7 @@ export function trailCentre(stops: Stop[]) {
   return lon.span > 150 ? { lat: stops[0].lat, lon: stops[0].lon } : { lat: middle('lat').mid, lon: lon.mid };
 }
 
+
 // Spread same-year landfalls over the final year of a leg. These fractions
 // describe animation progress, not inferred dates.
 export function routeProgress(stops: Stop[], year: number) {

@@ -4,8 +4,9 @@ Add an entry to ../trails.json keyed by the person's existing core index event I
 If the index does not hold them yet, use the lower-case Wikidata ID (q7186), which
 the harvest will also use. Years are negative for BCE. List order does not matter:
 the picker sorts by birth.
-Include name, start year and vehicle key (longship or caravel). Add new SVGs to
-the vehicles map in src/components/globeTrail.ts. Put the stops in a matching
+Include name, start year and vehicle key (longship, caravel, carrack, brig, dhow,
+camel or horse). Add new SVGs to the vehicles map in
+src/components/globeTrail.ts. Put the stops in a matching
 ID.json file here. The small stop arrays are bundled for immediate timeline
 scrubbing. No tile rebuild is needed.
 
