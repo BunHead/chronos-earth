@@ -118,6 +118,7 @@ test('pre-dinosaur life: the Great Dying, scrubbed both ways and in the text vie
 });
 
 test('Theia grazes Earth and the Moon keeps orbiting after formation', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/?intro=1');
   const bar = page.locator('.timeline');
@@ -138,10 +139,34 @@ test('Theia grazes Earth and the Moon keeps orbiting after formation', async ({ 
   await slider.press('ArrowRight');
   await slider.press('ArrowRight');
   await expect.poll(() => sample('theia')).toMatchObject({ z: expect.closeTo(.53) });
+  // Cesium supplies the sky. Even the widest impact effect (the flare)
+  // should span only four Earth radii.
+  const widths = await page.evaluate(async () => {
+    const { getViewer } = await import('/src/lib/globeModels.ts');
+    const { primitives, globe } = getViewer().scene;
+    const widths: number[] = [];
+    for (let i = 0; i < primitives.length; i++) {
+      const batch = primitives.get(i);
+      if (!batch.get) continue;
+      for (let j = 0; j < batch.length; j++) {
+        const item = batch.get(j);
+        if (item.image?.startsWith?.('impact-')) {
+          widths.push(item.width * item.scale / globe.ellipsoid.maximumRadius);
+        }
+      }
+    }
+    return widths;
+  });
+  expect(Math.max(...widths)).toBeCloseTo(4);
   const approach = (await sample('theia'))!;
   expect(approach.x).toBeLessThan(0);
+  // Step from 16s to contact at 19s so a slow renderer can't skip the crossing.
+  await page.clock.pauseAt(new Date('2026-01-01T00:05:00Z'));
   await bar.getByRole('button', { name: 'Play' }).click();
-  await expect.poll(async () => (await sample('theia'))?.x).toBeGreaterThan(0);
+  await page.clock.fastForward(2000);
+  await page.clock.fastForward(1000);
+  expect((await sample('theia'))?.x).toBeGreaterThan(0);
+  await page.clock.resume();
   await slider.press('ArrowRight');
   await expect.poll(() => sample('moon')).toMatchObject({ radius: expect.closeTo(.2724, 4) });
   const moon = (await sample('moon'))!;

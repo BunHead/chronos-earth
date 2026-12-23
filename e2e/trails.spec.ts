@@ -32,6 +32,13 @@ test('Text view rewinds, steps within a year and hides stops outside the lifespa
   await trail.getByText('Play trail').click();
   await expect(trail).toContainText('Helluland');
   await trail.getByText('Pause trail').click();
+  await trail.getByRole('combobox').selectOption('q8409');
+  await expect(trail).toContainText('356 BCE · Pella');
+  await expect(trail).toContainText('Timeline 356 BCE');
+  await jump(-323);
+  await expect(trail).toContainText('323 BCE · Babylon');
+  await jump(-322);
+  await expect(trail).toContainText('Outside this lifetime');
 });
 
 test('globe follows timeline years, rewinds and dismisses without covering the rail', async ({ page }) => {
