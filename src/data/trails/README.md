@@ -1,8 +1,9 @@
 # Life Trails
 
 Add an entry to ../trails.json keyed by the person's existing core index event ID.
-Include name, start year and vehicle key (longship or caravel). Add new SVGs to
-the vehicles map in src/components/globeTrail.ts. Put the stops in a matching
+Include name, start year and vehicle key (longship, caravel, carrack, brig, dhow,
+camel or horse). Years BCE are negative. Add new SVGs to the vehicles map in
+src/components/globeTrail.ts. Put the stops in a matching
 ID.json file here. The small stop arrays are bundled for immediate timeline
 scrubbing. No tile rebuild is needed.
 

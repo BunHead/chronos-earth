@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { fetchWikiSummary, wikiPageUrl } from '../lib/wikiImage';
+import { formatTime, yearToYearsBP } from '../lib/timeScale';
 import catalog from '../data/trails.json';
 
 export interface Stop {
@@ -18,6 +19,8 @@ const files = import.meta.glob<Stop[]>('../data/trails/*.json', { eager: true, i
 const people = Object.entries(catalog).map(([id, person]) => ({
   ...person, id, stops: files[`../data/trails/${id}.json`],
 }));
+
+const timelineLabel = (year: number) => formatTime(yearToYearsBP(year));
 
 // Spread same-year landfalls over the final year of a leg. These fractions
 // describe animation progress, not inferred dates.
@@ -119,9 +122,9 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
     {selected && <>
       <div role="status" aria-atomic="true">
         {active ? <>
-            <strong>{active.approximate && 'c. '}{active.year} · {active.place}</strong>
+            <strong>{active.approximate && 'c. '}{active.year < 0 ? timelineLabel(active.year) : active.year} · {active.place}</strong>
             <p><b>{active.evidence}</b> {active.label}</p>
-            Stop {index + 1} of {stops.length} · {active.year === rounded ? "Timeline" : "Last known stop by"} {rounded} CE
+            Stop {index + 1} of {stops.length} · {active.year === rounded ? "Timeline" : "Last known stop by"} {timelineLabel(rounded)}
           </> : 'Outside this lifetime. Play to start at birth.'}
       </div>
       {stops.length > 0 && <div className="trail-actions">
