@@ -164,6 +164,16 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               the finished design. No aerial photo is used in the model.
             </li>
             <li>
+              <b>Parthenon, Angkor Wat, Taj Mahal and Al-Khazneh (Petra) models:</b> representations.
+              Where each stands and the way it faces are{' '}
+              <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              (ODbL), read from the{' '}
+              <a className="credit-link" href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              copy. Their sizes and history are from Wikipedia and the sources it cites; details no
+              source gave are judged by eye. No aerial photo is used in the models; on the globe the
+              Parthenon is moved about 13 m to stand over the temple in the satellite photo.
+            </li>
+            <li>
               <b>Globe imagery:</b> Natural Earth II, bundled with{' '}
               <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener noreferrer">CesiumJS</a>{' '}
               (used here with no account or token).

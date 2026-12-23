@@ -179,6 +179,11 @@ export function monumentModelForName(name: string): string | null {
   // Before the Mesoamerican row, which used to swallow Angkor and turn a Khmer
   // temple-mountain into a Maya platform — which is why it was suppressed.
   if (/angkor/.test(n)) return 'angkor';
+  // Named icons with their own model: exact names only, so the Taj Mahal
+  // Palace Hotel or another town's acropolis never borrows one.
+  if (/^(the )?parthenon$|^acropolis of athens$/.test(n.trim())) return 'parthenon';
+  if (/^(the )?taj mahal$/.test(n.trim())) return 'taj-mahal';
+  if (/^al[- ]?khazneh/.test(n.trim())) return 'khazneh';
   // Mesopotamian temple-mountains, before the Mesoamerican row below claims
   // them: a ziggurat is buttressed mud brick with a triple stair, not a Maya
   // platform. Eridu, Ur, Uruk, Nippur, Lagash all resolve here.

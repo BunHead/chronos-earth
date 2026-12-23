@@ -178,6 +178,8 @@ export const VALID_MODELS = [
   'opera-house',
   // The Andes.
   'machu-picchu',
+  // World icons in true metres (Dec 2026).
+  'parthenon', 'angkor', 'taj-mahal', 'khazneh',
   // China.
   'terracotta-army',
   // New York.
@@ -236,6 +238,10 @@ const KEYWORD_RULES = [
   // Before the Mesoamerican row, which used to swallow Angkor and turn a Khmer
   // temple-mountain into a Maya platform — which is why it was suppressed.
   { rule: '"angkor" keyword', model: 'angkor', re: /angkor/ },
+  // Named icons with their own model: exact names only (see panel.ts).
+  { rule: 'the Parthenon by name', model: 'parthenon', re: /^\s*((the )?parthenon|acropolis of athens)\s*$/ },
+  { rule: 'the Taj Mahal by name', model: 'taj-mahal', re: /^\s*(the )?taj mahal\s*$/ },
+  { rule: 'Al-Khazneh by name', model: 'khazneh', re: /^\s*al[- ]?khazneh/ },
   // Mesopotamian temple-mountains, before the Mesoamerican row below claims
   // them: a ziggurat is buttressed mud brick with a triple stair, not a Maya
   // platform. Eridu, Ur, Uruk, Nippur, Lagash all resolve here.

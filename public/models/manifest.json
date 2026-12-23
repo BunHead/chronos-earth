@@ -163,10 +163,6 @@
     "footprint": 45.042,
     "kb": 27
   },
-  "greek-temple-ruin": {
-    "footprint": 11.938,
-    "kb": 50
-  },
   "stonehenge-ruin": {
     "footprint": 26.069,
     "kb": 45
@@ -245,8 +241,8 @@
     "kb": 27
   },
   "angkor": {
-    "footprint": 25.6,
-    "kb": 42
+    "footprint": 28.15,
+    "kb": 600
   },
   "ziggurat": {
     "footprint": 17.6,
@@ -1363,5 +1359,33 @@
   "sacre-coeur": {
     "footprint": 8.5,
     "kb": 41
+  },
+  "parthenon": {
+    "footprint": 7.37,
+    "kb": 287
+  },
+  "taj-mahal": {
+    "footprint": 30.18,
+    "kb": 213
+  },
+  "khazneh": {
+    "footprint": 4.6,
+    "kb": 169
+  },
+  "parthenon-ruin": {
+    "footprint": 7.37,
+    "kb": 214
+  },
+  "parthenon-b40": {
+    "footprint": 7.37,
+    "kb": 95
+  },
+  "angkor-b40": {
+    "footprint": 28.15,
+    "kb": 76
+  },
+  "taj-mahal-b40": {
+    "footprint": 30.18,
+    "kb": 25
   }
 }

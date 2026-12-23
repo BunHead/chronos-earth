@@ -81,8 +81,8 @@ describe('monumentModelForName — honest 3D or nothing', () => {
   });
 
   it('the Greeks get a real temple (apology accepted, Athens)', () => {
-    expect(monumentModelForName('Parthenon')).toBe('greek-temple');
-    expect(monumentModelForName('Acropolis of Athens')).toBe('greek-temple');
+    expect(monumentModelForName('Parthenon')).toBe('parthenon');
+    expect(monumentModelForName('Acropolis of Athens')).toBe('parthenon');
     expect(monumentModelForName('Temple of Artemis')).toBe('greek-temple');
     expect(monumentModelForName('Temple of Ellesyia')).toBeNull(); // no generic temple bucket now
     expect(monumentModelForName('Monte Albán')).toBe('stepped-pyramid'); // temple-mountain, by design

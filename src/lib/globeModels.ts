@@ -23,6 +23,7 @@ import BUCKINGHAM_PLAN from '../data/buckingham-plan.json';
 import { periodGround, periodTrees, PERIOD_GROUND_UNTIL } from './buckinghamGround';
 import * as Cesium from 'cesium';
 import { isRemadeArchetype } from './archetypeNote';
+import { ANGKOR, KHAZNEH, KHAZNEH_CLIP, KHAZNEH_COURT, PARTHENON, TAJ } from './iconDims';
 import { embedMetres, finishesWithin, footingHeight, GROUND_WAIT_MS } from './archetypeGround';
 import { fitFor, curatedCovers } from './monumentFit';
 import { eclipseLightFactor } from './eclipseDim';
@@ -119,6 +120,12 @@ interface Placement {
    * 140 m terrain hill stood there under the half-built course (the Captain's
    * Giza redo, 15 Oct 2026). Square, north-aligned, centred on lat/lon. */
   clipM?: [number, number];
+  /** The cut's outline as a [lat, lon] ring, where a square will not do (the
+   * Khazneh: only the court before its front, not the cliff it is cut into). */
+  clipRing?: Array<[number, number]>;
+  /** Read the ground at this one [lat, lon] instead of a ring round the model:
+   * for a front at the foot of a cliff, where a ring is mostly cliff. */
+  groundAt?: [number, number];
   /** Keep the clipM cut at every date, not only until builtYear (the great
    * pyramids: the surface model's hill pokes through their stripped ruins). */
   clipAlways?: boolean;
@@ -284,7 +291,12 @@ const PLACEMENTS: Placement[] = [
   // The Colosseum pin uses the true-metre 'colosseum' model only (issue #172).
   // Other amphitheatres keep the stylised 'amphitheatre' archetype.
   { model: 'colosseum', title: 'Colosseum', lat: 41.8902, lon: 12.4922, builtYear: 80, ruinYear: 1349, buildYears: 10 },
-  { model: 'greek-temple', title: 'Parthenon', lat: 37.9715, lon: 23.7267, builtYear: -438, ruinYear: 1687 },
+  // The Parthenon in true metres on its OpenStreetMap line (components/parthenon.ts).
+  // Its bearing and size are the map's; the satellite photo puts the same temple
+  // about 10 m east and 9 m north of the map's outline (read off the globe, 23
+  // Dec 2026), so it stands there, over the photo's own ruin and not beside it.
+  { model: 'parthenon', title: 'Parthenon', lat: PARTHENON.lat + 0.00008, lon: PARTHENON.lon + 0.000114, builtYear: -438, ruinYear: 1687,
+    baseRingM: 45 }, // on the Acropolis: a wider ring falls off its cliffs
   // ruinYear 400 CE is an ESTIMATE, not a recorded date: the stones fell and
   // were taken over millennia, unrecorded until the falls of 1797 and 1900.
   // The last sourced use is late-4th-century Roman coins and pottery — still
@@ -494,7 +506,16 @@ const PLACEMENTS: Placement[] = [
   // Built under Suryavarman II between about 1113 and 1150. Deliberately NO
   // ruinYear: unlike most of Angkor it was never abandoned to the forest — it
   // stayed in use as a Buddhist temple and is on Cambodia's flag today.
-  { model: 'angkor', title: 'Angkor Wat', lat: 13.4125, lon: 103.8667, builtYear: 1150, buildYears: 37 },
+  // The surface model holds the temple itself (+13 m), so the hill is cut away
+  // at every date and floored in the lawn's green.
+  { model: 'angkor', title: 'Angkor Wat', lat: ANGKOR.lat, lon: ANGKOR.lon, builtYear: 1150,
+    clipM: [222, 196], clipAlways: true, cover: { rgb: [96, 104, 66], at: [], until: 1113 } },
+  // The Taj Mahal with its mosque and guest house (components/tajMahal.ts).
+  { model: 'taj-mahal', title: 'Taj Mahal', lat: TAJ.lat, lon: TAJ.lon, builtYear: 1648, baseRingM: 75 },
+  // Petra's Treasury (components/khazneh.ts). Its year is not known: early 1st
+  // century CE, so it stands from the end of Aretas IV's reign (40 CE).
+  { model: 'khazneh', title: 'Al-Khazneh', lat: KHAZNEH.lat, lon: KHAZNEH.lon, builtYear: 40,
+    groundAt: KHAZNEH_COURT, clipRing: KHAZNEH_CLIP, clipAlways: true, cover: { rgb: [186, 142, 112], at: [], until: 40 } },
   // The Great Wall at Badaling, in true metres on its own ridge
   // (lib/landmarkMesh.ts). builtYear is the Ming brick wall (1505); its
   // earlier rammed-earth and early Ming walls, its Qing decay and its 1957
@@ -628,7 +649,7 @@ const floorColour = (p: Placement, unbuilt: boolean): Cesium.Color => Cesium.Col
 function gateClip(entity: Cesium.Entity, p: Placement): void {
   const viewer = theViewer;
   const coll = viewer?.scene.globe.clippingPolygons;
-  if (!viewer || viewer.isDestroyed() || !p.clipM || !coll) return;
+  if (!viewer || viewer.isDestroyed() || !(p.clipM || p.clipRing) || !coll) return;
   const id = entity.id;
   const modern = !(viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider);
   // The great pyramids are cut at EVERY date: the surface model's hill pokes
@@ -655,7 +676,8 @@ function gateClip(entity: Cesium.Entity, p: Placement): void {
       if (c.on) coll.remove(c.poly);
       viewer.entities.remove(c.floor);
     }
-    const [ew, ns] = p.clipM;
+    const [ew, ns] = p.clipM ?? [0, 0];
+    const ring = p.clipRing && Cesium.Cartesian3.fromDegreesArray(p.clipRing.flatMap(([la, lo]) => [lo, la]));
     const dLat = 1 / 111_320;
     const dLon = 1 / (111_320 * Math.cos((p.lat * Math.PI) / 180));
     const square = (ew2: number, ns2: number) => Cesium.Cartesian3.fromDegreesArray([
@@ -663,11 +685,11 @@ function gateClip(entity: Cesium.Entity, p: Placement): void {
       p.lon + ew2 * dLon, p.lat + ns2 * dLat, p.lon - ew2 * dLon, p.lat + ns2 * dLat,
     ]);
     c = {
-      poly: new Cesium.ClippingPolygon({ positions: square(ew / 2, ns / 2) }),
+      poly: new Cesium.ClippingPolygon({ positions: ring ?? square(ew / 2, ns / 2) }),
       floor: viewer.entities.add({
         show: false,
         polygon: {
-          hierarchy: new Cesium.PolygonHierarchy(square(ew / 2 + 3, ns / 2 + 3)),
+          hierarchy: new Cesium.PolygonHierarchy(ring ?? square(ew / 2 + 3, ns / 2 + 3)),
           height: h,
           material: floorColour(p, unbuilt),
         },
@@ -731,7 +753,8 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
     const dLat = 1 / 111_320;
     const dLon = 1 / (111_320 * Math.cos((p.lat * Math.PI) / 180));
     const cartos = [Cesium.Cartographic.fromDegrees(p.lon, p.lat)];
-    for (let i = 0; i < 12; i++) {
+    if (p.groundAt) cartos.push(Cesium.Cartographic.fromDegrees(p.groundAt[1], p.groundAt[0]));
+    else for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
       cartos.push(Cesium.Cartographic.fromDegrees(p.lon + Math.cos(a) * R * dLon, p.lat + Math.sin(a) * R * dLat));
     }
@@ -899,6 +922,9 @@ const covers = new Map<string, Cesium.Entity[]>();
 /** A cover ring's own [from, until) years, where it has one. */
 const coverWindow = new Map<Cesium.Entity, [number | undefined, number | undefined]>();
 
+/** Models given the soft sky fill (see customShader below). */
+const SKY_FILL = new Set(['parthenon', 'angkor', 'taj-mahal', 'khazneh']);
+
 function addPlacement(p: Placement): void {
   const viewer = theViewer;
   const info = theManifest[p.model];
@@ -938,7 +964,9 @@ function addPlacement(p: Placement): void {
       // The tiled shells face away from Cesium's sun for much of the day.
       // Approximate diffuse sky fill in linear space, before the local night
       // and eclipse tint. Preserve both the granite colour and direct shading.
-      customShader: p.model === 'opera-house' ? new Cesium.CustomShader({
+      // The four world icons take the same fill: pale marble and a cliff that
+      // is in shade by noon went flat grey and near black without it.
+      customShader: p.model === 'opera-house' || SKY_FILL.has(p.model) ? new Cesium.CustomShader({
         fragmentShaderText: `
           void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
             material.emissive += 0.32 * material.diffuse;

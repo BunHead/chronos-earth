@@ -58,6 +58,9 @@ const MODELS: Array<[string, string]> = [
   ['tpillars', 'Göbekli Tepe pillars'],
   ['stepped-pyramid', 'Stepped pyramid (Mesoamerican)'],
   ['greek-temple', 'Greek temple'],
+  ['parthenon', 'Parthenon (447 BCE to today)'],
+  ['taj-mahal', 'Taj Mahal (with its mosque and guest house)'],
+  ['khazneh', 'Al-Khazneh, the Treasury, Petra'],
   ['cathedral', 'Notre-Dame (Gothic cathedral)'],
   ['castle', 'Stone castle (generic enclosure castle with keep)'],
   ['hillfort', 'Iron Age hill fort (generic)'],
@@ -145,14 +148,17 @@ const LIVE_SITES: Record<string, LiveSite> = {
   stonehenge: { title: 'Stonehenge', lat: 51.1789, lon: -1.8262 },
   tpillars: { title: 'Göbekli Tepe', lat: 37.2231, lon: 38.9225 },
   'stepped-pyramid': { title: 'Chichén Itzá', lat: 20.6843, lon: -88.5678 },
-  'greek-temple': { title: 'Parthenon', lat: 37.9715, lon: 23.7267 },
+  'greek-temple': { title: 'Temple of Zeus at Nemea', lat: 37.8096, lon: 22.7105 },
+  parthenon: { title: 'Parthenon', lat: 37.9715, lon: 23.72662 },
+  'taj-mahal': { title: 'Taj Mahal', lat: 27.17501, lon: 78.04209 },
+  khazneh: { title: 'Al-Khazneh', lat: 30.32208, lon: 35.45155 },
   cathedral: { title: 'Notre-Dame de Paris', lat: 48.853, lon: 2.3499 },
   castle: { title: 'Bodiam Castle', lat: 51.0023, lon: 0.5435 }, // Nottingham Castle has its own model now
   hillfort: { title: 'Barbury Castle', lat: 51.4853, lon: -1.7865 },
   'roman-fort': { title: 'Saalburg Roman Fort', lat: 50.2715, lon: 8.5667 },
   mansion: { title: 'Wollaton Hall', lat: 52.948, lon: -1.209 }, // Chatsworth House and Hardwick Hall have their own models now
   ziggurat: { title: 'Eridu', lat: 30.8158, lon: 45.9958 },
-  angkor: { title: 'Angkor Wat', lat: 13.4125, lon: 103.867 },
+  angkor: { title: 'Angkor Wat', lat: 13.41246, lon: 103.86684 },
   // Was Angkor Wat until Angkor got its own archetype (2026-09-18); Prambanan
   // is what this generic spired-temple form was actually shaped like.
   'temple-tower': { title: 'Prambanan', lat: -7.752, lon: 110.4915 },
