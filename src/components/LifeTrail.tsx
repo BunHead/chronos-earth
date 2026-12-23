@@ -83,7 +83,7 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
   const [step, setStep] = useState(-1);
   const [playing, play] = useState(false);
   const rounded = Math.round(year);
-  const inRange = people.filter(p => stopAt(p.stops, rounded) >= 0);
+  const inRange = people.filter(p => rounded >= p.start && rounded <= p.stops[p.stops.length - 1].year);
   const person = inRange.find(p => p.id === id) ?? inRange[0];
   const visible = person && person.id !== dismissed;
   useEffect(() => {
@@ -111,6 +111,13 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
   const go = (i: number) => {
     setStep(i);
     seek(stops[i].year);
+  };
+  // Native disabled drops keyboard focus when a step reaches the end.
+  // Keep focus on the button and guard activation at both boundaries.
+  const stepTo = (i: number) => {
+    if (i < 0 || i >= stops.length) return;
+    play(false);
+    go(i);
   };
   useEffect(() => {
     if (!stepping) {
@@ -140,12 +147,12 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
           </> : 'Outside this lifetime. Play to start at birth.'}
       </div>
       {stops.length > 0 && <div className="trail-actions">
-        <button disabled={index <= 0} onClick={() => { play(false); go(index - 1); }}>Previous</button>
+        <button aria-disabled={index <= 0} onClick={() => stepTo(index - 1)}>Previous</button>
         <button onClick={() => {
           if (!playing) go(index < 0 || index === stops.length - 1 ? 0 : index);
           play(!playing);
         }}>{playing ? 'Pause' : 'Play'} trail</button>
-        <button disabled={index === stops.length - 1} onClick={() => { play(false); go(index + 1); }}>Next</button>
+        <button aria-disabled={index === stops.length - 1} onClick={() => stepTo(index + 1)}>Next</button>
       </div>}
       {active && <small>Routes are approximate. <a href={active.url}>{active.source}</a></small>}
     </>}

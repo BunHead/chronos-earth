@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { clampTimelineHeight, gripKeyHeight, keyboardClick, onEnterOrSpace, stepSolarHours } from './keyboard';
+import { clampPanelWidth, panelOffset, clampTimelineHeight, gripKeyHeight, keyboardClick, onEnterOrSpace, stepSolarHours } from './keyboard';
 
 describe('keyboardClick', () => {
   it('runs for a keyboard click (detail 0)', () => {
@@ -60,4 +60,14 @@ describe('stepSolarHours', () => {
   it('ignores other keys', () => {
     expect(stepSolarHours('Enter', 12)).toBeNull();
   });
+});
+
+it('keeps panel steps on screen and respects drag width limits', () => {
+  expect(panelOffset(-24, 380, 900)).toBe(0);
+  expect(panelOffset(600, 380, 900)).toBe(520);
+  expect(panelOffset(24, 600, 500)).toBe(0);
+  expect(panelOffset(24, 380, 900)).toBe(24);
+  expect(clampPanelWidth(240, 900)).toBe(280);
+  expect(clampPanelWidth(800, 900)).toBe(675);
+  expect(clampPanelWidth(400, 360)).toBe(320);
 });

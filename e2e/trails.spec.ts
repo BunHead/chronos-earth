@@ -12,6 +12,12 @@ test('Text view rewinds, steps within a year and hides stops outside the lifespa
     await page.locator('#text-year').press('Enter');
   };
   await jump(1506);
+  const next = trail.getByRole('button', { name: 'Next' });
+  await trail.getByText('Previous').press('Enter');
+  await next.press('Space');
+  await expect(next).toBeFocused();
+  await expect(next).toBeDisabled();
+  await page.keyboard.press('Enter');
   await expect(trail).toContainText('Valladolid');
   await jump(1492);
   await expect(trail).toContainText('Hispaniola');

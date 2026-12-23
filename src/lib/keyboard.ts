@@ -42,3 +42,12 @@ export function stepSolarHours(key: string, hours: number): number | null {
   if (step === undefined) return null;
   return (((hours + step) % 24) + 24) % 24;
 }
+
+export function clampPanelWidth(width: number, viewport: number): number {
+  return Math.min(Math.max(320, viewport * 0.75), Math.max(280, width));
+}
+
+// Keep the controls reachable even when the panel fills the viewport.
+export function panelOffset(position: number, size: number, viewport: number): number {
+  return Math.max(0, Math.min(position, viewport - size));
+}
