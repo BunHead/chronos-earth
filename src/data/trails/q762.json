@@ -1,0 +1,114 @@
+[
+  {
+    "year": 1452,
+    "lat": 43.8,
+    "lon": 10.94,
+    "place": "Anchiano, near Vinci",
+    "label": "Born on 15 April in or near Vinci, with this hamlet the traditional but unproven birthplace.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+    "year": 1466,
+    "lat": 43.77,
+    "lon": 11.26,
+    "place": "Florence",
+    "label": "Joined the workshop of the painter and sculptor Andrea del Verrocchio at about 14.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+    "approximate": true
+  },
+  {
+    "year": 1482,
+    "lat": 45.46,
+    "lon": 9.19,
+    "place": "Milan",
+    "label": "Entered the service of Ludovico Sforza, for whom he later painted The Last Supper.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+    "year": 1500,
+    "lat": 45.43,
+    "lon": 12.34,
+    "place": "Venice",
+    "label": "Left Milan after the French overthrew Sforza and advised Venice on defence against attack from the sea.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+    "approximate": true
+  },
+  {
+    "year": 1502,
+    "lat": 44.14,
+    "lon": 12.24,
+    "place": "Cesena",
+    "label": "Joined Cesare Borgia as a military architect and engineer.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+    "year": 1502,
+    "lat": 44.35,
+    "lon": 11.71,
+    "place": "Imola",
+    "label": "Drew a remarkably precise town plan of Borgia’s stronghold.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+    "year": 1503,
+    "lat": 43.77,
+    "lon": 11.26,
+    "place": "Florence",
+    "label": "Returned home and began the portrait of Lisa del Giocondo known as the Mona Lisa.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+    "year": 1506,
+    "lat": 45.46,
+    "lon": 9.19,
+    "place": "Milan",
+    "label": "Summoned back by the city’s French governor, Charles d’Amboise.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+    "year": 1513,
+    "lat": 41.9,
+    "lon": 12.45,
+    "place": "Rome",
+    "label": "Moved into the Belvedere at the Vatican under the patronage of the pope’s brother Giuliano.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+    "year": 1516,
+    "lat": 47.41,
+    "lon": 0.99,
+    "place": "Amboise",
+    "label": "Accepted King Francis I’s invitation to France and was given the manor of Clos Lucé.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+    "year": 1519,
+    "lat": 47.41,
+    "lon": 0.99,
+    "place": "Clos Lucé, Amboise",
+    "label": "Died here on 2 May at the age of 67.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Leonardo da Vinci",
+    "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  }
+]

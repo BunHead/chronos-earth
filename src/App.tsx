@@ -1,4 +1,4 @@
-import { useLifeTrail } from './components/LifeTrail';
+import { trailCentre, useLifeTrail } from './components/LifeTrail';
 import { useGlobeView } from './components/ViewControls';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GlobeBoundary, TextHistory, StartupStatus } from './components/StartupFallback';
@@ -1056,9 +1056,8 @@ export default function App() {
     setZoomIdx(0);
   }, isPlaying || !!panel || !!activeTour || view.hidden, textMode || globeFailed, stops => {
     // Only explicit selections move the camera. Scrubbing leaves it alone.
-    const bounds = (axis: 'lat' | 'lon') => stops.map(stop => stop[axis]);
-    const midpoint = (values: number[]) => (Math.min(...values) + Math.max(...values)) / 2;
-    globeRef.current?.flyTo(midpoint(bounds('lon')), midpoint(bounds('lat')), 10500000);
+    const centre = trailCentre(stops);
+    globeRef.current?.flyTo(centre.lon, centre.lat, 10500000);
   });
   const showTrail = !!trail.person && !panel && !view.hidden && !activeTour && !textMode && !globeFailed;
   useEscape(trail.close, showTrail);

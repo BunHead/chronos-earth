@@ -1,0 +1,133 @@
+[
+  {
+    "year": 1867,
+    "lat": 52.25,
+    "lon": 21.01,
+    "place": "Warsaw",
+    "label": "Born Maria Skłodowska on 7 November, when the city was under Russian rule.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1886,
+    "lat": 52.93,
+    "lon": 20.94,
+    "place": "Szczuki, Poland",
+    "label": "Spent about two years as a governess while studying in her free time; the date and marker are approximate.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+    "approximate": true
+  },
+  {
+    "year": 1891,
+    "lat": 48.85,
+    "lon": 2.34,
+    "place": "Paris",
+    "label": "Enrolled at the University of Paris to study physics, chemistry and mathematics.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1895,
+    "lat": 48.78,
+    "lon": 2.29,
+    "place": "Sceaux",
+    "label": "Married the physicist Pierre Curie at the town hall on 26 July.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1898,
+    "lat": 48.84,
+    "lon": 2.35,
+    "place": "Paris",
+    "label": "Announced the discovery of polonium and then radium with Pierre.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1903,
+    "lat": 51.51,
+    "lon": -0.14,
+    "place": "London",
+    "label": "Attended the Royal Institution lecture on radium in the year she shared the Nobel Prize in Physics.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1905,
+    "lat": 59.33,
+    "lon": 18.07,
+    "place": "Stockholm",
+    "label": "Made the delayed trip for the Nobel lecture that the couple had been too busy and unwell to give in 1903.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1906,
+    "lat": 48.85,
+    "lon": 2.34,
+    "place": "Paris",
+    "label": "Took over Pierre’s university post after he was killed in a street accident.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1911,
+    "lat": 59.33,
+    "lon": 18.07,
+    "place": "Stockholm",
+    "label": "Accepted the Nobel Prize in Chemistry, becoming the first person honoured with two Nobel Prizes.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1914,
+    "lat": 48.84,
+    "lon": 2.34,
+    "place": "Paris",
+    "label": "Became head of the Red Cross radiology service and began equipping X-ray cars for the front.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1921,
+    "lat": 38.9,
+    "lon": -77.04,
+    "place": "Washington, D.C.",
+    "label": "Received a gram of radium for research from President Harding at the White House.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1925,
+    "lat": 52.25,
+    "lon": 21.01,
+    "place": "Warsaw",
+    "label": "Returned to help lay the foundations of the city’s Radium Institute.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "year": 1934,
+    "lat": 45.92,
+    "lon": 6.7,
+    "place": "Sancellemoz, Passy",
+    "label": "Died on 4 July of a blood disease probably caused by years of exposure to radiation.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Marie Curie",
+    "url": "https://en.wikipedia.org/wiki/Marie_Curie"
+  }
+]
