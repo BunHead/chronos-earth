@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildFuzzyIndex, didYouMean, editDistance, fuzzySearch, matchTier, slipsAllowed } from './searchRank';
+import { buildFuzzyIndex, didYouMean, editDistance, fuzzySearch, aliasTier, matchTier, slipsAllowed } from './searchRank';
 import { fold } from '../components/SearchBox';
 
 describe('how well a name matches the search', () => {
@@ -109,5 +109,18 @@ describe('fuzzy search on the real index', () => {
     const t = performance.now();
     for (const q of ['tangdo', 'hastngs', 'battle of hastngs', 'machu picu', 'stonhenge']) fuzzySearch(ix, q);
     expect((performance.now() - t) / 5).toBeLessThan(50);
+  });
+});
+
+describe('aliasTier: a site found by another name', () => {
+  const richat = (JSON.parse(readFileSync('public/data/ancient-sites.json', 'utf8')).sites as Array<{ id: string; aliases?: string[] }>)
+    .find((s) => s.id === 'richat-structure')!;
+  it('"Atlantis" finds the Richat Structure', () => {
+    expect(aliasTier(richat.aliases, 'atlantis')).toBe(0);
+    expect(aliasTier(richat.aliases, 'atlan')).toBe(1);
+  });
+  it('but not from a letter or two, nor for a site with no alias', () => {
+    expect(aliasTier(richat.aliases, 'at')).toBe(-1);
+    expect(aliasTier(undefined, 'atlantis')).toBe(-1);
   });
 });

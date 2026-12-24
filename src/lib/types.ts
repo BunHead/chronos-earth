@@ -22,6 +22,8 @@ export type SiteCategory = 'monument' | 'settlement' | 'precursor-hypothesis';
 export interface AncientSite {
   id: string;
   name: string;
+  /** Other words the search box finds it by (e.g. "Atlantis" for the Richat). */
+  aliases?: string[];
   category: SiteCategory;
   lat: number;
   lon: number;
