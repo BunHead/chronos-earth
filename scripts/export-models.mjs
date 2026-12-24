@@ -61,7 +61,8 @@ const FLEET = [
   ['london-eye', 'London Eye'],
   ['liberty', 'Statue of Liberty'],
   ['leaning-tower', 'Leaning Tower of Pisa'],
-  ['aqueduct', 'Pont du Gard'],
+  ['aqueduct', 'Aqueduct'], // the generic two-tier form
+  ['pont-du-gard', 'Pont du Gard'],
   ['rings', 'Atlantis'],
   // The generic archetypes — so ANY harvested site can stand on the globe.
   ['tpillars', 'Göbekli Tepe'],
@@ -228,6 +229,8 @@ const BUILD_STAGES = [
   // b35 the White Tower alone, b55 the inner ward, b80 the concentric outer
   // ward + wet moat; the base glb is the modern drained-moat plan.
   ['tower-of-london', 'Tower of London', [15, 35, 55, 80]],
+  // b50 the Roman bridge alone, AD 60 · '' with Pitot's road bridge, 1747, today
+  ['pont-du-gard', 'Pont du Gard', [50]],
   // Edinburgh Castle on Castle Rock: b10 the hillfort (Din Eidyn) · b25 David I
   // 1130 · b40 David's Tower 1370 · b55 the Great Hall 1511 · b70 the Half Moon
   // Battery 1574 · b85 the Georgian garrison 1800 · '' today (gatehouse 1888,

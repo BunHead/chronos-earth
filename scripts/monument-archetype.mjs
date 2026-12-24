@@ -160,7 +160,7 @@ export const NO_3D_NAMES = new Set([
 export const VALID_MODELS = [
   'tpillars', 'stonehenge', 'pyramid', 'stepped-pyramid', 'sphinx', 'circle',
   'settlement', 'castle', 'mansion', 'cathedral', 'greek-temple', 'temple-tower',
-  'aqueduct', 'pagoda', 'lighthouse', 'leaning-tower', 'amphitheatre', 'impact', 'megalith', 'rings',
+  'aqueduct', 'pont-du-gard', 'pagoda', 'lighthouse', 'leaning-tower', 'amphitheatre', 'impact', 'megalith', 'rings',
   // The true-metre Colosseum, kept alongside 'amphitheatre' for comparison (no keyword routes to it yet).
   'colosseum',
   // Seven Wonders of the Ancient World (+ the Giza plateau scene).
@@ -261,7 +261,8 @@ const KEYWORD_RULES = [
   { rule: '"pyramid"/"giza" keyword ("giza" as a word)', model: 'pyramid', re: /pyramid|\bgiza\b/ },
   { rule: '"stonehenge" keyword', model: 'stonehenge', re: /stonehenge/ },
   { rule: 'stone-circle keyword', model: 'circle', re: /henge|stone circle|carnac|avebury/ },
-  { rule: '"aqueduct" keyword', model: 'aqueduct', re: /aqueduct|pont du gard/ },
+  { rule: 'Pont du Gard keyword', model: 'pont-du-gard', re: /pont du gard/ },
+  { rule: '"aqueduct" keyword', model: 'aqueduct', re: /aqueduct/ },
   { rule: '"pagoda" keyword', model: 'pagoda', re: /pagoda/ },
   { rule: 'lighthouse keyword', model: 'lighthouse', re: /lighthouse|pharos/ },
   { rule: 'leaning tower keyword', model: 'leaning-tower', re: /leaning tower|torre di pisa/ },

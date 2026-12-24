@@ -23,6 +23,7 @@ import BUCKINGHAM_PLAN from '../data/buckingham-plan.json';
 import { periodGround, periodTrees, PERIOD_GROUND_UNTIL } from './buckinghamGround';
 import * as Cesium from 'cesium';
 import { isRemadeArchetype } from './archetypeNote';
+import { PONT } from './remodelDims';
 import { ANGKOR, KHAZNEH, KHAZNEH_CLIP, KHAZNEH_COURT, PARTHENON, TAJ } from './iconDims';
 import { embedMetres, finishesWithin, footingHeight, GROUND_WAIT_MS } from './archetypeGround';
 import { fitFor, curatedCovers } from './monumentFit';
@@ -497,7 +498,9 @@ const PLACEMENTS: Placement[] = [
   { model: 'zeus-statue', title: 'Statue of Zeus at Olympia', lat: 37.6379, lon: 21.63, builtYear: -435, buried: [600, 1875] },
   { model: 'liberty', title: 'Statue of Liberty', lat: 40.6892, lon: -74.0445, builtYear: 1886 },
   { model: 'leaning-tower', title: 'Leaning Tower of Pisa', lat: 43.723, lon: 10.3966, builtYear: 1372 },
-  { model: 'aqueduct', title: 'Pont du Gard', lat: 43.9475, lon: 4.535, builtYear: 60 },
+  // The bridge's own model, at the middle of its OpenStreetMap outline. The
+  // road bridge beside it appears in 1747 (STAGE_TABLE).
+  { model: 'pont-du-gard', title: 'Pont du Gard', lat: PONT.lat, lon: PONT.lon, builtYear: 60 },
   // ERIDU. No buildYears window: this is not one building going up, it is
   // eighteen temple levels over 3,400 years, so its phases are listed by real
   // date in STAGE_TABLE (see lib/stageTable.ts) exactly as the Tower of London

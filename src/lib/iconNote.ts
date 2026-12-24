@@ -2,11 +2,12 @@ import type { PeverilNote } from './peverilNote';
 
 /**
  * iconNote.ts — the info panel's text for the four world icons (Dec 2026: the
- * Parthenon, Angkor Wat, the Taj Mahal, Petra's Al-Khazneh). A 3D model is
+ * Parthenon, Angkor Wat, the Taj Mahal, Petra's Al-Khazneh) and the remodels of
+ * the Pont du Gard, the Louvre, Tower Bridge and the Tower of London. A 3D model is
  * non-text content (WCAG 2.2, 1.1.1), so the note says in words what it shows,
  * which figures are published and which are judged. It also carries the
  * OpenStreetMap credit as a link. Shown at full strength (no opacity) for AA
- * contrast. Numbers: lib/iconDims.ts.
+ * contrast. Numbers: lib/iconDims.ts and lib/remodelDims.ts.
  *
  * Kept apart from archetypeNote.ts: being listed there also changes how the
  * globe grounds a model (isRemadeArchetype).
@@ -14,7 +15,47 @@ import type { PeverilNote } from './peverilNote';
 const OSM = { text: 'Position and bearing © OpenStreetMap contributors (ODbL)', href: 'https://www.openstreetmap.org/copyright' };
 const wiki = (page: string, name: string) => ({ text: `Sizes: Wikipedia, ‘${name}’`, href: `https://en.wikipedia.org/wiki/${page}` });
 
+const OSM_PLAN = { text: 'Plan © OpenStreetMap contributors (ODbL)', href: OSM.href };
+
 const NOTES: Record<string, PeverilNote> = {
+  'pont-du-gard': {
+    text:
+      '3D Pont du Gard: a representation, not a survey. A Roman bridge of honey-coloured limestone, 48.8 m high, carrying ' +
+      'a covered water channel over the river Gardon on three rows of arches: 6 broad ones below, 11 above them, and 35 ' +
+      'small ones on top (275 m long). It is set on its true line, north-west to south-east. Through time: about 60 CE ' +
+      'as the Romans built it (the top row then had 47 arches; the 12 lost ones are not shown) · from 1747 with the road ' +
+      'bridge set against its lower row. The width of each arch, the height of each row and the sizes of the stones are ' +
+      'judged. The real bridge also bends very slightly upstream, which is not shown.',
+    credits: [OSM, wiki('Pont_du_Gard', 'Pont du Gard')],
+  },
+  louvre: {
+    text:
+      '3D Louvre: a representation, not a survey. The whole palace: a square court at the east end, two long wings ' +
+      'running west with courtyards inside them, and 16 taller pavilions under steep slate roofs, several with ' +
+      'passages right through. The east front has a row of paired columns. In the open court stands the glass pyramid ' +
+      'of 1989, 21.6 m high and 34 m wide, a grid of diamond-shaped panes, with three small pyramids and flat pools ' +
+      'round it. The plan is real; the heights of the palace, its windows, columns and chimneys, and the shape of the ' +
+      'pools are judged. Carvings and statues are left out or drawn as plain blocks.',
+    credits: [OSM_PLAN, wiki('Louvre_Pyramid', 'Louvre Pyramid')],
+  },
+  'tower-bridge': {
+    text:
+      '3D Tower Bridge: a representation, not a survey. Two stone towers, 65 m high, stand in the river with the road ' +
+      'running through an arch in each. The two halves of the roadway between them are shown partly raised. High above, ' +
+      'two open walkways of blue and white crossed bars join the towers. On each side the road hangs from curved chains ' +
+      'and passes through a smaller tower to the bank. The towers’ position and size are real; the storeys, windows, ' +
+      'chains and bars are judged.',
+    credits: [OSM_PLAN],
+  },
+  'tower-of-london': {
+    text:
+      '3D Tower of London: a representation, not a survey. The square White Tower, with four capped turrets, stands ' +
+      'inside two rings of battlemented walls that follow their real bends. Each wall tower has its own shape. The ' +
+      'way in crosses the old moat through two twin-towered gatehouses; a wide low arch, Traitors’ Gate, opens to the ' +
+      'river. Through time: 1070 a timber fort · 1100 the White Tower · 1240 the inner wall · 1285 the outer wall and a ' +
+      'wet moat · today. The plan is real; many tower heights, the windows, the gate arches and the timber fort are judged.',
+    credits: [OSM_PLAN],
+  },
   parthenon: {
     text:
       '3D Parthenon: a representation, not a survey. A white marble temple of 8 by 17 fluted Doric columns, each 10.4 m ' +

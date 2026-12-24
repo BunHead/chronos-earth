@@ -40,8 +40,8 @@
     "kb": 202
   },
   "aqueduct": {
-    "footprint": 26.3,
-    "kb": 43
+    "footprint": 20,
+    "kb": 69
   },
   "rings": {
     "footprint": 2349.349,
@@ -132,20 +132,20 @@
     "kb": 156
   },
   "louvre": {
-    "footprint": 35.372,
-    "kb": 48
+    "footprint": 74.813,
+    "kb": 698
   },
   "tower-bridge": {
-    "footprint": 30.2,
-    "kb": 36
+    "footprint": 29.44,
+    "kb": 161
   },
   "st-pauls": {
     "footprint": 15.3,
     "kb": 49
   },
   "tower-of-london": {
-    "footprint": 29.3,
-    "kb": 55
+    "footprint": 28.27,
+    "kb": 482
   },
   "shard": {
     "footprint": 6.007,
@@ -188,20 +188,20 @@
     "kb": 43
   },
   "tower-of-london-b15": {
-    "footprint": 27.6,
-    "kb": 30
+    "footprint": 12.81,
+    "kb": 25
   },
   "tower-of-london-b35": {
-    "footprint": 27.6,
-    "kb": 45
+    "footprint": 8.089,
+    "kb": 50
   },
   "tower-of-london-b55": {
-    "footprint": 27.6,
-    "kb": 49
+    "footprint": 19.275,
+    "kb": 160
   },
   "tower-of-london-b80": {
-    "footprint": 29.3,
-    "kb": 55
+    "footprint": 30.298,
+    "kb": 334
   },
   "impact-b15": {
     "footprint": 17,
@@ -1387,5 +1387,13 @@
   "opera-house-site": {
     "footprint": 19.734,
     "kb": 235
+  },
+  "pont-du-gard": {
+    "footprint": 27.5,
+    "kb": 101
+  },
+  "pont-du-gard-b50": {
+    "footprint": 27.5,
+    "kb": 84
   }
 }
