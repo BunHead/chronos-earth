@@ -8,15 +8,18 @@
  * natural eroded dome; this model only ever shows when the visitor switches
  * the vision on in the Richat panel.
  *
- * UNITS: 1 unit = 10 m (1 stadium ≈ 185 m = 18.5 units). Local +Z is the
- * canal axis (monumentFit turns it to face the Atlantic, west), so local +X is
- * south. y = 0 is the water level of the rings and the canal.
+ * UNITS: 1 unit = 25 m. Local +Z is the canal axis (monumentFit turns it to
+ * CANAL_BEARING, south-west). y = 0 is the water level of the moats and
+ * the canal, WATER_M above today's sea.
  *
- * THE PLAN IS TO SCALE, THE HEIGHTS ARE NOT. At true height a 30 m temple in a
- * 5 km city is a pencil mark from the air, so terraces, buildings, trees and
- * ships are drawn larger than life. The panel says so.
+ * SCALED TO THE RICHAT, NOT TO PLATO (the Captain, 24 Dec 2026). Plato's own
+ * city would be 5 km across and is lost in the 40 km Richat. Here the plan is
+ * stretched over the real rock: the citadel covers the central dome, the inner
+ * land ring the low ring round it, the outer land ring the great inner ridge
+ * (crest 6.5 km out), and the water rings lie in the low ground between them.
+ * 16 km across. Buildings, trees and ships are drawn far larger than life.
  *
- * What Plato gives, and where it is here:
+ * What Plato gives, and where it is here (his sizes are in brackets):
  *  - central island 5 stadia across, with a low hill (113c): Poseidon &
  *    Cleito's temple (1 stadium × half a stadium, silver outside, gold
  *    pinnacles), the god in his chariot of six winged horses, Cleito's shrine
@@ -26,47 +29,55 @@
  *    docks hollowed into the quays and roofed with the native rock (116a–b)
  *  - the outer wall clad in brass, the next in tin, the citadel's in
  *    orichalcum "flashing with the red light" (116b–c)
- *  - bridges with towers and gates over the rings, and roofed tunnels through
- *    the land rings for a single trireme (115d–116a)
+ *  - bridges with towers and gates over the rings, and a way for ships through
+ *    the land rings (115d–116a; his was roofed, for a single trireme: ours is an
+ *    open ship channel through every ring, with a water gate at each)
  *  - the canal from the sea: 3 plethra (~300 ft) wide, 50 stadia long (115d);
  *    docks full of triremes (117d)
  *  - a racecourse a stadium wide right round the outer land ring (117c)
  *  - gardens, groves and gymnasia on the rings (117b–c); a plain "densely
  *    crowded with habitations" (117e)
  *
- * What is OURS, not Plato's: every height, the stepped terraces, the bends of
- * the canal, the lagoon and estuary it opens into, and the way the watered
- * plain thins into the real desert. His outer wall 50 stadia out (117e) is
- * left off: a hard circle there is what made the old model look like a disc.
+ * What is OURS, not Plato's: the size and the ring widths, every height, the
+ * stepped terraces, the bends of the canal, the rivers and falls from the north,
+ * the way out to the sea, and how the watered plain thins into the real desert.
  *
  * LITE (phones, no GPU): the same plan, terraces and footprint, with far
  * fewer houses, trees and small parts, and no textures.
  */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { waterwayAngle, waterwayWidth } from '../lib/atlantisVision';
+import { CANAL_BEARING, CITY_KM, FEEDER_KM, feederAngle, waterwayAngle, waterwayWidth } from '../lib/atlantisVision';
+import { GROUND_M } from '../lib/atlantisTerrain';
 
-export const STADIUM = 18.5; // units (10 m) per stadium
+/** Metres to a model unit. */
+export const UNIT_M = 25;
+const km = (n: number) => (n * 1000) / UNIT_M;
+/** Units per stadium for the BUILDINGS (temple, racecourse), drawn 2.5 × life. */
+export const STADIUM = 18.5;
 const st = (n: number) => n * STADIUM;
 
-/** Plato's ring radii (inner, outer) in units, from the centre outward. */
+/** Ring radii (inner, outer) in units, fitted to the Richat's own rock (mean
+ * ground by distance from the centre, metres: 435 at 0.5 km, 407 at 2, 411 at
+ * 3.25, 394 at 4.25, 458 at 6.5, 413 at 8). */
 export const ATLANTIS_RINGS = {
-  island: [0, st(2.5)],
-  water1: [st(2.5), st(3.5)],
-  land1: [st(3.5), st(5.5)],
-  water2: [st(5.5), st(7.5)],
-  land2: [st(7.5), st(10.5)],
-  water3: [st(10.5), st(13.5)],
+  island: [0, km(1.6)],
+  water1: [km(1.6), km(2.2)],
+  land1: [km(2.2), km(3.5)],
+  water2: [km(3.5), km(5.4)],
+  land2: [km(5.4), km(7)],
+  water3: [km(7), km(CITY_KM)],
 } as const;
-/** The canal's 50 stadia end here (115d): the model's edge, where the last of
- * the watered plain has already faded into the desert. */
-export const PLAIN_R = st(13.5) + st(50);
-/** Canal: 300 ft wide (≈ 9.1 units), along local +Z out of the harbour. */
-export const CANAL_W = 9.1;
-/** Depth of the model's footing below the water line: stands the city clear of
- * the Richat's inner knolls (terrain sampled 15 Oct 2026: centre 447 m, inner
- * ring to 466 m, ridges to 486 m within 12 km). */
-export const FOUNDATION = 4.5;
+/** The model's edge, 12 km out: past the Richat's second ridge, where the last
+ * of the watered plain has already faded into the desert. */
+export const PLAIN_R = km(12);
+/** Canal width at the harbour, units. */
+export const CANAL_W = km(waterwayWidth(CITY_KM));
+/** The moats' water level, metres above today's sea: the real basin floor. */
+export const WATER_M = 400;
+/** Depth of the model's footing below the water line. The globe seats the
+ * footing (Placement.sinkM), so the water stands at WATER_M. */
+export const FOUNDATION = 1.6;
 
 /** Heights above the water, in units. The city climbs toward the temple. */
 export const LEVELS = {
@@ -226,6 +237,13 @@ function arcsBetween(gaps: readonly number[], halfGap: number): Array<[number, n
   return out;
 }
 
+/** The outer harbour's quay: the full circle less the canal's mouth and the
+ * northern river's. */
+function plainQuay(north: number, mouth: number, nMouth: number): Array<[number, number]> {
+  const n = ((north - Math.PI / 2) % TAU + TAU) % TAU;
+  return [[Math.PI / 2 + mouth, n - nMouth - mouth], [Math.PI / 2 + n + nMouth, TAU - n - nMouth - mouth]];
+}
+
 // ── the land: a watered plain that thins into the real desert ────────────────
 
 function hash2(x: number, y: number): number {
@@ -247,24 +265,40 @@ function noise(x: number, z: number, scale: number): number {
 
 const CANAL_A = Math.PI / 2;
 /** Angle of the waterway's middle at radius r (local x→z convention). */
-export const canalAngle = (r: number) => CANAL_A - waterwayAngle(r / 100);
+export const canalAngle = (r: number) => CANAL_A + waterwayAngle((r * UNIT_M) / 1000);
 /** Half-width of its open water, units. */
-export const canalHalf = (r: number) => Math.max(CANAL_W / 2, (waterwayWidth(r / 100) * 100) / 2);
-/** Distance (units, along the ring) of a point from the water's edge. */
+export const canalHalf = (r: number) => Math.max(CANAL_W, km(waterwayWidth((r * UNIT_M) / 1000))) / 2;
+/** The due-north river's last reach, into the outer moat. */
+const northAngle = (r: number) => CANAL_A + feederAngle((r * UNIT_M) / 1000);
+const northHalf = km(FEEDER_KM) / 2;
+const turn = (d: number) => Math.atan2(Math.sin(d), Math.cos(d));
+/** Distance (units, along the ring) of a point from the nearest water's edge. */
 function fromWater(r: number, a: number): number {
-  const d = a - canalAngle(r);
-  return Math.abs(Math.atan2(Math.sin(d), Math.cos(d))) * r - canalHalf(r);
+  return Math.min(Math.abs(turn(a - canalAngle(r))) * r - canalHalf(r), Math.abs(turn(a - northAngle(r))) * r - northHalf);
 }
 
-/** Ground height of the plain (outside the rings), units above the water. */
-function groundY(r: number, a: number): number {
-  const s = fromWater(r, a);
-  const x = Math.cos(a) * r, z = Math.sin(a) * r;
-  const wild = smooth(420, 620, r) * smooth(10, 90, s) * (1 - 0.7 * smooth(620, 900, r));
-  const rolling = noise(x, z, 110) * 2.6 * wild;
-  // Falls gently to the real ground's level where it fades out.
-  return LEVELS.plain + rolling - (LEVELS.plain + FOUNDATION - 1.2) * smooth(620, 1150, r) * smooth(20, 160, s);
+/** The real ground (SRTM) at radius r, angle a, in units above the water, less
+ * the Earth's curve: the model is flat and 24 km across. */
+export function realY(r: number, a: number): number {
+  const kmOut = (r * UNIT_M) / 1000;
+  const row = Math.max(0, Math.min(GROUND_M.length - 1.001, (kmOut - 7.5) / 0.25));
+  const col = ((((CANAL_BEARING + ((a - CANAL_A) * 180) / Math.PI) % 360) + 360) % 360) / 5;
+  const i = Math.floor(row), j = Math.floor(col), u = row - i, v = col - j, n = GROUND_M[0].length;
+  const at = (k: number) => GROUND_M[k][j % n] * (1 - v) + GROUND_M[k][(j + 1) % n] * v;
+  return (at(i) * (1 - u) + at(i + 1) * u - WATER_M - (kmOut * kmOut * 1000) / (2 * 6371)) / UNIT_M;
 }
+/** Ground height of the plain: the city's quay, then the Richat's own relief,
+ * dipping to the water along the banks. */
+function groundY(r: number, a: number): number {
+  const cityR = ATLANTIS_RINGS.water3[1];
+  const real = Math.max(-FOUNDATION + 0.2, realY(r, a) + 0.25);
+  const out = smooth(cityR + 6, cityR + 40, r);
+  const land = LEVELS.plain + (real - LEVELS.plain) * out;
+  const s = fromWater(r, a);
+  return s < 24 ? waterY(r) + 0.25 + (land - waterY(r) - 0.25) * smooth(0, 24, s) : land;
+}
+/** The canal's surface: level by the city, easing down to the real basin. */
+const waterY = (r: number) => -0.7 * smooth(380, PLAIN_R, r);
 
 const C = (hex: string) => new THREE.Color(hex);
 const GROUND = {
@@ -337,57 +371,68 @@ function gridMeshes(group: THREE.Group, name: string, rows: Vtx[][], closed: boo
   }
 }
 
-/** The plain and the waterway carved into it: one grid whose columns follow the
- * canal's banks, so the water's edge is a natural line, never a laid-on strip. */
+/** The plain and the two channels carved into it: one grid whose columns follow
+ * the banks, so the water's edge is a natural line, never a laid-on strip. */
 function buildLand(group: THREE.Group, lite: boolean, mats: Record<MatKey, THREE.Material>, textured: boolean): void {
   const R0 = ATLANTIS_RINGS.water3[1];
-  const nr = lite ? 40 : 76;
-  const around = lite ? 30 : 64;
+  const nr = lite ? 22 : 40;
+  const fill = lite ? 20 : 52; // columns between the two channels, each side
   const radii = Array.from({ length: nr + 1 }, (_, i) => R0 + (PLAIN_R - R0) * Math.pow(i / nr, 1.12));
-  const banks = [0, 1.4, 5, 14, 34, 70]; // units beyond the waterline
+  const banks = [0, 1.4, 5, 12, 22]; // units beyond the waterline
   const land: Vtx[][] = [];
-  const water: Vtx[][] = [];
+  const canal: Vtx[][] = [], north: Vtx[][] = [];
   for (const r of radii) {
     const h = canalHalf(r), mid = canalAngle(r);
-    const side: number[] = [h - 1.4, ...banks.map((b) => h + b)].map((s) => s / r);
-    const last = side[side.length - 1];
-    for (let k = 1; k < around; k++) side.push(last + (Math.PI - last) * Math.pow(k / around, 1.25));
-    const angles = [...[...side].reverse().map((d) => -d), 0, ...side, Math.PI];
+    const across = (half: number) => [half - 1.4, ...banks.map((b) => half + b)].map((s) => s / r);
+    const c = across(h), f = across(northHalf);
+    const nd = ((turn(northAngle(r) - mid) % TAU) + TAU) % TAU; // the feeder, clockwise of the canal
+    const between = (d0: number, d1: number) => Array.from({ length: fill - 1 }, (_, k) => d0 + ((d1 - d0) * (k + 1)) / fill);
+    const last = c[c.length - 1], lastF = f[f.length - 1];
+    const angles = [
+      0, ...c, ...between(last, nd - lastF),
+      ...[...f].reverse().map((d) => nd - d), nd, ...f.map((d) => nd + d),
+      ...between(nd + lastF, TAU - last), ...[...c].reverse().map((d) => TAU - d),
+    ];
     land.push(angles.map((d) => {
       const a = mid + d;
-      const s = Math.abs(d) * r - h;
+      const s = fromWater(r, a);
       const x = Math.cos(a) * r, z = Math.sin(a) * r;
-      const n = noise(x, z, 170), n2 = noise(x + 900, z - 400, 60);
+      const n = noise(x, z, 70), n2 = noise(x + 900, z - 400, 26);
       const inWater = s < -0.7;
-      const y = inWater ? -0.9 : s < 0.7 ? 0 : groundY(r, a);
-      // How watered the land is: by the city, and along the banks.
-      const byCity = 1 - smooth(400, 720 + n * 170, r);
-      const byWater = 1 - smooth(12, 85 + n2 * 45, s);
-      const wet = Math.max(byCity, byWater * 0.95);
-      const c = GROUND.sand.clone().lerp(GROUND.savanna, Math.min(1, wet * 1.6 + 0.15));
-      c.lerp(n2 > 0 ? GROUND.olive : GROUND.green, smooth(0.25, 0.8, wet + n2 * 0.22) * 0.85);
-      c.lerp(GROUND.town, (1 - smooth(300, 460 + n * 60, r)) * 0.8);
-      c.lerp(GROUND.lush, (1 - smooth(2, 32 + n2 * 14, s)) * smooth(330, 480, r) * 0.7);
-      if (s < 3) c.lerp(GROUND.mud, 0.6);
-      if (inWater) c.copy(GROUND.bed);
+      const y = inWater ? waterY(r) - 0.9 : s < 0.7 ? waterY(r) : groundY(r, a);
+      // How watered the land is: by the city, and along the banks. The bare
+      // rock of the second ridge stays bare.
+      const byCity = 1 - smooth(R0 + 18, R0 + 92 + n * 44, r);
+      const byWater = 1 - smooth(4, 34 + n2 * 14, s);
+      const rock = smooth(0.7, 2, realY(r, a) + n2 * 0.4) * smooth(R0 + 14, R0 + 40, r);
+      const wet = Math.max(byCity * (1 - rock * 0.9), byWater * 0.95 * (1 - rock * 0.5));
+      const col = GROUND.sand.clone().lerp(GROUND.savanna, Math.min(1, wet * 1.6 + 0.15));
+      col.lerp(n2 > 0 ? GROUND.olive : GROUND.green, smooth(0.25, 0.8, wet + n2 * 0.22) * 0.85);
+      col.lerp(GROUND.town, (1 - smooth(R0 + 8, R0 + 46 + n * 24, r)) * 0.7);
+      col.lerp(GROUND.lush, (1 - smooth(2, 20 + n2 * 8, s)) * smooth(R0 + 12, R0 + 50, r) * 0.7);
+      if (s < 2) col.lerp(GROUND.mud, 0.6);
+      if (inWater) col.copy(GROUND.bed);
       // Only watered ground is painted: where it dries out, the real desert shows.
       let alpha = smooth(0.02, 0.42, wet);
-      alpha *= 1 - smooth(900, PLAIN_R - 6, r);
+      alpha *= 1 - smooth(R0 + 70, PLAIN_R - 6, r);
       if (r >= PLAIN_R - 0.01) alpha = 0;
-      return { p: [x, y, z], c, alpha };
+      return { p: [x, y, z], c: col, alpha };
     }));
-    const across = [-1, -0.82, -0.5, 0, 0.5, 0.82, 1];
-    water.push(across.map((u) => {
-      const a = mid + (u * (h + 0.5)) / r;
+    const strip = (half: number, at: number) => [-1, -0.82, -0.5, 0, 0.5, 0.82, 1].map((u): Vtx => {
+      const a = at + (u * (half + 0.5)) / r;
       return {
-        p: [Math.cos(a) * r, 0, Math.sin(a) * r],
-        c: WATER.deep.clone().lerp(WATER.shallow, Math.pow(Math.abs(u), 2.2) * (0.35 + 0.5 * smooth(500, 900, r))),
-        alpha: r >= PLAIN_R - 0.01 ? 0 : 1 - smooth(960, PLAIN_R - 4, r),
+        p: [Math.cos(a) * r, waterY(r), Math.sin(a) * r],
+        c: WATER.deep.clone().lerp(WATER.shallow, Math.pow(Math.abs(u), 2.2) * 0.4),
+        // The ribbon draped on the terrain lies under all of it and takes over.
+        alpha: r >= PLAIN_R - 0.01 ? 0 : 1 - smooth(R0 + 70, PLAIN_R - 6, r),
       };
-    }));
+    });
+    canal.push(strip(h, mid));
+    north.push(strip(northHalf, northAngle(r)));
   }
   gridMeshes(group, 'land', land, true, mats.land, mats.landFade, textured ? PLAIN_R : undefined, true);
-  gridMeshes(group, 'canal', water, false, mats.water, mats.waterFade);
+  gridMeshes(group, 'canal', canal, false, mats.water, mats.waterFade);
+  gridMeshes(group, 'north', north, false, mats.water, mats.waterFade);
 
   // The harbour rings: pale shallows by the quays, deep water between.
   const seg = lite ? 72 : 144;
@@ -451,26 +496,27 @@ function paintPlain(size = 1024): HTMLCanvasElement | null {
   const px = (u: number) => (u / PLAIN_R) * S;
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, size, size);
+  const R0 = ATLANTIS_RINGS.water3[1];
   // Lots cut by ditches (118c–e), laid round the city and broken by gaps so
   // they never read as a board.
   const tones = ['#e6e3b4', '#f3e7bd', '#cfdca6', '#fff6d6', '#dcd39c', '#c3d29b'];
   g.translate(S, S);
-  for (let r = 300; r < 800; r += 15) {
-    const n = Math.round((TAU * r) / 34);
+  for (let r = R0 + 12; r < R0 + 120; r += 9) {
+    const n = Math.round((TAU * r) / 22);
     for (let k = 0; k < n; k++) {
-      if (rand() < 0.3 + 0.6 * smooth(480, 780, r)) continue;
-      const a = ((k + ((r / 15) % 2) * 0.5) / n) * TAU;
-      g.globalAlpha = 0.75 * (1 - smooth(520, 800, r));
+      if (rand() < 0.3 + 0.6 * smooth(R0 + 40, R0 + 110, r)) continue;
+      const a = ((k + (Math.round((r - R0) / 9) % 2) * 0.5) / n) * TAU;
+      g.globalAlpha = 0.75 * (1 - smooth(R0 + 50, R0 + 120, r));
       g.fillStyle = tones[Math.floor(rand() * tones.length)];
       g.beginPath();
-      g.arc(0, 0, px(r + 13.6), a, a + (TAU / n) * 0.95);
+      g.arc(0, 0, px(r + 8.1), a, a + (TAU / n) * 0.95);
       g.arc(0, 0, px(r), a + (TAU / n) * 0.95, a, true);
       g.fill();
     }
   }
   for (let i = 0; i < 900; i++) {
-    const a = rand() * TAU, r = 330 + rand() * 420;
-    g.globalAlpha = 0.5 * (1 - smooth(500, 780, r));
+    const a = rand() * TAU, r = R0 + 10 + rand() * 110;
+    g.globalAlpha = 0.5 * (1 - smooth(R0 + 50, R0 + 118, r));
     g.fillStyle = '#86a565';
     g.beginPath();
     g.arc(px(Math.cos(a) * r), px(Math.sin(a) * r), 1 + rand() * 2.6, 0, TAU);
@@ -499,13 +545,13 @@ function paintCity(size = 1024): HTMLCanvasElement | null {
   for (let i = 0; i < 120; i++) {
     const a = (i / 120) * TAU;
     g.beginPath();
-    g.moveTo(Math.cos(a) * 66 * k, Math.sin(a) * 66 * k);
-    g.lineTo(Math.cos(a) * 194 * k, Math.sin(a) * 194 * k);
+    g.moveTo(Math.cos(a) * ATLANTIS_RINGS.water1[1] * k, Math.sin(a) * ATLANTIS_RINGS.water1[1] * k);
+    g.lineTo(Math.cos(a) * ATLANTIS_RINGS.land2[1] * k, Math.sin(a) * ATLANTIS_RINGS.land2[1] * k);
     g.stroke();
   }
   const flowers = ['#e2be55', '#cc654d', '#f3ead2', '#a4c36c', '#4f7f3c'];
   for (let i = 0; i < 6000; i++) {
-    const a = rand() * TAU, r = rand() * 194 * k;
+    const a = rand() * TAU, r = rand() * S;
     g.fillStyle = flowers[Math.floor(rand() * flowers.length)];
     g.fillRect(Math.cos(a) * r, Math.sin(a) * r, 1.5, 1.5);
   }
@@ -542,11 +588,35 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
   const L = LEVELS;
   // Bridges and gates on the four axes; the canal comes in along +Z.
   const AXES = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2] as const;
-  /** Distance (units) of an angle from the nearest bridge axis at radius r. */
+  // THE SHIP CHANNEL: open water straight from the canal through every land ring
+  // into a harbour cut in the citadel's own terrace.
+  const HW = CANAL_W / 2, DOCK_HW = 15, DOCK = [34, 50] as const;
+  /** Half-width of the channel where it crosses radius r (0: not cut). */
+  const cutHalf = (r: number) => (r < DOCK[0] - 0.01 ? 0 : r < DOCK[1] - 0.01 ? DOCK_HW : HW);
+  /** Distance (units) of an angle from the nearest road or channel at radius r. */
   const offAxis = (a: number, r: number) => {
-    const q = Math.PI / 2;
-    return Math.abs(a - Math.round(a / q) * q) * r;
+    const q = Math.PI / 2, k = Math.round(a / q);
+    const d = Math.abs(a - k * q) * r;
+    return ((k % 4) + 4) % 4 === 1 && r > DOCK[0] - 4 ? d - cutHalf(Math.max(r, DOCK[0])) + 1 : d;
   };
+  /** A ring face with the ship channel cut clean through it, straight-sided. */
+  const ringFace = (r0: number, y0: number, r1: number, y1: number, face: 1 | -1 = 1): THREE.BufferGeometry => {
+    const half = cutHalf((r0 + r1) / 2);
+    if (!half) return sweep(r0, y0, r1, y1, SEG, face);
+    const pos: number[] = [], nor: number[] = [], idx: number[] = [];
+    const flat = Math.abs(r1 - r0) > Math.abs(y1 - y0);
+    for (let i = 0; i <= SEG; i++) {
+      for (const [r, y] of [[r0, y0], [r1, y1]]) {
+        const g = Math.asin(half / r);
+        const a = CANAL_A + g + ((TAU - 2 * g) * i) / SEG;
+        pos.push(Math.cos(a) * r, y, Math.sin(a) * r);
+        nor.push(flat ? 0 : Math.cos(a) * face, flat ? 1 : 0, flat ? 0 : Math.sin(a) * face);
+      }
+      if (i < SEG) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+    }
+    return soup(pos, nor, idx);
+  };
+  const ringFloor = (r0: number, r1: number, y: number) => ringFace(r0, y, r1, y);
   const at = (a: number, r: number): [number, number] => [Math.cos(a) * r, Math.sin(a) * r];
 
   // 1. THE LAND, the canal carved through it, and the harbour water.
@@ -565,11 +635,11 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
     let y = y0;
     for (const [mat, share] of COURSES[courses]) {
       const y2 = y + (y1 - y0) * share;
-      B.add(mat, sweep(r, y, r, y2, SEG, face));
+      B.add(mat, ringFace(r, y, r, y2, face));
       y = y2;
     }
-    B.add('paving', sweep(r + face * 0.35, y1 - 0.28, r + face * 0.35, y1 + 0.06, SEG, face));
-    B.add('paving', annulus(Math.min(r + face * 0.35, r - face * 0.9), Math.max(r + face * 0.35, r - face * 0.9), y1 + 0.06, SEG));
+    B.add('paving', ringFace(r + face * 0.35, y1 - 0.28, r + face * 0.35, y1 + 0.06, face));
+    B.add('paving', ringFloor(Math.min(r + face * 0.35, r - face * 0.9), Math.max(r + face * 0.35, r - face * 0.9), y1 + 0.06));
     const base = Math.max(y0, 0);
     const n = Math.round((TAU * r) / (lite ? pitch * 2.4 : pitch));
     for (let i = 0; i < n; i++) {
@@ -585,8 +655,12 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
     }
   };
   const floor = (mat: MatKey, r0: number, r1: number, y: number) => {
-    const g = annulus(r0, r1, y, SEG);
-    B.add(mat, mat === 'garden' ? planarUv(g, R.land2[1]) : g);
+    // Split where the channel changes width, so its sides stay straight.
+    const at = [r0, ...DOCK.filter((d) => d > r0 && d < r1), r1];
+    for (let i = 0; i + 1 < at.length; i++) {
+      const g = ringFloor(at[i], at[i + 1], y);
+      B.add(mat, mat === 'garden' ? planarUv(g, R.land2[1]) : g);
+    }
   };
   const SUNK = -FOUNDATION; // the inmost quay goes to the footing: the model's lowest point
   const D = -0.8;
@@ -631,7 +705,8 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
   floor('paving', 0, 20, L.island.summit);
   // The plain's own quay round the outer harbour, open where the canal enters.
   const mouth = (CANAL_W / 2 + 0.4) / cityR;
-  for (const [s0, len] of arcsBetween([CANAL_A], mouth)) {
+  const nMouth = (northHalf + 0.4) / cityR;
+  for (const [s0, len] of plainQuay(northAngle(cityR), mouth, nMouth)) {
     const seg = lite ? 90 : 200;
     B.add('black', sweep(cityR, D, cityR, 0.25, seg, -1, s0, len));
     B.add('white', sweep(cityR, 0.25, cityR, 0.6, seg, -1, s0, len));
@@ -644,21 +719,22 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
   // with stepped seating either side and a spine of columns and obelisks.
   const mid2 = (a0 + a1) / 2;
   const top2 = L.land2.top;
-  B.add('sand', annulus(mid2 - st(0.5), mid2 + st(0.5), top2 + 0.06, SEG));
+  B.add('sand', ringFloor(mid2 - st(0.5), mid2 + st(0.5), top2 + 0.06));
   for (const s of [-1, 1] as const) {
     const e = mid2 + s * st(0.5);
     for (let k = 0; k < 2; k++) {
       const near = e + s * (0.4 + k * 1.2), far = e + s * (0.4 + (k + 1) * 1.2), h = top2 + 0.6 * (k + 1);
-      B.add(k ? 'red' : 'white', sweep(near, top2, near, h, SEG, s === 1 ? -1 : 1));
-      B.add('white', annulus(Math.min(near, far), Math.max(near, far), h, SEG));
-      if (k) B.add('red', sweep(far, top2, far, h, SEG, s));
+      B.add(k ? 'red' : 'white', ringFace(near, top2, near, h, s === 1 ? -1 : 1));
+      B.add('white', ringFloor(Math.min(near, far), Math.max(near, far), h));
+      if (k) B.add('red', ringFace(far, top2, far, h, s));
     }
   }
-  B.add('white', sweep(mid2 - 0.5, top2, mid2 - 0.5, top2 + 0.6, SEG, -1));
-  B.add('white', sweep(mid2 + 0.5, top2, mid2 + 0.5, top2 + 0.6, SEG, 1));
-  B.add('paving', annulus(mid2 - 0.5, mid2 + 0.5, top2 + 0.6, SEG));
+  B.add('white', ringFace(mid2 - 0.5, top2, mid2 - 0.5, top2 + 0.6, -1));
+  B.add('white', ringFace(mid2 + 0.5, top2, mid2 + 0.5, top2 + 0.6, 1));
+  B.add('paving', ringFloor(mid2 - 0.5, mid2 + 0.5, top2 + 0.6));
   for (let i = 0, n = lite ? 24 : 72; i < n; i++) {
     const a = ((i + 0.5) / n) * TAU;
+    if (offAxis(a, mid2) < 2) continue;
     const [x, z] = at(a, mid2);
     if (i % 6 === 0) {
       B.add('gold', new THREE.ConeGeometry(0.5, 3.6, 4), place(x, top2 + 2.4, z, -a));
@@ -669,7 +745,11 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
   const gateHalf = 3.4;
   const wall = (r: number, y: number, mat: MatKey, h: number, towers: number) => {
     const t = 0.7;
-    for (const [s0, len] of arcsBetween(AXES, gateHalf / r)) {
+    // The channel's own gap is wider than a road's.
+    for (const [g0, l0] of arcsBetween(AXES, gateHalf / r)) {
+      const more = (HW - gateHalf + 0.4) / r;
+      const before = Math.abs(turn(g0 + l0 + gateHalf / r - CANAL_A)) < 0.01, after = Math.abs(turn(g0 - gateHalf / r - CANAL_A)) < 0.01;
+      const s0 = after ? g0 + more : g0, len = l0 - (before || after ? more : 0);
       const seg = Math.max(8, Math.round(SEG / 4));
       for (const [face, rr] of [[1, r + t], [-1, r - t]] as const) {
         B.add('black', sweep(rr + face * 0.12, y, rr + face * 0.12, y + h * 0.22, seg, face, s0, len));
@@ -694,6 +774,7 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
     const per = Math.ceil(towers / 4);
     for (const ax of AXES) {
       for (let i = 1; i < per; i++) tower(ax + (i / per) * (Math.PI / 2), 1.5, h + 1.8, 'roof');
+      if (ax === CANAL_A) continue; // a water gate stands there instead
       // Gatehouses: twin towers and a lintel arch over the road.
       for (const s of [-1, 1]) tower(ax + (s * (gateHalf + 1)) / r, 1.9, h + 3.4, mat);
       const [x, z] = at(ax, r);
@@ -772,12 +853,14 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
   };
   const roadDeck = (a: number, r0: number, r1: number, y: number) =>
     B.add('paving', new THREE.BoxGeometry(r1 - r0, 0.14, 4), radial(a, (r0 + r1) / 2, y + 0.07));
+  // The way up from the citadel harbour to the temple.
+  stairs(CANAL_A, 26, L.island.middle, 20, L.island.summit, 11);
   for (const a of AXES) {
+    if (a === CANAL_A) continue; // ships only: the channel stays open
     bridge(a, c1 - 3.8, L.island.terrace, b0 + 4.2, L.land1.terrace, R.water1[0], R.water1[1], 2);
-    bridge(a, b1 - 4.2, L.land1.terrace, a0 + 6.2, L.land2.terrace, R.water2[0], R.water2[1], 5);
-    // On the canal's own axis the outer ring stays open for ships.
-    if (a !== CANAL_A) {
-      bridge(a, a1 - 6.2, L.land2.terrace, cityR + 6, L.land2.terrace, R.water3[0], R.water3[1], 7);
+    bridge(a, b1 - 4.2, L.land1.terrace, a0 + 6.2, L.land2.terrace, R.water2[0], R.water2[1], 9);
+    {
+      bridge(a, a1 - 6.2, L.land2.terrace, cityR + 6, L.land2.terrace, R.water3[0], R.water3[1], 5);
       const len = Math.hypot(20, L.land2.terrace - L.plain);
       B.add('paving', new THREE.BoxGeometry(len, 0.5, 4.2), radial(a, cityR + 15.8, (L.land2.terrace + L.plain) / 2 - 0.2)
         .multiply(new THREE.Matrix4().makeRotationZ(-Math.atan2(L.land2.terrace - L.plain, 20))));
@@ -793,21 +876,74 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
     roadDeck(a, b0 + 10, b1 - 10, L.land1.top);
     stairs(a, c1 - 5.8, L.island.terrace, c1 - 8.8, L.island.middle, 4.6);
     roadDeck(a, 26, c1 - 8.8, L.island.middle);
-    stairs(a, 26, L.island.middle, 20, L.island.summit, a === CANAL_A ? 11 : 5);
+    stairs(a, 26, L.island.middle, 20, L.island.summit, 5);
   }
-  // Roofed tunnels through the land rings, for a single trireme (115e).
-  for (const [r, y, face] of [[a1, L.land2.terrace, 1], [a0, L.land2.terrace, -1], [b1, L.land1.terrace, 1], [b0, L.land1.terrace, -1]] as const) {
-    const deep = 7;
-    const [x, z] = at(CANAL_A, r - face * (deep / 2 - 0.8));
-    if (r === a1) {
-      B.box('red', 11, y - 0.6, deep, x, -0.8, z);
-      B.box('white', 11.6, 0.7, deep + 0.6, x, y - 1.4, z);
-      B.box('black', 11, 0.5, deep, x, y - 0.7, z);
-      B.box('paving', 11.8, 0.25, deep + 0.8, x, y - 0.2, z);
+  // THE SHIP CHANNEL's walls, water and gates (after 115d–e). `reach` is each
+  // stretch of bank: from, to, the height of the ground behind it.
+  {
+    const side = (hw: number, rA: number, rB: number, topY: number) => {
+      const zA = Math.sqrt(rA * rA - hw * hw), zB = Math.sqrt(rB * rB - hw * hw), len = zB - zA, mid = (zA + zB) / 2;
+      for (const sd of [-1, 1]) {
+        let y = -0.8;
+        for (const [mat, share] of COURSES.quay) {
+          const h = (topY + 0.8) * share;
+          B.box(mat, 0.5, h, len, sd * (hw + 0.2), y, mid);
+          y += h;
+        }
+        B.box('paving', 1.3, 0.2, len + 0.3, sd * (hw + 0.45), topY, mid);
+      }
+    };
+    const steps = (r0: number, r1: number, l: { terrace: number; top: number }, quay: number, rim: number): Array<[number, number, number]> => [
+      [r0, r0 + quay, L.quay], [r0 + quay, r0 + rim, l.terrace], [r0 + rim, r1 - rim, l.top], [r1 - rim, r1 - quay, l.terrace], [r1 - quay, r1, L.quay],
+    ];
+    const reach = [
+      ...steps(a0, a1, L.land2, 6, 14), ...steps(b0, b1, L.land1, 4, 10),
+      [DOCK[1], c1 - 8.8, L.island.middle], [c1 - 8.8, c1 - 3.6, L.island.terrace], [c1 - 3.6, c1, L.quay],
+    ] as Array<[number, number, number]>;
+    for (const [rA, rB, y] of reach) side(HW, rA, rB, y);
+    // The citadel harbour: a broad dock under the temple steps.
+    side(DOCK_HW, DOCK[0], DOCK[1], L.island.middle);
+    const gIn = Math.asin(DOCK_HW / DOCK[0]), gOut = Math.asin(DOCK_HW / DOCK[1]), gCh = Math.asin(HW / DOCK[1]);
+    let y0 = -0.8;
+    for (const [mat, share] of COURSES.quay) {
+      const y1 = y0 + (L.island.middle + 0.8) * share;
+      B.add(mat, sweep(DOCK[0], y0, DOCK[0], y1, 16, 1, CANAL_A - gIn, 2 * gIn));
+      for (const s0 of [CANAL_A - gOut, CANAL_A + gCh]) B.add(mat, sweep(DOCK[1], y0, DOCK[1], y1, 8, -1, s0, gOut - gCh));
+      y0 = y1;
     }
-    const zf = r + face * (r === a1 ? 0.83 : 0.12);
-    B.add('orichalcum', archFace(r === a1 ? 5 : 4.4, r === a1 ? 3.5 : 3.2, 12), place(0, -0.4, zf - face * 0.01, face > 0 ? 0 : Math.PI));
-    B.add('portal', archFace(r === a1 ? 4.2 : 3.6, r === a1 ? 3.1 : 2.8, 12), place(0, -0.4, zf + face * 0.04, face > 0 ? 0 : Math.PI));
+    for (const x of [-8, 0, 8]) B.box('paving', 1.6, 0.4, 7, x, 0.7, DOCK[0] + 2.2); // jetties
+    // Its water, lapping a little under the water rings either end.
+    const water = (hw: number, z0: number, z1: number) => gridMeshes(group, 'channel', [z0, z1].map((z) =>
+      [-1, -0.8, 0, 0.8, 1].map((u): Vtx => ({ p: [u * hw, 0.02, z], c: WATER.deep.clone().lerp(WATER.shallow, u * u * 0.4), alpha: 1 }))), false, mats.water, mats.waterFade);
+    water(DOCK_HW, DOCK[0] - 4, DOCK[1] - 1);
+    water(HW, DOCK[1] - 1, c1 + 0.8);
+    water(HW, b0 - 0.8, b1 + 0.8);
+    water(HW, a0 - 0.8, a1 + 0.8);
+    // WATER GATES: a towered arch over the channel at every ring's wall, with
+    // its grille drawn up, and a plainer arch where it leaves the ring.
+    const waterGate = (r: number, mat: MatKey, h: number) => {
+      B.add('white', gateArch(CANAL_W + 5, h, CANAL_W, h - 2, 4), place(0, 0, r));
+      B.box(mat, CANAL_W + 5.6, 0.9, 4.6, 0, h, r);
+      for (let i = -3; i <= 3; i++) B.box('black', 0.35, 1.7, 0.35, i * 2, h - 3.4 - Math.abs(i) * 0.25, r + 1.6);
+      for (const s of [-1, 1]) {
+        const x = s * (HW + 3.4);
+        B.add('black', new THREE.CylinderGeometry(2.9, 3.1, 3, 12), place(x, 0.7, r));
+        B.add('white', new THREE.CylinderGeometry(2.6, 2.8, h - 1, 12), place(x, 2.2 + (h - 1) / 2, r));
+        B.add('red', new THREE.CylinderGeometry(2.7, 2.7, 0.9, 12), place(x, h * 0.62, r));
+        B.add(mat, new THREE.CylinderGeometry(3, 2.7, 1.7, 12), place(x, h + 2, r));
+        B.add(mat, new THREE.ConeGeometry(3.3, 3.4, 12), place(x, h + 4.5, r));
+      }
+    };
+    waterGate(a1 - 7.4, 'brass', 11);
+    waterGate(b1 - 5.4, 'tin', 12);
+    waterGate(c1 - 5, 'orichalcum', 13);
+    for (const [r, y] of [[a0 + 7, 7.4], [b0 + 5, 8.2]] as const) {
+      B.add('white', gateArch(CANAL_W + 4, y + 1.6, CANAL_W, y, 2.4), place(0, 0, r));
+      B.box('red', CANAL_W + 4.4, 0.4, 2.8, 0, y + 1.6, r);
+    }
+    // The racecourse rides over on an arch high enough for a mast.
+    B.add('white', gateArch(CANAL_W + 3, top2 + 1.6, CANAL_W, top2 + 0.9, 8), place(0, 0, mid2));
+    B.box('sand', CANAL_W + 3, 0.12, 7, 0, top2 + 1.6, mid2);
   }
 
   // 5. THE HARBOUR: a great sea gate where the canal enters, moles, piers,
@@ -915,15 +1051,15 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
   // Ships under way: in the rings, down the canal and out on the lagoon.
   for (let i = 0, n = lite ? 10 : 34; i < n; i++) {
     const a = ((i + rand() * 0.6) / n) * TAU;
-    if (offAxis(a, 222) < 10) continue;
-    trireme(a, a1 + 18 + rand() * 20, alongRing(a) + (rand() < 0.5 ? 0 : Math.PI), rand() < 0.75, 1.35);
+    if (offAxis(a, a1 + 20) < 10) continue;
+    trireme(a, a1 + 14 + rand() * 12, alongRing(a) + (rand() < 0.5 ? 0 : Math.PI), rand() < 0.75, 1.35);
   }
-  for (let i = 0, n = lite ? 5 : 14; i < n; i++) {
+  for (let i = 0, n = lite ? 8 : 30; i < n; i++) {
     const a = ((i + rand() * 0.6) / n) * TAU;
     if (offAxis(a, 120) < 9) continue;
-    trireme(a, (R.water2[0] + R.water2[1]) / 2 + (rand() - 0.5) * 10, alongRing(a), rand() < 0.5);
+    trireme(a, (R.water2[0] + R.water2[1]) / 2 + (rand() - 0.5) * 40, alongRing(a), rand() < 0.5);
   }
-  for (let r = cityR + 24; r < 960; r += (lite ? 80 : 30) + rand() * 24) {
+  for (let r = cityR + 20; r < PLAIN_R - 60; r += (lite ? 30 : 13) + rand() * 9) {
     const h = canalHalf(r);
     const a = canalAngle(r) + ((rand() - 0.5) * Math.max(0, h * 1.3 - 4)) / r;
     const ahead = canalAngle(r + 6);
@@ -931,10 +1067,17 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
     trireme(a, r, heading + (rand() < 0.5 ? 0 : Math.PI), true, 1.35);
   }
 
+  // …and in line through the rings to the citadel, one lane each way.
+  for (let z = DOCK[0] + 8, i = 0; z < cityR + 10; z += lite ? 22 : 12, i++) {
+    const s = i % 2 ? 1 : -1;
+    trireme(Math.atan2(z, s * 3.4), Math.hypot(z, 3.4), (s * Math.PI) / 2, i % 3 !== 0, 1.35);
+  }
+  for (const s of [-1, 1]) trireme(Math.atan2(41, s * 11), Math.hypot(41, 11), Math.PI / 2, false, 1.2);
+
   // 6. THE CANAL: built in banded stone by the city, natural banks beyond.
   {
-    const end = 420;
-    const n = lite ? 16 : 44;
+    const end = cityR + 62;
+    const n = lite ? 12 : 30;
     for (const s of [-1, 1]) {
       for (let i = 0; i < n; i++) {
         const r0 = cityR + 1 + ((end - cityR - 1) * i) / n, r1 = cityR + 1 + ((end - cityR - 1) * (i + 1)) / n;
@@ -1097,41 +1240,53 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
   ringGrove(70, b0 + 11, b0 + 13, L.land1.top);
   ringGrove(110, 24, c1 - 10, L.island.middle, 10.5);
 
-  const house = (a: number, r: number, s: number) => {
+  const house = (a: number, r: number, s: number, floorY?: number) => {
     const w = (2.6 + rand() * 1.8) * s, d = (3.2 + rand() * 2.4) * s, h = (1.3 + rand() * 1.8) * s;
     const turn = rand() < 0.8 ? 0 : Math.PI / 2;
-    const y = groundY(r, a) - 0.25;
+    const y = (floorY ?? groundY(r, a)) - 0.25;
     const m = radial(a, r, y + h / 2).multiply(new THREE.Matrix4().makeRotationY(turn));
     const k = rand();
     B.add(k < 0.62 ? 'white' : k < 0.82 ? 'red' : 'earth', new THREE.BoxGeometry(w, h, d), m);
     const up = new THREE.Matrix4().makeTranslation(0, h / 2, 0);
     if (rand() < 0.84) B.add(rand() < 0.8 ? 'roof' : 'roofDark', gable(w + 0.4, d + 0.4, 0.9 * s), m.clone().multiply(up));
   };
-  const ringsOfTown = lite ? 8 : 20;
+  // Streets of town houses on the wide inner rings and round the citadel's foot.
+  for (const [r, y, gap] of [
+    [b0 + 13.5, L.land1.top, 6], [b1 - 14.5, L.land1.top, 6], [40, L.island.middle, 7], [48, L.island.middle, 7],
+    [a0 + 18, top2, 7], [a1 - 18, top2, 7],
+  ] as const) {
+    const n = Math.round((TAU * r) / (lite ? gap * 3 : gap));
+    for (let k = 0; k < n; k++) {
+      const a = ((k + rand() * 0.3) / n) * TAU;
+      if (offAxis(a, r) > 9 && rand() < 0.8) house(a, r, lite ? 1.2 : 0.9, y);
+    }
+  }
+  const ringsOfTown = lite ? 6 : 13;
   for (let ring = 0; ring < ringsOfTown; ring++) {
-    const r = cityR + 20 + ring * (lite ? 20 : 8);
+    const r = cityR + 20 + ring * (lite ? 11 : 6);
     const n = Math.round((TAU * r) / (lite ? 22 : 7));
     for (let k = 0; k < n; k++) {
       const a = ((k + rand() * 0.5) / n) * TAU + ring * 0.37;
       const [x, z] = at(a, r);
       // Quarters and gardens rather than perfect rows: soft noise sets density.
-      const density = 0.95 - smooth(cityR + 40, cityR + 185, r + noise(x, z, 46) * 60);
-      if (rand() > density || offAxis(a, r) < 4.5 || fromWater(r, a) < 7) continue;
+      const density = 0.95 - smooth(cityR + 22, cityR + 105, r + noise(x, z, 46) * 34);
+      if (rand() > density || offAxis(a, r) < 4.5 || fromWater(r, a) < 7 || realY(r, a) > 1.6) continue;
       house(a, r + (rand() - 0.5) * 3, lite ? 1.6 : 1.1);
     }
   }
-  // Villages, palms and reeds along the waterway, out to the lagoon.
+  // Villages, palms and reeds along the canal and the northern river.
   for (let i = 0, n = lite ? 60 : 420; i < n; i++) {
-    const r = 330 + Math.pow(rand(), 0.8) * 560;
+    const r = cityR + 12 + Math.pow(rand(), 0.9) * 110;
     const s = rand() < 0.5 ? -1 : 1;
-    const off = 4 + Math.pow(rand(), 2) * 46;
-    const a = canalAngle(r) + (s * (canalHalf(r) + off)) / r;
-    if (rand() < 0.2 && off > 10 && r < 760) house(a, r, 1.2);
+    const off = 4 + Math.pow(rand(), 2) * 26;
+    const a = i % 3 ? canalAngle(r) + (s * (canalHalf(r) + off)) / r : northAngle(r) + (s * (northHalf + off)) / r;
+    if (rand() < 0.2 && off > 8 && r < cityR + 90) house(a, r, 1.2);
     else tree(...at(a, r), groundY(r, a) - 0.2, 1.15);
   }
   // Groves out on the farmland, in clumps, until the desert wins.
   for (let i = 0, n = lite ? 14 : 80; i < n; i++) {
-    const a = rand() * TAU, r = 400 + Math.pow(rand(), 1.5) * 260;
+    const a = rand() * TAU, r = cityR + 45 + Math.pow(rand(), 1.5) * 60;
+    if (realY(r, a) > 1.4) continue;
     for (let k = 0; k < (lite ? 3 : 6); k++) {
       const ra = a + ((rand() - 0.5) * 26) / r, rr = r + (rand() - 0.5) * 22;
       if (fromWater(rr, ra) > 6) tree(...at(ra, rr), groundY(rr, ra) - 0.2, 1.3);
@@ -1141,9 +1296,9 @@ export function buildAtlantis(group: THREE.Group, opts: AtlantisOptions = {}): s
   for (const a of AXES) {
     if (a === CANAL_A) continue;
     const pos: number[] = [], nor: number[] = [], idx: number[] = [];
-    const n = 28;
+    const n = 20;
     for (let i = 0; i <= n; i++) {
-      const t = i / n, r = cityR + 24 + t * 330;
+      const t = i / n, r = cityR + 24 + t * 95;
       const ra = a + Math.sin(t * 5 + a) * 0.07 * t;
       const w = 1.7 * (1 - smooth(0.55, 1, t)) + 0.05;
       for (const s of [-1, 1]) {

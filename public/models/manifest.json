@@ -44,8 +44,8 @@
     "kb": 43
   },
   "rings": {
-    "footprint": 2349.349,
-    "kb": 1500
+    "footprint": 959.882,
+    "kb": 1579
   },
   "tpillars": {
     "footprint": 17.613,
@@ -485,8 +485,8 @@
     "kb": 4
   },
   "rings-lite": {
-    "footprint": 2348.879,
-    "kb": 330
+    "footprint": 959.985,
+    "kb": 366
   },
   "ravne-tunnels": {
     "footprint": 144.164,
@@ -1387,5 +1387,9 @@
   "opera-house-site": {
     "footprint": 19.734,
     "kb": 235
+  },
+  "atlantis-falls": {
+    "footprint": 1012.51,
+    "kb": 88
   }
 }

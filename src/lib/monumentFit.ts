@@ -201,10 +201,13 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // Nazca Hummingbird: x22.4 m/unit, registered against the satellite photo
   // (lines, scarp and hills overlay), giving the published ~66 m wingspan.
   'nazca-hummingbird-scan': { widthM: 121.812, facingDeg: 0 },
-  // Plato's Atlantis, imagined (components/atlantisCity.ts): TRUE scale — the
-  // footprint of both builds is 2349.5 units of 10 m (2 × PLAIN_R). facingDeg
-  // −90 turns the canal (local +Z) to bearing 270°: due west, toward the Atlantic.
-  rings: { widthM: 23495, facingDeg: -90 },
+  // Plato's Atlantis, imagined (components/atlantisCity.ts), fitted to the
+  // Richat's own ridges: the city is 16 km across and its plain 24 km, 960
+  // units of 25 m in both builds. facingDeg −48 turns the canal (local +Z) to
+  // bearing 228°: south-west, out through the groove that breaches the outer ridge.
+  rings: { widthM: 24000, facingDeg: -48 },
+  // Its northern waterfalls, in the same frame and at the same scale.
+  'atlantis-falls': { widthM: 25302, facingDeg: -48 },
   // Seven Wonders of the Ancient World — real footprints (m) of what stood.
   // The Hanging Gardens (components/hangingGardens.ts), a representation in
   // true metres: Diodorus' 4 plethra (120 m) on a 128 m ground slab.

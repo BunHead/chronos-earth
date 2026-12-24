@@ -343,6 +343,8 @@ const ALL_JOBS = [
   ...RUINS.map(([model, title]) => [model, title, `${model}-ruin`, '&ruin=1']),
   // Plato's Atlantis, imagined: a light build for phones / no-GPU machines.
   ['rings', 'Atlantis', 'rings-lite', '&lite=1'],
+  // …and the waterfalls of its northern rivers, stood on the same spot.
+  ['atlantis-falls', 'Atlantis', 'atlantis-falls', ''],
   ...BUILD_STAGES.flatMap(([model, title, stages]) =>
     stages.map((s) => [model, title, `${model}-b${s}`, `&frac=${s / 100}`]),
   ),
@@ -389,7 +391,7 @@ try {
     // Cesium decodes Draco natively (its bundled decoder, no CDN), but one
     // worker job PER PIECE, so a model left in hundreds of pieces took tens of
     // seconds to appear on the globe (lib/optimizeGlb). 16-bit positions, so
-    // even Atlantis (23 km of plain, a 9 m column) keeps its detail.
+    // even Atlantis (24 km of plain, a 20 m column) keeps its detail.
     // Fall back to the raw glb if compression ever throws, so a model is never lost.
     let out = raw;
     try {

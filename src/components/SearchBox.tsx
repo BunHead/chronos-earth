@@ -4,7 +4,7 @@ import { ERAS, parseYear, type Era } from '../lib/timeScale';
 import { loadSearchIndex, loadSearchTop, rowToEvent, type SearchRow } from '../lib/searchIndex';
 import type { VideoPin } from '../lib/videos';
 import { loadCountryIndex, relatedNames, spanLabel, type CountryIndex, type CountryRow } from '../lib/countryIndex';
-import { buildFuzzyIndex, didYouMean, fuzzySearch, matchTier } from '../lib/searchRank';
+import { buildFuzzyIndex, didYouMean, fuzzySearch, aliasTier, matchTier } from '../lib/searchRank';
 import { yearLabel } from '../lib/panel';
 
 interface SearchBoxProps {
@@ -135,7 +135,7 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
     if (!searching) return [];
     const all = [
       ...indexRows.map((r) => r.name), ...events.map((e) => e.name), ...battles.map((b) => b.name),
-      ...sites.map((x) => x.name), ...ERAS.map((e) => e.name), ...fauna.map((x) => x.name),
+      ...sites.flatMap((x) => [x.name, ...(x.aliases ?? [])]), ...ERAS.map((e) => e.name), ...fauna.map((x) => x.name),
       ...(countries?.rows.map((c) => c.name) ?? []),
     ];
     const seen = new Set<string>();
@@ -229,6 +229,15 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
       }
     }
 
+    // A site known by another name: "Atlantis" -> the Richat Structure, before
+    // everything that merely has the word in its title.
+    const pushSite = (s: AncientSite) => {
+      taken.add(norm(s.name));
+      out.push({ key: `s-${s.id}`, label: s.name, sub: s.builtYearLabel, badge: '🏛️ Site', run: () => onPickSite(s) });
+    };
+    const byAlias = sites.filter((s) => aliasTier(s.aliases, q) >= 0 && !fold(s.name).includes(q));
+    byAlias.filter((s) => aliasTier(s.aliases, q) === 0).forEach(pushSite);
+
     for (const b of battles) {
       if (fold(b.name).includes(q)) {
         taken.add(norm(b.name));
@@ -236,11 +245,9 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
       }
     }
     for (const s of sites) {
-      if (fold(s.name).includes(q)) {
-        taken.add(norm(s.name));
-        out.push({ key: `s-${s.id}`, label: s.name, sub: s.builtYearLabel, badge: '🏛️ Site', run: () => onPickSite(s) });
-      }
+      if (fold(s.name).includes(q)) pushSite(s);
     }
+    byAlias.filter((s) => !taken.has(norm(s.name))).forEach(pushSite);
     for (const e of ERAS) {
       if (fold(e.name).includes(q)) {
         out.push({ key: `e-${e.name}`, label: e.name, sub: e.kind === 'geological' ? 'Geological era' : 'Historical era', badge: 'Era', run: () => onPickEra(e) });
