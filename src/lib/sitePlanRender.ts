@@ -93,6 +93,8 @@ const SITE_BAKE_HEADING_DEG = 90;
 interface BakeInfo {
   /** Part indices the glb CONTAINS — the only ones it may stand down. */
   parts: number[];
+  /** Traced round towers the glb draws on their mapped footprints instead. */
+  replaces?: number[];
   fromYear?: number;
   toYear?: number;
 }
@@ -328,7 +330,7 @@ function applyVisibility(): void {
     // model) stands for it on the globe; the traced plan stays the builder's.
     const gone = !builderActive && isSupplanted(plan.origin.lat, plan.origin.lon, lastYear);
     const bake = gone ? null : bakeVisible(key, plan);
-    const taken = new Set(bake?.parts ?? []);
+    const taken = new Set([...(bake?.parts ?? []), ...(bake?.replaces ?? [])]);
     entities.forEach((e, i) => {
       // Entity order mirrors part order (nulls never pushed), so map back via id.
       const raw = Number(String(e.id).split('|')[2]);
@@ -527,11 +529,11 @@ export async function loadSitePlans(viewer: Cesium.Viewer): Promise<void> {
   try {
     const manifest = (await (await fetch('./models/manifest.json')).json()) as Record<
       string,
-      { site?: string; parts?: number[]; fromYear?: number; toYear?: number }
+      { site?: string; parts?: number[]; replaces?: number[]; fromYear?: number; toYear?: number }
     >;
     for (const rec of Object.values(manifest)) {
       if (rec?.site && Array.isArray(rec.parts)) {
-        bakes.set(rec.site, { parts: rec.parts, fromYear: rec.fromYear, toYear: rec.toYear });
+        bakes.set(rec.site, { parts: rec.parts, replaces: rec.replaces, fromYear: rec.fromYear, toYear: rec.toYear });
       }
     }
   } catch {

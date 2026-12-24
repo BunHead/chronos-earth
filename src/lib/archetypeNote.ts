@@ -67,9 +67,33 @@ const NOTES: Record<string, string> = {
     'proportioned by eye from photographs.',
 };
 
+/**
+ * Remodelled archetypes that get a note but NOT the remade models' own grounding
+ * on the globe (isRemadeArchetype), which their placements were never set for.
+ */
+const REMODELLED: Record<string, string> = {
+  mansion:
+    `${GENERIC} an English country house in the Palladian style of the mid 1700s — a seven-bay main block with a rusticated ` +
+    'basement, a flight of steps up to a four-column Ionic portico with a triangular pediment, low links, and a pavilion at ' +
+    'each end. Every size is judged from the type, not taken from this house.',
+  'greek-temple':
+    'A Doric temple on the Parthenon\'s plan: 69.5 × 30.9 m on three steps, 8 columns across each front and 17 down each ' +
+    'side, 10.4 m high, with an inner building whose doors stand deep behind a second row of columns. Any other temple shown ' +
+    'with this model is a generic stand-in. The sculptures, colours and inner walls are judged. In its ruined form the roof ' +
+    'is gone, one long side is broken, and only parts of the inner walls stand.',
+  'artemis-temple':
+    'A representation, not a survey: the great marble temple begun about 550 BCE, 115 × 46 m, with a double row of Ionic ' +
+    'columns about 13 m high all round and carved figures round the feet of the front ones. Its full plan has never been ' +
+    'recovered, so the number and spacing of the columns, the roof and the openings in the gable are judged. The later ' +
+    'temple, rebuilt from 323 BCE, was larger; the same model stands for both. As a ruin: scattered footings, a pool, and ' +
+    'the one column put back up at the site.',
+};
+
 /** The note for a model shown in the info panel, or null if it has none here. */
 export function archetypeNote(monument: { model: string; title?: string } | null | undefined): string | null {
-  return monument && isRemadeArchetype(monument) ? NOTES[monument.model] : null;
+  if (!monument) return null;
+  if (isRemadeArchetype(monument)) return NOTES[monument.model];
+  return Object.prototype.hasOwnProperty.call(REMODELLED, monument.model) ? REMODELLED[monument.model] : null;
 }
 
 export function isRemadeArchetype(monument: { model: string; title?: string }): boolean {

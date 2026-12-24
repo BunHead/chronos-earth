@@ -9,7 +9,7 @@
   },
   "greek-temple": {
     "footprint": 11.4,
-    "kb": 31
+    "kb": 134
   },
   "stonehenge": {
     "footprint": 25.171,
@@ -81,7 +81,7 @@
   },
   "mansion": {
     "footprint": 20,
-    "kb": 33
+    "kb": 84
   },
   "temple-tower": {
     "footprint": 12,
@@ -109,7 +109,7 @@
   },
   "artemis-temple": {
     "footprint": 16,
-    "kb": 46
+    "kb": 321
   },
   "mausoleum": {
     "footprint": 9,
@@ -164,8 +164,8 @@
     "kb": 27
   },
   "greek-temple-ruin": {
-    "footprint": 11.938,
-    "kb": 50
+    "footprint": 11.4,
+    "kb": 101
   },
   "stonehenge-ruin": {
     "footprint": 26.069,
@@ -228,8 +228,8 @@
     "kb": 13
   },
   "site-tower-of-london_51.508_-0.076": {
-    "footprint": 177.434,
-    "kb": 51,
+    "footprint": 191.661,
+    "kb": 126,
     "site": "siteplan:tower-of-london@51.508,-0.076",
     "parts": [
       5,
@@ -237,6 +237,14 @@
       10,
       11,
       12
+    ],
+    "replaces": [
+      1,
+      2,
+      4,
+      7,
+      9,
+      13
     ],
     "fromYear": 1272
   },

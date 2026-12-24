@@ -38,6 +38,9 @@ import { buildMausoleum } from './mausoleum';
 import { buildHangingGardens } from './hangingGardens';
 import { buildNinevehGarden } from './ninevehGarden';
 import { buildZeus } from './zeus';
+import { buildDoricTemple } from './doricTemple';
+import { buildArtemisTemple } from './artemisTemple';
+import { buildPalladianMansion } from './palladianMansion';
 import { buildCrookedSpire } from './crookedSpire';
 import { buildChatsworth } from './chatsworth';
 import { buildHardwickHall } from './hardwickHall';
@@ -1778,44 +1781,10 @@ export function buildModel(
     // ruin form for the viewer's phase bar.
     ground = buildCastleModel(group, model, ruined);
   } else if (model === 'mansion') {
-    // A stylised Palladian country house: a symmetrical two-storey block with a
-    // central pillared portico + pediment, two lower wings, ranks of windows, a
-    // hipped roof and chimneys. (Nottingham Castle's later, grander life.)
+    // A Palladian country house in true metres (palladianMansion.ts).
     ground = '#4f6138';
-    const stoneCol = '#d8c9a8';
-    const trimCol = '#e6dcc4';
-    const winCol = '#2f3742';
-    const mainW = 12, mainH = 5.2, mainD = 7;
-    group.add(block(mainW, mainH, mainD, 0, mainH / 2, 0, stoneCol)); // main block
-    group.add(block(mainW + 0.6, 0.5, mainD + 0.6, 0, mainH + 0.25, 0, '#8a7d6a')); // cornice
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(mainW - 1.2, 1.1, mainD - 1.2), stoneLike({ color: '#5a5049', flatShading: true }));
-    roof.position.set(0, mainH + 0.9, 0);
-    group.add(roof);
-    for (const s of [-1, 1] as const) { // two lower wings
-      const wingW = 4;
-      group.add(block(wingW, mainH - 1.4, mainD - 1.2, s * (mainW / 2 + wingW / 2 - 0.2), (mainH - 1.4) / 2, 0, stoneCol));
-      group.add(block(wingW + 0.4, 0.4, mainD - 0.8, s * (mainW / 2 + wingW / 2 - 0.2), mainH - 1.4 + 0.2, 0, '#8a7d6a'));
-    }
-    for (let row = 0; row < 2; row++) { // two ranks of windows on the front
-      for (let i = 0; i < 5; i++) {
-        const wx = -mainW / 2 + 1.6 + i * ((mainW - 3.2) / 4);
-        group.add(block(0.9, 1.4, 0.2, wx, 1.5 + row * 2, mainD / 2 + 0.01, winCol));
-      }
-    }
-    const porticoZ = mainD / 2 + 1.4; // central portico
-    for (let i = 0; i < 4; i++) {
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 4.2, 12), stoneMat(trimCol));
-      col.position.set(-2.4 + i * 1.6, 2.1, porticoZ);
-      group.add(col);
-    }
-    group.add(block(6.4, 0.7, 1.6, 0, 4.5, porticoZ, trimCol)); // entablature
-    for (const s of [-1, 1] as const) { // triangular pediment from two angled slabs
-      const slab = block(3.4, 0.5, 1.6, s * 1.55, 5.15, porticoZ, trimCol);
-      slab.rotation.z = s * -0.5;
-      group.add(slab);
-    }
-    group.add(block(1.4, 2.6, 0.3, 0, 1.3, mainD / 2 + 0.02, '#3a2f26')); // grand door
-    for (const s of [-1, 1] as const) group.add(block(0.8, 1.6, 0.8, s * 3.5, mainH + 1.3, 0, '#b8a888')); // chimneys
+    if (ruined) group.userData.selfRuined = true;
+    buildPalladianMansion(group, 20, ruined);
   } else if (model === 'temple-tower') {
     // A South / South-East Asian temple (Prambanan, Konark, Preah Vihear): a
     // tall tapering spire (shikhara / candi) of stacked receding tiers on a
@@ -2572,107 +2541,10 @@ export function buildModel(
       }
     }
   } else if (model === 'greek-temple') {
-    // The classical order: stylobate, a colonnade all round, architrave, and a
-    // pitched roof with pediments. As a RUIN it builds its OWN form — the
-    // Parthenon TODAY: the colonnade still STANDING (drum columns, some broken,
-    // a few gone), the roof and pediment lost, the cella reduced to partial
-    // walls, surviving architrave over the best-preserved flank, and fallen
-    // drums strewn on the stylobate. It handles its own collapse.
+    // The Parthenon's plan, whole or as it stands today (doricTemple.ts).
     ground = '#8a8465';
     if (ruined) group.userData.selfRuined = true;
-    const marble = ruined ? '#cec7b5' : '#d9d2c0';
-    const colX = 4.6;
-    const colZ = 2.3;
-    group.add(block(11.4, 0.5, 6.6, 0, 0.25, 0, marble)); // stylobate steps
-    group.add(block(10.6, 0.45, 5.8, 0, 0.72, 0, marble));
-    if (!ruined) {
-      const col = (x: number, z: number) => {
-        const c = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 3.2, 10), stoneLike({ color: marble }));
-        c.position.set(x, 2.55, z);
-        weather(c, 0.02);
-        group.add(c);
-      };
-      for (let i = -4; i <= 4; i++) {
-        col((i / 4) * colX, colZ); // long sides
-        col((i / 4) * colX, -colZ);
-      }
-      for (const s of [-1, 1]) {
-        col(s * colX, 0.77); // short ends (corners already placed)
-        col(s * colX, -0.77);
-      }
-      group.add(block(10.2, 0.55, 5.4, 0, 4.42, 0, marble)); // architrave
-      group.add(block(6.8, 2.6, 3.4, 0, 3.0, 0, '#cfc7b2')); // the cella within
-      // A proper low-pitched gable with pediments — the last survivor of the old
-      // 3-sided-cylinder roof trick, which ballooned into an oversized wedge that
-      // swallowed the colonnade (the Captain's raised eyebrow at the Parthenon).
-      gableRoof(group, 4.7, 5.3, 3.0, 1.5, '#c9bfa8');
-    } else {
-      const rnd = (i: number, k = 0) => {
-        const s = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453;
-        return s - Math.floor(s);
-      };
-      const drumH = 0.53, baseY = 0.95, fullH = 3.2;
-      const drumGeo = new THREE.CylinderGeometry(0.3, 0.32, drumH * 0.98, 12);
-      // A fluted column as a STACK of drums — a broken one keeps a few, a lost
-      // one none. Preserved columns rise full and true to carry the architrave.
-      const placeColumn = (x: number, z: number, seed: number, preserve = false) => {
-        const r = rnd(seed, 1);
-        let hf: number;
-        if (preserve) hf = 1.0;
-        else if (r < 0.22) return; // this column is gone
-        else if (r < 0.5) hf = 0.3 + rnd(seed, 2) * 0.3; // broken stump
-        else hf = 0.82 + rnd(seed, 3) * 0.18; // near-full
-        const nd = Math.max(1, Math.round((fullH * hf) / drumH));
-        for (let d = 0; d < nd; d++) {
-          const c = new THREE.Mesh(drumGeo, stoneMat(marble));
-          const jx = preserve ? 0 : (rnd(seed, d + 6) - 0.5) * 0.05;
-          const jz = preserve ? 0 : (rnd(seed, d + 7) - 0.5) * 0.05;
-          c.position.set(x + jx, baseY + drumH * (d + 0.5), z + jz);
-          c.rotation.y = rnd(seed, d + 4) * 0.5;
-          group.add(c);
-        }
-      };
-      for (let i = -4; i <= 4; i++) {
-        placeColumn((i / 4) * colX, -colZ, 200 + i + 4, true); // preserved back colonnade
-        placeColumn((i / 4) * colX, colZ, 300 + i + 4); // weathered front colonnade
-      }
-      for (const s of [-1, 1] as const) {
-        placeColumn(s * colX, 0.77, 400 + s + 1); // short-end intermediates
-        placeColumn(s * colX, -0.77, 420 + s + 1);
-      }
-      // Surviving architrave (+ frieze course) riding the preserved back flank.
-      group.add(block(7.2, 0.5, 0.72, 0, 4.32, -colZ, marble));
-      group.add(block(0.72, 0.5, 1.5, -colX, 4.32, -colZ + 0.95, marble)); // short return at a corner
-      // The cella reduced to roofless, broken partial walls.
-      const cw = '#c9c1ad';
-      group.add(block(6.2, 1.8, 0.42, 0, baseY + 0.9, -1.1, cw));
-      group.add(block(6.2, 1.0, 0.42, 0, baseY + 0.5, 1.1, cw));
-      group.add(block(0.42, 1.5, 2.6, -3.1, baseY + 0.75, 0, cw));
-      // Pediment fragments — one leaning, one fallen flat on the stylobate.
-      const frag = new THREE.Shape();
-      frag.moveTo(-1.1, 0);
-      frag.lineTo(1.1, 0);
-      frag.lineTo(0.1, 0.95);
-      frag.closePath();
-      const fragGeo = new THREE.ExtrudeGeometry(frag, { depth: 0.42, bevelEnabled: false });
-      const f1 = new THREE.Mesh(fragGeo, stoneMat(marble));
-      f1.position.set(2.4, 1.0, 2.4);
-      f1.rotation.set(0, 0.3, -0.55);
-      group.add(f1);
-      const f2 = new THREE.Mesh(fragGeo, stoneMat(marble));
-      f2.rotation.set(-Math.PI / 2, 0, 0.4);
-      f2.position.set(-2.7, 1.06, 2.9);
-      group.add(f2);
-      // Fallen column drums lying on the stylobate and spilled onto the ground.
-      for (let k = 0; k < 7; k++) {
-        const a = rnd(k, 7) * Math.PI * 2;
-        const rr = 4.2 + rnd(k, 8) * 2.4;
-        const d = new THREE.Mesh(drumGeo, stoneMat(marble));
-        d.rotation.set(0, rnd(k, 9) * Math.PI, Math.PI / 2);
-        d.position.set(Math.cos(a) * rr, rr < 5.3 ? 1.12 : 0.34, Math.sin(a) * rr * 0.6);
-        group.add(d);
-      }
-    }
+    buildDoricTemple(group, 11.4, ruined);
   } else if (model === 'aqueduct') {
     // Two superimposed arcades of REAL semicircular arches carrying a water
     // channel across the valley (the Segovia / Pont du Gard look). Each bay is
@@ -3152,42 +3024,9 @@ export function buildModel(
     ground = '#a99f84';
     buildZeus(group, buildFrac, ruined);
   } else if (model === 'artemis-temple') {
-    // The Temple of Artemis at Ephesus — a colossal Ionic temple, far larger
-    // than the Parthenon, its peristyle a DOUBLE row of ~18 m columns
-    // (dipteral). Burned, rebuilt, and finally lost.
+    // The Temple of Artemis at Ephesus, a representation (artemisTemple.ts).
     ground = '#8a8567';
-    const marble = '#dcd6c4';
-    const top = 1.1;
-    const colH = 6.2;
-    group.add(block(16, 0.6, 9, 0, 0.3, 0, marble)); // broad stylobate
-    group.add(block(15, 0.5, 8, 0, 0.85, 0, marble));
-    const col = (x: number, z: number) => {
-      const c = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, colH, 12), stoneLike({ color: marble }));
-      c.position.set(x, top + colH / 2, z);
-      weather(c, 0.02);
-      group.add(c);
-      group.add(block(0.85, 0.3, 0.85, x, top + colH + 0.15, z, marble)); // Ionic capital
-      for (const s of [-1, 1]) group.add(block(0.25, 0.25, 0.9, x + s * 0.4, top + colH + 0.15, z, '#cfc7b2')); // volutes
-    };
-    const front = 8;
-    const side = 6;
-    for (const inset of [0, 1.5]) { // outer + inner ring = dipteral
-      const halfW = 6.5 - inset;
-      const halfD = 3.3 - inset;
-      for (let i = 0; i < front; i++) {
-        const x = -halfW + (i / (front - 1)) * 2 * halfW;
-        col(x, halfD);
-        col(x, -halfD);
-      }
-      for (let j = 1; j < side - 1; j++) {
-        const z = -halfD + (j / (side - 1)) * 2 * halfD;
-        col(halfW, z);
-        col(-halfW, z);
-      }
-    }
-    group.add(block(14.4, 0.6, 7.6, 0, top + colH + 0.5, 0, marble)); // architrave
-    group.add(block(7, 3.4, 4.6, 0, top + 2, 0, '#d2cab5')); // cella
-    gableRoof(group, top + colH + 0.8, 7.5, 4.1, 2.6, '#cfc6ae');
+    buildArtemisTemple(group, 16, ruined);
   } else if (model === 'mausoleum') {
     // The Mausoleum at Halicarnassus through its life (mausoleum.ts): a
     // REPRESENTATION after Pliny and the Danish excavation, in true metres.

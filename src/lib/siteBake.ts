@@ -24,6 +24,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { bakedParts, offsetM, type SitePart, type SitePlan } from './sitePlan';
+import { dressCompletion, type SiteCompletion, type Gateway } from './siteCompletion';
 
 /**
  * How the caller dresses the merged masonry. INJECTED rather than imported,
@@ -106,6 +107,32 @@ function box(w: number, h: number, d: number, x: number, y: number, z: number, r
   return g;
 }
 
+/** A wall panel along +X, centred on the origin, pierced by round-headed passages standing on y = 0. */
+export function archedPanel(
+  len: number, y0: number, y1: number, t: number,
+  holes: Array<{ s: number; widthM: number; crownM: number }>,
+): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  shape.moveTo(-len / 2, y0);
+  shape.lineTo(len / 2, y0);
+  shape.lineTo(len / 2, y1);
+  shape.lineTo(-len / 2, y1);
+  shape.closePath();
+  for (const h of holes) {
+    const r = h.widthM / 2;
+    const p = new THREE.Path();
+    p.moveTo(h.s - r, 0);
+    p.lineTo(h.s + r, 0);
+    p.lineTo(h.s + r, h.crownM - r);
+    p.absarc(h.s, h.crownM - r, r, 0, Math.PI, false);
+    p.closePath();
+    shape.holes.push(p);
+  }
+  const g = new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, curveSegments: 10 });
+  g.translate(0, 0, -t / 2);
+  return g;
+}
+
 /**
  * Dress ONE traced curtain wall: body, wall-walk, and two rows of merlons.
  *
@@ -115,11 +142,13 @@ function box(w: number, h: number, d: number, x: number, y: number, z: number, r
  * of daylight, which is exactly the artefact Cesium's CornerType.MITERED was
  * hiding for the primitives this replaces.
  */
-function dressCurtainWall(plan: SitePlan, part: SitePart): THREE.BufferGeometry[] {
-  const pts = localVerts(plan, part);
+function dressCurtainWall(plan: SitePlan, part: SitePart, gateways: Gateway[] = []): THREE.BufferGeometry[] {
+  return dressRun(localVerts(plan, part), part.heightM ?? 8, part.thicknessM ?? 3, gateways);
+}
+
+/** The same dressing for any run of local points. */
+function dressRun(pts: Array<{ x: number; z: number }>, h: number, t: number, gateways: Gateway[]): THREE.BufferGeometry[] {
   if (pts.length < 2) return [];
-  const h = part.heightM ?? 8;
-  const t = part.thicknessM ?? 3;
   const { parapetH, bodyH, merlonD, inset } = crenelSpec(h, t);
   const out: THREE.BufferGeometry[] = [];
 
@@ -138,7 +167,16 @@ function dressCurtainWall(plan: SitePlan, part: SitePart): THREE.BufferGeometry[
 
     // ── the wall body, buried to BAKE_SINK so it foots on sloping ground ──
     const bodyTotal = bodyH + BAKE_SINK;
-    out.push(box(len, bodyTotal, t, cx, bodyTotal / 2 - BAKE_SINK, cz, ry));
+    // A gateway through this run is a hole in the same body: nothing is moved or resized.
+    const holes = gateways
+      .map((g) => ({ g, s: ((g.x - cx) * dx + (g.z - cz) * dz) / len, off: Math.abs((g.x - cx) * dz - (g.z - cz) * dx) / len }))
+      .filter((q) => q.off < t && Math.abs(q.s) < len / 2 - q.g.widthM && q.g.crownM < bodyH);
+    if (holes.length) {
+      const panel = archedPanel(len, -BAKE_SINK, bodyH, t, holes.map((q) => ({ s: q.s, widthM: q.g.widthM, crownM: q.g.crownM })));
+      panel.rotateY(ry);
+      panel.translate(cx, 0, cz);
+      out.push(panel);
+    } else out.push(box(len, bodyTotal, t, cx, bodyTotal / 2 - BAKE_SINK, cz, ry));
 
     // ── the wall-walk: a deck a whisker PROUD of the body top, inset from both
     // faces so it reads as a walkway between the teeth. Proud, not flush —
@@ -195,6 +233,7 @@ function dressCurtainWall(plan: SitePlan, part: SitePart): THREE.BufferGeometry[
 export function buildSiteFromPlan(
   plan: SitePlan,
   matFor: SiteMaterialFor,
+  completion?: SiteCompletion | null,
 ): {
   group: THREE.Group;
   partIndices: number[];
@@ -203,6 +242,26 @@ export function buildSiteFromPlan(
 } {
   const group = new THREE.Group();
   const { indices, fromYear, toYear } = bakedParts(plan);
+
+  if (completion && indices.length) {
+    // A surveyed site with verified returns, towers and gates (siteCompletion.ts):
+    // the traced runs are dressed as ever, then the gaps between them are closed.
+    const traced = indices.map((i) => ({
+      color: plan.parts[i].color ?? WALL_COLOR,
+      geos: dressCurtainWall(plan, plan.parts[i], completion.gateways),
+      part: plan.parts[i],
+      pts: localVerts(plan, plan.parts[i]),
+    }));
+    const extra = completion.returns.map((r) => ({
+      color: WALL_COLOR,
+      geos: dressRun(r.pts, r.heightM, r.thicknessM, []),
+      part: null,
+      pts: r.pts,
+    }));
+    dressCompletion(group, completion, [...traced, ...extra], BAKE_SINK);
+    group.userData.siteBake = true;
+    return { group, partIndices: indices, fromYear, toYear };
+  }
 
   // Group the geometry by colour so the whole site collapses to one mesh per
   // masonry tint — ~500 m of battlement is ~600 boxes, and 600 glTF primitives

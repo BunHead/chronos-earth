@@ -53,3 +53,15 @@ test('El Jem is dated 238 CE and its 3D amphitheatre loads on the globe', async 
   await page.getByRole('button', { name: /Visit on the globe/ }).click();
   await model;
 });
+
+// Dec 2026: the remodelled Greek temple, on the Parthenon's plan.
+test('the Greek temple model is described, passes axe, and loads on the globe', async ({ page }) => {
+  await open(page, 'Parthenon', /Parthenon/);
+  await expect(page.locator('.archetype-note')).toContainText('8 columns across each front');
+  const audit = await new AxeBuilder({ page }).include('.archetype-note')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(audit.violations).toEqual([]);
+  const model = page.waitForRequest(/greek-temple[^/]*\.glb/, { timeout: 90_000 });
+  await page.getByRole('button', { name: /Visit on the globe/ }).click();
+  await model;
+});

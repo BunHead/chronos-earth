@@ -426,6 +426,8 @@ try {
       kb: Math.round(out.length / 1024),
       site: key,
       parts: meta?.partIndices ?? [],
+      // Traced round towers whose mapped footprints the bake draws instead.
+      ...(meta?.replaces?.length ? { replaces: meta.replaces } : {}),
       ...(meta?.fromYear != null ? { fromYear: meta.fromYear } : {}),
       ...(meta?.toYear != null ? { toYear: meta.toYear } : {}),
     };
