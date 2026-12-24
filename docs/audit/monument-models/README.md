@@ -150,7 +150,7 @@ score as text, then the 3/4, side and plan views. The same scores are in the tab
 | --- | --- | --- |
 | Ten `great-wall-*` sections | 0.5–2.5 km long and draped on Cesium terrain at run time (`lib/gwDrape.ts`); a whole-extent view shows only a thin line | Builder, survey sources (Overture / OSM, SRTM) and `greatWallSections.test.ts`. Needs an on-globe check with terrain, looking along the ridge. |
 | `royal-mile`, `canongate`, `chatsworth`, `buckingham-site` | Long street or park extents, so buildings render small | Rendered (Chatsworth with a closer framing); detail judged from close renders and the builders |
-| `rings` (Atlantis) | A 2.5 km landscape model, shown only when the visitor opts in | Rendered at full extent; judged as a labelled artistic reconstruction |
+| `rings` (Atlantis) | A 24 km landscape model, shown only when the visitor opts in | Rendered at full extent; judged as a labelled artistic reconstruction |
 | `ravne-tunnels`, `bimini-beachrock`, `yonaguni-rock` | Below ground or under the sea; the viewer makes the ground see-through | Rendered without ground; judged as the honest natural or claimed form |
 | Every model's geo placement | Needs real satellite ground and the `facingDeg` fit | Out of scope here; part of each remake's review gates |
 

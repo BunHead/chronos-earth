@@ -395,17 +395,24 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
                   <strong>A representation, not evidence.</strong> Imagined with AI logic and the best evidence we have,
                   following Plato's own description (<em>Timaeus</em> 24e–25d, <em>Critias</em> 113c–117e): rings of land
                   and water, red, white and black stone, metal-clad walls, bridges, harbours, Poseidon's temple and a
-                  50-stadia canal to the sea. Geologists agree the Richat is a natural eroded dome, and no trace of a
+                  canal to the sea. Geologists agree the Richat is a natural eroded dome, and no trace of a
                   city has ever been found here.
                   {atlantis.on && (
                     <>
-                      {' '}The sea is raised +200 m with the real elevation data, which brings the Atlantic from about
-                      530 km away to about 195 km. The harbour sea around the city is imagined too.{' '}
-                      <strong>The estuary linking Plato's canal to the raised Atlantic is our own invention, not in Plato;
-                      the real coast would be about 195 km away even at +200 m.</strong>{' '}
-                      The canal's bends, the lagoon it opens into and the stepped terraces are ours too. The ring and
-                      canal measurements are Plato's and to scale; heights, buildings, trees and ships are drawn larger
-                      than life so that they can be seen.
+                      {' '}<strong>The size is not Plato's.</strong> His ringed city was about 5 km across. Here the rings
+                      are scaled up to 16 km to fit the Richat's own inner ridges: the land rings stand on the real rock
+                      and the water rings lie in the low ground between. Heights, buildings, trees and ships are drawn
+                      larger than life so that they can be seen.{' '}
+                      A ship channel runs through every ring to the citadel harbour, with a water gate at each one, so
+                      that ships can sail between all the circles. Plato has roofed passages for a single ship.{' '}
+                      The northern rivers follow real valleys that are dry today, and the waterfalls stand where those
+                      valleys drop off the plateau rim. The outflow, as wide as the Nile, leaves south-west through a
+                      real groove in the outer ridge, runs down the east side of the raised plateau, wraps round its
+                      southern tip and turns west.{' '}
+                      <strong>The water in them is our own invention, not in Plato and not evidence.</strong>{' '}
+                      The sea is raised +200 m with the real elevation data, which brings the Atlantic from about 530 km
+                      away to about 195 km. Further west the outflow has to cross higher ground, so we imagine a gorge
+                      there.
                     </>
                   )}
                 </p>

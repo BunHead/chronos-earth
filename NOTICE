@@ -52,6 +52,12 @@ The Ming Great Wall's line (public/data/ming-great-wall.json)
   scripts/fetch-ming-great-wall.py.
   Open Database License (ODbL) — SHARE-ALIKE, like the borders above.
 
+River courses and ground heights round the Richat Structure
+(src/lib/atlantisTerrain.ts, for the imagined Atlantis)
+  Terrain Tiles on AWS (Mapzen/Tilezen), over Mauritania NASA/USGS SRTM.
+  https://registry.opendata.aws/terrain-tiles/
+  Read by scripts/trace-atlantis-waters.py. SRTM is in the public domain.
+
 The Sydney Opera House model's plan (src/lib/operaHouseDims.ts and
 public/models/opera-house-site.glb)
   Podium outline and shell positions from OpenStreetMap, © OpenStreetMap

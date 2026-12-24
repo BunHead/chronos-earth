@@ -13,6 +13,7 @@ import PhaseBar, { type PhaseChip } from './PhaseBar';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildMesoTemple, type MesoTemple } from './mesoTemple';
 import { buildAtlantis, floodHeight } from './atlantisCity';
+import { buildAtlantisFalls } from './atlantisFalls';
 import { buildRoundBarrow, buildStonehengeSite, stonehengeStage } from './stonehengeSite';
 import { buildWestminsterSite, westminsterStage } from './westminsterSite';
 import { buildBuckinghamSite, buckinghamStage } from './buckinghamSite';
@@ -2863,8 +2864,8 @@ export function buildModel(
       land({ kind: 'complex', fresh: f < 0.82 });
     }
   } else if (model === 'rings') {
-    // Plato's ATLANTIS, IMAGINED — rebuilt Oct and Dec 2026 from the Critias' own
-    // measurements (see ./atlantisCity.ts). A flagged artistic reconstruction:
+    // Plato's ATLANTIS, IMAGINED — rebuilt Oct and Dec 2026 from the Critias,
+    // its rings fitted to the Richat's own ridges (see ./atlantisCity.ts). A flagged artistic reconstruction:
     // the real Richat is a natural eroded dome, and the globe only shows this
     // when the visitor switches the vision on.
     group.userData.selfRuined = true;
@@ -2897,6 +2898,10 @@ export function buildModel(
       return { group, ground };
     }
     ground = buildAtlantis(group, { lite: opts?.lite, floodY: seaLevel !== undefined ? floodHeight(seaLevel) : undefined });
+  } else if (model === 'atlantis-falls') {
+    // The imagined Atlantis' northern waterfalls (./atlantisFalls.ts): a part of
+    // the 'rings' vision on the globe, never a monument of its own.
+    ground = buildAtlantisFalls(group);
   } else if (model === 'hanging-gardens') {
     // The Hanging Gardens of Babylon through time (hangingGardens.ts): a
     // REPRESENTATION of what the Greek writers describe. Whether they existed,

@@ -25,6 +25,17 @@ export function matchTier(name: string, q: string): number {
 }
 
 /**
+ * How well a typed name matches a site's aliases, for the main list: 0 when it
+ * is the whole alias, 1 when it begins one, -1 when it does not. At least four
+ * letters, so "at" does not bring up every place someone linked to Atlantis.
+ */
+export function aliasTier(aliases: readonly string[] | undefined, q: string): number {
+  if (q.length < 4) return -1;
+  const folded = (aliases ?? []).map((a) => a.toLowerCase());
+  return folded.includes(q) ? 0 : folded.some((a) => a.startsWith(q)) ? 1 : -1;
+}
+
+/**
  * Edit distance with adjacent swaps (optimal string alignment), stopping early
  * once it must exceed `max`. Both strings already folded.
  */
