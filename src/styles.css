@@ -3862,3 +3862,40 @@ a.credit-link:focus-visible {
   outline: 3px solid #ffe08a;
   outline-offset: 2px;
 }
+
+/* "Discover this era": quiz and sound switch under the panel's picture
+   (components/EraExplore.tsx). Skin colours only, so it keeps each skin's AA
+   contrast. Right and wrong carry words and a border style, never colour alone. */
+.era-explore {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: calc(10px * var(--r-scale));
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.era-explore .info-h3 { margin-top: 0; }
+.era-explore h4 { margin: 4px 0 10px; font-size: 17px; line-height: 1.35; }
+.era-explore p { margin: 8px 0; font-size: 15px; line-height: 1.5; }
+.era-explore .era-note { font-size: 13px; color: var(--text-dim); }
+.era-explore .era-note a { display: inline-block; min-height: 24px; color: var(--text); }
+.era-explore ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.era-explore li .era-btn { width: 100%; text-align: left; }
+.era-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.era-quiz { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-strong); }
+.era-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--text-dim);
+  border-radius: calc(8px * var(--r-scale));
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.era-btn:hover { background: var(--surface-hover); }
+.era-btn[aria-pressed='true'] { border-width: 2px; font-weight: 600; }
+.era-btn[aria-disabled='true'] { cursor: default; }
+.era-btn.right { border: 3px solid var(--text); }
+.era-btn.wrong { border: 2px dashed var(--text); }
