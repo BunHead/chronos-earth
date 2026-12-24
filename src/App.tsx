@@ -1655,7 +1655,7 @@ export default function App() {
             if (ok) setEclipseSweep((e) => (e ? { ...e, playing: true } : e));
             else showToast('That eclipse never touches the ground here.');
           }}
-          onGoToEclipse={(hit) => {
+          onGoToEclipse={async (hit) => {
             // Travel to the moment: put the timeline on its year, set the dial
             // to the day and the local solar hour of greatest eclipse, and fly
             // to the centreline point if the eclipse has one.
@@ -1675,7 +1675,15 @@ export default function App() {
             // be watched crossing — and THEN aim the camera at where it
             // actually landed.
             globeRef.current?.stopEclipse();
-            const standing = globeRef.current?.setEclipseShadow(hit.peak) ?? null;
+            let standing: { lon: number; lat: number } | null | undefined = null;
+            try {
+              standing = await globeRef.current?.setEclipseShadow(hit.peak);
+            } catch {
+              showToast('The eclipse could not be loaded. Check your connection and try again.');
+              return;
+            }
+            // The dial was closed, or another eclipse chosen, while it loaded.
+            if (standing === undefined) return;
             // FLY TO THE SHADOW, NOT TO THE CENTRELINE. These are two different
             // places and the difference is why the shadow kept going missing.
             // `hit.centre` is the point of GLOBAL greatest eclipse; `hit.peak`

@@ -10,7 +10,7 @@
  *
  * Deliberately a module-level single value: there is only ever one sky.
  */
-import { obscurationAt, type ShadowState } from './eclipseShadow';
+import { obscurationAt, type ShadowState } from './eclipseGeometry';
 
 let current: ShadowState | null = null;
 

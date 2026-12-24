@@ -9,10 +9,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { createElement } from 'react';
+import { createElement, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import SkyDial from './components/SkyDial';
-import Battle3D from './components/Battle3D';
 import { synthesizeBattleView } from './lib/synthBattle';
 import type { Battle, BattleView } from './lib/types';
 import { startDrag } from './lib/windowDrag';
@@ -1489,6 +1488,11 @@ let battleViews: Record<string, BattleView> = {};
 let battlePhase = 0;
 let battleOpenId: string | null = null;
 const battleRoot = createRoot(battleHost);
+// Only downloaded when a battle is opened.
+const Battle3D = lazy(() => import('./components/Battle3D').catch(() => ({
+  default: (() => createElement('p', { role: 'alert' }, 'The battle viewer could not load. Reload the page to try again.')) as
+    typeof import('./components/Battle3D')['default'],
+})));
 
 fetch('./data/battles.json')
   .then((r) => r.json())
@@ -1567,7 +1571,7 @@ function renderBattle() {
   const { battle, view } = cur;
   battlePhase = Math.max(0, Math.min(battlePhase, view.phases.length - 1));
   lastBattleBand = battleTimeBand();
-  battleRoot.render(createElement(Battle3D, {
+  battleRoot.render(createElement(Suspense, { fallback: createElement('p', { role: 'status' }, 'Loading the battle…') }, createElement(Battle3D, {
     view,
     phase: battlePhase,
     showGround: true,
@@ -1576,7 +1580,7 @@ function renderBattle() {
     // The dial's clock lights the battlefield: dawn breaks, dusk falls, night
     // closes in — re-rendered only when the BAND changes, never per tick.
     timeOfDay: lastBattleBand as 'dawn' | 'day' | 'dusk' | 'night',
-  }));
+  })));
   battleTitle.textContent = `${battle.name} — ${battle.dateLabel}`;
   const ph = view.phases[battlePhase];
   bPhaseLabel.textContent = `Phase ${battlePhase + 1}/${view.phases.length} · ${ph?.name ?? ''}`;

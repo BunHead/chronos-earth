@@ -384,14 +384,21 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
             )}
             {content.monument3d?.model === 'rings' && atlantis && (
               <div className={`atlantis-vision${atlantis.on ? ' on' : ''}`}>
+                {/* A toggle: its NAME stays put and aria-pressed carries the state.
+                    Never change both, or "Back to the real Richat, pressed" says
+                    the opposite of what is on the globe (why #296 dropped it). */}
                 <button
+                  type="button"
                   className="btn atlantis-toggle"
+                  aria-pressed={atlantis.on}
+                  aria-describedby="atlantis-not-evidence"
                   onClick={() => atlantis.onToggle(content.monument3d!)}
                 >
-                  {atlantis.on ? '✕ Back to the real Richat' : "🏛 Plato's Atlantis, imagined"}
+                  <span aria-hidden="true">{atlantis.on ? '✓' : '🏛'}</span> Plato's Atlantis, imagined
                 </button>
+                {atlantis.on && <p className="atlantis-label">Showing now. Press the button again for the real Richat.</p>}
                 <p className="atlantis-label">
-                  <strong>A representation, not evidence.</strong> Imagined with AI logic and the best evidence we have,
+                  <strong id="atlantis-not-evidence">A representation, not evidence.</strong> Imagined with AI logic and the best evidence we have,
                   following Plato's own description (<em>Timaeus</em> 24e–25d, <em>Critias</em> 113c–117e): rings of land
                   and water, red, white and black stone, metal-clad walls, bridges, harbours, Poseidon's temple and a
                   50-stadia canal to the sea. Geologists agree the Richat is a natural eroded dome, and no trace of a

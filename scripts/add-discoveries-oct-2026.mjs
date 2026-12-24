@@ -21,6 +21,7 @@
  * add-discoveries-nov-2026.mjs, batch 4, add-discoveries-nov-2026b.mjs, batch 5,
  * add-discoveries-nov-2026c.mjs, batch 6, add-discoveries-nov-2026d.mjs, batch 7, add-discoveries-dec-2026.mjs, and
  * batch 8, add-discoveries-dec-2026b.mjs (its fauna note is set by that script).
+ * And the late-December batch 9, add-discoveries-dec-2026c.mjs.
  *
  *   node scripts/add-discoveries-oct-2026.mjs
  *   node scripts/add-discoveries-oct-2026.mjs --check
@@ -35,6 +36,7 @@ import { applyBatch as applyMidNovemberC } from './add-discoveries-nov-2026c.mjs
 import { applyBatch as applyLateNovember } from './add-discoveries-nov-2026d.mjs';
 import { applyBatch as applyEarlyDecember } from './add-discoveries-dec-2026.mjs';
 import { applyBatch as applyEarlyDecemberB } from './add-discoveries-dec-2026b.mjs';
+import { applyBatch as applyLateDecember } from './add-discoveries-dec-2026c.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FILE = join(__dirname, '..', 'public', 'data', 'imported', 'events.json');
@@ -175,6 +177,7 @@ async function main() {
   applyLateNovember(events);
   applyEarlyDecember(events);
   applyEarlyDecemberB(events);
+  applyLateDecember(events);
   if (CHECK_ONLY) { console.log('(--check: nothing written)'); return; }
   await writeFile(FILE, JSON.stringify({ ...doc, events }));
 }

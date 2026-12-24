@@ -26,7 +26,8 @@ import { siteIcon, eventIcon, videoIcon, capitalIcon, ICONS } from '../lib/marke
 import { PaleoController } from './paleo';
 import { SeaLevelController } from './seaLevel';
 import { OceanDrainController } from './oceanDrain';
-import { EclipseShadowController, type EclipseSweepState } from './eclipseShadow';
+// Types only: the controller brings astronomy-engine, so it loads on first use.
+import type { EclipseShadowController, EclipseSweepState } from './eclipseShadow';
 import { RiversController } from './rivers';
 import { BordersController } from './borders';
 import { CampaignController } from './campaign';
@@ -186,10 +187,12 @@ export interface GlobeHandle {
   setSunTime: (date: Date, solarHours: number, lonRef: number) => void;
   setSunLighting: (on: boolean) => void;
   /** Eclipse (queue item 9): paint the umbra/penumbra where they really fall at
-   * this instant, or null to clear. Returns the ground point the shadow was
+   * this instant. Returns the ground point the shadow was
    * actually painted on — which is what the camera must be aimed at — or null
-   * when no shadow touches Earth then. */
-  setEclipseShadow: (date: Date | null) => { lon: number; lat: number } | null;
+   * when no shadow touches Earth then. The painter loads on first use, so this
+   * is async: undefined means stopEclipse or a newer call overtook it, and it
+   * rejects when the painter cannot be downloaded. */
+  setEclipseShadow: (date: Date) => Promise<{ lon: number; lat: number } | null | undefined>;
   /** How much of the sun is covered under the camera right now, 0..1. */
   eclipseObscurationHere: () => number;
   /** Watch the shadow cross its real path, ~30 s for the whole ground window. */
@@ -317,6 +320,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   const seaRef = useRef<SeaLevelController | null>(null);
   const oceanRef = useRef<OceanDrainController | null>(null);
   const eclipseRef = useRef<EclipseShadowController | null>(null);
+  /** Bumped to cancel an eclipse whose painter is still downloading. */
+  const eclipseTurnRef = useRef(0);
   // While the manual Sea level frame is active it owns the water — the
   // timeline's ice-age overlay stands down until the frame lets go.
   const manualSeaActiveRef = useRef(false);
@@ -773,11 +778,16 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
   };
 
   /**
-   * Paint the moon's shadow for an instant (null clears it). The date is a real
-   * UTC moment — the eclipse's own clock, not the dial's day-of-year.
+   * Paint the moon's shadow for an instant. The date is a real UTC moment —
+   * the eclipse's own clock, not the dial's day-of-year.
    */
-  const setEclipseShadow = (date: Date | null) => {
-    const s = eclipseRef.current?.show(date) ?? null;
+  const setEclipseShadow = async (date: Date) => {
+    const turn = ++eclipseTurnRef.current;
+    const { EclipseShadowController: Controller } = await import('./eclipseShadow');
+    const viewer = viewerRef.current;
+    if (turn !== eclipseTurnRef.current || !viewer || viewer.isDestroyed()) return undefined;
+    eclipseRef.current ??= new Controller(viewer);
+    const s = eclipseRef.current.show(date);
     return s ? { lon: s.lon, lat: s.lat } : null;
   };
 
@@ -789,6 +799,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     eclipseRef.current?.play(peak, onTick) ?? false;
 
   const stopEclipse = () => {
+    eclipseTurnRef.current++;
     eclipseRef.current?.stop();
     eclipseRef.current?.show(null);
   };
@@ -1220,7 +1231,6 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     paleoRef.current = new PaleoController(viewer, import.meta.env.BASE_URL, LITE || lightweight);
     seaRef.current = new SeaLevelController(viewer);
     oceanRef.current = new OceanDrainController(viewer);
-    eclipseRef.current = new EclipseShadowController(viewer);
     riversRef.current = new RiversController(viewer);
     bordersRef.current = new BordersController(viewer, import.meta.env.BASE_URL);
     // Labels and pins past the horizon hide instead of drawing through the Earth.
@@ -1664,6 +1674,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       paleoRef.current?.dispose();
       seaRef.current?.dispose();
       oceanRef.current?.dispose();
+      eclipseTurnRef.current++;
       eclipseRef.current?.dispose();
       eclipseRef.current = null;
       riversRef.current?.dispose();
