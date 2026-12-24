@@ -87,7 +87,7 @@ export default function BattleHud({ view, phase, onPhase, onClose, mapOpen, onTo
           <span><i style={{ background: view.sides.b.color }} /> {view.sides.b.name}</span>
         </div>
       )}
-      {director?.def.key === 'hastings' && <button type="button" aria-expanded={director.skyOpen} onClick={() => {
+      {director && <button type="button" data-sky-toggle aria-expanded={director.skyOpen} onClick={() => {
         setPlaying(false);
         director.toggleSky();
       }}>Sky &amp; Weather</button>}

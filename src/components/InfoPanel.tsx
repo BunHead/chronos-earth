@@ -22,6 +22,7 @@ import { applyTone, type ToneId } from '../lib/tone';
 import { onEnterOrSpace } from '../lib/keyboard';
 import { fetchWikiSummary, pictureAlt, wikiImageTitleFor, wikiPageUrl } from '../lib/wikiImage';
 import CommanderFaces from './CommanderFaces';
+import PlatoWords from './PlatoWords';
 
 interface InfoPanelProps {
   year: number;
@@ -34,8 +35,9 @@ interface InfoPanelProps {
   onFly: (content: PanelContent) => void;
   onZoomToBattle: (battleId: string) => void;
   onViewMonument: (monument: NonNullable<PanelContent['monument3d']>) => void;
-  /** The Richat's "Plato's Atlantis, imagined" switch. */
-  atlantis?: { on: boolean; onToggle: (monument: NonNullable<PanelContent['monument3d']>) => void };
+  /** The Richat's "Plato's Atlantis, imagined" switch. `reveal` counts the
+   * times a search turned it on: the panel then scrolls to it. */
+  atlantis?: { on: boolean; reveal: number; onToggle: (monument: NonNullable<PanelContent['monument3d']>) => void };
   /** The battle map, when this panel's battle is the one on the field.
    * Rendered inline here by default; `onPopOutMap` floats it instead. */
   battleMap?: ReactNode;
@@ -187,6 +189,16 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
   // User-chosen panel width (px), via the left-edge grab bar. Null = CSS default.
   const [panelWidth, setPanelWidth] = useState<number | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
+  const visionRef = useRef<HTMLDivElement | null>(null);
+  const reveal = atlantis?.reveal;
+  useEffect(() => {
+    // Bring the switch and its disclaimer into the reader's view. Scrolls the
+    // panel only (scrollIntoView would also drag the page while it slides in),
+    // and stops clear of the view buttons that float over it on a phone.
+    const box = visionRef.current;
+    const scroller = box?.closest('.info-inner');
+    if (reveal && box && scroller) scroller.scrollTop += box.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 68;
+  }, [reveal]);
 
   // Drag the panel anywhere by its top pill. The panel normally slides in via
   // a CSS transform, so moving works by switching to explicit left/top — and
@@ -383,7 +395,7 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
               </p>
             )}
             {content.monument3d?.model === 'rings' && atlantis && (
-              <div className={`atlantis-vision${atlantis.on ? ' on' : ''}`}>
+              <div ref={visionRef} className={`atlantis-vision${atlantis.on ? ' on' : ''}`}>
                 <button
                   className="btn atlantis-toggle"
                   onClick={() => atlantis.onToggle(content.monument3d!)}
@@ -415,6 +427,7 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
                     </>
                   )}
                 </p>
+                <PlatoWords />
               </div>
             )}
             {westminsterNote(content.monument3d) && (

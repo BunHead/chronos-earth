@@ -89,8 +89,9 @@ export const stageHours = stages.map(({ time }) => {
   return hour + minute / 60;
 });
 
-/** Hold each scene until the next recorded start, including the day's ends. */
-export function stageAtHour(hour: number): number {
-  const next = stageHours.findIndex(start => start > hour);
-  return next < 0 ? stageHours.length - 1 : Math.max(0, next - 1);
+/** Hold each scene until the next recorded start, including the day's ends.
+ * Any directed battle can pass its own stage starts. */
+export function stageAtHour(hour: number, hours: readonly number[] = stageHours): number {
+  const next = hours.findIndex(start => start > hour);
+  return next < 0 ? hours.length - 1 : Math.max(0, next - 1);
 }

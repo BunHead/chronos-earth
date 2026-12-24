@@ -34,6 +34,6 @@ describe('Wikipedia picture panel', () => {
 
 describe('Sky and Weather window', () => {
   it('Escape closes it', () => {
-    expect(src('App.tsx')).toContain('useEscape(() => setSkyOpen(false), skyOpen);');
+    expect(src('App.tsx')).toContain('useEscape(closeSky, skyOpen);');
   });
 });

@@ -26,13 +26,24 @@ export function matchTier(name: string, q: string): number {
 
 /**
  * How well a typed name matches a site's aliases, for the main list: 0 when it
- * is the whole alias, 1 when it begins one, -1 when it does not. At least four
- * letters, so "at" does not bring up every place someone linked to Atlantis.
+ * is the whole alias, 1 when it begins one, 2 when it has only reached the
+ * first word of a longer one ("plato" → "Plato's Atlantis": Plato himself is
+ * the likelier meaning), -1 when it does not. At least four letters, so "at"
+ * does not bring up every place someone linked to Atlantis. Apostrophes are
+ * ignored: phones type curly ones and many people type none.
  */
 export function aliasTier(aliases: readonly string[] | undefined, q: string): number {
   if (q.length < 4) return -1;
-  const folded = (aliases ?? []).map((a) => a.toLowerCase());
-  return folded.includes(q) ? 0 : folded.some((a) => a.startsWith(q)) ? 1 : -1;
+  const plain = (s: string) => s.toLowerCase().replace(/['’]/g, '');
+  const want = plain(q);
+  let best = -1;
+  for (const a of (aliases ?? []).map(plain)) {
+    if (a === want) return 0;
+    if (!a.startsWith(want)) continue;
+    const tier = a.includes(' ') && !want.includes(' ') ? 2 : 1;
+    if (best < 0 || tier < best) best = tier;
+  }
+  return best;
 }
 
 /**

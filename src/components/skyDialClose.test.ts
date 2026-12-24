@@ -38,6 +38,6 @@ describe('Sky and Weather close button', () => {
 
   it('the app closes the Sky and Weather window from the ×', () => {
     const app = readFileSync(join(__dirname, '..', 'App.tsx'), 'utf8');
-    expect(app).toContain('onClose={() => setSkyOpen(false)}');
+    expect(app).toContain('onClose={closeSky}');
   });
 });

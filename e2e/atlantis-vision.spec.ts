@@ -37,3 +37,44 @@ test('the Atlantis vision keeps its disclaimer, works by keyboard and passes axe
   await page.keyboard.press('Enter');
   await expect(vision.getByRole('button', { name: /Plato's Atlantis, imagined/ })).toBeFocused();
 });
+
+test('searching "Atlantis" says why the Richat matched and opens on the vision', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('https://**', route => route.abort());
+  await page.addInitScript(() => {
+    localStorage.setItem('chronos.perf', 'low');
+    localStorage.setItem('ce_seen_intro_v3', '1');
+    localStorage.setItem('ce_seen_welcome', '1');
+  });
+  await page.goto('/');
+  await page.addStyleTag({ content: '.globe { width: 200px; height: 120px; }' });
+  const search = page.getByRole('combobox', { name: /Search people/ });
+  const richat = page.locator('.search-results li').filter({ hasText: /Richat Structure/ });
+  const why = "Plato's Atlantis (imagined) · c. 9600 BCE";
+
+  // By its own name: no Plato in the row, and the real landform on arrival.
+  await search.fill('Richat');
+  await expect(richat).not.toContainText('Plato');
+  await search.press('Enter');
+  const vision = page.locator('.atlantis-vision');
+  await expect(vision.getByRole('button', { name: /Plato's Atlantis, imagined/ })).toBeVisible();
+
+  await search.fill('Atlantis');
+  await expect(richat).toContainText(why);
+  await expect(page.locator('.search-results li').first()).toContainText('Richat');
+  const rows = await new AxeBuilder({ page }).include('.search-results')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(rows.violations).toEqual([]);
+  await search.press('Enter');
+  await expect(vision.getByRole('button', { name: /Back to the real Richat/ })).toBeInViewport();
+  await expect(vision.getByText('A representation, not evidence.')).toBeInViewport();
+
+  const words = vision.locator('.plato-words');
+  await words.locator('summary').press('Enter');
+  await expect(words).toContainText('a single day and night of misfortune');
+  await expect(words.getByRole('link', { name: /Timaeus/ })).toHaveAttribute('href', 'https://classics.mit.edu/Plato/timaeus.html');
+  await expect(words.getByRole('link', { name: /Critias/ })).toHaveAttribute('href', 'https://classics.mit.edu/Plato/critias.html');
+  const audit = await new AxeBuilder({ page }).include('.atlantis-vision')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(audit.violations).toEqual([]);
+});
