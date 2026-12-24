@@ -113,6 +113,16 @@ letter — every rule here was paid for with a real failure.
   band of triangles (`Kit.masonry`) with no texture. The Pharos' four stages
   are 8 pieces in all; the old single model was 9.
 
+- **Blending a landform model into the real desert** (Atlantis, Dec 2026): never
+  end it in a rim. One ground grid whose columns follow the river's banks, so
+  the water's edge is geometry and not a strip laid on top; RGBA vertex colours
+  fade it out where the land dries. Split it into an opaque mesh and a blended
+  one, and lap the blended one a triangle over the opaque one, a little higher:
+  the two are Draco-packed separately and a shared edge cracks. Keep the
+  invisible outer band, since it sets the footprint and so the scale.
+- **From the air, true height reads as flat.** A 5 km city needs heights drawn
+  larger than life to look built; keep the plan to scale, and say so in the panel.
+
 ## Ruin philosophy (the Captain's law: aged, not blown up)
 
 - Ruins are CENTURIES OF QUARRYING: most upper structure is simply gone;

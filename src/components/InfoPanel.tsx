@@ -385,7 +385,6 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
               <div className={`atlantis-vision${atlantis.on ? ' on' : ''}`}>
                 <button
                   className="btn atlantis-toggle"
-                  aria-pressed={atlantis.on}
                   onClick={() => atlantis.onToggle(content.monument3d!)}
                 >
                   {atlantis.on ? '✕ Back to the real Richat' : "🏛 Plato's Atlantis, imagined"}
@@ -401,7 +400,10 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
                       {' '}The sea is raised +200 m with the real elevation data, which brings the Atlantic from about
                       530 km away to about 195 km. The harbour sea around the city is imagined too.{' '}
                       <strong>The estuary linking Plato's canal to the raised Atlantic is our own invention, not in Plato;
-                      the real coast would be about 195 km away even at +200 m.</strong>
+                      the real coast would be about 195 km away even at +200 m.</strong>{' '}
+                      The canal's bends, the lagoon it opens into and the stepped terraces are ours too. The ring and
+                      canal measurements are Plato's and to scale; heights, buildings, trees and ships are drawn larger
+                      than life so that they can be seen.
                     </>
                   )}
                 </p>
