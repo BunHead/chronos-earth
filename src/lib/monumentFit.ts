@@ -11,6 +11,7 @@ import MESO_TEMPLES from '../data/meso-temples.json';
 import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
 import { HADDON_FIT_WIDTH_M } from './haddonFit';
 import { HW_FIT_WIDTH_M } from './hwStages';
+import { OPERA_FIT } from './operaHouseDims';
 import {
   AMPH_EARTH, AMPH_ELJEM, AMPH_NIMES, BENT, CASTLE, CESTIUS, DJOSER, HILLFORT, MEROE, PYRAMID_GENERIC, RED,
   ROMAN_FORT, SACRE_COEUR, genericPyramidWidth,
@@ -129,11 +130,8 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   { match: 'the shard', widthM: 55 }, // rotationally near-symmetric — facing immaterial
   { match: '30 st mary axe', widthM: 50 },
   { match: 'gherkin', widthM: 50 },
-  // Sydney Opera House on Bennelong Point (southern hemisphere). Facing READ off
-  // the geo plan-render on the real footprint 2026-07-12: the sails open to the
-  // harbour (~NNE) so the Monumental Steps / front (+Z) face the land ~SSW.
-  { match: 'sydney opera', widthM: 185, facingDeg: 205 },
-  { match: 'opera house', widthM: 185, facingDeg: 205 },
+  // Sydney Opera House: authored north-up on its OSM plan (operaHouse.ts).
+  { match: 'sydney opera', ...OPERA_FIT },
 ];
 
 // Per-archetype fallback: a typical real footprint (m) and a default facing.
@@ -327,7 +325,7 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'great-wall-yumenguan': { widthM: 240, facingDeg: 0 },
   'great-wall': { widthM: 671.926, facingDeg: 0 }, // the ridge strip, authored north-up (the wall runs SW-NE)
   'forbidden-city': { widthM: 1150.45, facingDeg: 0 }, // the whole palace: the north moat's far bank to the Meridian Gate's wing pavilions, north-up
-  'opera-house': { widthM: 185, facingDeg: 205 }, // sails open to the harbour NNE; steps/front face the land SSW
+  'opera-house-site': { ...OPERA_FIT }, // the OSM plan, north-up (operaHouse.ts)
   // Whole-site temples (src/data/meso-temples.json): authored in true metres
   // with the stair at +Z, so width = their own footprint and θ = 180 − bearing.
   ...Object.fromEntries(

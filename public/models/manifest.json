@@ -155,10 +155,6 @@
     "footprint": 6.387,
     "kb": 31
   },
-  "opera-house": {
-    "footprint": 49.8,
-    "kb": 98
-  },
   "giza-ruin": {
     "footprint": 45.042,
     "kb": 27
@@ -1363,5 +1359,9 @@
   "sacre-coeur": {
     "footprint": 8.5,
     "kb": 41
+  },
+  "opera-house-site": {
+    "footprint": 19.734,
+    "kb": 235
   }
 }

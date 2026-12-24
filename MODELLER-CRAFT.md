@@ -355,6 +355,14 @@ letter — every rule here was paid for with a real failure.
   ziggurat). Use letter-aware look-arounds with the `u` flag:
   `(?<![\p{L}\p{N}])ur(?![\p{L}\p{N}])`.
 
+- Sydney Opera House (Dec 2026, operaHouse.ts): build a shell on a sphere the
+  way it was built. Fix the springing point, the tip and the back of the ridge
+  (their plan is in OSM's building parts), find the sphere's centre through the
+  three, and fan great-circle ribs from the foot to the ridge. Never scale a
+  petal to a box: that is what made the old sails look blocky.
+- A remade model takes a NEW id (`-site`), so a trim saved for the old one, in
+  model-review.json or in the maker's own browser, cannot turn it.
+
 ## Review gates (all must pass before ship)
 
 `npx tsc --noEmit` · `npx vitest run` (167+) · `npm run build` · renders read

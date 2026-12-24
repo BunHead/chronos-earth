@@ -105,7 +105,7 @@ const FLEET = [
   ['tower-of-london', 'Tower of London'],
   ['shard', 'The Shard'],
   ['gherkin', '30 St Mary Axe (The Gherkin)'],
-  ['opera-house', 'Sydney Opera House'],
+  ['opera-house-site', 'Sydney Opera House'],
   ['machu-picchu', 'Machu Picchu'],
   ['terracotta-army', 'Terracotta Army'],
   ['edinburgh-castle', 'Edinburgh Castle'],

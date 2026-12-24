@@ -84,7 +84,7 @@ const MODELS: Array<[string, string]> = [
   ['westminster', 'Palace of Westminster (Big Ben)'],
   ['buckingham', 'Buckingham Palace'],
   ['london-eye', 'London Eye'],
-  ['opera-house', 'Sydney Opera House'],
+  ['opera-house-site', 'Sydney Opera House'],
   ['machu-picchu', 'Machu Picchu (Inca citadel)'],
   ['edinburgh-castle', 'Edinburgh Castle (Castle Rock)'],
   ['royal-mile', 'The Royal Mile (Castlehill to the Netherbow)'],
@@ -181,7 +181,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   // and the SkyDial, so a positive 33.86 lit Bennelong Point with a northern
   // sun (tracking the wrong side of the sky, seasons inverted). globeModels.ts
   // always had it right at -33.8568; this table was the odd one out.
-  'opera-house': { title: 'Sydney Opera House', lat: -33.8568, lon: 151.2153 },
+  'opera-house-site': { title: 'Sydney Opera House', lat: -33.8568, lon: 151.2153 },
   'machu-picchu': { title: 'Machu Picchu', lat: -13.163, lon: -72.545 },
   'edinburgh-castle': { title: 'Edinburgh Castle', lat: 55.9486, lon: -3.2008 },
   'royal-mile': { title: 'Royal Mile', lat: 55.9495, lon: -3.191 },
@@ -775,7 +775,7 @@ function applyWeather() {
 
 // Which transport belongs beside this monument — picked by place and period.
 function transportFor(model: string, site?: LiveSite): string {
-  if (['buckingham', 'westminster', 'london-eye', 'tower-bridge', 'st-pauls', 'tower-of-london', 'shard', 'gherkin', 'opera-house', 'liberty', 'eiffel', 'arc-triomphe', 'louvre'].includes(model)) return 'bus';
+  if (['buckingham', 'westminster', 'london-eye', 'tower-bridge', 'st-pauls', 'tower-of-london', 'shard', 'gherkin', 'opera-house-site', 'liberty', 'eiffel', 'arc-triomphe', 'louvre'].includes(model)) return 'bus';
   if (['pharos', 'lighthouse', 'colossus', 'rings'].includes(model)) return 'trireme';
   // The Inca Andes had no horses (nor wheels) — walkers only on the citadel.
   if (model === 'machu-picchu' || model === 'terracotta-army') return 'person';
