@@ -29,8 +29,10 @@ import AppMenu from './components/AppMenu';
 import CompassFrame from './components/CompassFrame';
 import WeatherOverlay from './components/WeatherOverlay';
 import SeaLevelFrame from './components/SeaLevelFrame';
+import { useAtlantisDeluge } from './components/useAtlantisDeluge';
+import { DELUGE_STAGES } from './lib/atlantisDeluge';
 import { ensurePlacement, setAtlantisVision } from './lib/globeModels';
-import { atlantisSeaSteps, ATLANTIS_PITCH_DEG, ATLANTIS_SEA_M, ATLANTIS_VIEW_M } from './lib/atlantisVision';
+import { atlantisInView, atlantisSeaSteps, ATLANTIS_PITCH_DEG, ATLANTIS_SEA_M, ATLANTIS_VIEW_M } from './lib/atlantisVision';
 import {
   showBattleOnGlobe,
   setGlobeBattlePhase,
@@ -909,9 +911,8 @@ export default function App() {
     setIsPlaying(false);
     setAtlantisOn(true);
     setAtlantisVision(true);
-    const placedYear = ensurePlacement(m) ?? m.builtYear;
+    setYearsBP(yearToYearsBP(ensurePlacement(m) ?? DELUGE_STAGES[0].year));
     setShowSites(true);
-    if (placedYear != null && yearsBP > yearToYearsBP(placedYear)) setYearsBP(yearToYearsBP(placedYear));
     // High enough to see the Atlantic come in (the sea painting is a
     // world-scale layer, shown above ~300 km).
     globeRef.current?.flyTo(m.lon, m.lat, 3_000_000);
@@ -923,6 +924,7 @@ export default function App() {
       atlantisTimers.current.push(window.setTimeout(() => globeRef.current?.setManualSea(sea), t0 + i * STEP_MS));
     });
     atlantisTimers.current.push(window.setTimeout(() => {
+      atlantisTimers.current = [];
       globeRef.current?.flyToMonument(m.lon, m.lat, ATLANTIS_VIEW_M, ATLANTIS_PITCH_DEG);
     }, t0 + steps.length * STEP_MS + 1200));
   };
@@ -938,6 +940,21 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [panel, atlantisOn]);
   useEffect(() => () => clearAtlantisTimers(), []);
+  // Its destruction in six stages: the timeline, the panel's Play and stage
+  // buttons, the flood and the sky, all kept in step.
+  const deluge = useAtlantisDeluge({
+    on: atlantisOn, yearsBP, setYearsBP, sky, setSky,
+    stopTimeline: () => setIsPlaying(false),
+    solarLon: solarRefLonRef,
+    cameraFree: !timeRift,
+    settle: () => {
+      if (!atlantisTimers.current.length) return; // it has opened already
+      clearAtlantisTimers();
+      globeRef.current?.setManualSea(ATLANTIS_SEA_M);
+    },
+  });
+  // Its storm shows at any height the city does, with the dial open or shut.
+  const delugeNow = atlantisOn && atlantisInView(viewZoomTier, viewCentre) ? DELUGE_STAGES[deluge.stage] : null;
 
   // THE GLOBE IS THE BATTLEFIELD: nudge the timeline to the day, dive to
   // the real ground, and raise the armies where they actually fought.
@@ -1717,11 +1734,15 @@ export default function App() {
       )}
 
       {/* The dial's weather, painted over the air when you're down low. */}
+      {atlantisOn && <div className="atlantis-storm" aria-hidden="true" style={{ backgroundColor: delugeNow?.shade ?? 'transparent' }} />}
       <WeatherOverlay
         temperature={sky.temperature}
         cloud={sky.cloud}
-        active={skyOpen && !!viewRegion && viewRegion.n - viewRegion.s < 4}
-        reduceMotion={reduceMotion}
+        active={delugeNow ? delugeNow.rain : skyOpen && !!viewRegion && viewRegion.n - viewRegion.s < 4}
+        // Reduced motion still sees that it rains: one picture, nothing moving.
+        reduceMotion={reduceMotion && !delugeNow}
+        still={!!delugeNow && (reducedMotion() || deluge.weatherStill || deluge.mode === 'paused')}
+        bolts={!!delugeNow?.lightning}
       />
 
       {seaOpen && (
@@ -1774,6 +1795,7 @@ export default function App() {
         onSeekYear={year => seekEvent(yearToYearsBP(year))}
         content={panel}
         tone={tone}
+        deluge={deluge}
         onClose={showTrail ? trail.close : closePanel}
         onFly={(c) => {
           if (!c.fly) return;

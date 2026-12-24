@@ -1,7 +1,8 @@
 /**
  * atlantisFalls.ts — the waterfalls of "Plato's Atlantis, imagined": white
  * water tumbling down the real escarpment where each northern river leaves the
- * plateau. IMAGINED: these valleys are dry today.
+ * plateau, and the braided chutes between the westernmost and the central one.
+ * IMAGINED: these valleys are dry today.
  *
  * Same frame as the city (components/atlantisCity.ts): 1 unit = 25 m, local +Z
  * at CANAL_BEARING, y = 0 at WATER_M. Kept out of rings.glb so the city keeps its
@@ -11,6 +12,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CANAL_BEARING } from '../lib/atlantisVision';
+import { CHUTE_FALLS } from '../lib/atlantisChutes';
 import { FALLS } from '../lib/atlantisTerrain';
 import { UNIT_M, WATER_M } from './atlantisCity';
 
@@ -55,7 +57,9 @@ export function buildAtlantisFalls(group: THREE.Group): string {
     push(k, g);
   };
   quad('rock', ...([[0, 0], [0.1, 0], [0, 0.1], [0.1, 0.1]] as const).map(([x, z]) => new THREE.Vector3(x, -FALLS_FOOT, z)) as [THREE.Vector3, THREE.Vector3, THREE.Vector3, THREE.Vector3]);
-  for (const { steps } of FALLS) {
+  // The rivers' own falls, then the slimmer braided chutes between them.
+  for (const { river, steps } of [...FALLS, ...CHUTE_FALLS]) {
+    const slim = river.startsWith('chute') ? 0.72 : 1;
     const pts = steps.map(([e, n, m]) => toModel(e, n, m + 6));
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1];
@@ -63,7 +67,7 @@ export function buildAtlantisFalls(group: THREE.Group): string {
       const len = along.length();
       along.normalize();
       const side = new THREE.Vector3(-along.z, 0, along.x);
-      const half = 5 + i * 1.1;
+      const half = (5 + i * 1.1) * slim;
       const at = (t: number, s: number, y: number) => new THREE.Vector3(a.x, y, a.z).addScaledVector(along, len * t).addScaledVector(side, s);
       // A short pool, the white race to the lip, the plunge, and the boil below.
       const lip = a.y + 0.5; // the race stands up over the lip, so the drop shows
