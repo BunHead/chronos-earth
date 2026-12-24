@@ -12,6 +12,7 @@ import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
 import { HADDON_FIT_WIDTH_M } from './haddonFit';
 import { HW_FIT_WIDTH_M } from './hwStages';
 import { ANGKOR, KHAZNEH, PARTHENON, TAJ } from './iconDims';
+import { AQUEDUCT, LOUVRE, PONT, TBRIDGE, TOWER_LONDON } from './remodelDims';
 import { OPERA_FIT } from './operaHouseDims';
 import {
   AMPH_EARTH, AMPH_ELJEM, AMPH_NIMES, BENT, CASTLE, CESTIUS, DJOSER, HILLFORT, MEROE, PYRAMID_GENERIC, RED,
@@ -93,13 +94,12 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   // the Eiffel Tower's faces look NW to the Trocadéro, piers at the cardinal
   // corners (B≈315 → θ=180−315≡225 — confirmed against the Champ-de-Mars axis);
   // the Arc's front faces SE down the Champs-Élysées (B≈115 → θ=65, long axis
-  // 25/205 matches the real footprint); the Louvre's court opens west to the
-  // Tuileries with the wings dipping ~7° south of east along the Seine
-  // (opening B≈277.5 → θ=262.5 — plain 270 sat visibly untilted on the imagery).
+  // 25/205 matches the real footprint). The Louvre
+  // is north-up on its OSM plan (louvrePalace.ts).
   { match: 'eiffel', widthM: 125, facingDeg: 225 },
   { match: 'arc de triomphe', widthM: 45, facingDeg: 65 },
   { match: 'arc-triomphe', widthM: 45, facingDeg: 65 },
-  { match: 'louvre', widthM: 300, facingDeg: 262.5 },
+  { match: 'louvre', widthM: LOUVRE.extentM, facingDeg: LOUVRE.facingDeg },
   { match: 'hagia sophia', widthM: 82 },
   { match: 'pantheon', widthM: 44 },
   { match: 'taj mahal', widthM: TAJ.extentM, facingDeg: TAJ.facingDeg }, // with its mosque and guest house
@@ -125,11 +125,11 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   { match: 'richat', widthM: 12000 }, // ~40 km across — 'Visit' frames the real landform (Plato's city is a toggle)
   // London expansion — real footprints (m); facings READ off geo plan-renders
   // on the real satellite imagery 2026-07-12 (world −Z = north, +X = east).
-  { match: 'tower bridge', widthM: 260, facingDeg: 90 }, // span crosses the Thames ~N–S
+  { match: 'tower bridge', widthM: TBRIDGE.extentM, facingDeg: TBRIDGE.facingDeg },
   { match: "st paul", widthM: 75, facingDeg: 245 }, // west front to the WSW, nave ENE–WSW
   { match: "st. paul", widthM: 75, facingDeg: 245 },
-  { match: 'tower of london', widthM: 36, facingDeg: 20 }, // the White Tower, slightly off-cardinal
-  { match: 'white tower', widthM: 36, facingDeg: 20 },
+  // The whole fortress on its plan, north-up (towerOfLondon.ts).
+  { match: 'tower of london', widthM: TOWER_LONDON.extentM, facingDeg: TOWER_LONDON.facingDeg },
   { match: 'the shard', widthM: 55 }, // rotationally near-symmetric — facing immaterial
   { match: '30 st mary axe', widthM: 50 },
   { match: 'gherkin', widthM: 50 },
@@ -173,7 +173,8 @@ const BY_MODEL: Record<string, MonumentFit> = {
   cathedral: { widthM: 110, facingDeg: 90 },
   'greek-temple': { widthM: 65, facingDeg: 90 },
   'temple-tower': { widthM: 60, facingDeg: 0 },
-  aqueduct: { widthM: 200, facingDeg: 0 },
+  aqueduct: { widthM: AQUEDUCT.extentM, facingDeg: AQUEDUCT.facingDeg },
+  'pont-du-gard': { widthM: PONT.extentM, facingDeg: PONT.facingDeg }, // its real line, SE by bearing 131.5 (pontDuGard.ts)
   pagoda: { widthM: 30, facingDeg: 0 },
   lighthouse: { widthM: 25, facingDeg: 0 },
   'leaning-tower': { widthM: 21, facingDeg: 0 }, // widest axis N–S: 18.8 m base steps plus the ~3.9 m southward lean of the top; facing 0 keeps the authored +Z lean pointing south
@@ -243,15 +244,15 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'buckingham-site': { widthM: 313.0, facingDeg: 0 }, // true metres on the OSM plan (buckinghamSite.ts)
   'westminster-site': { widthM: 303.7, facingDeg: 0 }, // long axis along the Thames, Elizabeth Tower at the north end
   'london-eye': { widthM: 130, facingDeg: 270 }, // wheel parallel to the river, A-frame on the east (land) side
-  'tower-bridge': { widthM: 260, facingDeg: 90 }, // deck spans the Thames ~N–S
+  'tower-bridge': { widthM: TBRIDGE.extentM, facingDeg: TBRIDGE.facingDeg }, // true metres (towerBridge.ts)
   'st-pauls': { widthM: 75, facingDeg: 245 }, // west front to the WSW
-  'tower-of-london': { widthM: 170, facingDeg: 20 }, // the whole moated fortress (~170 m); keeps the White Tower ~36 m
+  'tower-of-london': { widthM: TOWER_LONDON.extentM, facingDeg: TOWER_LONDON.facingDeg }, // true metres on the OSM plan (towerOfLondon.ts)
   shard: { widthM: 55, facingDeg: 0 }, // rotationally symmetric
   gherkin: { widthM: 50, facingDeg: 0 },
   // The Paris trio — same bearings as their KNOWN rows above.
   eiffel: { widthM: 125, facingDeg: 225 },
   'arc-triomphe': { widthM: 45, facingDeg: 65 },
-  louvre: { widthM: 300, facingDeg: 262.5 },
+  louvre: { widthM: LOUVRE.extentM, facingDeg: LOUVRE.facingDeg }, // the whole palace, north-up (louvrePalace.ts)
   // Liberty Island: Fort Wood's star is ~100 m across; she faces ~SE (bearing
   // ~135°, toward ships entering the harbour) → θ = 180 − 135 = 45.
   liberty: { widthM: 100, facingDeg: 45 },
@@ -352,7 +353,7 @@ const DEFAULT: MonumentFit = { widthM: 80, facingDeg: 0 };
 export function fitFor(title: string, model: string): MonumentFit {
   // A true-metre site model (westminster-site, tower-bridge-site …) carries its
   // own size and north-up frame; the title rules were for the old stylised
-  // models and would rescale and turn it ("tower bridge": 260 m, facing 90).
+  // models and would rescale and turn it.
   if (model.endsWith('-site') && BY_MODEL[model]) return BY_MODEL[model];
   const t = String(title).toLowerCase();
   for (const k of KNOWN) {

@@ -417,6 +417,10 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 1884, suffix: '-b75' }, // the Palas finished; Ludwig moves in
     { from: 1892, suffix: '' },     // the Bower, Knights' House and Square Tower: today
   ],
+  'pont-du-gard': [
+    { from: 60, suffix: '-b50' }, // the Roman bridge alone, its channel covered
+    { from: 1747, suffix: '' },   // Pitot's road bridge set against it (1743-47): today
+  ],
   'tower-of-london': [
     { from: 1070, suffix: '-b15' }, // timber corner-fort
     { from: 1100, suffix: '-b35' }, // the White Tower alone
