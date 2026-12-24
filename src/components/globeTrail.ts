@@ -3,7 +3,29 @@ import { reducedMotion } from '../lib/motion';
 import type { Stop } from './LifeTrail';
 
 // Original silhouettes. Keep the dark keyline and light ground over any imagery.
-const vehicles: Record<string, string> = {
+export const vehicles: Record<string, string> = {
+  junk: `<path d="M9 13l11-5v22H7q4-8 2-17M23 5l14 4q4 11 0 22H23Z" fill="#bb3025"/>
+    <path d="M9 19h11M8 25h12m3-14h15M23 18h16M23 25h16" stroke="#ffd573"/>
+    <path d="M4 32l5 3h27l8-6-4 13H11Z" fill="#72361c"/>`,
+  galley: `<path d="M23 6v27M11 9h24v14q-12 6-24 0Z" fill="#7a3f8f"/>
+    <path d="M14 38l-5 6m12-6-5 6m12-6-5 6m12-6-5 6"/>
+    <path d="M5 21q-4 9 3 17h28l10-3-8-4H12q-6-3-7-10Z" fill="#d9a22b"/>`,
+  elephant: `<path d="M7 22q2-10 15-10h7q3-5 9-3 7 3 6 13l-1 11q0 4-4 3l1-11-4-1v16h-6v-9H17v9h-6V29q-5-1-4-7Z" fill="#8d95a0"/>
+    <path d="M29 13q-4 9 3 11 5-3 4-10Z" fill="#b9c0c9"/><path d="M14 12h12v7H14Z" fill="#bb3025"/>`,
+  collier: `<path d="M12 34V8m12 26V4m12 30V9" />
+    <path d="M7 11h10l1 7H6ZM6 20h12l1 8H5ZM19 8h10l1 8H18ZM18 18h12l1 10H17ZM32 12h8l1 7H31ZM31 21h10l1 7H30Z" fill="white"/>
+    <path d="M3 31h42l-5 11H9Z" fill="#72361c"/><path d="M7 35h35" stroke="#ffd573"/>`,
+  'flying-machine': `<path d="M24 14Q12 5 2 18l5 1 1 6 6-2 3 6 7-5 7 5 3-6 6 2 1-6 5-1Q36 5 24 14Z" fill="#d9a22b"/>
+    <path d="M24 14 7 19m17-5-10 9m10-9 17 5m-17-5 10 9"/>
+    <path d="M21 14h6l-1 21-2 6-2-6Z" fill="#72361c"/>`,
+  lantern: `<path d="M15 13q0-9 9-9t9 9" fill="none"/><path d="M14 18l5-6h10l5 6Z" fill="#72361c"/>
+    <path d="M15 18h18v19H15Z" fill="#ffd573"/><path d="M24 22q-7 8 0 12 7-4 0-12Z" fill="#bb3025"/>
+    <path d="M12 37h24v5H12Z" fill="#72361c"/>`,
+  'x-ray-car': `<path d="M5 14h24v21H5ZM29 20h9l6 8v7H29Z" fill="#8d95a0"/><path d="M32 23h5l3 5h-8Z" fill="white"/>
+    <path d="M17 18v11m-6-6h12" stroke="#b22e20" stroke-width="4"/>
+    <circle cx="13" cy="37" r="5" fill="#231b16"/><circle cx="36" cy="37" r="5" fill="#231b16"/>`,
+  monoplane: `<path d="M21 17 3 21v6l18 1 1 10-6 3v3h16v-3l-6-3 1-10 18-1v-6l-18-4q0-10-3-12-3 2-3 12Z" fill="#bb3025"/>
+    <path d="M16 5h16" /><path d="M21 17h6v5h-6Z" fill="white"/>`,
   longship: `<path d="M23 7v33M12 11h24q-7 10 0 20H12q-7-10 0-20" fill="#bb3025"/>
     <path d="M17 12q-6 10 0 18m10-18q-6 10 0 18" stroke="#fff2cd" stroke-width="4"/>
     <path d="M8 29q-5-6-5 1 2 15 20 14 16 0 21-13Q23 42 6 33" fill="#72361c"/>
@@ -12,6 +34,24 @@ const vehicles: Record<string, string> = {
     <path d="M10 13h19q-5 10 0 17H9q-4-8 1-17M34 16l10 14-10 2Z" fill="white"/>
     <path stroke="#b22e20" stroke-width="3" d="M18 16v11m-5-6h10"/>
     <path d="M4 33l26 4v-3h12l-6 9H13Z" fill="#72361c"/>`,
+  carrack: `<g transform="translate(2.9 2.9) scale(.88)"><path d="M23 36V4l9 3-9 3M10 33V13M37 33V13" fill="#bb3025"/>
+    <path d="M14 12h18q-4 9 0 18H14q-4-9 0-18M37 14l8 14h-8ZM5 17h8q-2 5 0 10H5q-2-5 0-10" fill="white"/>
+    <path stroke="#b22e20" stroke-width="3" d="M23 16v10m-5-5h10"/>
+    <path d="M3 28h8v5h23v-7h11l-4 17H10Z" fill="#72361c"/></g>`,
+  brig: `<g transform="translate(2.9 2.9) scale(.88)"><path d="M15 36V4M32 36V4M41 32l6-5" fill="none"/>
+    <path d="M10 6h10l1 8H9ZM8 16h14l1 14H7ZM27 6h10l1 8H26ZM25 16h14l1 14H24Z" fill="white"/>
+    <path d="M2 32h42l-5 11H8Z" fill="#231b16"/>
+    <path stroke="#ffd573" stroke-width="3" d="M8 36h31"/></g>`,
+  dhow: `<g transform="translate(2.9 2.9) scale(.88)"><path d="M20 37V8" fill="none"/>
+    <path d="M6 30L36 3q7 16 2 27Z" fill="white"/>
+    <path d="M5 31L37 2" fill="none" stroke="#72361c" stroke-width="3"/>
+    <path d="M3 30l9 4h22l12-5-9 14H11Z" fill="#72361c"/></g>`,
+  camel: `<g transform="translate(2.9 2.9) scale(.88)"><path d="M11 24v20h3l2-13h13l2 13h3V26q5 0 6-6l1-6h5V9h-8q-3 2-3 9-1 4-4 3-2-11-7-11t-6 9q-6 0-7 5l-4 9" fill="#c98a3d"/>
+    <path d="M17 16h12l2 11H15Z" fill="#bb3025"/>
+    <path stroke="#ffd573" d="M16 23h14"/></g>`,
+  horse: `<g transform="translate(2.9 2.9) scale(.88)"><path d="M10 22L8 44h4l5-13h12l3 13h4l-2-18 4-9 6 3 2-4-7-9V3l-4 4q-6 3-8 13H15q-8-2-11 13" fill="#8a4a25"/>
+    <path d="M17 19h9v9h-9Z" fill="#bb3025"/>
+    <path stroke="#ffd573" d="M17 25h9"/></g>`,
 };
 
 export interface GlobeTrail { stops: Stop[]; vehicle: string }

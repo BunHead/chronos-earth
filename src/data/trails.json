@@ -1,4 +1,44 @@
 {
+  "q36456": {
+    "name": "Hannibal Barca",
+    "start": -247,
+    "vehicle": "elephant"
+  },
+  "q635": {
+    "name": "Cleopatra VII",
+    "start": -69,
+    "vehicle": "galley"
+  },
+  "q7333": {
+    "name": "Zheng He",
+    "start": 1371,
+    "vehicle": "junk"
+  },
+  "q762": {
+    "name": "Leonardo da Vinci",
+    "start": 1452,
+    "vehicle": "flying-machine"
+  },
+  "q7324": {
+    "name": "James Cook",
+    "start": 1728,
+    "vehicle": "collier"
+  },
+  "cur-person-harriettubman": {
+    "name": "Harriet Tubman",
+    "start": 1822,
+    "vehicle": "lantern"
+  },
+  "q7186": {
+    "name": "Marie Curie",
+    "start": 1867,
+    "vehicle": "x-ray-car"
+  },
+  "q3355": {
+    "name": "Amelia Earhart",
+    "start": 1897,
+    "vehicle": "monoplane"
+  },
   "q42838": {
     "name": "Leif Erikson",
     "start": 970,
@@ -8,5 +48,30 @@
     "name": "Christopher Columbus",
     "start": 1451,
     "vehicle": "caravel"
+  },
+  "q6101": {
+    "name": "Marco Polo",
+    "start": 1254,
+    "vehicle": "camel"
+  },
+  "q1035": {
+    "name": "Charles Darwin",
+    "start": 1809,
+    "vehicle": "brig"
+  },
+  "q8409": {
+    "name": "Alexander the Great",
+    "start": -356,
+    "vehicle": "horse"
+  },
+  "q1496": {
+    "name": "Ferdinand Magellan",
+    "start": 1480,
+    "vehicle": "carrack"
+  },
+  "q7331": {
+    "name": "Ibn Battuta",
+    "start": 1304,
+    "vehicle": "dhow"
   }
 }

@@ -1,0 +1,392 @@
+[
+  {
+    "year": 1809,
+    "lat": 52.713,
+    "lon": -2.763,
+    "place": "The Mount, Shrewsbury",
+    "label": "Born on 12 February, the fifth of six children of a doctor. As a boy he collected plants, shells and minerals.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Charles Darwin",
+    "url": "https://en.wikipedia.org/wiki/Charles_Darwin"
+  },
+  {
+    "year": 1825,
+    "lat": 55.95,
+    "lon": -3.19,
+    "place": "Edinburgh",
+    "label": "Began medical studies but hated watching surgery. John Edmonstone, a freed Black man from Guyana, taught him to preserve birds.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Charles Darwin",
+    "url": "https://en.wikipedia.org/wiki/Charles_Darwin"
+  },
+  {
+    "year": 1828,
+    "lat": 52.206,
+    "lon": 0.122,
+    "place": "Christ’s College, Cambridge",
+    "label": "Studied for a degree that could lead to a career in the Church. He became a keen beetle collector and a friend of the botanist John Henslow.",
+    "evidence": "Fact",
+    "source": "Charles Darwin’s ‘Journal’ (CUL-DAR158) · Darwin Online",
+    "url": "https://darwin-online.org.uk/content/frameset?itemID=CUL-DAR158.1-76&viewtype=text&pageseq=1"
+  },
+  {
+    "year": 1831,
+    "lat": 50.37,
+    "lon": -4.14,
+    "place": "Plymouth",
+    "label": "Sailed on HMS Beagle on 27 December as the captain’s companion and naturalist. He was 22. Storms had already forced the ship back twice.",
+    "evidence": "Fact",
+    "source": "Charles Darwin’s ‘Journal’ (CUL-DAR158) · Darwin Online",
+    "url": "https://darwin-online.org.uk/content/frameset?itemID=CUL-DAR158.1-76&viewtype=text&pageseq=1"
+  },
+  {
+    "year": 1832,
+    "lat": 14.92,
+    "lon": -23.51,
+    "place": "Praia, Cape Verde",
+    "label": "Made his first landing on a tropical shore in January. A band of white rock full of shells helped convince him that land could slowly rise and sink.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1832,
+    "lat": -12.97,
+    "lon": -38.48,
+    "place": "Salvador, Brazil",
+    "label": "Walked in a Brazilian forest for the first time on 29 February and was filled with delight. Seeing slavery in Brazil appalled him.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1832,
+    "lat": -22.95,
+    "lon": -43.18,
+    "place": "Botafogo, Rio de Janeiro",
+    "label": "Lived in a cottage by the bay from April to July. He gathered insects and spiders while the Beagle continued its survey.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1832,
+    "lat": -34.91,
+    "lon": -56.18,
+    "place": "Montevideo",
+    "label": "Arrived on 26 July. The city became a base for the ship and for his long rides inland with gauchos, the horsemen of the plains.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1832,
+    "lat": -38.88,
+    "lon": -62.08,
+    "place": "Punta Alta, Argentina",
+    "label": "Dug huge fossil bones from low sea cliffs in September. They included giant ground sloths. Their likeness to living animals set him thinking.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Second voyage of HMS Beagle",
+    "url": "https://en.wikipedia.org/wiki/Second_voyage_of_HMS_Beagle"
+  },
+  {
+    "year": 1833,
+    "lat": -55.05,
+    "lon": -68.15,
+    "place": "Wulaia, Tierra del Fuego",
+    "label": "Helped to land three Fuegians whom Captain FitzRoy had taken to England on an earlier voyage. The mission planned for them soon failed.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1833,
+    "lat": -51.53,
+    "lon": -58.13,
+    "place": "Port Louis, Falkland Islands",
+    "label": "Reached Berkeley Sound on 1 March. He would return the next year. He later wondered why these islands had their own kind of fox.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1834,
+    "lat": -49.3,
+    "lon": -67.72,
+    "place": "Puerto San Julián",
+    "label": "Found bones of a large extinct mammal in January. Richard Owen later named the animal Macrauchenia. It had a long neck like a llama.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1834,
+    "lat": -50.13,
+    "lon": -68.35,
+    "place": "Santa Cruz River",
+    "label": "Joined a party hauling boats up the river in April. They came within sight of the snowy Andes before running short of food and turning back.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1834,
+    "lat": -41.87,
+    "lon": -73.83,
+    "place": "Chiloé Island",
+    "label": "Reached this wet, forested island off Chile in June. The Beagle returned later in the year to survey the coast and nearby islands.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Second voyage of HMS Beagle",
+    "url": "https://en.wikipedia.org/wiki/Second_voyage_of_HMS_Beagle"
+  },
+  {
+    "year": 1834,
+    "lat": -33.05,
+    "lon": -71.62,
+    "place": "Valparaíso",
+    "label": "Arrived on 23 July and explored the foot of the Andes on horseback. He then fell ill and spent weeks recovering in the town.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1835,
+    "lat": -39.81,
+    "lon": -73.25,
+    "place": "Valdivia",
+    "label": "Felt a great earthquake on 20 February while resting in a wood on shore. The ground rocked beneath him and houses were badly shaken.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1835,
+    "lat": -36.83,
+    "lon": -73.05,
+    "place": "Concepción",
+    "label": "Found the city in ruins in March after the same earthquake and its wave. The coast had risen, evidence that mountains could grow step by step.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1835,
+    "lat": -32.89,
+    "lon": -68.84,
+    "place": "Mendoza",
+    "label": "Crossed the Andes by mule and found fossil seashells high in the mountains. On the return trip he discovered a forest of trees turned to stone.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1835,
+    "lat": -12.05,
+    "lon": -77.14,
+    "place": "Callao, Peru",
+    "label": "Stopped at the port of Lima. Political unrest kept him close to the city, so he saw little of Peru before sailing for the Galápagos.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1835,
+    "lat": -0.9,
+    "lon": -89.61,
+    "place": "San Cristóbal, Galápagos",
+    "label": "Landed in September on the island he called Chatham. He saw black lava, giant tortoises and birds so tame they barely moved away.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1835,
+    "lat": -0.25,
+    "lon": -90.72,
+    "place": "Santiago Island, Galápagos",
+    "label": "Camped here for about a week in October. He noticed that mockingbirds differed between islands, a clue whose meaning became clear only later.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1835,
+    "lat": -17.5,
+    "lon": -149.5,
+    "place": "Matavai Bay, Tahiti",
+    "label": "Welcomed by crowds at Point Venus in November. He climbed into the mountains with Tahitian guides and looked across to a reef-ringed island.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1835,
+    "lat": -35.2,
+    "lon": 174.17,
+    "place": "Bay of Islands, New Zealand",
+    "label": "Arrived on 21 December and spent Christmas here. He visited the mission farm at Waimate and met Māori communities.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": -33.87,
+    "lon": 151.21,
+    "place": "Sydney",
+    "label": "Reached Australia in January and rode inland to Bathurst. He saw platypuses and wrote about the harm settlement was doing to Aboriginal people.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": -42.88,
+    "lon": 147.33,
+    "place": "Hobart",
+    "label": "Explored Tasmania in February and climbed Mount Wellington. Aboriginal Tasmanians had been forced from their land, as he recorded in his book.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": -35.02,
+    "lon": 117.88,
+    "place": "King George’s Sound · Albany",
+    "label": "Made his last stop in Australia in March. He watched Aboriginal people from two groups perform a dance at night.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": -12.12,
+    "lon": 96.9,
+    "place": "Cocos (Keeling) Islands",
+    "label": "Studied a coral atoll in April. It supported his idea that coral grows upwards as an old volcanic island slowly sinks.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": -20.16,
+    "lon": 57.5,
+    "place": "Port Louis, Mauritius",
+    "label": "Spent several days here in late April and May. He rode on the island’s only elephant during a trip to see raised coral rock.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": -33.93,
+    "lon": 18.42,
+    "place": "Cape Town",
+    "label": "Arrived at the Cape on 31 May. In June he dined with the astronomer John Herschel, who also wondered how new species appear.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Second voyage of HMS Beagle",
+    "url": "https://en.wikipedia.org/wiki/Second_voyage_of_HMS_Beagle"
+  },
+  {
+    "year": 1836,
+    "lat": -15.97,
+    "lon": -5.72,
+    "place": "St Helena",
+    "label": "Stayed near Napoleon’s tomb in July. Walking the island, he noticed how imported plants and goats had pushed out its native life.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": -7.93,
+    "lon": -14.37,
+    "place": "Ascension Island",
+    "label": "Reached this volcanic island on 19 July. Letters from home told him that leading scientists were already impressed by his finds.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": -12.97,
+    "lon": -38.48,
+    "place": "Salvador, Brazil",
+    "label": "Crossed the Atlantic again in August so the captain could check his measurements. Darwin took one last walk in the tropical forest.",
+    "evidence": "Fact",
+    "source": "Charles Darwin, The Voyage of the Beagle · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/944"
+  },
+  {
+    "year": 1836,
+    "lat": 50.15,
+    "lon": -5.07,
+    "place": "Falmouth",
+    "label": "Landed on 2 October after nearly five years away. He took the coach home that night and reached Shrewsbury two days later.",
+    "evidence": "Fact",
+    "source": "Charles Darwin’s ‘Journal’ (CUL-DAR158) · Darwin Online",
+    "url": "https://darwin-online.org.uk/content/frameset?itemID=CUL-DAR158.1-76&viewtype=text&pageseq=1"
+  },
+  {
+    "year": 1837,
+    "lat": 51.51,
+    "lon": -0.13,
+    "place": "London",
+    "label": "Moved to London in March. In July he opened his first notebook on how species change. South American fossils and Galápagos animals had prompted it.",
+    "evidence": "Fact",
+    "source": "Charles Darwin’s ‘Journal’ (CUL-DAR158) · Darwin Online",
+    "url": "https://darwin-online.org.uk/content/frameset?itemID=CUL-DAR158.1-76&viewtype=text&pageseq=1"
+  },
+  {
+    "year": 1839,
+    "lat": 52.94,
+    "lon": -2.32,
+    "place": "Maer, Staffordshire",
+    "label": "Married his cousin Emma Wedgwood on 29 January. They returned to London the same day and later had ten children.",
+    "evidence": "Fact",
+    "source": "Charles Darwin’s ‘Journal’ (CUL-DAR158) · Darwin Online",
+    "url": "https://darwin-online.org.uk/content/frameset?itemID=CUL-DAR158.1-76&viewtype=text&pageseq=1"
+  },
+  {
+    "year": 1842,
+    "lat": 51.331,
+    "lon": 0.053,
+    "place": "Down House, Kent",
+    "label": "Moved to the country in September. For 40 years he worked here on barnacles, pigeons, orchids and worms, and on his theory of evolution.",
+    "evidence": "Fact",
+    "source": "Charles Darwin’s ‘Journal’ (CUL-DAR158) · Darwin Online",
+    "url": "https://darwin-online.org.uk/content/frameset?itemID=CUL-DAR158.1-76&viewtype=text&pageseq=1"
+  },
+  {
+    "year": 1851,
+    "lat": 52.11,
+    "lon": -2.33,
+    "place": "Great Malvern",
+    "label": "His daughter Annie died here on 23 April, aged ten, during treatment at the spa. Her death was a lasting grief for the family.",
+    "evidence": "Fact",
+    "source": "Charles Darwin’s ‘Journal’ (CUL-DAR158) · Darwin Online",
+    "url": "https://darwin-online.org.uk/content/frameset?itemID=CUL-DAR158.1-76&viewtype=text&pageseq=1"
+  },
+  {
+    "year": 1859,
+    "lat": 53.93,
+    "lon": -1.82,
+    "place": "Ilkley, Yorkshire",
+    "label": "Was resting at this spa town when On the Origin of Species was published in November. It argued that life evolves by natural selection.",
+    "evidence": "Fact",
+    "source": "Charles Darwin’s ‘Journal’ (CUL-DAR158) · Darwin Online",
+    "url": "https://darwin-online.org.uk/content/frameset?itemID=CUL-DAR158.1-76&viewtype=text&pageseq=1"
+  },
+  {
+    "year": 1882,
+    "lat": 51.331,
+    "lon": 0.053,
+    "place": "Down House, Kent",
+    "label": "Died at home on 19 April, aged 73. He had expected to be buried in the village, but was laid to rest in Westminster Abbey.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Charles Darwin",
+    "url": "https://en.wikipedia.org/wiki/Charles_Darwin"
+  }
+]

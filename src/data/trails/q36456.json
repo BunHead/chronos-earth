@@ -1,0 +1,200 @@
+[
+  {
+    "year": -247,
+    "lat": 36.85,
+    "lon": 10.32,
+    "place": "Carthage",
+    "label": "Born to the general Hamilcar Barca, most likely in Carthage itself, near modern Tunis.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal",
+    "approximate": true
+  },
+  {
+    "year": -237,
+    "lat": 36.53,
+    "lon": -6.29,
+    "place": "Gades (Cádiz)",
+    "label": "Went to Iberia as a boy with his father, after swearing, by his own later account, never to be a friend of Rome; the landing place is an inference.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal",
+    "approximate": true
+  },
+  {
+    "year": -221,
+    "lat": 37.6,
+    "lon": -0.98,
+    "place": "New Carthage (Cartagena)",
+    "label": "Proclaimed commander-in-chief by the army at 26 after Hasdrubal was assassinated; New Carthage stands in for the unrecorded spot.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -219,
+    "lat": 39.68,
+    "lon": -0.28,
+    "place": "Saguntum",
+    "label": "Besieged and took this ally of Rome over 219 and 218 BCE, which set off the Second Punic War.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal",
+    "approximate": true
+  },
+  {
+    "year": -218,
+    "lat": 43.95,
+    "lon": 4.81,
+    "place": "River Rhône",
+    "label": "Reached the Rhône by September with an army and 38 elephants; the exact crossing point is debated.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -218,
+    "lat": 44.71,
+    "lon": 7.07,
+    "place": "Col de la Traversette, Alps",
+    "label": "Crossed the Alps into Italy by a pass that is still argued over, with this high southerly route one leading candidate.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -218,
+    "lat": 44.99,
+    "lon": 9.57,
+    "place": "River Trebia",
+    "label": "Won his first great victory in Italy in December by luring the Roman army into a surprise attack.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -217,
+    "lat": 43.2,
+    "lon": 12.09,
+    "place": "Lake Trasimene",
+    "label": "Trapped and destroyed the army of the consul Gaius Flaminius on the lake shore.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -216,
+    "lat": 41.31,
+    "lon": 16.13,
+    "place": "Cannae",
+    "label": "Encircled a larger Roman army in a double envelopment that military academies still study.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -216,
+    "lat": 41.09,
+    "lon": 14.25,
+    "place": "Capua",
+    "label": "Made his base in Italy’s second largest city after it abandoned Rome and joined him.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -212,
+    "lat": 40.47,
+    "lon": 17.24,
+    "place": "Tarentum (Taranto)",
+    "label": "Captured the city in a surprise attack but never won control of its harbour.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -203,
+    "lat": 39.03,
+    "lon": 17.2,
+    "place": "Temple of Juno Lacinia, Croton",
+    "label": "Left a record of his campaigns on bronze tablets here and sailed home, recalled to defend Carthage.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -202,
+    "lat": 36.3,
+    "lon": 9.45,
+    "place": "Zama",
+    "label": "Lost the final battle of the war to Scipio Africanus, at a site that is still uncertain.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -195,
+    "lat": 33.27,
+    "lon": 35.2,
+    "place": "Tyre",
+    "label": "Fled Carthage under Roman pressure about seven years after Zama and went first to its mother city.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal",
+    "approximate": true
+  },
+  {
+    "year": -195,
+    "lat": 37.94,
+    "lon": 27.34,
+    "place": "Ephesus",
+    "label": "Received with honour by the Seleucid king Antiochus III, whom he advised on war with Rome.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal",
+    "approximate": true
+  },
+  {
+    "year": -190,
+    "lat": 36.77,
+    "lon": 31.39,
+    "place": "Side",
+    "label": "Commanded a Seleucid fleet that was driven back by the faster ships of Rhodes.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal"
+  },
+  {
+    "year": -189,
+    "lat": 39.88,
+    "lon": 44.58,
+    "place": "Artaxata, Armenia",
+    "label": "Strabo and Plutarch say he was a guest of King Artaxias I, though the tale that he planned this new capital is doubted.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal",
+    "approximate": true
+  },
+  {
+    "year": -189,
+    "lat": 35.06,
+    "lon": 24.95,
+    "place": "Crete",
+    "label": "Fled to Crete for fear of being handed to Rome; the date and the place he stayed, shown here at Gortyn, are uncertain.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal",
+    "approximate": true
+  },
+  {
+    "year": -183,
+    "lat": 40.77,
+    "lon": 29.54,
+    "place": "Libyssa, Bithynia",
+    "label": "Took poison rather than be surrendered to Rome, with ancient writers placing his death between 183 and 181 BCE.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Hannibal",
+    "url": "https://en.wikipedia.org/wiki/Hannibal",
+    "approximate": true
+  }
+]

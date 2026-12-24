@@ -152,6 +152,15 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               search results. No aerial photo is used in the model.
             </li>
             <li>
+              <b>Sydney Opera House model:</b> a representation, not a survey. Its podium outline and the
+              plan of its shells are{' '}
+              <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              (ODbL), read from the{' '}
+              <a className="credit-link" href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              copy. The 75.2 m sphere its shells are cut from and its greatest height are from Wikipedia.
+              No aerial photo is used in the model.
+            </li>
+            <li>
               <b>The White House (Washington, D.C.) model:</b> a representation. Its plan is{' '}
               <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
               (ODbL), read from the{' '}

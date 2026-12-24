@@ -14,6 +14,7 @@ import { haddonNote } from '../lib/haddonNote';
 import { hadriansWallNote } from '../lib/hadriansWallNote';
 import { whiteHouseNote } from '../lib/whiteHouseNote';
 import { iconNote } from '../lib/iconNote';
+import { operaHouseNote } from '../lib/operaHouseNote';
 import EvidenceLabel from './EvidenceLabel';
 import { landmarkNote } from '../lib/landmarkMesh';
 import { archetypeNote } from '../lib/archetypeNote';
@@ -385,7 +386,6 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
               <div className={`atlantis-vision${atlantis.on ? ' on' : ''}`}>
                 <button
                   className="btn atlantis-toggle"
-                  aria-pressed={atlantis.on}
                   onClick={() => atlantis.onToggle(content.monument3d!)}
                 >
                   {atlantis.on ? '✕ Back to the real Richat' : "🏛 Plato's Atlantis, imagined"}
@@ -401,7 +401,10 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
                       {' '}The sea is raised +200 m with the real elevation data, which brings the Atlantic from about
                       530 km away to about 195 km. The harbour sea around the city is imagined too.{' '}
                       <strong>The estuary linking Plato's canal to the raised Atlantic is our own invention, not in Plato;
-                      the real coast would be about 195 km away even at +200 m.</strong>
+                      the real coast would be about 195 km away even at +200 m.</strong>{' '}
+                      The canal's bends, the lagoon it opens into and the stepped terraces are ours too. The ring and
+                      canal measurements are Plato's and to scale; heights, buildings, trees and ships are drawn larger
+                      than life so that they can be seen.
                     </>
                   )}
                 </p>
@@ -435,10 +438,10 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
               </p>
             )}
             {(() => {
-              // Peveril Castle, Haddon Hall, the White House and the world icons: what the model is,
-              // and its data credits as links. Full-strength text (no opacity), so
-              // it keeps AA contrast in every skin.
-              const pv = peverilNote(content.monument3d) ?? haddonNote(content.monument3d) ?? whiteHouseNote(content.monument3d) ?? hadriansWallNote(content.monument3d) ?? iconNote(content.monument3d);
+              // Peveril Castle, Haddon Hall, the White House, Hadrian's Wall, the world icons and the
+              // Opera House: what the model is, and its data credits as links. Full-strength text (no
+              // opacity), so it keeps AA contrast in every skin.
+              const pv = peverilNote(content.monument3d) ?? haddonNote(content.monument3d) ?? whiteHouseNote(content.monument3d) ?? hadriansWallNote(content.monument3d) ?? iconNote(content.monument3d) ?? operaHouseNote(content.monument3d);
               return pv && (
                 <p className="model-credit peveril-note" style={{ fontSize: '0.75em', margin: '4px 0' }}>
                   {pv.text}{' '}Data:{' '}

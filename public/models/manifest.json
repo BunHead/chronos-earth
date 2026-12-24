@@ -44,8 +44,8 @@
     "kb": 43
   },
   "rings": {
-    "footprint": 2491.052,
-    "kb": 1164
+    "footprint": 2349.349,
+    "kb": 1500
   },
   "tpillars": {
     "footprint": 17.613,
@@ -154,10 +154,6 @@
   "gherkin": {
     "footprint": 6.387,
     "kb": 31
-  },
-  "opera-house": {
-    "footprint": 49.8,
-    "kb": 98
   },
   "giza-ruin": {
     "footprint": 45.042,
@@ -489,8 +485,8 @@
     "kb": 4
   },
   "rings-lite": {
-    "footprint": 2350.5,
-    "kb": 90
+    "footprint": 2348.879,
+    "kb": 330
   },
   "ravne-tunnels": {
     "footprint": 144.164,
@@ -1387,5 +1383,9 @@
   "taj-mahal-b40": {
     "footprint": 30.18,
     "kb": 25
+  },
+  "opera-house-site": {
+    "footprint": 19.734,
+    "kb": 235
   }
 }

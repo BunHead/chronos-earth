@@ -344,7 +344,7 @@ const PLACEMENTS: Placement[] = [
     cover: { rgb: [96, 106, 76], at: [], poly: [TOWER_OF_LONDON_COVER], until: 1240 } },
   { model: 'shard', title: 'The Shard', lat: 51.5045, lon: -0.0865, builtYear: 2012 },
   { model: 'gherkin', title: '30 St Mary Axe (The Gherkin)', lat: 51.5145, lon: -0.0803, builtYear: 2003 },
-  { model: 'opera-house', title: 'Sydney Opera House', lat: -33.8568, lon: 151.2153, builtYear: 1973 },
+  { model: 'opera-house-site', title: 'Sydney Opera House', lat: -33.8568, lon: 151.2153, builtYear: 1973 },
   // Built for Pachacuti c.1450; abandoned by c.1572, as the Inca state fell to
   // the Spanish — the thatch went, the stone stayed: the ruin we know.
   // It carries its OWN ridge (DEM, terraced), so it is sunk into the real
@@ -966,7 +966,7 @@ function addPlacement(p: Placement): void {
       // and eclipse tint. Preserve both the granite colour and direct shading.
       // The four world icons take the same fill: pale marble and a cliff that
       // is in shade by noon went flat grey and near black without it.
-      customShader: p.model === 'opera-house' || SKY_FILL.has(p.model) ? new Cesium.CustomShader({
+      customShader: p.model === 'opera-house-site' || SKY_FILL.has(p.model) ? new Cesium.CustomShader({
         fragmentShaderText: `
           void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
             material.emissive += 0.32 * material.diffuse;
@@ -1206,14 +1206,16 @@ let estuary: Cesium.Entity[] = [];
 function showEstuary(on: boolean): void {
   if (!theViewer) return;
   if (on && !estuary.length) {
-    const sea = Cesium.Color.fromCssColorString('#2f6f9c');
-    // Lite gets fewer quads; either way a few KB, draped on the real terrain.
+    const water = Cesium.Color.fromCssColorString('#2b6f8c');
+    const margin = Cesium.Color.fromCssColorString('#7c8a58'); // damp, green banks
+    // Lite gets fewer lengths; either way a few KB, draped on the real terrain.
     const segs = estuaryRibbon(budgetTier() === 'software' ? 5 : 10);
     estuary = segs.map((g) => theViewer!.entities.add({
       polygon: {
         hierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(g.ring.flat())),
-        material: sea.withAlpha(g.alpha),
+        material: (g.band === 'water' ? water : margin).withAlpha(g.alpha),
         classificationType: Cesium.ClassificationType.TERRAIN,
+        zIndex: g.band === 'water' ? 1 : 0,
       },
     }));
   }

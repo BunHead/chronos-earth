@@ -113,6 +113,16 @@ letter — every rule here was paid for with a real failure.
   band of triangles (`Kit.masonry`) with no texture. The Pharos' four stages
   are 8 pieces in all; the old single model was 9.
 
+- **Blending a landform model into the real desert** (Atlantis, Dec 2026): never
+  end it in a rim. One ground grid whose columns follow the river's banks, so
+  the water's edge is geometry and not a strip laid on top; RGBA vertex colours
+  fade it out where the land dries. Split it into an opaque mesh and a blended
+  one, and lap the blended one a triangle over the opaque one, a little higher:
+  the two are Draco-packed separately and a shared edge cracks. Keep the
+  invisible outer band, since it sets the footprint and so the scale.
+- **From the air, true height reads as flat.** A 5 km city needs heights drawn
+  larger than life to look built; keep the plan to scale, and say so in the panel.
+
 ## Ruin philosophy (the Captain's law: aged, not blown up)
 
 - Ruins are CENTURIES OF QUARRYING: most upper structure is simply gone;
@@ -354,6 +364,14 @@ letter — every rule here was paid for with a real failure.
   non-word character, so `/\bur\b/` matched "Cœur" (Sacré-Cœur went to the
   ziggurat). Use letter-aware look-arounds with the `u` flag:
   `(?<![\p{L}\p{N}])ur(?![\p{L}\p{N}])`.
+
+- Sydney Opera House (Dec 2026, operaHouse.ts): build a shell on a sphere the
+  way it was built. Fix the springing point, the tip and the back of the ridge
+  (their plan is in OSM's building parts), find the sphere's centre through the
+  three, and fan great-circle ribs from the foot to the ridge. Never scale a
+  petal to a box: that is what made the old sails look blocky.
+- A remade model takes a NEW id (`-site`), so a trim saved for the old one, in
+  model-review.json or in the maker's own browser, cannot turn it.
 
 ## Review gates (all must pass before ship)
 

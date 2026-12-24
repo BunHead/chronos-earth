@@ -1,0 +1,243 @@
+[
+  {
+    "year": 1728,
+    "lat": 54.54,
+    "lon": -1.21,
+    "place": "Marton, Yorkshire",
+    "label": "Born on 7 November, the second of a farm labourer’s eight children.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1745,
+    "lat": 54.56,
+    "lon": -0.79,
+    "place": "Staithes",
+    "label": "Worked as a shop boy in this fishing village at 16.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1746,
+    "lat": 54.49,
+    "lon": -0.61,
+    "place": "Whitby",
+    "label": "Moved to this busy port after about 18 months to learn seafaring with the Walker family.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook",
+    "approximate": true
+  },
+  {
+    "year": 1755,
+    "lat": 51.51,
+    "lon": -0.06,
+    "place": "Wapping, London",
+    "label": "Gave up the offer of a merchant command and joined the Royal Navy on 17 June.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1759,
+    "lat": 46.81,
+    "lon": -71.21,
+    "place": "Quebec",
+    "label": "Charted the St Lawrence River for the British attack on the city.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1763,
+    "lat": 50.7,
+    "lon": -56.6,
+    "place": "Newfoundland",
+    "label": "Began five seasons of surveys along the island’s coast, starting in the north-west; the marker is representative.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1768,
+    "lat": 50.37,
+    "lon": -4.14,
+    "place": "Plymouth",
+    "label": "Sailed in Endeavour on 26 August to observe the transit of Venus, with secret orders to look for a southern continent.",
+    "evidence": "Fact",
+    "source": "Wikipedia · First voyage of James Cook",
+    "url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook"
+  },
+  {
+    "year": 1769,
+    "lat": -17.5,
+    "lon": -149.5,
+    "place": "Matavai Bay, Tahiti",
+    "label": "Arrived on 13 April and observed the transit of Venus in June.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1769,
+    "lat": -38.69,
+    "lon": 178.0,
+    "place": "Poverty Bay, New Zealand",
+    "label": "Landed in October and spoke with Māori through the Tahitian priest Tupaia.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1770,
+    "lat": -34.0,
+    "lon": 151.22,
+    "place": "Botany Bay",
+    "label": "Landed on 29 April, when two Gweagal men opposed the shore party and one was wounded.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1770,
+    "lat": -15.46,
+    "lon": 145.25,
+    "place": "Endeavour River",
+    "label": "Beached the ship for repairs after it struck the Great Barrier Reef.",
+    "evidence": "Fact",
+    "source": "Wikipedia · First voyage of James Cook",
+    "url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook"
+  },
+  {
+    "year": 1770,
+    "lat": -6.13,
+    "lon": 106.81,
+    "place": "Batavia (Jakarta)",
+    "label": "Stopped for further repairs, but disease here and on the way home killed 30 of the crew.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1771,
+    "lat": 51.21,
+    "lon": 1.45,
+    "place": "The Downs, Kent",
+    "label": "Anchored in England on 12 July at the end of his first voyage.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1772,
+    "lat": -33.92,
+    "lon": 18.42,
+    "place": "Cape Town",
+    "label": "Called in November on a second voyage to settle whether a great southern continent existed.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1773,
+    "lat": -66.6,
+    "lon": 39.6,
+    "place": "Antarctic Circle",
+    "label": "Made the first recorded European crossing of the Antarctic Circle on 17 January.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1774,
+    "lat": -71.17,
+    "lon": -106.9,
+    "place": "Farthest south",
+    "label": "Reached latitude 71°10′ south in January before turning back.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1774,
+    "lat": -27.13,
+    "lon": -109.43,
+    "place": "Easter Island",
+    "label": "Visited the island during a great loop through the South Pacific.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1775,
+    "lat": -54.09,
+    "lon": -37.13,
+    "place": "South Georgia",
+    "label": "Charted the coast in January and claimed the island for Britain.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1776,
+    "lat": -48.7,
+    "lon": 69.0,
+    "place": "Kerguelen Islands",
+    "label": "Stopped in December on this desolate coast early in his third voyage.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1777,
+    "lat": -17.5,
+    "lon": -149.5,
+    "place": "Tahiti",
+    "label": "Brought home Mai, a Polynesian visitor who had become famous in London.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1778,
+    "lat": 21.96,
+    "lon": -159.67,
+    "place": "Waimea, Kauaʻi",
+    "label": "Landed in January on the first recorded European visit to Hawaiʻi.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1778,
+    "lat": 49.6,
+    "lon": -126.6,
+    "place": "Nootka Sound",
+    "label": "Stayed for almost a month on the Pacific coast of what is now Canada.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1778,
+    "lat": 70.68,
+    "lon": -161.8,
+    "place": "Chukchi Sea",
+    "label": "Turned back at a wall of sea ice in August while searching for a North-West Passage.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1779,
+    "lat": 19.48,
+    "lon": -155.93,
+    "place": "Kealakekua Bay, Hawaiʻi",
+    "label": "Killed on 14 February in a violent dispute with Native Hawaiians.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  }
+]
