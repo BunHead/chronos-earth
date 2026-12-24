@@ -3651,6 +3651,16 @@ a.credit-link:focus-visible {
   background: #a04c1c; /* 5.9:1 with white (AA) */
   color: #fff;
 }
+/* Atlas is dark ink on paper: the pale lettering above was 1.1:1 there, and
+   dark ink on the panel's dark red buttons 2.9:1 (both need 4.5:1). */
+:root[data-skin='atlas'] .atlantis-vision:not(.on) .atlantis-toggle {
+  background: var(--surface-hover); /* on hover too: .btn:hover is navy */
+  border-color: #8a4a1c;
+  color: #6f3510;
+}
+:root[data-skin='atlas'] .info-panel .btn.primary:not(:hover) {
+  color: var(--panel-solid);
+}
 .atlantis-label {
   margin: 6px 0 0;
   font-size: 0.78em;
