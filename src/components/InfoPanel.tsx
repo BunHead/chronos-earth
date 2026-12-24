@@ -22,6 +22,8 @@ import { applyTone, type ToneId } from '../lib/tone';
 import { onEnterOrSpace } from '../lib/keyboard';
 import { fetchWikiSummary, pictureAlt, wikiImageTitleFor, wikiPageUrl } from '../lib/wikiImage';
 import CommanderFaces from './CommanderFaces';
+import EraExplore, { useEraSound } from './EraExplore';
+import { panelEra } from '../lib/eraQuiz';
 
 interface InfoPanelProps {
   year: number;
@@ -176,6 +178,9 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
   // Reader rewrite costs ~0.2 ms a time on a desktop (more on a phone).
   const content = useMemo(() => (built ? applyTone(built, tone) : built), [built, tone]);
 
+  const era = panelEra(content, year);
+  const eraSound = useEraSound(era, !!content || !!trail);
+
   const [wiki, setWiki] = useState<{
     status: 'idle' | 'loading' | 'done' | 'error';
     extract?: string;
@@ -279,6 +284,7 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
         <button className="info-close" onClick={onClose} aria-label="Close Life Trails">×</button>
         <h2 className="info-title">Life Trails</h2>
         {trail}
+        <EraExplore era={era} sound={eraSound} />
       </div>}
       {content && (
         <div className="info-inner">
@@ -558,6 +564,10 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
             </figure>
           )}
           {content.realImage && <RealImagePanel image={content.realImage} />}
+
+          {/* The quiz and era sounds sit under the picture, in the panel itself.
+              Keyed to the record, so a new one never opens mid-quiz. */}
+          <EraExplore key={content.title} era={era} sound={eraSound} />
 
           {content.commanders && content.commanders.length > 0 && (
             <CommanderFaces commanders={content.commanders} sideNames={content.sideNames} size="lg" />

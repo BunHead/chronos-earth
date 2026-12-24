@@ -1,0 +1,876 @@
+{
+ "Cambrian": [
+  {
+   "year": -515000000,
+   "question": "Where did nearly all Cambrian animals live?",
+   "answer": "In the sea",
+   "wrong": [
+    "In forests",
+    "On grassy plains"
+   ],
+   "why": "Almost all known Cambrian animals lived in the sea. There were no trees or grass yet.",
+   "source": "Cambrian"
+  },
+  {
+   "year": -530000000,
+   "question": "What do scientists call the burst of new kinds of animal at this time?",
+   "answer": "The Cambrian explosion",
+   "wrong": [
+    "The Big Bang",
+    "The Ice Age"
+   ],
+   "why": "Many of the main animal groups first show up in Cambrian rocks. It was a burst of new life, not a real explosion.",
+   "source": "Cambrian explosion"
+  },
+  {
+   "year": -515000000,
+   "question": "Which hard-shelled sea animals had bodies in three long parts, called lobes?",
+   "answer": "Trilobites",
+   "wrong": [
+    "Dolphins",
+    "Jellyfish"
+   ],
+   "why": "Their name means “three lobes”. Trilobites died out about 252 million years ago.",
+   "source": "Trilobite"
+  },
+  {
+   "year": -508000000,
+   "question": "Which Canadian rocks are famous for fossils of soft Cambrian animals?",
+   "answer": "The Burgess Shale",
+   "wrong": [
+    "Niagara Falls",
+    "Dinosaur Provincial Park"
+   ],
+   "why": "The Burgess Shale kept soft parts that normally rot away. The rocks are about 508 million years old.",
+   "source": "Burgess Shale"
+  }
+ ],
+ "Ordovician": [
+  {
+   "year": -460000000,
+   "question": "What were most Ordovician fish missing?",
+   "answer": "Jaws",
+   "wrong": [
+    "Tails",
+    "Heads"
+   ],
+   "why": "Most fish of this time had no jaws, a little like lampreys today.",
+   "source": "Ordovician"
+  },
+  {
+   "year": -450000000,
+   "question": "Endoceras was a hunter with a long, straight shell. Which living animals are its relatives?",
+   "answer": "Squid and octopuses",
+   "wrong": [
+    "Sharks and rays",
+    "Crabs and lobsters"
+   ],
+   "why": "Endoceras was a cephalopod, the same group as squid and octopuses.",
+   "source": "Endoceras"
+  },
+  {
+   "year": -460000000,
+   "question": "What were the first land plants like?",
+   "answer": "Tiny plants, like liverworts",
+   "wrong": [
+    "Tall pine trees",
+    "Fields of grass"
+   ],
+   "why": "Fossil spores suggest small plants like today’s liverworts. Trees and grass came much later.",
+   "source": "Ordovician"
+  },
+  {
+   "year": -444000000,
+   "question": "What happened at the end of the Ordovician?",
+   "answer": "A mass extinction",
+   "wrong": [
+    "The first dinosaurs hatched",
+    "People learned to farm"
+   ],
+   "why": "Many sea animals died out. It was one of the five biggest extinctions since animals became common.",
+   "source": "Late Ordovician mass extinction"
+  }
+ ],
+ "Silurian": [
+  {
+   "year": -430000000,
+   "question": "Eurypterids hunted in Silurian waters. What is their nickname?",
+   "answer": "Sea scorpions",
+   "wrong": [
+    "Sea cows",
+    "Sea horses"
+   ],
+   "why": "They were arthropods, like scorpions, crabs and insects.",
+   "source": "Eurypterid"
+  },
+  {
+   "year": -430000000,
+   "question": "Cooksonia was one of the first land plants with a stem. How tall was it?",
+   "answer": "A few centimetres",
+   "wrong": [
+    "As tall as a house",
+    "As tall as a giraffe"
+   ],
+   "why": "Cooksonia was tiny. It had a simple forking stem and no leaves.",
+   "source": "Cooksonia"
+  },
+  {
+   "year": -425000000,
+   "question": "Which body part did some Silurian fish have that most earlier fish did not?",
+   "answer": "Jaws",
+   "wrong": [
+    "Feathers",
+    "Legs"
+   ],
+   "why": "Jaws let fish bite and hold on to food. Most animals with backbones have them today.",
+   "source": "Silurian"
+  },
+  {
+   "year": -435000000,
+   "question": "The Silurian is named after the Silures. Who were they?",
+   "answer": "An ancient people of Wales",
+   "wrong": [
+    "A kind of fish",
+    "A Greek family of gods"
+   ],
+   "why": "The Silures lived in what is now south Wales. The geologist Roderick Murchison chose the name.",
+   "source": "Silurian"
+  }
+ ],
+ "Devonian": [
+  {
+   "year": -380000000,
+   "question": "What is the Devonian often called?",
+   "answer": "The Age of Fishes",
+   "wrong": [
+    "The Age of Birds",
+    "The Age of Ice"
+   ],
+   "why": "Many kinds of fish lived in Devonian seas, rivers and lakes.",
+   "source": "Devonian"
+  },
+  {
+   "year": -375000000,
+   "question": "Tiktaalik was a fish with strong fins. Which animals does it help us understand?",
+   "answer": "Four-legged land animals",
+   "wrong": [
+    "Flying insects",
+    "Octopuses"
+   ],
+   "why": "Its fins had bones a bit like a shoulder, elbow and wrist. It lived about 375 million years ago.",
+   "source": "Tiktaalik"
+  },
+  {
+   "year": -365000000,
+   "question": "What did the giant fish Dunkleosteus use to bite?",
+   "answer": "Sharp bony plates",
+   "wrong": [
+    "Hundreds of tiny teeth",
+    "A long beak"
+   ],
+   "why": "It had no true teeth. Sharp plates of bone did the cutting.",
+   "source": "Dunkleosteus"
+  },
+  {
+   "year": -385000000,
+   "question": "What grew on land for the first time in the Devonian?",
+   "answer": "Forests",
+   "wrong": [
+    "Grassy fields",
+    "Sunflowers"
+   ],
+   "why": "The first forests grew in the Devonian. Grass and flowers were still far in the future.",
+   "source": "Devonian"
+  }
+ ],
+ "Carboniferous": [
+  {
+   "year": -320000000,
+   "question": "What does the name Carboniferous mean?",
+   "answer": "Coal-bearing",
+   "wrong": [
+    "Fish-filled",
+    "Very cold"
+   ],
+   "why": "Swamp plants from this time slowly turned into coal.",
+   "source": "Carboniferous"
+  },
+  {
+   "year": -300000000,
+   "question": "Meganeura was a giant flying insect. Which living insects does it look like?",
+   "answer": "Dragonflies",
+   "wrong": [
+    "Butterflies",
+    "Ladybirds"
+   ],
+   "why": "Its wings were about 65 to 75 centimetres across, tip to tip.",
+   "source": "Meganeura"
+  },
+  {
+   "year": -310000000,
+   "question": "Arthropleura could grow longer than a grown-up is tall. What was it?",
+   "answer": "A giant millipede",
+   "wrong": [
+    "A giant snake",
+    "A giant worm"
+   ],
+   "why": "It was a relative of millipedes, and one of the largest land arthropods ever.",
+   "source": "Arthropleura"
+  },
+  {
+   "year": -315000000,
+   "question": "Hylonomus is one of the oldest known reptiles. Where were its fossils found?",
+   "answer": "In fossil tree stumps",
+   "wrong": [
+    "Inside an iceberg",
+    "In a pyramid"
+   ],
+   "why": "The stumps are at Joggins in Nova Scotia, Canada.",
+   "source": "Hylonomus"
+  }
+ ],
+ "Permian": [
+  {
+   "year": -280000000,
+   "question": "What was Pangaea?",
+   "answer": "One giant continent",
+   "wrong": [
+    "A sea monster",
+    "A volcano"
+   ],
+   "why": "Most of Earth’s land was joined together in one supercontinent.",
+   "source": "Pangaea"
+  },
+  {
+   "year": -280000000,
+   "question": "Which of these is true about Dimetrodon, the animal with a sail on its back?",
+   "answer": "It lived before the dinosaurs",
+   "wrong": [
+    "It was a dinosaur",
+    "It could fly"
+   ],
+   "why": "Dimetrodon is closer to mammals than to dinosaurs. It died out about 40 million years before the first dinosaurs.",
+   "source": "Dimetrodon"
+  },
+  {
+   "year": -252000000,
+   "question": "What is the nickname of the huge extinction that ended the Permian?",
+   "answer": "The Great Dying",
+   "wrong": [
+    "The Big Freeze",
+    "The Long Sleep"
+   ],
+   "why": "It is the biggest extinction we know of. Most kinds of sea animal died out.",
+   "source": "Permian–Triassic extinction event"
+  },
+  {
+   "year": -252000000,
+   "question": "What do scientists think was the main cause of that extinction?",
+   "answer": "Huge volcanic eruptions",
+   "wrong": [
+    "Hunting by people",
+    "A very long night"
+   ],
+   "why": "The eruptions made the Siberian Traps. Their gases warmed the planet and harmed the seas.",
+   "source": "Permian–Triassic extinction event"
+  }
+ ],
+ "Triassic": [
+  {
+   "year": -230000000,
+   "question": "Which famous reptiles first appeared in the Triassic?",
+   "answer": "Dinosaurs",
+   "wrong": [
+    "Komodo dragons",
+    "Rattlesnakes"
+   ],
+   "why": "The oldest certain dinosaur fossils are about 230 million years old.",
+   "source": "Dinosaur"
+  },
+  {
+   "year": -231000000,
+   "question": "Eoraptor was a small early dinosaur. In which country was it found?",
+   "answer": "Argentina",
+   "wrong": [
+    "Egypt",
+    "Iceland"
+   ],
+   "why": "It lived about 231 million years ago and was only about a metre or so long.",
+   "source": "Eoraptor"
+  },
+  {
+   "year": -240000000,
+   "question": "Ichthyosaurs looked a bit like dolphins. What were they really?",
+   "answer": "Reptiles that lived in the sea",
+   "wrong": [
+    "Fish",
+    "Whales"
+   ],
+   "why": "They breathed air. Their ancestors were reptiles that lived on land.",
+   "source": "Ichthyosauria"
+  },
+  {
+   "year": -205000000,
+   "question": "About how big was Morganucodon, an early relative of mammals?",
+   "answer": "As big as a mouse or shrew",
+   "wrong": [
+    "As big as a horse",
+    "As big as an elephant"
+   ],
+   "why": "Morganucodon was tiny. Many early mammal relatives probably came out at night.",
+   "source": "Morganucodon"
+  }
+ ],
+ "Jurassic": [
+  {
+   "year": -150000000,
+   "question": "Archaeopteryx had feathers, teeth and a long bony tail. Which two groups does it link?",
+   "answer": "Dinosaurs and birds",
+   "wrong": [
+    "Fish and frogs",
+    "Whales and seals"
+   ],
+   "why": "It lived in what is now southern Germany about 150 million years ago.",
+   "source": "Archaeopteryx"
+  },
+  {
+   "year": -150000000,
+   "question": "What did Stegosaurus eat?",
+   "answer": "Plants",
+   "wrong": [
+    "Other dinosaurs",
+    "Fish"
+   ],
+   "why": "Stegosaurus was a plant eater. It had plates on its back and spikes on its tail.",
+   "source": "Stegosaurus"
+  },
+  {
+   "year": -150000000,
+   "question": "The Jurassic is named after something in Europe. What is it?",
+   "answer": "The Jura Mountains",
+   "wrong": [
+    "The River Jura",
+    "King Jura"
+   ],
+   "why": "The mountains are on the border of France and Switzerland. Limestone there dates from this time.",
+   "source": "Jurassic"
+  },
+  {
+   "year": -180000000,
+   "question": "What was happening to the giant continent Pangaea?",
+   "answer": "It was breaking apart",
+   "wrong": [
+    "It was sinking into space",
+    "It was turning into ice"
+   ],
+   "why": "Pangaea split into northern and southern lands. The Atlantic Ocean began to open.",
+   "source": "Jurassic"
+  }
+ ],
+ "Cretaceous": [
+  {
+   "year": -67000000,
+   "question": "Where did Tyrannosaurus rex live?",
+   "answer": "Western North America",
+   "wrong": [
+    "Australia",
+    "Antarctica"
+   ],
+   "why": "Its fossils come from western North America. At that time it was an island continent called Laramidia.",
+   "source": "Tyrannosaurus"
+  },
+  {
+   "year": -100000000,
+   "question": "Which plants spread widely in the Cretaceous?",
+   "answer": "Flowering plants",
+   "wrong": [
+    "Seaweeds",
+    "Cacti in pots"
+   ],
+   "why": "Flowering plants appeared, spread and became common. Before them, plants such as conifers and cycads ruled the land.",
+   "source": "Cretaceous"
+  },
+  {
+   "year": -90000000,
+   "question": "The Cretaceous gets its name from a kind of rock. Which one?",
+   "answer": "Chalk",
+   "wrong": [
+    "Gold",
+    "Lava"
+   ],
+   "why": "“Creta” is Latin for chalk. Tiny sea creatures left thick beds of it.",
+   "source": "Cretaceous"
+  },
+  {
+   "year": -66000000,
+   "question": "A huge asteroid hit Earth at the end of the Cretaceous. Where is its crater?",
+   "answer": "Chicxulub, Mexico",
+   "wrong": [
+    "Paris, France",
+    "Cairo, Egypt"
+   ],
+   "why": "The crater is buried under the Yucatán Peninsula. The impact is the main suspect in the end of the big dinosaurs.",
+   "source": "Chicxulub crater"
+  }
+ ],
+ "Paleogene": [
+  {
+   "year": -55000000,
+   "question": "Which animals spread and grew bigger after the giant dinosaurs had gone?",
+   "answer": "Mammals",
+   "wrong": [
+    "Trilobites",
+    "Ammonites"
+   ],
+   "why": "Mammals grew into many new kinds, from bats to early whales.",
+   "source": "Paleogene"
+  },
+  {
+   "year": -59000000,
+   "question": "Titanoboa lived in hot, wet forests in Colombia. What was it?",
+   "answer": "A giant snake",
+   "wrong": [
+    "A giant bird",
+    "A giant frog"
+   ],
+   "why": "It is one of the largest snakes ever found, at around 13 metres long.",
+   "source": "Titanoboa"
+  },
+  {
+   "year": -48000000,
+   "question": "Ambulocetus was an early whale with legs. What does its name mean?",
+   "answer": "Walking whale",
+   "wrong": [
+    "Singing fish",
+    "Angry cow"
+   ],
+   "why": "It lived in what is now Pakistan and could swim with its big back feet.",
+   "source": "Ambulocetus"
+  },
+  {
+   "year": -30000000,
+   "question": "Paraceratherium was one of the largest land mammals ever. Which living animals are its relatives?",
+   "answer": "Rhinoceroses",
+   "wrong": [
+    "Kangaroos",
+    "Bears"
+   ],
+   "why": "It was a rhino relative with no horn and a long neck for reaching leaves.",
+   "source": "Paraceratherium"
+  }
+ ],
+ "Neogene": [
+  {
+   "year": -10000000,
+   "question": "What was Megalodon?",
+   "answer": "A giant shark",
+   "wrong": [
+    "A giant whale",
+    "A giant crocodile"
+   ],
+   "why": "We know it mostly from its huge teeth. Sharks’ skeletons are soft and rarely turn into fossils.",
+   "source": "Megalodon"
+  },
+  {
+   "year": -3200000,
+   "question": "“Lucy” is a famous fossil of an early human relative. In which country was she found?",
+   "answer": "Ethiopia",
+   "wrong": [
+    "Norway",
+    "Japan"
+   ],
+   "why": "Lucy lived about 3.2 million years ago and walked on two legs.",
+   "source": "Lucy (Australopithecus)"
+  },
+  {
+   "year": -3660000,
+   "question": "At Laetoli in Tanzania, early human relatives left footprints. What kept the prints safe?",
+   "answer": "Volcanic ash",
+   "wrong": [
+    "Snow",
+    "Wet paint"
+   ],
+   "why": "They walked across damp ash that hardened. The prints are about 3.7 million years old.",
+   "source": "Laetoli"
+  },
+  {
+   "year": -7000000,
+   "question": "Which kind of landscape spread around the world in the Neogene?",
+   "answer": "Grasslands",
+   "wrong": [
+    "Coral deserts",
+    "Cities"
+   ],
+   "why": "The world became cooler and drier, so grasslands spread and grazing animals did well.",
+   "source": "Neogene"
+  }
+ ],
+ "Quaternary": [
+  {
+   "year": -40000,
+   "question": "Which living animal is the woolly mammoth’s closest relative?",
+   "answer": "The Asian elephant",
+   "wrong": [
+    "The brown bear",
+    "The walrus"
+   ],
+   "why": "Ancient DNA shows the link. Mammoths had thick fur and small ears for the cold.",
+   "source": "Woolly mammoth"
+  },
+  {
+   "year": -298000,
+   "question": "On which continent did our own species, Homo sapiens, first appear?",
+   "answer": "Africa",
+   "wrong": [
+    "Antarctica",
+    "South America"
+   ],
+   "why": "Some of the oldest fossils are from Jebel Irhoud in Morocco. They are about 300,000 years old.",
+   "source": "Early modern human"
+  },
+  {
+   "year": -17000,
+   "question": "Which of these did Ice Age people paint in Lascaux Cave in France?",
+   "answer": "Animals",
+   "wrong": [
+    "Houses",
+    "Boats"
+   ],
+   "why": "The cave has hundreds of painted animals, such as horses, deer and aurochs.",
+   "source": "Lascaux"
+  },
+  {
+   "year": -20000,
+   "question": "Ice sheets locked up so much water that the sea dropped. What appeared between Asia and North America?",
+   "answer": "Dry land you could walk on",
+   "wrong": [
+    "A stone bridge",
+    "A chain of castles"
+   ],
+   "why": "This land is called Beringia. The Bering Sea covers much of it today.",
+   "source": "Beringia"
+  }
+ ],
+ "Stone Age": [
+  {
+   "year": -9000,
+   "question": "What big change in getting food began in the Fertile Crescent?",
+   "answer": "People started farming",
+   "wrong": [
+    "People opened shops",
+    "People used tractors"
+   ],
+   "why": "People there began to grow wheat and barley and to keep sheep and goats.",
+   "source": "Fertile Crescent"
+  },
+  {
+   "year": -9000,
+   "question": "Göbekli Tepe has tall stone pillars. What shape are many of them?",
+   "answer": "Like a letter T",
+   "wrong": [
+    "Like a star",
+    "Like a ball"
+   ],
+   "why": "The site is in Türkiye. Many of its T-shaped pillars are carved with animals.",
+   "source": "Göbekli Tepe"
+  },
+  {
+   "year": -7000,
+   "question": "How did people usually get into their homes at Çatalhöyük?",
+   "answer": "Through a hole in the roof",
+   "wrong": [
+    "Through a tunnel",
+    "Through a castle gate"
+   ],
+   "why": "The houses were packed side by side, so people walked over the roofs and climbed down ladders.",
+   "source": "Çatalhöyük"
+  },
+  {
+   "year": -6000,
+   "question": "Maize, or corn, was first grown by farmers from a wild grass. In which country today?",
+   "answer": "Mexico",
+   "wrong": [
+    "Russia",
+    "Egypt"
+   ],
+   "why": "Farmers in southern Mexico slowly changed a grass called teosinte into maize.",
+   "source": "Maize"
+  }
+ ],
+ "Bronze Age": [
+  {
+   "year": -3000,
+   "question": "Bronze is a mixture of metals. What is it mostly made from?",
+   "answer": "Copper with some tin",
+   "wrong": [
+    "Gold with some iron",
+    "Silver with some lead"
+   ],
+   "why": "Bronze is harder than copper alone, so it made better tools.",
+   "source": "Bronze"
+  },
+  {
+   "year": -2560,
+   "question": "The Great Pyramid of Giza was built as a tomb. For whom?",
+   "answer": "Pharaoh Khufu",
+   "wrong": [
+    "Tutankhamun",
+    "Cleopatra"
+   ],
+   "why": "It was built about 4,600 years ago, more than 1,200 years before Tutankhamun.",
+   "source": "Great Pyramid of Giza"
+  },
+  {
+   "year": -2500,
+   "question": "Mohenjo-daro was a great city of the Indus Valley. Where is it today?",
+   "answer": "Pakistan",
+   "wrong": [
+    "Spain",
+    "Peru"
+   ],
+   "why": "It had planned streets, brick houses and covered drains about 4,500 years ago.",
+   "source": "Mohenjo-daro"
+  },
+  {
+   "year": -1200,
+   "question": "In Shang China, what did people carve questions on to ask about the future?",
+   "answer": "Animal bones and turtle shells",
+   "wrong": [
+    "Glass windows",
+    "Paper books"
+   ],
+   "why": "These “oracle bones” carry the oldest known Chinese writing.",
+   "source": "Oracle bone"
+  }
+ ],
+ "Iron Age": [
+  {
+   "year": -776,
+   "question": "By tradition, which sports event began in Greece in 776 BCE?",
+   "answer": "The Olympic Games",
+   "wrong": [
+    "The World Cup",
+    "The Tour de France"
+   ],
+   "why": "The games were held at Olympia to honour the god Zeus.",
+   "source": "Ancient Olympic Games"
+  },
+  {
+   "year": -1000,
+   "question": "The Phoenicians were sea traders. What useful idea did they help to spread?",
+   "answer": "An alphabet",
+   "wrong": [
+    "The telephone",
+    "Paper money"
+   ],
+   "why": "The Greeks adapted it, and our own letters come from theirs.",
+   "source": "Phoenician alphabet"
+  },
+  {
+   "year": -730,
+   "question": "Kings from Kush, in today’s Sudan, took over a famous neighbour. Which one?",
+   "answer": "Egypt",
+   "wrong": [
+    "China",
+    "Britain"
+   ],
+   "why": "They ruled Egypt as pharaohs, the 25th Dynasty.",
+   "source": "Twenty-fifth Dynasty of Egypt"
+  },
+  {
+   "year": -575,
+   "question": "What colour were the shiny bricks of Babylon’s Ishtar Gate?",
+   "answer": "Blue",
+   "wrong": [
+    "Pink",
+    "White"
+   ],
+   "why": "King Nebuchadnezzar II ordered the gate. It was decorated with dragons, bulls and lions.",
+   "source": "Ishtar Gate"
+  }
+ ],
+ "Classical Antiquity": [
+  {
+   "year": -438,
+   "question": "The Parthenon in Athens was a temple. For which goddess?",
+   "answer": "Athena",
+   "wrong": [
+    "Isis",
+    "Freya"
+   ],
+   "why": "Work began in 447 BCE, and the building was complete by 438 BCE.",
+   "source": "Parthenon"
+  },
+  {
+   "year": -210,
+   "question": "Whose tomb does China’s Terracotta Army guard?",
+   "answer": "The first emperor, Qin Shi Huang",
+   "wrong": [
+    "Genghis Khan",
+    "Marco Polo"
+   ],
+   "why": "There are thousands of life-sized clay soldiers. Farmers found them in 1974.",
+   "source": "Terracotta Army"
+  },
+  {
+   "year": 79,
+   "question": "Which volcano buried the Roman town of Pompeii in 79 CE?",
+   "answer": "Mount Vesuvius",
+   "wrong": [
+    "Mount Fuji",
+    "Mount Everest"
+   ],
+   "why": "Ash and pumice covered the town, so streets, homes and wall paintings survived.",
+   "source": "Pompeii"
+  },
+  {
+   "year": -240,
+   "question": "Eratosthenes compared shadows in Egypt. What did he work out?",
+   "answer": "The size of the Earth",
+   "wrong": [
+    "The age of the Sun",
+    "The speed of light"
+   ],
+   "why": "He used the angle of the Sun in two places and the distance between them.",
+   "source": "Eratosthenes"
+  }
+ ],
+ "Medieval": [
+  {
+   "year": 1066,
+   "question": "Which battle does the Bayeux Tapestry show?",
+   "answer": "The Battle of Hastings",
+   "wrong": [
+    "The Battle of Waterloo",
+    "The Battle of Marathon"
+   ],
+   "why": "It tells how William of Normandy defeated King Harold in 1066.",
+   "source": "Bayeux Tapestry"
+  },
+  {
+   "year": 1215,
+   "question": "What did Magna Carta say about the king of England?",
+   "answer": "He had to obey the law too",
+   "wrong": [
+    "He could never be old",
+    "He owned the Moon"
+   ],
+   "why": "King John agreed to it at Runnymede in 1215.",
+   "source": "Magna Carta"
+  },
+  {
+   "year": 1324,
+   "question": "Mansa Musa ruled Mali in West Africa. What did he give away on his journey to Mecca?",
+   "answer": "Gold",
+   "wrong": [
+    "Snow",
+    "Tea"
+   ],
+   "why": "In Cairo he gave away so much gold that its value is said to have dropped.",
+   "source": "Mansa Musa"
+  },
+  {
+   "year": 1300,
+   "question": "Who were the first people to settle in New Zealand?",
+   "answer": "Voyagers from Polynesia",
+   "wrong": [
+    "Sailors from Spain",
+    "Farmers from France"
+   ],
+   "why": "They crossed the Pacific in canoes. Their descendants are the Māori.",
+   "source": "New Zealand"
+  }
+ ],
+ "Early Modern": [
+  {
+   "year": 1610,
+   "question": "What did Galileo see moving around Jupiter with his telescope?",
+   "answer": "Moons",
+   "wrong": [
+    "Aeroplanes",
+    "Rings of fire"
+   ],
+   "why": "He found four large moons in 1610. It showed that not everything circles the Earth.",
+   "source": "Galilean moons"
+  },
+  {
+   "year": 1632,
+   "question": "Why was the Taj Mahal built?",
+   "answer": "As a tomb for an empress",
+   "wrong": [
+    "As a railway station",
+    "As a fort for pirates"
+   ],
+   "why": "Shah Jahan had it built in Agra, India, for his wife Mumtaz Mahal.",
+   "source": "Taj Mahal"
+  },
+  {
+   "year": 1522,
+   "question": "What did the ship Victoria finish in 1522?",
+   "answer": "The first voyage around the world",
+   "wrong": [
+    "The first trip to the Moon",
+    "The first race across Africa"
+   ],
+   "why": "Ferdinand Magellan led the fleet, but died on the way. Juan Sebastián Elcano brought the ship home.",
+   "source": "Magellan expedition"
+  },
+  {
+   "year": 1783,
+   "question": "In 1783 the Montgolfier brothers sent three animals up in a hot-air balloon. Which ones?",
+   "answer": "A sheep, a duck and a rooster",
+   "wrong": [
+    "A cat, a dog and a goldfish",
+    "Three elephants"
+   ],
+   "why": "The animals landed safely. People flew in a balloon later that year.",
+   "source": "Montgolfier brothers"
+  }
+ ],
+ "Modern": [
+  {
+   "year": 1969,
+   "question": "Who was the first person to walk on the Moon?",
+   "answer": "Neil Armstrong",
+   "wrong": [
+    "Yuri Gagarin",
+    "Amelia Earhart"
+   ],
+   "why": "He stepped out on 20 July 1969, US time, on the Apollo 11 mission.",
+   "source": "Apollo 11"
+  },
+  {
+   "year": 1898,
+   "question": "What did Marie and Pierre Curie discover in 1898?",
+   "answer": "Polonium and radium",
+   "wrong": [
+    "Oxygen and gold",
+    "Penicillin"
+   ],
+   "why": "They are two radioactive elements. Marie Curie went on to win two Nobel Prizes.",
+   "source": "Marie Curie"
+  },
+  {
+   "year": 1903,
+   "question": "What did the Wright brothers do in 1903?",
+   "answer": "Flew a powered aeroplane",
+   "wrong": [
+    "Climbed Mount Everest",
+    "Invented the bicycle"
+   ],
+   "why": "Their first flight lasted 12 seconds at Kitty Hawk, North Carolina, in the USA.",
+   "source": "Wright Flyer"
+  },
+  {
+   "year": 1893,
+   "question": "In 1893, which was the first self-governing country to let women vote in national elections?",
+   "answer": "New Zealand",
+   "wrong": [
+    "France",
+    "Switzerland"
+   ],
+   "why": "Kate Sheppard and others gathered thousands of names on petitions.",
+   "source": "Women's suffrage in New Zealand"
+  }
+ ]
+}
