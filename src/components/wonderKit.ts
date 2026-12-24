@@ -43,10 +43,12 @@ export class Kit {
   private bins = new Map<Finish, THREE.BufferGeometry[]>();
 
   /** Add a geometry (any three.js primitive), placed by `m`, in one colour.
-   * `shade(triIndex, centroid)` may vary the colour per triangle (0.8-1.2). */
+   * `shade(triIndex, centroid)` may vary the colour per triangle: one factor
+   * (0.8-1.2), or one factor per channel [r, g, b] where the HUE itself varies
+   * (Petra's banded sandstone). */
   add(
     geo: THREE.BufferGeometry, color: THREE.ColorRepresentation, finish: Finish = 'matte',
-    m?: THREE.Matrix4, shade?: (tri: number, c: THREE.Vector3) => number,
+    m?: THREE.Matrix4, shade?: (tri: number, c: THREE.Vector3) => number | readonly [number, number, number],
   ): void {
     let g = geo.index ? geo.toNonIndexed() : geo.clone();
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
@@ -62,17 +64,18 @@ export class Kit {
     tmpC.set(color);
     const c = new THREE.Vector3();
     for (let t = 0; t < n / 3; t++) {
-      let s = 1;
+      let sr = 1, sg = 1, sb = 1;
       if (shade) {
         c.set(0, 0, 0);
         for (let v = 0; v < 3; v++) c.add(new THREE.Vector3().fromBufferAttribute(pos, t * 3 + v));
         c.multiplyScalar(1 / 3);
-        s = shade(t, c);
+        const s = shade(t, c);
+        [sr, sg, sb] = typeof s === 'number' ? [s, s, s] : s;
       }
       for (let v = 0; v < 3; v++) {
-        col[(t * 3 + v) * 3] = Math.min(1, tmpC.r * s);
-        col[(t * 3 + v) * 3 + 1] = Math.min(1, tmpC.g * s);
-        col[(t * 3 + v) * 3 + 2] = Math.min(1, tmpC.b * s);
+        col[(t * 3 + v) * 3] = Math.min(1, tmpC.r * sr);
+        col[(t * 3 + v) * 3 + 1] = Math.min(1, tmpC.g * sg);
+        col[(t * 3 + v) * 3 + 2] = Math.min(1, tmpC.b * sb);
       }
     }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));

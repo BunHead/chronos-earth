@@ -52,6 +52,12 @@ The Ming Great Wall's line (public/data/ming-great-wall.json)
   scripts/fetch-ming-great-wall.py.
   Open Database License (ODbL) — SHARE-ALIKE, like the borders above.
 
+The Sydney Opera House model's plan (src/lib/operaHouseDims.ts and
+public/models/opera-house-site.glb)
+  Podium outline and shell positions from OpenStreetMap, © OpenStreetMap
+  contributors, https://www.openstreetmap.org/copyright, read from the
+  Overture Maps Foundation's copy. Open Database License (ODbL).
+
 Globe imagery
   Natural Earth II, bundled with CesiumJS. Natural Earth is public domain.
   Satellite imagery is served live by Esri (© Esri, Maxar, Earthstar

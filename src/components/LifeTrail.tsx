@@ -16,11 +16,24 @@ export interface Stop {
 }
 
 const files = import.meta.glob<Stop[]>('../data/trails/*.json', { eager: true, import: 'default' });
-const people = Object.entries(catalog).map(([id, person]) => ({
+// Earliest birth first, whatever order the catalog lists them in.
+export const people = Object.entries(catalog).map(([id, person]) => ({
   ...person, id, stops: files[`../data/trails/${id}.json`],
-}));
+})).sort((a, b) => a.start - b.start);
 
-const timelineLabel = (year: number) => formatTime(yearToYearsBP(year));
+const yearLabel = (year: number) => formatTime(yearToYearsBP(year));
+
+// Where to point the camera for a whole trail. One view cannot hold a voyage
+// around the world, so those open on the birthplace.
+export function trailCentre(stops: Stop[]) {
+  const middle = (axis: 'lat' | 'lon') => {
+    const values = stops.map(stop => stop[axis]);
+    return { mid: (Math.min(...values) + Math.max(...values)) / 2, span: Math.max(...values) - Math.min(...values) };
+  };
+  const lon = middle('lon');
+  return lon.span > 150 ? { lat: stops[0].lat, lon: stops[0].lon } : { lat: middle('lat').mid, lon: lon.mid };
+}
+
 
 // Spread same-year landfalls over the final year of a leg. These fractions
 // describe animation progress, not inferred dates.
@@ -115,16 +128,15 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
     <label>{textMode ? 'Life Trails' : 'Person'}
       <select ref={picker} value={selected?.id ?? ''} onChange={e => open(e.target.value)}>
         {textMode && <option value="">Choose a person</option>}
-        {Object.entries(catalog).map(([key, person]) =>
-          <option key={key} value={key}>{person.name}</option>)}
+        {people.map(({ id: key, name }) => <option key={key} value={key}>{name}</option>)}
       </select>
     </label>
     {selected && <>
       <div role="status" aria-atomic="true">
         {active ? <>
-            <strong>{active.approximate && 'c. '}{active.year < 0 ? timelineLabel(active.year) : active.year} · {active.place}</strong>
+            <strong>{active.approximate && 'c. '}{yearLabel(active.year)} · {active.place}</strong>
             <p><b>{active.evidence}</b> {active.label}</p>
-            Stop {index + 1} of {stops.length} · {active.year === rounded ? "Timeline" : "Last known stop by"} {timelineLabel(rounded)}
+            Stop {index + 1} of {stops.length} · {active.year === rounded ? "Timeline" : "Last known stop by"} {yearLabel(rounded)}
           </> : 'Outside this lifetime. Play to start at birth.'}
       </div>
       {stops.length > 0 && <div className="trail-actions">

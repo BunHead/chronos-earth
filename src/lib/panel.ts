@@ -180,6 +180,11 @@ export function monumentModelForName(name: string): string | null {
   // Before the Mesoamerican row, which used to swallow Angkor and turn a Khmer
   // temple-mountain into a Maya platform — which is why it was suppressed.
   if (/angkor/.test(n)) return 'angkor';
+  // Named icons with their own model: exact names only, so the Taj Mahal
+  // Palace Hotel or another town's acropolis never borrows one.
+  if (/^(the )?parthenon$|^acropolis of athens$/.test(n.trim())) return 'parthenon';
+  if (/^(the )?taj mahal$/.test(n.trim())) return 'taj-mahal';
+  if (/^al[- ]?khazneh/.test(n.trim())) return 'khazneh';
   // Mesopotamian temple-mountains, before the Mesoamerican row below claims
   // them: a ziggurat is buttressed mud brick with a triple stair, not a Maya
   // platform. Eridu, Ur, Uruk, Nippur, Lagash all resolve here.
@@ -289,7 +294,7 @@ export function monumentModelForName(name: string): string | null {
   // Sydney Opera House — SYDNEY-specific: the sails are unmistakably Sydney's, so
   // a bare "opera house" (London's neoclassical Royal Opera House, Vienna's, …)
   // must NOT be dressed in them — it gets no 3D, per "prefer none to a wrong one".
-  if (/sydney opera/.test(n)) return 'opera-house';
+  if (/sydney opera/.test(n)) return 'opera-house-site';
   // Machu Picchu — the citadel ITSELF (its model is surveyed in true metres on
   // the ridge). The 'Historic Sanctuary of Machu Picchu' pin sits 6.7 km away
   // and must not wear the citadel.

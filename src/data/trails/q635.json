@@ -1,0 +1,175 @@
+[
+  {
+    "year": -69,
+    "lat": 31.2,
+    "lon": 29.9,
+    "place": "Alexandria",
+    "label": "Born into the Ptolemaic dynasty, Greek-speaking rulers of Egypt, in 70 or 69 BCE.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra",
+    "approximate": true
+  },
+  {
+    "year": -51,
+    "lat": 25.62,
+    "lon": 32.54,
+    "place": "Hermonthis (Armant)",
+    "label": "Began her reign with a voyage towards this temple town near Thebes to install a new sacred bull.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -48,
+    "lat": 33.51,
+    "lon": 36.29,
+    "place": "Roman Syria",
+    "label": "Raised an army here after her brother’s court forced her out; Damascus marks the province because her exact base is not recorded.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -48,
+    "lat": 31.04,
+    "lon": 32.55,
+    "place": "Pelusium",
+    "label": "Camped outside the city with her army when her brother’s forces blocked the road to Alexandria.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -48,
+    "lat": 31.2,
+    "lon": 29.9,
+    "place": "Alexandria",
+    "label": "Met Julius Caesar and won his support in the war against her brother Ptolemy XIII.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -46,
+    "lat": 41.89,
+    "lon": 12.47,
+    "place": "Rome",
+    "label": "Stayed at Caesar’s villa as an allied ruler, and was in the city when he was assassinated in 44 BCE.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -44,
+    "lat": 31.2,
+    "lon": 29.9,
+    "place": "Alexandria",
+    "label": "Returned to Egypt after leaving Rome in about mid-April, a month after Caesar’s murder.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -41,
+    "lat": 36.92,
+    "lon": 34.89,
+    "place": "Tarsus",
+    "label": "Sailed up the river Cydnus to meet Mark Antony and entertained him aboard her royal ship.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -41,
+    "lat": 31.2,
+    "lon": 29.9,
+    "place": "Alexandria",
+    "label": "Hosted Antony, who had come to Egypt at her invitation by November.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -37,
+    "lat": 36.2,
+    "lon": 36.15,
+    "place": "Antioch",
+    "label": "Brought her three-year-old twins to Antony, who saw them here for the first time.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra",
+    "approximate": true
+  },
+  {
+    "year": -36,
+    "lat": 33.72,
+    "lon": 35.43,
+    "place": "Leukokome, near Beirut",
+    "label": "Brought money and clothing to Antony’s battered army after its failed Parthian campaign; the harbour’s site is approximate.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra",
+    "approximate": true
+  },
+  {
+    "year": -34,
+    "lat": 31.2,
+    "lon": 29.9,
+    "place": "Alexandria",
+    "label": "Antony proclaimed her children rulers of eastern lands in a ceremony known as the Donations of Alexandria.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -32,
+    "lat": 37.94,
+    "lon": 27.34,
+    "place": "Ephesus",
+    "label": "Supplied 200 of the ships Antony gathered for the coming war with Octavian.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -32,
+    "lat": 37.98,
+    "lon": 23.73,
+    "place": "Athens",
+    "label": "Persuaded Antony to divorce Octavia, the sister of his rival Octavian.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -31,
+    "lat": 38.93,
+    "lon": 20.74,
+    "place": "Actium",
+    "label": "Commanded 60 ships in the sea battle that Octavian’s fleet won on 2 September.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -31,
+    "lat": 31.33,
+    "lon": 27.22,
+    "place": "Paraetonium",
+    "label": "Landed in Egypt with Antony after the defeat and sailed on alone to Alexandria.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  },
+  {
+    "year": -30,
+    "lat": 31.2,
+    "lon": 29.9,
+    "place": "Alexandria",
+    "label": "Died by suicide in August at the age of 39, after which Egypt became a Roman province.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Cleopatra",
+    "url": "https://en.wikipedia.org/wiki/Cleopatra"
+  }
+]

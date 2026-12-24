@@ -3648,7 +3648,7 @@ a.credit-link:focus-visible {
   color: #f4c58e;
 }
 .atlantis-vision.on .atlantis-toggle {
-  background: #c8692f;
+  background: #a04c1c; /* 5.9:1 with white (AA) */
   color: #fff;
 }
 .atlantis-label {

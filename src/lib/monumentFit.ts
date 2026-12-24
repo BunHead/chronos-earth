@@ -11,6 +11,8 @@ import MESO_TEMPLES from '../data/meso-temples.json';
 import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
 import { HADDON_FIT_WIDTH_M } from './haddonFit';
 import { HW_FIT_WIDTH_M } from './hwStages';
+import { ANGKOR, KHAZNEH, PARTHENON, TAJ } from './iconDims';
+import { OPERA_FIT } from './operaHouseDims';
 import {
   AMPH_EARTH, AMPH_ELJEM, AMPH_NIMES, BENT, CASTLE, CESTIUS, DJOSER, HILLFORT, MEROE, PYRAMID_GENERIC, RED,
   ROMAN_FORT, SACRE_COEUR, genericPyramidWidth,
@@ -83,7 +85,8 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   { match: 'pyramid of the sun', widthM: 220 },
   { match: 'teotihuac', widthM: 220 },
   { match: 'colosseum', widthM: 190 },
-  { match: 'parthenon', widthM: 70, facingDeg: 0 }, // long axis E–W on the Acropolis; model long axis=local X, so θ=0 lays it E–W (facing 90 wrongly ran it N–S)
+  // Its long axis points to bearing 77.1° (OpenStreetMap), not due east.
+  { match: 'parthenon', widthM: PARTHENON.extentM, facingDeg: PARTHENON.facingDeg },
   { match: 'notre-dame', widthM: 130, facingDeg: 242.5 }, // Captain's globe eyeball 2026-07-12: 30° clockwise from 270 overshot by 2–3°, eased back
   { match: 'notre dame', widthM: 130, facingDeg: 242.5 }, // Captain's globe eyeball 2026-07-12: matches the hyphenated entry above
   // The Paris trio. Bearings READ off geo calibration plan-renders 2026-07-12:
@@ -99,8 +102,8 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   { match: 'louvre', widthM: 300, facingDeg: 262.5 },
   { match: 'hagia sophia', widthM: 82 },
   { match: 'pantheon', widthM: 44 },
-  { match: 'taj mahal', widthM: 95 },
-  { match: 'angkor wat', widthM: 200, facingDeg: 270 }, // Angkor Wat faces west
+  { match: 'taj mahal', widthM: TAJ.extentM, facingDeg: TAJ.facingDeg }, // with its mosque and guest house
+  { match: 'angkor wat', widthM: ANGKOR.extentM, facingDeg: ANGKOR.facingDeg }, // Angkor Wat faces west
   { match: 'borobudur', widthM: 123 },
   // Eridu's ziggurat platform is about 61 m × 46 m; the model carries the tell
   // it stands on as well, so the fit is set to the mound, not the brickwork.
@@ -115,6 +118,7 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   // the model's own span: the citadel, its terraces and the forested fall
   // around them run 560 m north–south.
   { match: 'machu picchu', widthM: 560, facingDeg: 0 },
+  { match: 'khazneh', widthM: KHAZNEH.extentM, facingDeg: KHAZNEH.facingDeg },
   { match: 'petra', widthM: 40 },
   { match: 'karnak', widthM: 200 },
   { match: 'abu simbel', widthM: 38, facingDeg: 90 }, // the great temple faces east
@@ -129,15 +133,17 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   { match: 'the shard', widthM: 55 }, // rotationally near-symmetric — facing immaterial
   { match: '30 st mary axe', widthM: 50 },
   { match: 'gherkin', widthM: 50 },
-  // Sydney Opera House on Bennelong Point (southern hemisphere). Facing READ off
-  // the geo plan-render on the real footprint 2026-07-12: the sails open to the
-  // harbour (~NNE) so the Monumental Steps / front (+Z) face the land ~SSW.
-  { match: 'sydney opera', widthM: 185, facingDeg: 205 },
-  { match: 'opera house', widthM: 185, facingDeg: 205 },
+  // Sydney Opera House: authored north-up on its OSM plan (operaHouse.ts).
+  { match: 'sydney opera', ...OPERA_FIT },
 ];
 
 // Per-archetype fallback: a typical real footprint (m) and a default facing.
 const BY_MODEL: Record<string, MonumentFit> = {
+  // Four world icons in true metres (lib/iconDims.ts): scale 1 on the globe.
+  parthenon: { widthM: PARTHENON.extentM, facingDeg: PARTHENON.facingDeg },
+  angkor: { widthM: ANGKOR.extentM, facingDeg: ANGKOR.facingDeg },
+  'taj-mahal': { widthM: TAJ.extentM, facingDeg: TAJ.facingDeg },
+  khazneh: { widthM: KHAZNEH.extentM, facingDeg: KHAZNEH.facingDeg },
   tpillars: { widthM: 30, facingDeg: 0 },
   stonehenge: { widthM: 110, facingDeg: 0 },
   // Authored in true metres (stonehengeSite.ts), so widthM = the exported
@@ -196,9 +202,9 @@ const BY_MODEL: Record<string, MonumentFit> = {
   // (lines, scarp and hills overlay), giving the published ~66 m wingspan.
   'nazca-hummingbird-scan': { widthM: 121.812, facingDeg: 0 },
   // Plato's Atlantis, imagined (components/atlantisCity.ts): TRUE scale — the
-  // exported footprint is 2491.1 units of 10 m. facingDeg −90 turns the
-  // canal (local +Z) to bearing 270°: due west, toward the Atlantic.
-  rings: { widthM: 24911, facingDeg: -90 },
+  // footprint of both builds is 2349.5 units of 10 m (2 × PLAIN_R). facingDeg
+  // −90 turns the canal (local +Z) to bearing 270°: due west, toward the Atlantic.
+  rings: { widthM: 23495, facingDeg: -90 },
   // Seven Wonders of the Ancient World — real footprints (m) of what stood.
   // The Hanging Gardens (components/hangingGardens.ts), a representation in
   // true metres: Diodorus' 4 plethra (120 m) on a 128 m ground slab.
@@ -327,7 +333,7 @@ const BY_MODEL: Record<string, MonumentFit> = {
   'great-wall-yumenguan': { widthM: 240, facingDeg: 0 },
   'great-wall': { widthM: 671.926, facingDeg: 0 }, // the ridge strip, authored north-up (the wall runs SW-NE)
   'forbidden-city': { widthM: 1150.45, facingDeg: 0 }, // the whole palace: the north moat's far bank to the Meridian Gate's wing pavilions, north-up
-  'opera-house': { widthM: 185, facingDeg: 205 }, // sails open to the harbour NNE; steps/front face the land SSW
+  'opera-house-site': { ...OPERA_FIT }, // the OSM plan, north-up (operaHouse.ts)
   // Whole-site temples (src/data/meso-temples.json): authored in true metres
   // with the stair at +Z, so width = their own footprint and θ = 180 − bearing.
   ...Object.fromEntries(

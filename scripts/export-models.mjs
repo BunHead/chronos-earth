@@ -36,7 +36,11 @@ const FLEET = [
   // The true-metre Colosseum (components/colosseum.ts): this is what the
   // Colosseum pin uses. 'amphitheatre' stays for other amphitheatres.
   ['colosseum', 'Colosseum'],
-  ['greek-temple', 'Parthenon'],
+  ['greek-temple', 'Greek temple'],
+  // Four world icons in true metres (lib/iconDims.ts); 'angkor' is below.
+  ['parthenon', 'Parthenon'],
+  ['taj-mahal', 'Taj Mahal'],
+  ['khazneh', 'Al-Khazneh'],
   ['stonehenge', 'Stonehenge'],
   // Stonehenge as a whole site over time, true metres (stonehengeSite.ts).
   ['stonehenge-site', 'Stonehenge'],
@@ -105,7 +109,7 @@ const FLEET = [
   ['tower-of-london', 'Tower of London'],
   ['shard', 'The Shard'],
   ['gherkin', '30 St Mary Axe (The Gherkin)'],
-  ['opera-house', 'Sydney Opera House'],
+  ['opera-house-site', 'Sydney Opera House'],
   ['machu-picchu', 'Machu Picchu'],
   ['terracotta-army', 'Terracotta Army'],
   ['edinburgh-castle', 'Edinburgh Castle'],
@@ -150,7 +154,7 @@ const RUINS = [
   // curated placement uses it. Its -ruin and -b30/-b60/-b90 files retired
   // Dec 2026 with the remake, 28 pieces back to the fleet budget.)
   ['colosseum', 'Colosseum'],
-  ['greek-temple', 'Parthenon'],
+  ['parthenon', 'Parthenon'],
   ['stonehenge', 'Stonehenge'],
   ['stonehenge-site', 'Stonehenge'],
   ['machu-picchu', 'Machu Picchu'],
@@ -208,6 +212,10 @@ const BUILD_STAGES = [
   // · b65 Wren's footings 1675 · b75 choir 1697 · '' dome 1710, today
   ['st-pauls-site', "St Paul's Cathedral", [10, 25, 40, 50, 60, 65, 75]],
   ['colosseum', 'Colosseum', [30, 60, 90]],
+  // World icons: one stage each of the work going up (dates in STAGE_TABLE).
+  ['parthenon', 'Parthenon', [40]],
+  ['angkor', 'Angkor Wat', [40]],
+  ['taj-mahal', 'Taj Mahal', [40]],
   // (The impact's five frames — b15/b30/b50/b72 + base — are built
   // procedurally by scripts/build-impact-crater.mjs, 16 Oct 2026.)
   // Eridu's temple levels — only those with a plan distinct enough to build:

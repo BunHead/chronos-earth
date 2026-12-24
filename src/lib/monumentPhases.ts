@@ -373,10 +373,30 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
   {
     match: 'parthenon',
     phases: [
-      { fromYear: -447, yearLabel: '447 BCE', label: 'Temple of Athena', model: 'greek-temple',
-        note: 'Raised on the Acropolis at the height of Athens — a Doric temple to the goddess Athena.' },
-      { fromYear: 1687, yearLabel: '1687', label: 'The explosion', model: 'greek-temple', state: 'ruin',
-        note: 'A Venetian mortar struck the Ottoman gunpowder stored inside; the blast tore the temple apart. It has stood a ruin ever since.' },
+      { fromYear: -447, yearLabel: '447 BCE', label: 'Being built', model: 'parthenon', build: 0.4,
+        note: 'Work began in 447 BCE, at the height of Athens. This is a picture of the work; how far it had got in any one year is not known.' },
+      { fromYear: -438, yearLabel: '438 BCE', label: 'Temple of Athena', model: 'parthenon', build: 1,
+        note: 'A Doric temple to the goddess Athena on the Acropolis, dedicated in 438 BCE. The carving went on until 432 BCE. The paint colours are a best guess.' },
+      { fromYear: 1687, yearLabel: '1687', label: 'The explosion', model: 'parthenon', state: 'ruin',
+        note: 'A Venetian mortar struck the Ottoman gunpowder stored inside; the blast tore the temple apart. It has stood a ruin ever since. Shown as it is today, with the restorers’ new marble.' },
+    ],
+  },
+  {
+    match: 'angkor wat',
+    phases: [
+      { fromYear: 1113, yearLabel: 'from 1113', label: 'Being built', model: 'angkor', build: 0.4,
+        note: 'King Suryavarman II began the temple early in his reign. This is a picture of the work; how far it had got in any one year is not known.' },
+      { fromYear: 1150, yearLabel: 'c. 1150', label: 'The temple-mountain', model: 'angkor', build: 1,
+        note: 'Built for the god Vishnu, and later a Buddhist temple. Its five towers stand for the peaks of Mount Meru, home of the gods. Unusually, it faces west.' },
+    ],
+  },
+  {
+    match: 'taj mahal',
+    phases: [
+      { fromYear: 1632, yearLabel: '1632', label: 'Being built', model: 'taj-mahal', build: 0.4,
+        note: 'The emperor Shah Jahan began the tomb for his wife Mumtaz Mahal, who had died in 1631. This is a picture of the work: brick inside, white marble outside, and a long earth ramp.' },
+      { fromYear: 1648, yearLabel: '1648', label: 'The tomb complete', model: 'taj-mahal', build: 1,
+        note: 'The tomb was finished in 1648 and the buildings and garden round it about five years later. The mosque is on the west; its twin on the east is there for balance.' },
     ],
   },
   {

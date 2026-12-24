@@ -16,8 +16,11 @@
 
 /** How far the vision raises the sea, metres vs today. */
 export const ATLANTIS_SEA_M = 200;
-/** Framing width (m) for the dive onto the city: rings, canal and some sea. */
-export const ATLANTIS_VIEW_M = 5000;
+/** Framing width (m) for the dive onto the city: close enough that the stepped
+ * rings, the bridges and the first bends of the canal read as architecture. */
+export const ATLANTIS_VIEW_M = 1700;
+/** Looking down at 30°, lower than most sites, so the terraces show their height. */
+export const ATLANTIS_PITCH_DEG = 30;
 /**
  * The sea levels to step through, from `from` to `to` in `steps` even steps
  * (rounded to whole metres, no repeats, ending exactly on `to`). Empty when
@@ -37,10 +40,15 @@ export function atlantisSeaSteps(from: number | null, to = ATLANTIS_SEA_M, steps
 }
 
 /**
- * THE ESTUARY — our own invention, NOT in Plato (the Captain, 15 Oct 2026:
- * "connect the canal to the actual raised sea"). Beyond the imagined harbour
- * sea round the city, a cheap tapering water ribbon draped on the real
- * terrain runs west to the real +200 m coast and fades into it.
+ * THE WATERWAY — the canal, its estuary and the link to the raised sea. One
+ * course, shared by the city model (components/atlantisCity.ts, out to about
+ * 11 km) and the ribbon draped on the real terrain (from there to the coast),
+ * so the two halves meet.
+ *
+ * Plato gives the canal's width (3 plethra, ~91 m) and length (50 stadia,
+ * ~9 km). Its bends, the lagoon it opens into and the whole estuary beyond are
+ * OUR OWN INVENTION, NOT in Plato (the Captain, 15 Oct 2026: "connect the
+ * canal to the actual raised sea").
  *
  * Coast measured on public/data/earth-elev-2048.png (ocean-connected flood
  * at +200 m): the nearest raised shore lies almost due west, at
@@ -50,45 +58,89 @@ export const RAISED_COAST = { lat: 21.006, lon: -13.271 } as const;
 const RICHAT = { lat: 21.124, lon: -11.396 } as const;
 const KM_PER_DEG_LAT = 111.32;
 const kmPerDegLon = (lat: number) => KM_PER_DEG_LAT * Math.cos((lat * Math.PI) / 180);
+const COAST_WEST = (RICHAT.lon - RAISED_COAST.lon) * kmPerDegLon(RICHAT.lat);
+const COAST_SOUTH = (RICHAT.lat - RAISED_COAST.lat) * KM_PER_DEG_LAT;
+/** Straight-line distance from the city to the raised coast, km. */
+export const COAST_KM = Math.hypot(COAST_WEST, COAST_SOUTH);
 
-export interface RibbonSegment {
-  /** Closed ring of [lon, lat] corners (4 points). */
-  ring: Array<[number, number]>;
-  /** 0..1 opacity — solid inland, fading out past the coast. */
-  alpha: number;
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** How far the waterway's middle has swung SOUTH of due west, in radians, at
+ * `km` from the city: straight out of the harbour, then easy river bends. */
+export function waterwayAngle(km: number): number {
+  if (km <= 2.6) return 0;
+  const drift = Math.atan2(COAST_SOUTH, COAST_WEST) * smooth(3, 14, km);
+  const swing = (0.3 * smooth(2.6, 6, km) + 2 * smooth(12, 70, km)) * (1 - smooth(COAST_KM - 45, COAST_KM, km));
+  return drift + (swing * Math.sin(2 * Math.PI * 2.4 * Math.log(1 + (km - 2.6) / 9))) / km;
 }
 
+// Width in km at each distance: Plato's canal, a lagoon at its mouth (the
+// imagined harbour sea), a narrow reach across the desert, a funnel at the coast.
+const WIDTHS: Array<[number, number]> = [
+  [3.4, 0.091], [5, 0.14], [7, 0.28], [9, 0.75], [11.5, 1.6], [13.5, 1.9], [18, 1],
+  [26, 0.4], [45, 0.26], [110, 0.4], [160, 2.2], [COAST_KM, 9], [COAST_KM + 18, 13],
+];
+/** Width of the open water, km, at `km` from the city. */
+export function waterwayWidth(km: number): number {
+  if (km <= WIDTHS[0][0]) return WIDTHS[0][1];
+  for (let i = 1; i < WIDTHS.length; i++) {
+    const [x1, w1] = WIDTHS[i];
+    const [x0, w0] = WIDTHS[i - 1];
+    if (km <= x1) return w0 * Math.pow(w1 / w0, smooth(x0, x1, km));
+  }
+  return WIDTHS[WIDTHS.length - 1][1];
+}
+
+export interface RibbonSegment {
+  /** Closed ring of [lon, lat] corners: down one bank, back up the other. */
+  ring: Array<[number, number]>;
+  /** 0..1 opacity — fading out past the coast. */
+  alpha: number;
+  /** The open water, or the wider damp margin that softens its edge. */
+  band: 'margin' | 'water';
+}
+
+/** Where the draped ribbon takes over, km: under the model's own opaque lagoon. */
+export const RIBBON_START_KM = 9.4;
+
 /**
- * The estuary as a handful of quads (fixed count, a few KB of geometry):
- * from inside the imagined harbour sea (20 km out, hidden under it) to
- * `overshootKm` past the raised coast, widening from `w0Km` to `w1Km`.
+ * The estuary beyond the model as a fixed handful of curved polygons (a few KB
+ * of geometry): `segments` lengths, each a faint wide margin with the water
+ * over it, running to `overshootKm` past the raised coast.
  */
-export function estuaryRibbon(segments = 10, w0Km = 0.8, w1Km = 14, startKm = 20, overshootKm = 18): RibbonSegment[] {
+export function estuaryRibbon(segments = 10, startKm = RIBBON_START_KM, overshootKm = 18, steps = 8): RibbonSegment[] {
   const n = Math.max(2, Math.min(24, Math.floor(segments)));
-  // Unit vector Richat → coast, in km.
   const kx = kmPerDegLon(RICHAT.lat);
-  const dx = (RAISED_COAST.lon - RICHAT.lon) * kx;
-  const dy = (RAISED_COAST.lat - RICHAT.lat) * KM_PER_DEG_LAT;
-  const L = Math.hypot(dx, dy);
-  const ux = dx / L, uy = dy / L;
-  const end = L + overshootKm;
-  const at = (s: number, side: number, w: number): [number, number] => {
-    const x = ux * s - uy * side * (w / 2);
-    const y = uy * s + ux * side * (w / 2);
-    return [RICHAT.lon + x / kx, RICHAT.lat + y / KM_PER_DEG_LAT];
-  };
-  const width = (s: number) => {
-    const t = (s - startKm) / (end - startKm);
-    return w0Km + (w1Km - w0Km) * t * t; // a funnel: slow at first, flaring at the mouth
+  // The last lengths lie past the coast, each fainter; the rest are even in log
+  // distance: short by the city, long by the sea.
+  const tail = Math.max(1, Math.round(n * 0.3));
+  const shore = 1 - tail / n;
+  const kmAt = (t: number) => (t <= shore
+    ? startKm * Math.pow(COAST_KM / startKm, t / shore)
+    : COAST_KM + ((t - shore) / (1 - shore)) * overshootKm);
+  const at = (km: number, side: number, widthKm: number): [number, number] => {
+    const a = waterwayAngle(km) + (side * widthKm) / 2 / km;
+    return [RICHAT.lon - (Math.cos(a) * km) / kx, RICHAT.lat - (Math.sin(a) * km) / KM_PER_DEG_LAT];
   };
   const out: RibbonSegment[] = [];
-  for (let i = 0; i < n; i++) {
-    const s0 = startKm + ((end - startKm) * i) / n;
-    const s1 = startKm + ((end - startKm) * (i + 1)) / n;
-    const mid = (s0 + s1) / 2;
-    // Solid until the coast, then fade into the real raised sea.
-    const alpha = mid <= L ? 0.85 : Math.max(0.1, 0.85 * (1 - (mid - L) / overshootKm));
-    out.push({ ring: [at(s0, -1, width(s0)), at(s1, -1, width(s1)), at(s1, 1, width(s1)), at(s0, 1, width(s0))], alpha });
+  for (const band of ['margin', 'water'] as const) {
+    for (let i = 0; i < n; i++) {
+      const kms = Array.from({ length: steps + 1 }, (_, k) => kmAt((i + k / steps) / n));
+      const width = (km: number) => waterwayWidth(km) * (band === 'margin' ? 1.35 : 1) + (band === 'margin' ? 0.25 : 0);
+      const mid = kmAt((i + 0.5) / n);
+      // Strong in the lagoon, thinning as it crosses the desert.
+      const base = (band === 'margin' ? 0.3 : 0.85) * (1 - 0.35 * smooth(12, 30, mid));
+      // Full strength to the coast, then fade into the real raised sea.
+      const alpha = mid <= COAST_KM ? base : Math.max(0.1, base * (1 - (mid - COAST_KM) / overshootKm));
+      out.push({
+        ring: [...kms.map((k) => at(k, -1, width(k))), ...[...kms].reverse().map((k) => at(k, 1, width(k)))],
+        alpha,
+        band,
+      });
+    }
   }
   return out;
 }
