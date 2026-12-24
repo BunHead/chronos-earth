@@ -1,5 +1,5 @@
 /** Device-local review and placement tools for the globe panel. */
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import {
   getLocalMaker,
   loadReview,
@@ -15,7 +15,9 @@ import {
 } from '../lib/review';
 import { applyLiveTransform, placementKeyFor } from '../lib/globeModels';
 import { sitePlanKeyFor, type SitePlan } from '../lib/sitePlan';
-import SiteBuilder from './SiteBuilder';
+
+// A workbench few visitors open, so it is not in the first download.
+const SiteBuilder = lazy(() => import('./SiteBuilder'));
 
 // One shared copy of the review file per app session.
 let shared: ReviewData | null = null;
@@ -133,7 +135,7 @@ export default function MakerRow({ reviewKey, place }: MakerRowProps) {
         />
       )}
       {building && place && (
-        <SiteBuilder
+        <Suspense fallback={<p role="status">Loading the site builder…</p>}><SiteBuilder
           siteKey={sitePlanKeyFor(placementKeyFor(place.model, place.lat, place.lon))}
           origin={{ lat: place.lat, lon: place.lon }}
           onStatus={setMsg}
@@ -141,7 +143,7 @@ export default function MakerRow({ reviewKey, place }: MakerRowProps) {
             const key = sitePlanKeyFor(placementKeyFor(place.model, place.lat, place.lon));
             persist(key, { siteplan: plan.parts.length ? plan : undefined });
           }}
-        />
+        /></Suspense>
       )}
     </div>
   );

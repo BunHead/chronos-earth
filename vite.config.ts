@@ -34,6 +34,30 @@ function deferCesiumScript(): Plugin {
   };
 }
 
+/** Fails the build if a heavy library slips back into the app's first download
+ * (index.html's entry and everything it imports statically). One stray import
+ * is enough to do it, and nothing on screen would show it. */
+function keepFirstLoadLight(): Plugin {
+  const HEAVY = /node_modules[\\/](three|astronomy-engine)[\\/]/;
+  return {
+    name: 'chronos-light-first-load',
+    generateBundle(_, bundle) {
+      const seen = new Set<string>();
+      const visit = (file: string) => {
+        const chunk = bundle[file];
+        if (seen.has(file) || chunk?.type !== 'chunk') return;
+        seen.add(file);
+        const heavy = Object.keys(chunk.modules).find((id) => HEAVY.test(id));
+        if (heavy) this.error(`${heavy} is in the first download (via ${file}). Load it with import() instead.`);
+        chunk.imports.forEach(visit);
+      };
+      for (const c of Object.values(bundle)) {
+        if (c.type === 'chunk' && c.isEntry && c.name === 'main') visit(c.fileName);
+      }
+    },
+  };
+}
+
 // `base: './'` makes all asset paths relative, which is what free hosts like
 // GitHub Pages need when the site lives in a subfolder.
 export default defineConfig(({ command }) => ({
@@ -42,7 +66,7 @@ export default defineConfig(({ command }) => ({
     __BUILD_ID__: JSON.stringify(VERSION.build),
     __BUILD_LABEL__: JSON.stringify(VERSION.label),
   },
-  plugins: [react(), cesium(), deferCesiumScript()],
+  plugins: [react(), cesium(), deferCesiumScript(), keepFirstLoadLight()],
   // Strip console.* and debugger statements from production builds only — dev
   // keeps them for debugging. Trims the app bundle and avoids console noise on
   // the deployed site.
@@ -67,6 +91,12 @@ export default defineConfig(({ command }) => ({
         manualChunks(id) {
           if (/node_modules[\\/](react-dom|react|scheduler)[\\/]/.test(id)) {
             return 'react-vendor';
+          }
+          // The Model Workshop's survey data, out of its code chunk. Only list
+          // files that import nothing: Rollup pulls a manual chunk's imports in
+          // with it, which could drag shared code (and three.js) into the app.
+          if (/[\\/](st-pauls-plan|tower-of-london-(plan|dates)|tower-bridge-plan|peverilGround|haddon(Plan|Ground)|machuPicchuSurvey)\.(json|ts)$/.test(id)) {
+            return 'workshop-surveys';
           }
         },
       },
