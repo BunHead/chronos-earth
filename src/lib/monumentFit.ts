@@ -11,6 +11,7 @@ import MESO_TEMPLES from '../data/meso-temples.json';
 import { PEVERIL_FIT_WIDTH_M } from './peverilFit';
 import { HADDON_FIT_WIDTH_M } from './haddonFit';
 import { HW_FIT_WIDTH_M } from './hwStages';
+import { ANGKOR, KHAZNEH, PARTHENON, TAJ } from './iconDims';
 import { OPERA_FIT } from './operaHouseDims';
 import {
   AMPH_EARTH, AMPH_ELJEM, AMPH_NIMES, BENT, CASTLE, CESTIUS, DJOSER, HILLFORT, MEROE, PYRAMID_GENERIC, RED,
@@ -84,7 +85,8 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   { match: 'pyramid of the sun', widthM: 220 },
   { match: 'teotihuac', widthM: 220 },
   { match: 'colosseum', widthM: 190 },
-  { match: 'parthenon', widthM: 70, facingDeg: 0 }, // long axis E–W on the Acropolis; model long axis=local X, so θ=0 lays it E–W (facing 90 wrongly ran it N–S)
+  // Its long axis points to bearing 77.1° (OpenStreetMap), not due east.
+  { match: 'parthenon', widthM: PARTHENON.extentM, facingDeg: PARTHENON.facingDeg },
   { match: 'notre-dame', widthM: 130, facingDeg: 242.5 }, // Captain's globe eyeball 2026-07-12: 30° clockwise from 270 overshot by 2–3°, eased back
   { match: 'notre dame', widthM: 130, facingDeg: 242.5 }, // Captain's globe eyeball 2026-07-12: matches the hyphenated entry above
   // The Paris trio. Bearings READ off geo calibration plan-renders 2026-07-12:
@@ -100,8 +102,8 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   { match: 'louvre', widthM: 300, facingDeg: 262.5 },
   { match: 'hagia sophia', widthM: 82 },
   { match: 'pantheon', widthM: 44 },
-  { match: 'taj mahal', widthM: 95 },
-  { match: 'angkor wat', widthM: 200, facingDeg: 270 }, // Angkor Wat faces west
+  { match: 'taj mahal', widthM: TAJ.extentM, facingDeg: TAJ.facingDeg }, // with its mosque and guest house
+  { match: 'angkor wat', widthM: ANGKOR.extentM, facingDeg: ANGKOR.facingDeg }, // Angkor Wat faces west
   { match: 'borobudur', widthM: 123 },
   // Eridu's ziggurat platform is about 61 m × 46 m; the model carries the tell
   // it stands on as well, so the fit is set to the mound, not the brickwork.
@@ -116,6 +118,7 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
   // the model's own span: the citadel, its terraces and the forested fall
   // around them run 560 m north–south.
   { match: 'machu picchu', widthM: 560, facingDeg: 0 },
+  { match: 'khazneh', widthM: KHAZNEH.extentM, facingDeg: KHAZNEH.facingDeg },
   { match: 'petra', widthM: 40 },
   { match: 'karnak', widthM: 200 },
   { match: 'abu simbel', widthM: 38, facingDeg: 90 }, // the great temple faces east
@@ -136,6 +139,11 @@ const KNOWN: Array<{ match: string; widthM: number; facingDeg?: number }> = [
 
 // Per-archetype fallback: a typical real footprint (m) and a default facing.
 const BY_MODEL: Record<string, MonumentFit> = {
+  // Four world icons in true metres (lib/iconDims.ts): scale 1 on the globe.
+  parthenon: { widthM: PARTHENON.extentM, facingDeg: PARTHENON.facingDeg },
+  angkor: { widthM: ANGKOR.extentM, facingDeg: ANGKOR.facingDeg },
+  'taj-mahal': { widthM: TAJ.extentM, facingDeg: TAJ.facingDeg },
+  khazneh: { widthM: KHAZNEH.extentM, facingDeg: KHAZNEH.facingDeg },
   tpillars: { widthM: 30, facingDeg: 0 },
   stonehenge: { widthM: 110, facingDeg: 0 },
   // Authored in true metres (stonehengeSite.ts), so widthM = the exported

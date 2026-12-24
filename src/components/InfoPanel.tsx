@@ -13,6 +13,7 @@ import { peverilNote } from '../lib/peverilNote';
 import { haddonNote } from '../lib/haddonNote';
 import { hadriansWallNote } from '../lib/hadriansWallNote';
 import { whiteHouseNote } from '../lib/whiteHouseNote';
+import { iconNote } from '../lib/iconNote';
 import { operaHouseNote } from '../lib/operaHouseNote';
 import EvidenceLabel from './EvidenceLabel';
 import { landmarkNote } from '../lib/landmarkMesh';
@@ -437,10 +438,10 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
               </p>
             )}
             {(() => {
-              // Peveril Castle, Haddon Hall, the White House, the Opera House: what the model is,
-              // and its data credits as links. Full-strength text (no opacity), so
-              // it keeps AA contrast in every skin.
-              const pv = peverilNote(content.monument3d) ?? haddonNote(content.monument3d) ?? whiteHouseNote(content.monument3d) ?? hadriansWallNote(content.monument3d) ?? operaHouseNote(content.monument3d);
+              // Peveril Castle, Haddon Hall, the White House, Hadrian's Wall, the world icons and the
+              // Opera House: what the model is, and its data credits as links. Full-strength text (no
+              // opacity), so it keeps AA contrast in every skin.
+              const pv = peverilNote(content.monument3d) ?? haddonNote(content.monument3d) ?? whiteHouseNote(content.monument3d) ?? hadriansWallNote(content.monument3d) ?? iconNote(content.monument3d) ?? operaHouseNote(content.monument3d);
               return pv && (
                 <p className="model-credit peveril-note" style={{ fontSize: '0.75em', margin: '4px 0' }}>
                   {pv.text}{' '}Data:{' '}
