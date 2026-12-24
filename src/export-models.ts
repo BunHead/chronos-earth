@@ -26,6 +26,7 @@ import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { buildModel, ruinify, stoneMat } from './components/Monument3D';
 import { buildSiteFromPlan } from './lib/siteBake';
 import { parseSitePlan, siteGlbName } from './lib/sitePlan';
+import { siteCompletionFor } from './lib/siteCompletion';
 
 const params = new URLSearchParams(location.search);
 const model = params.get('model') || 'stonehenge';
@@ -67,13 +68,14 @@ async function bakeSite(key: string): Promise<void> {
     >;
     const plan = parseSitePlan(review[key]?.siteplan);
     if (!plan) throw new Error(`no usable site plan at "${key}"`);
-    const { group, partIndices, fromYear, toYear } = buildSiteFromPlan(plan, stoneMat);
+    const completion = siteCompletionFor(key, plan);
+    const { group, partIndices, fromYear, toYear } = buildSiteFromPlan(plan, stoneMat, completion);
     if (!partIndices.length) throw new Error(`"${key}" has no bakeable part — nothing to export`);
     group.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(group);
     const size = box.getSize(new THREE.Vector3());
     (window as unknown as { __siteName?: string }).__siteName = siteGlbName(key);
-    (window as unknown as { __siteMeta?: object }).__siteMeta = { partIndices, fromYear, toYear };
+    (window as unknown as { __siteMeta?: object }).__siteMeta = { partIndices, replaces: completion?.replaces, fromYear, toYear };
     // The bake is TRUE-SIZED, so the globe stands it at scale 1. The footprint
     // is still reported (and still real metres) so the manifest reads the same
     // as every other entry and a size regression is visible at a glance.
