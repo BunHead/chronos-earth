@@ -119,6 +119,14 @@ describe('aliasTier: a site found by another name', () => {
     expect(aliasTier(richat.aliases, 'atlantis')).toBe(0);
     expect(aliasTier(richat.aliases, 'atlan')).toBe(1);
   });
+  it('finds it as "Plato\'s Atlantis", however the apostrophe is typed', () => {
+    for (const q of ["plato's atlantis", 'plato’s atlantis', 'platos atlantis', 'plato atlantis']) expect(aliasTier(richat.aliases, q)).toBe(0);
+    expect(aliasTier(richat.aliases, "plato's at")).toBe(1);
+  });
+  it('but "plato" alone means the philosopher first', () => {
+    expect(aliasTier(richat.aliases, 'plato')).toBe(2);
+    expect(aliasTier(richat.aliases, 'richat')).toBe(-1);
+  });
   it('but not from a letter or two, nor for a site with no alias', () => {
     expect(aliasTier(richat.aliases, 'at')).toBe(-1);
     expect(aliasTier(undefined, 'atlantis')).toBe(-1);

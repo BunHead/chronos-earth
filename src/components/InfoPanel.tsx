@@ -18,10 +18,13 @@ import { operaHouseNote } from '../lib/operaHouseNote';
 import EvidenceLabel from './EvidenceLabel';
 import { landmarkNote } from '../lib/landmarkMesh';
 import { archetypeNote } from '../lib/archetypeNote';
+import AtlantisDelugeControls from './AtlantisDeluge';
+import type { AtlantisDeluge } from './useAtlantisDeluge';
 import { applyTone, type ToneId } from '../lib/tone';
 import { onEnterOrSpace } from '../lib/keyboard';
 import { fetchWikiSummary, pictureAlt, wikiImageTitleFor, wikiPageUrl } from '../lib/wikiImage';
 import CommanderFaces from './CommanderFaces';
+import PlatoWords from './PlatoWords';
 
 interface InfoPanelProps {
   year: number;
@@ -34,12 +37,15 @@ interface InfoPanelProps {
   onFly: (content: PanelContent) => void;
   onZoomToBattle: (battleId: string) => void;
   onViewMonument: (monument: NonNullable<PanelContent['monument3d']>) => void;
-  /** The Richat's "Plato's Atlantis, imagined" switch. */
-  atlantis?: { on: boolean; onToggle: (monument: NonNullable<PanelContent['monument3d']>) => void };
+  /** The Richat's "Plato's Atlantis, imagined" switch. `reveal` counts the
+   * times a search turned it on: the panel then scrolls to it. */
+  atlantis?: { on: boolean; reveal: number; onToggle: (monument: NonNullable<PanelContent['monument3d']>) => void };
   /** The battle map, when this panel's battle is the one on the field.
    * Rendered inline here by default; `onPopOutMap` floats it instead. */
   battleMap?: ReactNode;
   onPopOutMap?: () => void;
+  /** The Atlantis vision's six-stage destruction (shown only while it is on). */
+  deluge?: AtlantisDeluge;
 }
 
 function LinkList({ links }: { links: ExternalLink[] }) {
@@ -145,7 +151,7 @@ function MergedRecords({ records, onZoom }: { records: MergedRecord[]; onZoom: (
   );
 }
 
-export default function InfoPanel({ trail, year, onSeekYear, content: rawContent, tone, onClose, onFly, onZoomToBattle, onViewMonument, atlantis, battleMap, onPopOutMap }: InfoPanelProps) {
+export default function InfoPanel({ trail, year, onSeekYear, content: rawContent, tone, onClose, onFly, onZoomToBattle, onViewMonument, atlantis, deluge, battleMap, onPopOutMap }: InfoPanelProps) {
   // Skeleton-loaded events arrive without their heavy fields (sides, deaths,
   // the war they belong to…). `content.hydrate` carries the source event; we
   // fetch its per-cell detail lazily and rebuild the panel when it lands. The
@@ -188,6 +194,16 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
   // User-chosen panel width (px), via the left-edge grab bar. Null = CSS default.
   const [panelWidth, setPanelWidth] = useState<number | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
+  const visionRef = useRef<HTMLDivElement | null>(null);
+  const reveal = atlantis?.reveal;
+  useEffect(() => {
+    // Bring the switch and its disclaimer into the reader's view. Scrolls the
+    // panel only (scrollIntoView would also drag the page while it slides in),
+    // and stops clear of the view buttons that float over it on a phone.
+    const box = visionRef.current;
+    const scroller = box?.closest('.info-inner');
+    if (reveal && box && scroller) scroller.scrollTop += box.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 68;
+  }, [reveal]);
 
   // Drag the panel anywhere by its top pill. The panel normally slides in via
   // a CSS transform, so moving works by switching to explicit left/top — and
@@ -384,13 +400,14 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
               </p>
             )}
             {content.monument3d?.model === 'rings' && atlantis && (
-              <div className={`atlantis-vision${atlantis.on ? ' on' : ''}`}>
+              <div ref={visionRef} className={`atlantis-vision${atlantis.on ? ' on' : ''}`}>
                 <button
                   className="btn atlantis-toggle"
                   onClick={() => atlantis.onToggle(content.monument3d!)}
                 >
                   {atlantis.on ? '✕ Back to the real Richat' : "🏛 Plato's Atlantis, imagined"}
                 </button>
+                {atlantis.on && deluge && <AtlantisDelugeControls deluge={deluge} />}
                 <p className="atlantis-label">
                   <strong>A representation, not evidence.</strong> Imagined with AI logic and the best evidence we have,
                   following Plato's own description (<em>Timaeus</em> 24e–25d, <em>Critias</em> 113c–117e): rings of land
@@ -405,8 +422,8 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
                       larger than life so that they can be seen.{' '}
                       A ship channel runs through every ring to the citadel harbour, with a water gate at each one, so
                       that ships can sail between all the circles. Plato has roofed passages for a single ship.{' '}
-                      The northern rivers follow real valleys that are dry today, and the waterfalls stand where those
-                      valleys drop off the plateau rim. The outflow, as wide as the Nile, leaves south-west through a
+                      The northern rivers and the braided falls between them follow real valleys and gullies that are
+                      dry today, and the waterfalls stand where those drop off the plateau rim. The outflow, as wide as the Nile, leaves south-west through a
                       real groove in the outer ridge, runs down the east side of the raised plateau, wraps round its
                       southern tip and turns west.{' '}
                       <strong>The water in them is our own invention, not in Plato and not evidence.</strong>{' '}
@@ -416,6 +433,7 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
                     </>
                   )}
                 </p>
+                <PlatoWords />
               </div>
             )}
             {westminsterNote(content.monument3d) && (

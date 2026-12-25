@@ -16,9 +16,8 @@ import Timeline from './components/Timeline';
 import InfoPanel from './components/InfoPanel';
 import { useIntro } from './components/DeepTime';
 import { hasSeenIntro, markIntroSeen, shouldPlayIntro } from './lib/deepTime';
-import { HASTINGS_CENTRE, HASTINGS_MAP_ID } from './lib/hastings/mapScene';
 import { stageAtHour } from './lib/hastings/presentation';
-import { directedBattle, type DirectedBattle, type DirectedScene } from './lib/battleDirector';
+import { directedBattle, stageHour, type DirectedBattle, type DirectedScene } from './lib/battleDirector';
 import { isLite } from './lib/liteMode';
 import LayersPanel from './components/LayersPanel';
 import BattleHud from './components/BattleHud';
@@ -29,8 +28,10 @@ import AppMenu from './components/AppMenu';
 import CompassFrame from './components/CompassFrame';
 import WeatherOverlay from './components/WeatherOverlay';
 import SeaLevelFrame from './components/SeaLevelFrame';
+import { useAtlantisDeluge } from './components/useAtlantisDeluge';
+import { DELUGE_STAGES } from './lib/atlantisDeluge';
 import { ensurePlacement, setAtlantisVision } from './lib/globeModels';
-import { atlantisSeaSteps, ATLANTIS_PITCH_DEG, ATLANTIS_SEA_M, ATLANTIS_VIEW_M } from './lib/atlantisVision';
+import { atlantisInView, atlantisSeaSteps, ATLANTIS_PITCH_DEG, ATLANTIS_SEA_M, ATLANTIS_VIEW_M } from './lib/atlantisVision';
 import {
   showBattleOnGlobe,
   setGlobeBattlePhase,
@@ -375,10 +376,30 @@ export default function App() {
   const [skyOpen, setSkyOpen] = useState(false);
   const toggleSky = () => setSkyOpen(open => !open);
   const view = useGlobeView(skyOpen, toggleSky);
-  const immersiveBattle = view.immersive && globeBattle !== null;
+  // Entering fullscreen opens Sky & Weather ONCE, whatever is on the globe.
+  // Keyed to real fullscreen, not to `immersive`: restoring the controls under
+  // F11 is not leaving, so it must not reopen a panel the visitor closed.
+  const fullscreenRef = useRef(view.fullscreen);
+  fullscreenRef.current = view.fullscreen;
+  const skyAutoOpened = useRef(false);
+  const introDone = intro === null;
   useEffect(() => {
-    if (immersiveBattle) setSkyOpen(true);
-  }, [immersiveBattle]);
+    if (!view.fullscreen) skyAutoOpened.current = false;
+    else if (introDone && !skyAutoOpened.current) {
+      skyAutoOpened.current = true;
+      setSkyOpen(true);
+    }
+  }, [view.fullscreen, introDone]);
+  // The × and Escape remove the panel from under the keyboard: hand focus back
+  // to whichever control opens it again.
+  const closeSky = () => {
+    if (document.querySelector('.app-sky')?.contains(document.activeElement)) {
+      ['[data-sky-toggle]', '.app-menu-btn', '.view-controls button']
+        .flatMap((s) => Array.from(document.querySelectorAll<HTMLElement>(s)))
+        .find((el) => el.getClientRects().length > 0)?.focus();
+    }
+    setSkyOpen(false);
+  };
   // Refit whenever the header returns (including after Intro or Text view).
   const brandRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -412,7 +433,9 @@ export default function App() {
   // The floating frames over the globe (⋯ menu toggles): Weather & Sky for
   // everyone — it lights the REAL globe by the real sun — and the compass.
   // Escape closes Sky and Weather too (keyboard users have no other quick way out).
-  useEscape(() => setSkyOpen(false), skyOpen);
+  useEscape(closeSky, skyOpen);
+  // In fullscreen every other panel is hidden, so Escape must not go to one of them.
+  useEscape(closeSky, skyOpen && view.immersive);
   const [compassOpen, setCompassOpen] = useState(false);
   const [seaOpen, setSeaOpen] = useState(false);
   const [sky, setSky] = useState({
@@ -766,7 +789,7 @@ export default function App() {
   // to, so the dial always opens on a sensible local hour.
   const solarRefLonRef = useRef(viewCentre.lon);
   useEffect(() => {
-    if (skyOpen) solarRefLonRef.current = globeBattle?.view.id === HASTINGS_MAP_ID ? HASTINGS_CENTRE.lon : viewCentre.lon;
+    if (skyOpen) solarRefLonRef.current = globeBattle?.directed?.def.centre.lon ?? viewCentre.lon;
     // Deliberately NOT depending on viewCentre.lon: opening the frame is what
     // re-pins the reference, not every drag of the globe afterwards.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -851,8 +874,8 @@ export default function App() {
 
   // Both direct scrubbing and the dial's automatic clock drive the field.
   useEffect(() => {
-    if (!skyOpen || globeBattle?.view.id !== HASTINGS_MAP_ID) return;
-    const phase = stageAtHour(sky.solarHours);
+    if (!skyOpen || !globeBattle?.directed) return;
+    const phase = stageAtHour(sky.solarHours, globeBattle.directed.scene.stages.map(stageHour));
     if (phase === globeBattle.phase) return;
     setGlobeBattlePhase(globeBattle.view, phase);
     setGlobeBattle({ ...globeBattle, phase });
@@ -892,6 +915,8 @@ export default function App() {
   // then dives onto the city. Off, or leaving the site, hands the sea back
   // exactly as the visitor had it.
   const [atlantisOn, setAtlantisOn] = useState(false);
+  /** Bumped when a search turns the vision on, so the panel scrolls to it. */
+  const [atlantisReveal, setAtlantisReveal] = useState(0);
   /** The sea level the visitor last chose in the Sea level frame (null = today). */
   const userSeaRef = useRef<number | null>(null);
   const atlantisTimers = useRef<number[]>([]);
@@ -909,20 +934,21 @@ export default function App() {
     setIsPlaying(false);
     setAtlantisOn(true);
     setAtlantisVision(true);
-    const placedYear = ensurePlacement(m) ?? m.builtYear;
+    setYearsBP(yearToYearsBP(ensurePlacement(m) ?? DELUGE_STAGES[0].year));
     setShowSites(true);
-    if (placedYear != null && yearsBP > yearToYearsBP(placedYear)) setYearsBP(yearToYearsBP(placedYear));
     // High enough to see the Atlantic come in (the sea painting is a
     // world-scale layer, shown above ~300 km).
     globeRef.current?.flyTo(m.lon, m.lat, 3_000_000);
-    const lite = budgetTier() === 'software';
-    const steps = atlantisSeaSteps(userSeaRef.current, ATLANTIS_SEA_M, lite ? 1 : 8);
+    // One step, not a rising tide, on weak machines and for reduced motion.
+    const still = budgetTier() === 'software' || reducedMotion();
+    const steps = atlantisSeaSteps(userSeaRef.current, ATLANTIS_SEA_M, still ? 1 : 8);
     const STEP_MS = 550;
     const t0 = 2200;
     steps.forEach((sea, i) => {
       atlantisTimers.current.push(window.setTimeout(() => globeRef.current?.setManualSea(sea), t0 + i * STEP_MS));
     });
     atlantisTimers.current.push(window.setTimeout(() => {
+      atlantisTimers.current = [];
       globeRef.current?.flyToMonument(m.lon, m.lat, ATLANTIS_VIEW_M, ATLANTIS_PITCH_DEG);
     }, t0 + steps.length * STEP_MS + 1200));
   };
@@ -938,6 +964,21 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [panel, atlantisOn]);
   useEffect(() => () => clearAtlantisTimers(), []);
+  // Its destruction in six stages: the timeline, the panel's Play and stage
+  // buttons, the flood and the sky, all kept in step.
+  const deluge = useAtlantisDeluge({
+    on: atlantisOn, yearsBP, setYearsBP, sky, setSky,
+    stopTimeline: () => setIsPlaying(false),
+    solarLon: solarRefLonRef,
+    cameraFree: !timeRift,
+    settle: () => {
+      if (!atlantisTimers.current.length) return; // it has opened already
+      clearAtlantisTimers();
+      globeRef.current?.setManualSea(ATLANTIS_SEA_M);
+    },
+  });
+  // Its storm shows at any height the city does, with the dial open or shut.
+  const delugeNow = atlantisOn && atlantisInView(viewZoomTier, viewCentre) ? DELUGE_STAGES[deluge.stage] : null;
 
   // THE GLOBE IS THE BATTLEFIELD: nudge the timeline to the day, dive to
   // the real ground, and raise the armies where they actually fought.
@@ -974,7 +1015,8 @@ export default function App() {
       auto: false,
       temperature: seasonalTemperature(battle.lat, date),
     }));
-    setSkyOpen(true);
+    // In fullscreen it opened on the way in; if it is shut now, the visitor shut it.
+    if (!fullscreenRef.current) setSkyOpen(true);
   };
 
   // Move keyboard focus to the staged battle's title once its HUD is committed.
@@ -990,8 +1032,9 @@ export default function App() {
   const sceneStill = () => isLite() || reducedMotion();
   // The Sun stands where it did at the stage's local mean time on the day.
   const sceneLight = (def: DirectedBattle, scene: DirectedScene, index: number) => {
-    const [hour, minute] = scene.stages[index].time.split(':').map(Number);
-    const hours = hour + minute / 60;
+    const hours = stageHour(scene.stages[index]);
+    // The dial may already be open (fullscreen), pinned to somewhere else.
+    solarRefLonRef.current = def.centre.lon;
     setSky((current) => ({ ...current, date: def.skyDay, solarHours: hours, auto: false }));
     globeRef.current?.setSunLighting(true);
     globeRef.current?.setSunTime(def.skyDay, hours, def.centre.lon);
@@ -1005,7 +1048,7 @@ export default function App() {
       setIsPlaying(false);
       setYearsBP(yearToYearsBP(def.year));
       setZoomIdx(ZOOM_SPANS.length - 1);
-      setSkyOpen(false);
+      if (!fullscreenRef.current) setSkyOpen(false);
       closePanel();
       setBattleMapOpen(false);
       setBattleMapPopped(true);
@@ -1020,11 +1063,20 @@ export default function App() {
   };
 
   // Search picks: jump to a site or an era.
-  const handlePickSite = (site: AncientSite) => {
+  // Found by another name ("Atlantis" → the Richat)? Then show what was asked
+  // for: the imagined city, not just the landform with a switch to hunt for.
+  const handlePickSite = (site: AncientSite, viaAlias = false) => {
     setIsPlaying(false);
     setYearsBP(yearToYearsBP(site.builtYear));
     const content = siteToPanel(site);
     setPanel(content);
+    if (viaAlias && content.monument3d?.model === 'rings') {
+      setAtlantisReveal((n) => n + 1);
+      // Already on: the sea is up, so just return to the city.
+      if (atlantisOn) globeRef.current?.flyToMonument(site.lon, site.lat, ATLANTIS_VIEW_M, ATLANTIS_PITCH_DEG);
+      else startAtlantis(content.monument3d);
+      return;
+    }
     if (content.fly) globeRef.current?.flyTo(content.fly.lon, content.fly.lat, content.fly.altitude);
   };
 
@@ -1614,7 +1666,12 @@ export default function App() {
         </div>
       )}
       {skyOpen && (
-        <div className="app-sky"><Suspense fallback={null}>
+        // Escape inside the panel closes this panel, whatever opened after it.
+        <div className="app-sky" onKeyDown={(e) => {
+          if (e.key !== 'Escape' || e.defaultPrevented) return;
+          e.preventDefault();
+          closeSky();
+        }}><Suspense fallback={null}>
         <SkyDial
           date={sky.date}
           solarHours={sky.solarHours}
@@ -1626,7 +1683,7 @@ export default function App() {
           longitude={viewCentre.lon}
           timelineYear={Math.round(yearsBPToYear(yearsBP))}
           title="the globe"
-          onClose={() => setSkyOpen(false)}
+          onClose={closeSky}
           eclipsePlaying={eclipseSweep?.playing ?? false}
           eclipseObscuration={eclipseSweep?.obscuration ?? 0}
           canPlayEclipse={!!eclipseSweep}
@@ -1717,11 +1774,15 @@ export default function App() {
       )}
 
       {/* The dial's weather, painted over the air when you're down low. */}
+      {atlantisOn && <div className="atlantis-storm" aria-hidden="true" style={{ backgroundColor: delugeNow?.shade ?? 'transparent' }} />}
       <WeatherOverlay
         temperature={sky.temperature}
         cloud={sky.cloud}
-        active={skyOpen && !!viewRegion && viewRegion.n - viewRegion.s < 4}
-        reduceMotion={reduceMotion}
+        active={delugeNow ? delugeNow.rain : skyOpen && !!viewRegion && viewRegion.n - viewRegion.s < 4}
+        // Reduced motion still sees that it rains: one picture, nothing moving.
+        reduceMotion={reduceMotion && !delugeNow}
+        still={!!delugeNow && (reducedMotion() || deluge.weatherStill || deluge.mode === 'paused')}
+        bolts={!!delugeNow?.lightning}
       />
 
       {seaOpen && (
@@ -1774,6 +1835,7 @@ export default function App() {
         onSeekYear={year => seekEvent(yearToYearsBP(year))}
         content={panel}
         tone={tone}
+        deluge={deluge}
         onClose={showTrail ? trail.close : closePanel}
         onFly={(c) => {
           if (!c.fly) return;
@@ -1783,7 +1845,7 @@ export default function App() {
         }}
         onZoomToBattle={visitBattle}
         onViewMonument={visitMonument}
-        atlantis={{ on: atlantisOn, onToggle: (m) => (atlantisOn ? stopAtlantis() : startAtlantis(m)) }}
+        atlantis={{ on: atlantisOn, reveal: atlantisReveal, onToggle: (m) => (atlantisOn ? stopAtlantis() : startAtlantis(m)) }}
         // Only the panel for the battle actually on the field gets the map.
         battleMap={
           globeBattle && battleMapOpen && !battleMapPopped && panel?.battleId === globeBattle.id ? (

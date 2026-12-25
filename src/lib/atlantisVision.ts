@@ -14,6 +14,7 @@
  * the outflow that joins them to it are part of the imagined vision.
  */
 
+import { CHUTE_FALLS, CHUTES } from './atlantisChutes';
 import { FALLS, OUTFLOW, RIVERS, type Km } from './atlantisTerrain';
 
 /** How far the vision raises the sea, metres vs today. */
@@ -28,6 +29,13 @@ export const ATLANTIS_PITCH_DEG = 30;
 export const ATLANTIS_REVEAL_M = 420_000;
 /** …and is loaded a little before it can be seen. */
 export const ATLANTIS_LOAD_M = 450_000;
+
+/** Is the camera near enough for the vision's own weather? From street level to
+ * the whole landscape: below 1,200 km (the globe's zoom tier 3) with the ground
+ * under the camera within ~600 km. NOT the span of the visible rectangle, which
+ * balloons as soon as a tilted camera takes in the horizon. */
+export const atlantisInView = (zoomTier: number, under: { lon: number; lat: number }): boolean =>
+  zoomTier >= 3 && Math.hypot(under.lat - ATLANTIS_CENTRE.lat, under.lon - ATLANTIS_CENTRE.lon) < 6;
 
 /**
  * The sea levels to step through, from `from` to `to` in `steps` even steps
@@ -227,6 +235,25 @@ export function riverRibbons(): RibbonSegment[] {
   for (const f of FALLS) {
     const line = curve(f.steps.map(([e, n]): Km => [e, n]), 3);
     out.push({ ring: banks(line, (i) => 0.26 + (0.22 * i) / (line.length - 1)), alpha: 0.8, band: 'white' });
+  }
+  return out;
+}
+
+/** The braided chutes down the northern escarpment, between the westernmost
+ * river and the central one, with white water where each leaves the crest. Like
+ * the rivers they lie in real notches and gullies that are dry today. */
+export function chuteRibbons(): RibbonSegment[] {
+  const out: RibbonSegment[] = [];
+  for (const band of ['margin', 'water'] as const) {
+    for (const [name, pts] of Object.entries(CHUTES)) {
+      const braid = name.startsWith('braid');
+      const w = (i: number, n: number) => (braid ? 0.12 : 0.13 + (0.13 * i) / n);
+      out.push({ ring: banks(pts, (i) => w(i, pts.length - 1) * (band === 'margin' ? 1.6 : 1) + (band === 'margin' ? 0.12 : 0)), alpha: band === 'margin' ? 0.3 : 0.88, band });
+    }
+  }
+  for (const f of CHUTE_FALLS) {
+    const line = curve(f.steps.map(([e, n]): Km => [e, n]), 3);
+    out.push({ ring: banks(line, (i) => 0.18 + (0.14 * i) / (line.length - 1)), alpha: 0.8, band: 'white' });
   }
   return out;
 }
