@@ -26,7 +26,8 @@ export function useGlobeView(skyOpen: boolean, toggleSky: () => void) {
     };
   }, []);
 
-  const immersive = mode !== 'window' && !restored;
+  const fullscreen = mode !== 'window';
+  const immersive = fullscreen && !restored;
   const hidden = collapsed || immersive;
   async function toggle() {
     try {
@@ -59,9 +60,9 @@ export function useGlobeView(skyOpen: boolean, toggleSky: () => void) {
           </svg>
         )}
       </button>
-      {immersive && <button type="button" aria-expanded={skyOpen} onClick={toggleSky}>Sky &amp; Weather</button>}
+      {immersive && <button type="button" data-sky-toggle aria-expanded={skyOpen} onClick={toggleSky}>Sky &amp; Weather</button>}
       <span role="status">{message}</span>
     </div>
   );
-  return { controls, immersive, hidden };
+  return { controls, fullscreen, immersive, hidden };
 }

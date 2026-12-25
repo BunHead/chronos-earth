@@ -325,7 +325,8 @@
     {
       "id": "richat-structure",
       "name": "Richat Structure (Eye of the Sahara)",
-      "aliases": ["Atlantis"],
+      "aliases": ["Atlantis", "Plato's Atlantis", "Plato Atlantis"],
+      "aliasLabel": "Plato's Atlantis (imagined)",
       "category": "precursor-hypothesis",
       "lat": 21.124,
       "lon": -11.401,
