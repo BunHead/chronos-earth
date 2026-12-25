@@ -1,0 +1,43 @@
+/* The Atlantis deluge: its panel controls, the storm's darkness, the quake. */
+.deluge { margin: 10px 0 8px; padding-top: 8px; border-top: 1px solid rgba(224, 160, 90, 0.45); }
+.deluge h4 { margin: 0 0 8px; font-size: 1em; }
+.deluge .btn { min-height: 36px; }
+.deluge .deluge-play { background: #a04c1c; color: #fff; border-color: #d98a4a; font-weight: 600; } /* 5.9:1 */
+.deluge .btn[aria-pressed='true'],
+.deluge .btn[aria-current='step'] { background: #f4c58e; color: #20140a; border-color: #f4c58e; font-weight: 700; }
+.deluge-stages { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.deluge-stages .btn { min-width: 36px; padding: 0 8px; justify-content: center; }
+:root[data-phone] .deluge .btn { min-height: 44px; }
+:root[data-phone] .deluge-stages .btn { min-width: 44px; }
+/* Tall enough for the longest caption, so the buttons do not jump about. */
+.deluge-still { margin-top: 8px; }
+.deluge-now { min-height: 7em; margin-top: 8px; font-size: 0.86em; line-height: 1.45; }
+.deluge-now p { margin: 0 0 4px; }
+.deluge-note { margin: 8px 0 0; font-size: 0.8em; line-height: 1.45; }
+
+/* Over the globe, under every control: a dark storm must not dim the text. */
+.atlantis-storm { position: fixed; inset: 0; z-index: 5; pointer-events: none; transition: background-color 1.6s linear; }
+.atlantis-storm ~ .weather-overlay { z-index: 6; }
+:root[data-reduce-motion] .atlantis-storm { transition: none; }
+
+@keyframes atlantis-quake {
+  0%, 100% { transform: none; }
+  12% { transform: translate(-2px, 1px) scale(1.008); }
+  28% { transform: translate(3px, -2px) scale(1.008); }
+  44% { transform: translate(-3px, 2px) scale(1.008); }
+  60% { transform: translate(2px, 2px) scale(1.008); }
+  80% { transform: translate(-1px, -1px) scale(1.008); }
+}
+.globe.atlantis-quake { animation: atlantis-quake 0.5s linear 5; }
+:root[data-reduce-motion] .globe.atlantis-quake { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .atlantis-storm { transition: none; }
+  .globe.atlantis-quake { animation: none; }
+}
+
+/* On a narrow screen the panel covers the whole globe. While the vision is on
+   it gives up the top, so the flood can be seen as it plays. (Not on a short
+   screen, or zoomed in, where the text needs the room.) */
+@media (max-width: 760px) and (min-height: 640px) {
+  .info-panel:has(.deluge) { top: 36vh; }
+}
