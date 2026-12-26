@@ -4,6 +4,17 @@ import type { Stop } from './LifeTrail';
 
 // Original silhouettes. Keep the dark keyline and light ground over any imagery.
 export const vehicles: Record<string, string> = {
+  telescope: `<path d="M11 42l13-21 13 21M24 21v21" fill="none" stroke-width="4"/>
+    <g transform="rotate(-25 24 19)">
+      <path d="M4 16h16v6H4Z" fill="#72361c"/>
+      <path d="M13 14h27v10H13Z" fill="#d9a22b"/>
+      <path d="M35 12h6v14h-6ZM14 14v10" fill="#ffd573"/>
+    </g><circle cx="24" cy="23" r="3" fill="#bb3025"/>`,
+  'tesla-coil': `<path d="M19 14h10v24H19Z" fill="#c76432"/>
+    <path d="M19 21l10-2m-10 7 10-2m-10 7 10-2m-10 7 10-2"/>
+    <path d="M10 37h28v5H10Z" fill="#72361c"/>
+    <rect x="11" y="7" width="26" height="9" rx="4.5" fill="#a9c5da"/>
+    <path d="M12 12 4 23h6l-3 10 9-14h-6Zm24 0 8 11h-6l3 10-9-14h6Z" fill="#ffd573"/>`,
   junk: `<path d="M9 13l11-5v22H7q4-8 2-17M23 5l14 4q4 11 0 22H23Z" fill="#bb3025"/>
     <path d="M9 19h11M8 25h12m3-14h15M23 18h16M23 25h16" stroke="#ffd573"/>
     <path d="M4 32l5 3h27l8-6-4 13H11Z" fill="#72361c"/>`,

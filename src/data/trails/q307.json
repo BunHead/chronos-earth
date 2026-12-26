@@ -1,0 +1,122 @@
+[
+  {
+    "year": 1564,
+    "lat": 43.7167,
+    "lon": 10.4,
+    "place": "Pisa",
+    "label": "Born on 15 February. His father Vincenzo was a musician who experimented with the pitch of strings.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1574,
+    "lat": 43.78,
+    "lon": 11.25,
+    "place": "Florence",
+    "label": "Joined his family in Florence at the age of ten.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1581,
+    "lat": 43.71,
+    "lon": 10.4,
+    "place": "Pisa",
+    "label": "Enrolled at the university to study medicine. Mathematics soon caught his interest, and he later returned to teach it.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1592,
+    "lat": 45.41,
+    "lon": 11.89,
+    "place": "Padua",
+    "label": "Began teaching mathematics at the university. He stayed for 18 years and studied how objects move.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1609,
+    "lat": 45.44,
+    "lon": 12.33,
+    "place": "Venice",
+    "label": "Demonstrated his telescope to Venetian officials. It could bring distant ships into view long before the naked eye could see them.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1610,
+    "lat": 45.41,
+    "lon": 11.89,
+    "place": "Padua",
+    "label": "On 7 January he spotted three points of light near Jupiter. Over the following nights he worked out that four moons circled the planet.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galilean moons",
+    "url": "https://en.wikipedia.org/wiki/Galilean_moons"
+  },
+  {
+    "year": 1610,
+    "lat": 43.78,
+    "lon": 11.25,
+    "place": "Florence",
+    "label": "Returned to Tuscany as court mathematician and philosopher to Grand Duke Cosimo II.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1616,
+    "lat": 41.89,
+    "lon": 12.51,
+    "place": "Rome",
+    "label": "Cardinal Bellarmine warned him against holding or defending the idea that Earth moves around the Sun.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo affair",
+    "url": "https://en.wikipedia.org/wiki/Galileo_affair"
+  },
+  {
+    "year": 1632,
+    "lat": 43.78,
+    "lon": 11.25,
+    "place": "Florence",
+    "label": "His Dialogue appeared here. Three speakers debate whether Earth stands still or moves around the Sun.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Dialogue Concerning the Two Chief World Systems",
+    "url": "https://en.wikipedia.org/wiki/Dialogue_Concerning_the_Two_Chief_World_Systems"
+  },
+  {
+    "year": 1633,
+    "lat": 41.89,
+    "lon": 12.51,
+    "place": "Rome",
+    "label": "On 22 June the Inquisition forced him to renounce his support for a moving Earth. His sentence was commuted to house arrest.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo affair",
+    "url": "https://en.wikipedia.org/wiki/Galileo_affair"
+  },
+  {
+    "year": 1633,
+    "lat": 43.32,
+    "lon": 11.33,
+    "place": "Siena",
+    "label": "Spent several months under house arrest as a guest of Archbishop Ascanio Piccolomini.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo affair",
+    "url": "https://en.wikipedia.org/wiki/Galileo_affair"
+  },
+  {
+    "year": 1642,
+    "lat": 43.75,
+    "lon": 11.25,
+    "place": "Arcetri, near Florence",
+    "label": "Died on 8 January at his villa. During house arrest he had completed Two New Sciences, a book about motion and the strength of materials.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  }
+]

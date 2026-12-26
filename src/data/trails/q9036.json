@@ -1,0 +1,162 @@
+[
+  {
+    "year": 1856,
+    "lat": 44.5643,
+    "lon": 15.3181,
+    "place": "Smiljan",
+    "label": "Born on 10 July in what is now Croatia. His mother made tools for use around the home.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1862,
+    "lat": 44.55,
+    "lon": 15.37,
+    "place": "Gospić",
+    "label": "Moved here with his family when his father took up a post as a priest.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1870,
+    "lat": 45.49,
+    "lon": 15.55,
+    "place": "Karlovac",
+    "label": "Attended high school here. He later credited his physics teacher’s electrical demonstrations with sparking his curiosity.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1875,
+    "lat": 47.07,
+    "lon": 15.44,
+    "place": "Graz",
+    "label": "Studied engineering at the Austrian Polytechnic. A demonstration of a dynamo led him to question how motors were built.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1878,
+    "lat": 46.56,
+    "lon": 15.65,
+    "place": "Maribor",
+    "label": "Left his studies without a degree and found work here as a draftsman.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1880,
+    "lat": 50.09,
+    "lon": 14.42,
+    "place": "Prague",
+    "label": "Sat in on university lectures without formally enrolling.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1881,
+    "lat": 47.5,
+    "lon": 19.04,
+    "place": "Budapest",
+    "label": "Worked in telegraphy and helped get the new telephone exchange running.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1882,
+    "lat": 48.85,
+    "lon": 2.35,
+    "place": "Paris",
+    "label": "Joined the Continental Edison Company and worked on electric lighting systems.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1884,
+    "lat": 40.71,
+    "lon": -74.01,
+    "place": "New York City",
+    "label": "Crossed the Atlantic and took a job at the Edison Machine Works, repairing electrical equipment.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1888,
+    "lat": 40.44,
+    "lon": -80,
+    "place": "Pittsburgh",
+    "label": "Worked with Westinghouse engineers to adapt his alternating current motor for practical use.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1891,
+    "lat": 40.71,
+    "lon": -74.01,
+    "place": "New York City",
+    "label": "Demonstrated high-frequency currents in a lecture at Columbia College. He also became a US citizen that year.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1892,
+    "lat": 51.51,
+    "lon": -0.13,
+    "place": "London",
+    "label": "Showed British audiences how high-frequency currents could light glass tubes without a direct wire connection.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1893,
+    "lat": 41.85,
+    "lon": -87.65,
+    "place": "Chicago",
+    "label": "At the World’s Fair he used a rotating magnetic field to spin a copper egg until it stood on end.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Tesla's Egg of Columbus",
+    "url": "https://en.wikipedia.org/wiki/Tesla's_Egg_of_Columbus"
+  },
+  {
+    "year": 1899,
+    "lat": 38.83,
+    "lon": -104.82,
+    "place": "Colorado Springs",
+    "label": "Built an experimental station where a giant coil produced electrical discharges like lightning.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1901,
+    "lat": 40.95,
+    "lon": -72.9,
+    "place": "Wardenclyffe, Long Island",
+    "label": "Began building a wireless station with a tall tower. He hoped to send messages across the Atlantic.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Wardenclyffe Tower",
+    "url": "https://en.wikipedia.org/wiki/Wardenclyffe_Tower"
+  },
+  {
+    "year": 1943,
+    "lat": 40.75,
+    "lon": -73.99,
+    "place": "New Yorker Hotel, New York City",
+    "label": "Died on 7 January in room 3327 of the hotel where he had lived for years.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  }
+]

@@ -73,5 +73,15 @@
     "name": "Ibn Battuta",
     "start": 1304,
     "vehicle": "dhow"
+  },
+  "q307": {
+    "name": "Galileo Galilei",
+    "start": 1564,
+    "vehicle": "telescope"
+  },
+  "q9036": {
+    "name": "Nikola Tesla",
+    "start": 1856,
+    "vehicle": "tesla-coil"
   }
 }
