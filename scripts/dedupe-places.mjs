@@ -87,7 +87,7 @@ const CURATED_DROPS = new Map([
  * A note becomes the panel's "About the date", so a reader sees where a date
  * that differs from Wikidata came from.
  */
-const PERIOD_NOTE =
+export const PERIOD_NOTE =
   'The earliest date here is a period from the Pleiades gazetteer of ancient places, which records a settlement on this spot by then. It is not an exact founding year.';
 const RULED_6_OCT = 'the Captain\'s ruling, 6 Oct 2026 (docs/decisions)';
 const CURATED_DATES = new Map([
@@ -145,6 +145,11 @@ export const CURATED_FOLDS = new Map([
   // building date (AD 238); the Pleiades copy only the period start, 30 BC,
   // which is what the visitor read on the card (Dec 2026).
   ['pl136366606', 'q2914326'],
+  // Two Pleiades entries for one site, which the merge rules leave alone (Dec
+  // 2026). Tatev: the 850 row stays, since the other's 640 period start
+  // contradicts its own "ninth-century monastery". Coaña: the row with a
+  // description stays. The other Pleiades id is kept in `merged`.
+  ['pl874798111', 'pl71701517'], ['pl236435', 'pl565617320'],
   // A hand-added row and its Wikidata twin, both on the globe (data quality
   // round 4, Oct 2026). The curated row stays (it rides the headline tier)
   // and takes the Wikidata id; Leningrad's checked panel moves with it
@@ -196,7 +201,7 @@ export function recordOf(e) {
     id: e.id, name: e.name, startYear: e.startYear,
     ...(e.endYear !== undefined ? { endYear: e.endYear } : {}),
     lat: e.lat, lon: e.lon,
-    ...(e.wikiTitle ? { wikiTitle: e.wikiTitle } : {}),
+    ...(e.wikiTitle ?? e.wikiArticle ? { wikiTitle: e.wikiTitle ?? e.wikiArticle } : {}),
     source: SOURCE_OF(e.id),
   };
 }
@@ -417,6 +422,8 @@ async function main() {
     for (const k of ['wikidataId', 'wikiTitle', 'capitalOf']) {
       if (keep[k] === undefined && drop[k] !== undefined) keep[k] = drop[k];
     }
+    // A Pleiades twin's article moves too (fetch-pleiades keeps it: foldedArticle).
+    if (isPleiades(keep) && isPleiades(drop) && !keep.wikiArticle && drop.wikiArticle) keep.wikiArticle = drop.wikiArticle;
     addMerged(keep, drop);
     ruledOut.add(dropId);
     console.log(`  ${String(keep.name).slice(0, 28).padEnd(30)} keep ${keepId} · drop ${dropId} (his ruling)`);
@@ -452,6 +459,7 @@ async function main() {
       redated++;
     }
     if (ruling[2] && e.dateNote !== ruling[2]) e.dateNote = ruling[2];
+    if (ruling[2] === PERIOD_NOTE) e.dateApprox = 'period';
   }
   // Corrections where Wikidata itself is wrong (scripts/data/accuracy-fixes.json):
   // a pin hundreds of km out, a wrong year, a typo. Re-applied every run so
@@ -561,7 +569,10 @@ async function main() {
         const earliest = [keep, ...group].reduce((a, b) => ((b.startYear ?? Infinity) < (a.startYear ?? Infinity) ? b : a));
         if (earliest !== keep && !CURATED_DATES.has(keep.id) && earliest.startYear < keep.startYear) {
           keep.startYear = earliest.startYear;
-          if (isPleiades(earliest) && !keep.dateNote) keep.dateNote = PERIOD_NOTE;
+          if (isPleiades(earliest)) {
+            keep.dateNote ??= PERIOD_NOTE;
+            keep.dateApprox ??= 'period'; // the card then says so (lib/approxDate.ts)
+          }
           // An end before the new start would be nonsense: drop it.
           if (keep.endYear !== undefined && keep.endYear < keep.startYear) delete keep.endYear;
         }
