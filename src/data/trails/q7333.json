@@ -73,6 +73,58 @@
     "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
   },
   {
+    "year": 1407,
+    "lat": 32.06,
+    "lon": 118.8,
+    "place": "Nanjing",
+    "label": "Returned on 2 October with envoys from several kingdoms. Chen Zuyi was executed, and a second voyage was ordered the same month.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
+  },
+  {
+    "year": 1408,
+    "lat": 2.19,
+    "lon": 102.25,
+    "place": "Malacca",
+    "label": "A listed stop on the second voyage, where separate squadrons may have joined up again. The year is estimated.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
+    "approximate": true
+  },
+  {
+    "year": 1408,
+    "lat": 11.25,
+    "lon": 75.78,
+    "place": "Calicut (Kozhikode)",
+    "label": "The second voyage came to confirm a new king and set up a tablet marking ties with China. The year here is estimated from the sailing dates.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
+    "approximate": true
+  },
+  {
+    "year": 1409,
+    "lat": 4.03,
+    "lon": 100.55,
+    "place": "Pulau Sembilan, Malacca Strait",
+    "label": "Sent troops ashore to cut fragrant wood for incense, probably on the way home. His companion Fei Xin wrote that the islanders were astonished.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
+  },
+  {
+    "year": 1409,
+    "lat": 32.06,
+    "lon": 118.8,
+    "place": "Nanjing",
+    "label": "The fleet was home by the summer. It left again on a third voyage that autumn.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
+  },
+  {
     "year": 1410,
     "lat": 6.03,
     "lon": 80.22,
@@ -104,6 +156,17 @@
   },
   {
     "year": 1414,
+    "lat": 2.19,
+    "lon": 102.25,
+    "place": "Malacca",
+    "label": "Called at this growing port on the way west. The fleet had left the coast of China at the start of the year.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
+    "approximate": true
+  },
+  {
+    "year": 1414,
     "lat": 27.06,
     "lon": 56.46,
     "place": "Hormuz",
@@ -112,6 +175,36 @@
     "source": "Wikipedia · Ming treasure voyages",
     "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
     "approximate": true
+  },
+  {
+    "year": 1415,
+    "lat": 5.13,
+    "lon": 97.2,
+    "place": "Semudera, Sumatra",
+    "label": "Fought on the way home against Sekandar, who had seized the throne here. He was captured and taken to China.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
+  },
+  {
+    "year": 1415,
+    "lat": 32.06,
+    "lon": 118.8,
+    "place": "Nanjing",
+    "label": "Returned on 12 August. Envoys from 18 countries came to the Ming court after the voyage.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
+  },
+  {
+    "year": 1417,
+    "lat": 24.91,
+    "lon": 118.59,
+    "place": "Quanzhou, Fujian",
+    "label": "Burned incense and prayed for a safe fifth voyage on 31 May. A tablet in the city records the visit.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
   },
   {
     "year": 1419,
@@ -133,6 +226,47 @@
     "source": "Wikipedia · Ming treasure voyages",
     "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
     "approximate": true
+  },
+  {
+    "year": 1419,
+    "lat": 32.06,
+    "lon": 118.8,
+    "place": "Nanjing",
+    "label": "The fleet was back in China on 8 August, and its crews were rewarded. The marker shows its home base.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
+  },
+  {
+    "year": 1421,
+    "lat": 11.25,
+    "lon": 75.78,
+    "place": "Calicut (Kozhikode)",
+    "label": "A sixth voyage was ordered in March to take envoys home. The ships split into squadrons, and whether Zheng He came here himself is not certain.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
+    "approximate": true
+  },
+  {
+    "year": 1422,
+    "lat": 5.13,
+    "lon": 97.2,
+    "place": "Semudera, Sumatra",
+    "label": "The scattered squadrons met here again before sailing home. It is not certain that Zheng He was with them.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
+  },
+  {
+    "year": 1422,
+    "lat": 32.06,
+    "lon": 118.8,
+    "place": "Nanjing",
+    "label": "The fleet returned on 3 September. The emperor had paused the voyages, so the ships stayed to guard the city.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ming treasure voyages",
+    "url": "https://en.wikipedia.org/wiki/Ming_treasure_voyages"
   },
   {
     "year": 1424,

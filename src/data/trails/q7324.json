@@ -41,6 +41,16 @@
     "url": "https://en.wikipedia.org/wiki/James_Cook"
   },
   {
+    "year": 1758,
+    "lat": 45.89,
+    "lon": -59.99,
+    "place": "Louisbourg, Nova Scotia",
+    "label": "Took part in the capture of this French fortress. The next day he met the surveyor Samuel Holland, who taught him his mapping methods.",
+    "evidence": "Fact",
+    "source": "Wikipedia · James Cook",
+    "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
     "year": 1759,
     "lat": 46.81,
     "lon": -71.21,
@@ -112,6 +122,16 @@
   },
   {
     "year": 1770,
+    "lat": -10.73,
+    "lon": 142.4,
+    "place": "Possession Island",
+    "label": "Claimed the whole east coast for Britain on 22 August, although Aboriginal peoples already lived there. He then sailed west through the Torres Strait.",
+    "evidence": "Fact",
+    "source": "James Cook, Captain Cook's Journal During His First Voyage, ed. W. J. L. Wharton (1893) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/8106"
+  },
+  {
+    "year": 1770,
     "lat": -6.13,
     "lon": 106.81,
     "place": "Batavia (Jakarta)",
@@ -132,6 +152,16 @@
   },
   {
     "year": 1772,
+    "lat": 50.34,
+    "lon": -4.14,
+    "place": "Plymouth",
+    "label": "Sailed again on 13 July with two ships, Resolution and Adventure, to search the far south for an unknown continent.",
+    "evidence": "Fact",
+    "source": "James Cook, A Voyage Towards the South Pole and Round the World, vol. 1 (1777) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/15777"
+  },
+  {
+    "year": 1772,
     "lat": -33.92,
     "lon": 18.42,
     "place": "Cape Town",
@@ -147,8 +177,18 @@
     "place": "Antarctic Circle",
     "label": "Made the first recorded European crossing of the Antarctic Circle on 17 January.",
     "evidence": "Fact",
-    "source": "Wikipedia · James Cook",
-    "url": "https://en.wikipedia.org/wiki/James_Cook"
+    "source": "James Cook, A Voyage Towards the South Pole and Round the World, vol. 1 (1777) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/15777"
+  },
+  {
+    "year": 1773,
+    "lat": -45.77,
+    "lon": 166.59,
+    "place": "Dusky Sound, New Zealand",
+    "label": "Anchored on 26 March after 117 days at sea without once sighting land. The crew rested here and took on fresh water.",
+    "evidence": "Fact",
+    "source": "James Cook, A Voyage Towards the South Pole and Round the World, vol. 1 (1777) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/15777"
   },
   {
     "year": 1774,
@@ -157,8 +197,8 @@
     "place": "Farthest south",
     "label": "Reached latitude 71°10′ south in January before turning back.",
     "evidence": "Fact",
-    "source": "Wikipedia · James Cook",
-    "url": "https://en.wikipedia.org/wiki/James_Cook"
+    "source": "James Cook, A Voyage Towards the South Pole and Round the World, vol. 1 (1777) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/15777"
   },
   {
     "year": 1774,
@@ -171,14 +211,54 @@
     "url": "https://en.wikipedia.org/wiki/James_Cook"
   },
   {
+    "year": 1774,
+    "lat": -20.3,
+    "lon": 164.5,
+    "place": "Balade, New Caledonia",
+    "label": "Arrived in September, the first recorded European to reach the island. The crew watched an eclipse of the Sun from a small isle offshore.",
+    "evidence": "Fact",
+    "source": "James Cook, A Voyage Towards the South Pole and Round the World, vol. 2 (1777) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/15869"
+  },
+  {
     "year": 1775,
     "lat": -54.09,
     "lon": -37.13,
     "place": "South Georgia",
     "label": "Charted the coast in January and claimed the island for Britain.",
     "evidence": "Fact",
-    "source": "Wikipedia · James Cook",
-    "url": "https://en.wikipedia.org/wiki/James_Cook"
+    "source": "James Cook, A Voyage Towards the South Pole and Round the World, vol. 2 (1777) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/15869"
+  },
+  {
+    "year": 1775,
+    "lat": 50.75,
+    "lon": -1.14,
+    "place": "Spithead, Portsmouth",
+    "label": "Anchored on 30 July after more than three years away. The voyage had shown that no great continent lay in the milder southern seas.",
+    "evidence": "Fact",
+    "source": "James Cook, A Voyage Towards the South Pole and Round the World, vol. 2 (1777) · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/15869"
+  },
+  {
+    "year": 1776,
+    "lat": 50.34,
+    "lon": -4.14,
+    "place": "Plymouth",
+    "label": "Left on 12 July for a third voyage. The stated aim was to take Mai home to the Pacific, but the real goal was a North-West Passage.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Third voyage of James Cook",
+    "url": "https://en.wikipedia.org/wiki/Third_voyage_of_James_Cook"
+  },
+  {
+    "year": 1776,
+    "lat": -33.92,
+    "lon": 18.42,
+    "place": "Cape Town",
+    "label": "Anchored in Table Bay on 18 October and prepared Resolution for the long run across the southern Indian Ocean.",
+    "evidence": "Fact",
+    "source": "Andrew Kippis, Narrative of the Voyages Round the World, Performed by Captain James Cook · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/7777"
   },
   {
     "year": 1776,
@@ -189,6 +269,16 @@
     "evidence": "Fact",
     "source": "Wikipedia · James Cook",
     "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1777,
+    "lat": -21.21,
+    "lon": -175.15,
+    "place": "Tonga",
+    "label": "Stayed among the islands he called the Friendly Isles for between two and three months. The marker shows Tongatapu, the largest island.",
+    "evidence": "Fact",
+    "source": "Andrew Kippis, Narrative of the Voyages Round the World, Performed by Captain James Cook · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/7777"
   },
   {
     "year": 1777,
@@ -229,6 +319,16 @@
     "evidence": "Fact",
     "source": "Wikipedia · James Cook",
     "url": "https://en.wikipedia.org/wiki/James_Cook"
+  },
+  {
+    "year": 1778,
+    "lat": 53.87,
+    "lon": -166.54,
+    "place": "Unalaska, Aleutian Islands",
+    "label": "Anchored on 3 October to repair the ships after the ice. He met Russians based here, then sailed on the 26th to winter in Hawaiʻi.",
+    "evidence": "Fact",
+    "source": "Andrew Kippis, Narrative of the Voyages Round the World, Performed by Captain James Cook · Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/7777"
   },
   {
     "year": 1779,
