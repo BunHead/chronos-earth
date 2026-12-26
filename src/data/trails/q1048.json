@@ -1,0 +1,254 @@
+[
+  {
+    "year": -100,
+    "lat": 41.894,
+    "lon": 12.491,
+    "place": "Rome",
+    "label": "Born on 12 or 13 July into the Julii, an old noble family.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -81,
+    "lat": 39.108,
+    "lon": 26.555,
+    "place": "Mytilene, Lesbos",
+    "label": "Won the civic crown in a siege for saving a fellow Roman’s life.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -75,
+    "lat": 37.29,
+    "lon": 27.09,
+    "place": "Pharmacusa (Farmakonisi)",
+    "label": "Pirates captured him on his way to Rhodes. The Roman writer Suetonius says they held him for nearly forty days. The year is an estimate.",
+    "evidence": "Fact",
+    "source": "Suetonius, The Lives of the Twelve Caesars, trans. Alexander Thomson (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/6400",
+    "approximate": true
+  },
+  {
+    "year": -75,
+    "lat": 36.434,
+    "lon": 28.217,
+    "place": "Rhodes",
+    "label": "Went to study public speaking with Apollonius Molon. War soon interrupted his lessons.",
+    "evidence": "Fact",
+    "source": "Suetonius, The Lives of the Twelve Caesars, trans. Alexander Thomson (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/6400",
+    "approximate": true
+  },
+  {
+    "year": -69,
+    "lat": 36.5297,
+    "lon": -6.2927,
+    "place": "Gades (Cádiz), Spain",
+    "label": "As a junior official he is said to have sighed before a statue of Alexander, who had conquered the world by the same age. The meeting may be legend.",
+    "evidence": "Theory",
+    "source": "Suetonius, The Lives of the Twelve Caesars, trans. Alexander Thomson (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/6400"
+  },
+  {
+    "year": -63,
+    "lat": 41.8925,
+    "lon": 12.4853,
+    "place": "Rome",
+    "label": "Elected chief priest, a post he held for life.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -59,
+    "lat": 41.8925,
+    "lon": 12.4853,
+    "place": "Rome",
+    "label": "Served as consul. His alliance with Pompey and Crassus helped him force through land reform.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -58,
+    "lat": 46.2044,
+    "lon": 6.1432,
+    "place": "Geneva",
+    "label": "Broke down the bridge and built a wall to stop the Helvetii crossing Roman land. This began the Gallic Wars.",
+    "evidence": "Fact",
+    "source": "Julius Caesar, The Gallic War, trans. W. A. McDevitte and W. S. Bohn (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/10657"
+  },
+  {
+    "year": -58,
+    "lat": 46.923,
+    "lon": 4.037,
+    "place": "Near Bibracte, Gaul",
+    "label": "Defeated the Helvetii and sent the survivors home. The marker shows Bibracte, near the battlefield.",
+    "evidence": "Fact",
+    "source": "Julius Caesar, The Gallic War, trans. W. A. McDevitte and W. S. Bohn (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/10657"
+  },
+  {
+    "year": -55,
+    "lat": 50.43,
+    "lon": 7.46,
+    "place": "River Rhine, near Neuwied",
+    "label": "Built a timber bridge in ten days and crossed into Germany. The exact place is uncertain.",
+    "evidence": "Theory",
+    "source": "Julius Caesar, The Gallic War, trans. W. A. McDevitte and W. S. Bohn (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/10657"
+  },
+  {
+    "year": -55,
+    "lat": 51.2,
+    "lon": 1.4,
+    "place": "Kent coast, Britain",
+    "label": "Landed on an open beach after seeing defenders on the cliffs. The site was probably near Walmer or Deal.",
+    "evidence": "Theory",
+    "source": "Julius Caesar, The Gallic War, trans. W. A. McDevitte and W. S. Bohn (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/10657"
+  },
+  {
+    "year": -54,
+    "lat": 51.32,
+    "lon": 1.36,
+    "place": "Pegwell Bay, Kent",
+    "label": "Returned with a much larger army and fought his way past the Thames. A Roman ditch found nearby suggests he landed here.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Julius Caesar's invasions of Britain",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar's_invasions_of_Britain"
+  },
+  {
+    "year": -52,
+    "lat": 45.709,
+    "lon": 3.124,
+    "place": "Gergovia, Gaul",
+    "label": "Driven back by the Gallic leader Vercingetorix.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -52,
+    "lat": 47.537,
+    "lon": 4.5,
+    "place": "Alesia, Gaul",
+    "label": "Besieged Vercingetorix while a second Gallic army attacked from outside. His victory broke the revolt.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -49,
+    "lat": 44.093,
+    "lon": 12.396,
+    "place": "River Rubicon, Italy",
+    "label": "Crossed the border of Italy with one legion in January and began a civil war. Which modern river was the Rubicon is debated.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -49,
+    "lat": 40.6327,
+    "lon": 17.9418,
+    "place": "Brundisium (Brindisi)",
+    "label": "Arrived on 9 March, but Pompey escaped by sea to Greece.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Caesar's civil war",
+    "url": "https://en.wikipedia.org/wiki/Caesar's_civil_war"
+  },
+  {
+    "year": -49,
+    "lat": 41.6167,
+    "lon": 0.6333,
+    "place": "Ilerda (Lleida), Spain",
+    "label": "Defeated Pompey’s army in Spain during the summer.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Caesar's civil war",
+    "url": "https://en.wikipedia.org/wiki/Caesar's_civil_war"
+  },
+  {
+    "year": -48,
+    "lat": 41.323,
+    "lon": 19.441,
+    "place": "Dyrrhachium (Durrës)",
+    "label": "Tried to besiege Pompey, but Pompey broke out and forced him to retreat.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -48,
+    "lat": 39.4053,
+    "lon": 22.2808,
+    "place": "Pharsalus, Greece",
+    "label": "Won the decisive battle against Pompey on 9 August.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -48,
+    "lat": 31.2,
+    "lon": 29.9,
+    "place": "Alexandria, Egypt",
+    "label": "Arrived in October to learn that Pompey had been murdered. He sided with Cleopatra and withstood a siege.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -47,
+    "lat": 40.303,
+    "lon": 35.886,
+    "place": "Zela (Zile), Anatolia",
+    "label": "Crushed King Pharnaces of Pontus. His report was “I came, I saw, I conquered.”",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -46,
+    "lat": 35.62,
+    "lon": 11.04,
+    "place": "Thapsus, North Africa",
+    "label": "Defeated Pompey’s remaining allies on 6 April. His soldiers massacred many who were beaten.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -46,
+    "lat": 41.8925,
+    "lon": 12.4853,
+    "place": "Rome",
+    "label": "Held four triumphs in September. That year he also introduced the calendar that became the Julian calendar.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -45,
+    "lat": 37.35,
+    "lon": -5.217,
+    "place": "Munda, southern Spain",
+    "label": "Narrowly won the last battle of the civil war on 17 March. The site is debated. The marker is near La Lantejuela.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Julius_Caesar"
+  },
+  {
+    "year": -44,
+    "lat": 41.8953,
+    "lon": 12.4767,
+    "place": "Theatre of Pompey, Rome",
+    "label": "Named dictator for life early in the year. Senators stabbed him to death on 15 March, the Ides of March.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Assassination of Julius Caesar",
+    "url": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"
+  }
+]
