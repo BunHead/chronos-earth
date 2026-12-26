@@ -2129,9 +2129,10 @@ a.credit-link:focus-visible {
   top: 0;
   transform: translateX(-50%);
   z-index: 4;
-  width: 18px;
-  height: 18px;
-  padding: 0;
+  /* Expand the hit area without shifting the swords off their dates. */
+  width: 24px;
+  height: 24px;
+  padding: 0 0 6px;
   border: none;
   background: transparent;
   color: #ff6b6b;
@@ -2172,7 +2173,26 @@ a.credit-link:focus-visible {
   }
 }
 
-/* The draggable playhead. */
+/* Keep the visual thumb centred inside a full-size keyboard and pointer target. */
+.playhead-target {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  z-index: 5;
+  cursor: grab;
+  touch-action: none;
+}
+.playhead-target .playhead { left: 50%; }
+.battle-pin:focus-visible {
+  z-index: 6;
+  opacity: 1;
+  background: var(--panel-solid);
+  color: var(--text);
+  outline-offset: -3px;
+}
+
 .playhead {
   position: absolute;
   top: 50%;
@@ -2747,8 +2767,7 @@ a.credit-link:focus-visible {
   }
 
   .battle-pin {
-    width: 24px;
-    height: 24px;
+    padding: 0;
     font-size: 15px;
   }
 
@@ -3879,8 +3898,22 @@ a.credit-link:focus-visible {
   padding: 4px 8px;
   cursor: pointer;
 }
-.life-trail button:disabled { opacity: .65; cursor: default; }
+.life-trail button[aria-disabled=true] { opacity: .65; cursor: default; }
 .life-trail :focus-visible {
   outline: 3px solid #ffe08a;
   outline-offset: 2px;
+}
+
+button.panel-move { background: transparent; border: 0; padding: 0; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 32px 12px 0; }
+/* Keep the ring visible over both bright and dark era bands. */
+.playhead-target:focus-visible { outline: 3px solid white; box-shadow: 0 0 0 7px #102239; }
+
+/* Atlas uses dark ink on paper, but its primary buttons are dark red. */
+:root[data-skin='atlas'] :is(.timeline, .info-panel) .btn.primary:not(:hover),
+:root[data-skin='atlas'] :is(.timeline, .info-panel) .btn:not(.primary):not(.active):hover {
+  color: var(--panel-solid);
+}
+:root[data-skin='atlas'] .timeline :is(.compare-btn.active, .life-chip) {
+  color: var(--text);
 }

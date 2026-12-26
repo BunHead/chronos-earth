@@ -21,7 +21,7 @@ import { archetypeNote } from '../lib/archetypeNote';
 import AtlantisDelugeControls from './AtlantisDeluge';
 import type { AtlantisDeluge } from './useAtlantisDeluge';
 import { applyTone, type ToneId } from '../lib/tone';
-import { onEnterOrSpace } from '../lib/keyboard';
+import { clampPanelWidth, onEnterOrSpace, panelOffset } from '../lib/keyboard';
 import { fetchWikiSummary, pictureAlt, wikiImageTitleFor, wikiPageUrl } from '../lib/wikiImage';
 import CommanderFaces from './CommanderFaces';
 import PlatoWords from './PlatoWords';
@@ -204,6 +204,20 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
     if (reveal && box && scroller) scroller.scrollTop += box.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 68;
   }, [reveal]);
 
+  const [adjusting, setAdjusting] = useState(false);
+  const dragged = useRef(false);
+  const adjustPanel = (dx: number, dy: number, dw = 0) => {
+    const el = panelRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const width = dw ? clampPanelWidth(rect.width + dw, window.innerWidth) : rect.width;
+    if (dw) setPanelWidth(width);
+    el.style.right = el.style.bottom = 'auto';
+    el.style.height = `${rect.height}px`;
+    el.style.left = `${panelOffset(rect.left + dx, width, window.innerWidth)}px`;
+    el.style.top = `${panelOffset(rect.top + dy, rect.height, window.innerHeight)}px`;
+  };
+
   // Drag the panel anywhere by its top pill. The panel normally slides in via
   // a CSS transform, so moving works by switching to explicit left/top — and
   // everything resets when the panel closes, so the slide-in stays intact.
@@ -217,9 +231,11 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
     el.style.right = 'auto';
     el.style.bottom = 'auto';
     el.style.height = `${rect.height}px`;
+    dragged.current = false;
     const sx = e.clientX;
     const sy = e.clientY;
     const move = (ev: PointerEvent) => {
+      if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 4) dragged.current = true;
       el.style.left = `${rect.left + ev.clientX - sx}px`;
       el.style.top = `${Math.max(0, rect.top + ev.clientY - sy)}px`;
     };
@@ -232,6 +248,7 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
   };
   useEffect(() => {
     if (!content && panelRef.current) {
+      setAdjusting(false);
       const s = panelRef.current.style;
       s.top = s.left = s.right = s.bottom = s.height = '';
     }
@@ -289,6 +306,7 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
       ref={panelRef}
       className={`info-panel ${content || trail ? 'open' : ''}`}
       aria-hidden={!content && !trail}
+      aria-label={trail ? 'Life Trails' : content?.title}
       style={panelWidth !== null ? { width: `${panelWidth}px` } : undefined}
     >
       {trail && <div className="info-inner trail-panel">
@@ -299,7 +317,20 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
       {content && (
         <div className="info-inner">
           {/* Top pill — drag it to move the whole panel anywhere. */}
-          <div className="panel-move" title="Drag to move" onPointerDown={startPanelMove} />
+          <button className="panel-move" title="Drag to move or click for panel controls"
+            aria-label="Move or resize panel" aria-expanded={adjusting}
+            onPointerDown={startPanelMove}
+            onClick={e => {
+              if (!e.detail || !dragged.current) setAdjusting(open => !open);
+            }} />
+          {adjusting && <div role="group" aria-label="Panel position and size" className="panel-actions">
+            <button className="btn" onClick={() => adjustPanel(-24, 0)}>Left</button>
+            <button className="btn" onClick={() => adjustPanel(24, 0)}>Right</button>
+            <button className="btn" onClick={() => adjustPanel(0, -24)}>Up</button>
+            <button className="btn" onClick={() => adjustPanel(0, 24)}>Down</button>
+            <button className="btn" onClick={() => adjustPanel(0, 0, -24)}>Narrower</button>
+            <button className="btn" onClick={() => adjustPanel(0, 0, 24)}>Wider</button>
+          </div>}
           {/* Visible grab bar — drag the panel's left edge to resize it. */}
           <div
             className="panel-grip"
@@ -309,8 +340,7 @@ export default function InfoPanel({ trail, year, onSeekYear, content: rawContent
               const startX = e.clientX;
               const startW = panelWidth ?? panelRef.current?.offsetWidth ?? 380;
               const move = (ev: PointerEvent) => {
-                const cap = Math.max(320, window.innerWidth * 0.75);
-                setPanelWidth(Math.min(cap, Math.max(280, startW + (startX - ev.clientX))));
+                setPanelWidth(clampPanelWidth(startW + startX - ev.clientX, window.innerWidth));
               };
               const up = () => {
                 window.removeEventListener('pointermove', move);
