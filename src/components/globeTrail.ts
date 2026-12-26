@@ -30,6 +30,27 @@ export const vehicles: Record<string, string> = {
     <path d="M17 12q-6 10 0 18m10-18q-6 10 0 18" stroke="#fff2cd" stroke-width="4"/>
     <path d="M8 29q-5-6-5 1 2 15 20 14 16 0 21-13Q23 42 6 33" fill="#72361c"/>
     <path d="M15 39h1m6 0h1m6 0h1" stroke="#ffd573" stroke-width="4"/> `,
+  dogsled: `<path d="M5 9v24h22M5 17l20 9M12 20v13M19 23v10" fill="none" stroke="#72361c" stroke-width="4"/>
+    <path d="M2 38h27q5 0 5-6" fill="none" stroke-width="3"/>
+    <path d="M28 27l5-3" fill="none"/>
+    <path d="M32 31l1-9h8l1-5 3 3 2 3-4 3-1 9h-3v-5h-3v5Z" fill="white"/>`,
+  steamship: `<path d="M15 13h6v11h-6ZM26 13h6v11h-6Z" fill="#bb3025"/>
+    <path d="M18 9q3-5 8-3m3 3q3-5 8-3" fill="none"/>
+    <path d="M10 23h27v8H10Z" fill="white"/>
+    <path d="M3 30h42l-6 11H9Z" fill="#72361c"/>`,
+  carriage: `<path d="M9 12q15-7 30 0l-3 18H12Z" fill="#bb3025"/>
+    <path d="M18 15h12v8H18Z" fill="white"/>
+    <path d="M36 27h9" fill="none" stroke-width="3"/>
+    <circle cx="14" cy="35" r="7" fill="#ffd573"/><circle cx="34" cy="35" r="7" fill="#ffd573"/>
+    <path d="M14 28v14m-7-7h14m13-7v14m-7-7h14" fill="none"/>`,
+  canoe: `<path d="M2 23q6 5 22 5t22-5q-2 16-22 16T2 23Z" fill="#c98b45"/>
+    <path d="M8 32q16 4 32 0" fill="none" stroke="#bb3025" stroke-width="3"/>
+    <path d="M32 7L17 33" fill="none" stroke-width="4"/>
+    <path d="M36 3q1 8-4 11l-4-3q1-6 8-8Z" fill="#bb3025"/>`,
+  rocket: `<path d="M17 29l-8 9 9-1m13-8l8 9-9-1" fill="#bb3025"/>
+    <path d="M20 37l4 8 4-8Z" fill="#ffd573"/>
+    <path d="M17 37V17Q18 7 24 3q6 4 7 14v20Z" fill="white"/>
+    <circle cx="24" cy="18" r="4" fill="#72361c"/>`,
   caravel: `<path d="M21 40V5l10 3-10 3M34 37V15" fill="#bb3025"/>
     <path d="M10 13h19q-5 10 0 17H9q-4-8 1-17M34 16l10 14-10 2Z" fill="white"/>
     <path stroke="#b22e20" stroke-width="3" d="M18 16v11m-5-6h10"/>

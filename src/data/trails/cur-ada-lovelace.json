@@ -1,0 +1,72 @@
+[
+  {
+    "year": 1815,
+    "lat": 51.507,
+    "lon": -0.128,
+    "place": "London",
+    "label": "Born on 10 December as the only legitimate child of the poet Lord Byron and Annabella Milbanke.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ada Lovelace",
+    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+  },
+  {
+    "year": 1816,
+    "lat": 52.6,
+    "lon": -1.317,
+    "place": "Kirkby Mallory, Leicestershire",
+    "label": "Taken to her grandparents’ home at five weeks old when her parents separated.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ada Lovelace",
+    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+  },
+  {
+    "year": 1833,
+    "lat": 51.507,
+    "lon": -0.128,
+    "place": "London",
+    "label": "Met Charles Babbage in June and was fascinated by the prototype of his calculating machine.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ada Lovelace",
+    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+  },
+  {
+    "year": 1835,
+    "lat": 51.219,
+    "lon": -3.629,
+    "place": "Ashley Combe, Somerset",
+    "label": "Spent her honeymoon near Porlock Weir after marrying William King in July.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ada Lovelace",
+    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+  },
+  {
+    "year": 1843,
+    "lat": 51.507,
+    "lon": -0.135,
+    "place": "London",
+    "label": "Published notes on Babbage’s Analytical Engine that include what is often called the first computer program.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ada Lovelace",
+    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+  },
+  {
+    "year": 1845,
+    "lat": 51.265,
+    "lon": -0.427,
+    "place": "Horsley Towers, Surrey",
+    "label": "Made this country house the family’s main home.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ada Lovelace",
+    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+  },
+  {
+    "year": 1852,
+    "lat": 51.515,
+    "lon": -0.16,
+    "place": "Marylebone, London",
+    "label": "Died of cancer on 27 November, aged 36, and was later buried beside her father in Hucknall.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Ada Lovelace",
+    "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+  }
+]

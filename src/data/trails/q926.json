@@ -1,0 +1,132 @@
+[
+  {
+    "year": 1872,
+    "lat": 59.228,
+    "lon": 11.043,
+    "place": "Borge, Norway",
+    "label": "Born into a family of shipowners and sea captains near Fredrikstad.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Roald Amundsen",
+    "url": "https://en.wikipedia.org/wiki/Roald_Amundsen"
+  },
+  {
+    "year": 1898,
+    "lat": -70.5,
+    "lon": -86,
+    "place": "Bellingshausen Sea, Antarctica",
+    "label": "Endured the first Antarctic winter spent by any expedition when the Belgica froze into drifting ice, marked here approximately.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Belgian Antarctic Expedition",
+    "url": "https://en.wikipedia.org/wiki/Belgian_Antarctic_Expedition"
+  },
+  {
+    "year": 1903,
+    "lat": 68.625,
+    "lon": -95.878,
+    "place": "Gjoa Haven",
+    "label": "Began two winters in this Arctic harbour, where Netsilik Inuit taught him how to live and travel in extreme cold.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Roald Amundsen",
+    "url": "https://en.wikipedia.org/wiki/Roald_Amundsen"
+  },
+  {
+    "year": 1905,
+    "lat": 64.788,
+    "lon": -141.201,
+    "place": "Eagle, Alaska",
+    "label": "Travelled overland to the telegraph station to announce his success in navigating the Northwest Passage.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Roald Amundsen",
+    "url": "https://en.wikipedia.org/wiki/Roald_Amundsen"
+  },
+  {
+    "year": 1906,
+    "lat": 64.504,
+    "lon": -165.399,
+    "place": "Nome, Alaska",
+    "label": "Arrived aboard Gjøa in August, completing the first voyage through the Northwest Passage.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Gjøa",
+    "url": "https://en.wikipedia.org/wiki/Gj%C3%B8a"
+  },
+  {
+    "year": 1911,
+    "lat": -78.5,
+    "lon": -164,
+    "place": "Framheim, Bay of Whales",
+    "label": "Set up his Antarctic base on the ice shelf in January and prepared for a journey to the Pole.",
+    "evidence": "Fact",
+    "source": "Roald Amundsen, The South Pole (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/4229"
+  },
+  {
+    "year": 1911,
+    "lat": -90,
+    "lon": 0,
+    "place": "South Pole",
+    "label": "Led the first party to reach the South Pole on 14 December, travelling with skis and sled dogs.",
+    "evidence": "Fact",
+    "source": "Roald Amundsen, The South Pole (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/4229"
+  },
+  {
+    "year": 1912,
+    "lat": -42.881,
+    "lon": 147.325,
+    "place": "Hobart, Tasmania",
+    "label": "Telegraphed the news of his polar success to the world in March.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Roald Amundsen",
+    "url": "https://en.wikipedia.org/wiki/Roald_Amundsen"
+  },
+  {
+    "year": 1926,
+    "lat": 78.925,
+    "lon": 11.922,
+    "place": "Ny-Ålesund, Svalbard",
+    "label": "Set off across the Arctic in the airship Norge on 11 May.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Norge (airship)",
+    "url": "https://en.wikipedia.org/wiki/Norge_(airship)"
+  },
+  {
+    "year": 1926,
+    "lat": 90,
+    "lon": 0,
+    "place": "North Pole",
+    "label": "Flew over the Pole on 12 May with the first expedition verified to have reached it.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Roald Amundsen",
+    "url": "https://en.wikipedia.org/wiki/Roald_Amundsen"
+  },
+  {
+    "year": 1926,
+    "lat": 65.257,
+    "lon": -166.354,
+    "place": "Teller, Alaska",
+    "label": "Landed after the first flight across the Arctic from Europe to North America.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Norge (airship)",
+    "url": "https://en.wikipedia.org/wiki/Norge_(airship)"
+  },
+  {
+    "year": 1928,
+    "lat": 69.652,
+    "lon": 18.956,
+    "place": "Tromsø",
+    "label": "Took off on 18 June to search for survivors of the crashed airship Italia.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Latham 47",
+    "url": "https://en.wikipedia.org/wiki/Latham_47"
+  },
+  {
+    "year": 1928,
+    "lat": 72,
+    "lon": 20,
+    "place": "Barents Sea",
+    "label": "Vanished with his aircraft and crew, probably after a crash whose exact location, only suggested here, is unknown.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Roald Amundsen",
+    "url": "https://en.wikipedia.org/wiki/Roald_Amundsen"
+  }
+]

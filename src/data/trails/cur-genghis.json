@@ -1,0 +1,93 @@
+[
+  {
+    "year": 1162,
+    "lat": 49.02,
+    "lon": 111.62,
+    "place": "Delüün Boldog, Onon River",
+    "label": "Born Temüjin beside the Onon, though his birth year is disputed and Dadal in Mongolia is only one of the claimed sites.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Genghis Khan",
+    "url": "https://en.wikipedia.org/wiki/Genghis_Khan",
+    "approximate": true
+  },
+  {
+    "year": 1206,
+    "lat": 48.842,
+    "lon": 108.788,
+    "place": "Source of the Onon River",
+    "label": "A great assembly near the river’s source, shown here by a representative marker, proclaimed him Genghis Khan, ruler of the united steppe tribes.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Genghis Khan",
+    "url": "https://en.wikipedia.org/wiki/Genghis_Khan"
+  },
+  {
+    "year": 1209,
+    "lat": 38.485,
+    "lon": 106.225,
+    "place": "Zhongxing, Western Xia",
+    "label": "Besieged the Western Xia capital, now Yinchuan, and tried to flood it by damming the Yellow River.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Genghis Khan",
+    "url": "https://en.wikipedia.org/wiki/Genghis_Khan"
+  },
+  {
+    "year": 1214,
+    "lat": 39.87,
+    "lon": 116.35,
+    "place": "Zhongdu, now Beijing",
+    "label": "Camped outside the Jin capital and accepted a huge tribute to leave, but his armies took the city the next year.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Genghis Khan",
+    "url": "https://en.wikipedia.org/wiki/Genghis_Khan"
+  },
+  {
+    "year": 1220,
+    "lat": 39.767,
+    "lon": 64.423,
+    "place": "Bukhara",
+    "label": "Captured the city and its citadel in February during his invasion of the Khwarazmian Empire.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Genghis Khan",
+    "url": "https://en.wikipedia.org/wiki/Genghis_Khan"
+  },
+  {
+    "year": 1220,
+    "lat": 39.655,
+    "lon": 66.976,
+    "place": "Samarkand",
+    "label": "Took the wealthy Silk Road city in March, a month after Bukhara fell.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Genghis Khan",
+    "url": "https://en.wikipedia.org/wiki/Genghis_Khan"
+  },
+  {
+    "year": 1221,
+    "lat": 33.77,
+    "lon": 72.18,
+    "place": "Indus River",
+    "label": "Defeated Jalal al-Din in November, and the prince escaped across the river into India.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Battle of the Indus",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_the_Indus"
+  },
+  {
+    "year": 1225,
+    "lat": 48.76,
+    "lon": 109.01,
+    "place": "Mongolia",
+    "label": "Returned home to prepare a new war against Western Xia; the marker represents the Mongol heartland rather than a recorded camp.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Genghis Khan",
+    "url": "https://en.wikipedia.org/wiki/Genghis_Khan"
+  },
+  {
+    "year": 1227,
+    "lat": 38.485,
+    "lon": 106.225,
+    "place": "Western Xia",
+    "label": "Died in August while his army besieged Zhongxing; the exact place and cause are uncertain, so the marker shows the besieged city.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Genghis Khan",
+    "url": "https://en.wikipedia.org/wiki/Genghis_Khan"
+  }
+]
