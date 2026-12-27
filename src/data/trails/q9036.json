@@ -1,10 +1,10 @@
 [
   {
     "year": 1856,
-    "lat": 44.564,
-    "lon": 15.318,
+    "lat": 44.5643,
+    "lon": 15.3181,
     "place": "Smiljan",
-    "label": "Born to a Serbian Orthodox priest’s family in a village that was then in the Austrian Empire and is now in Croatia.",
+    "label": "Born on 10 July to a Serbian Orthodox priest’s family. The village was then in the Austrian Empire and is now in Croatia. His mother was skilled at making tools for the home.",
     "evidence": "Fact",
     "source": "Wikipedia · Nikola Tesla",
     "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
@@ -14,7 +14,7 @@
     "lat": 44.546,
     "lon": 15.375,
     "place": "Gospić",
-    "label": "Moved to the nearby town, where his father became parish priest and Nikola finished primary school.",
+    "label": "Moved to the nearby town, where his father was the parish priest. Nikola finished primary school here.",
     "evidence": "Fact",
     "source": "Wikipedia · Nikola Tesla",
     "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
@@ -24,7 +24,7 @@
     "lat": 45.483,
     "lon": 15.55,
     "place": "Karlovac",
-    "label": "Attended high school, where a physics teacher’s demonstrations sparked his interest in electricity.",
+    "label": "Started high school. His physics teacher’s demonstrations sparked his interest in electricity.",
     "evidence": "Fact",
     "source": "Wikipedia · Nikola Tesla",
     "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
@@ -34,10 +34,21 @@
     "lat": 47.071,
     "lon": 15.439,
     "place": "Graz",
-    "label": "Won a scholarship to study engineering at the technical college but left without a degree.",
+    "label": "Won a scholarship to study engineering at the technical college. He left in December 1878 without a degree.",
     "evidence": "Fact",
     "source": "Wikipedia · Nikola Tesla",
     "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1878,
+    "lat": 46.5575,
+    "lon": 15.6456,
+    "place": "Maribor",
+    "label": "Worked as a draftsman without telling his family where he was. A classmate met him here in January 1879, so he may have arrived in either year.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "approximate": true
   },
   {
     "year": 1880,
@@ -54,7 +65,7 @@
     "lat": 47.493,
     "lon": 19.051,
     "place": "Budapest",
-    "label": "Worked for the city’s new telephone exchange.",
+    "label": "Became chief electrician of the city’s new telephone exchange.",
     "evidence": "Fact",
     "source": "Wikipedia · Nikola Tesla",
     "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
@@ -91,6 +102,36 @@
     "approximate": true
   },
   {
+    "year": 1891,
+    "lat": 40.7528,
+    "lon": -73.9739,
+    "place": "Columbia College, New York City",
+    "label": "Showed wireless lighting in a lecture at the college, which was then in midtown Manhattan. He also became a US citizen on 30 July.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1892,
+    "lat": 51.51,
+    "lon": -0.13,
+    "place": "London",
+    "label": "Lectured to the Institution of Electrical Engineers. A glass tube glowed in his hand, lit by high-frequency currents.",
+    "evidence": "Fact",
+    "source": "Nikola Tesla, Experiments with Alternate Currents of High Potential and High Frequency (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/13476"
+  },
+  {
+    "year": 1893,
+    "lat": 41.79,
+    "lon": -87.58,
+    "place": "World’s Columbian Exposition, Chicago",
+    "label": "A rotating magnetic field spun a copper egg until it stood on end. The exhibit explained how his motors worked.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Tesla's Egg of Columbus",
+    "url": "https://en.wikipedia.org/wiki/Tesla's_Egg_of_Columbus"
+  },
+  {
     "year": 1899,
     "lat": 38.835,
     "lon": -104.801,
@@ -101,31 +142,21 @@
     "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
   },
   {
-    "year": 1902,
-    "lat": 40.948,
-    "lon": -72.898,
+    "year": 1901,
+    "lat": 40.9476,
+    "lon": -72.8982,
     "place": "Wardenclyffe, Long Island",
-    "label": "Moved his laboratory to the site of a giant wireless tower that he never managed to finish.",
+    "label": "Began building a giant wireless tower to send messages across the Atlantic. He moved his laboratory here in June 1902 but never finished the project.",
     "evidence": "Fact",
-    "source": "Wikipedia · Nikola Tesla",
-    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
-  },
-  {
-    "year": 1934,
-    "lat": 40.753,
-    "lon": -73.994,
-    "place": "Hotel New Yorker, New York City",
-    "label": "Moved into the hotel that became his final home, with Westinghouse paying the rent.",
-    "evidence": "Fact",
-    "source": "Wikipedia · Nikola Tesla",
-    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    "source": "Wikipedia · Wardenclyffe Tower",
+    "url": "https://en.wikipedia.org/wiki/Wardenclyffe_Tower"
   },
   {
     "year": 1943,
-    "lat": 40.753,
-    "lon": -73.994,
+    "lat": 40.7528,
+    "lon": -73.9936,
     "place": "Hotel New Yorker, New York City",
-    "label": "Died alone in his room on 7 January, aged 86.",
+    "label": "Died alone in his room on 7 January, aged 86. He had lived in the hotel since 1934, with Westinghouse paying the rent.",
     "evidence": "Fact",
     "source": "Wikipedia · Nikola Tesla",
     "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"

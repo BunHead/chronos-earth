@@ -57,7 +57,7 @@
   "q9036": {
     "name": "Nikola Tesla",
     "start": 1856,
-    "vehicle": "steamship"
+    "vehicle": "tesla-coil"
   },
   "q926": {
     "name": "Roald Amundsen",
@@ -168,5 +168,10 @@
     "name": "Florence Nightingale",
     "start": 1820,
     "vehicle": "turkish-lamp"
+  },
+  "q307": {
+    "name": "Galileo Galilei",
+    "start": 1564,
+    "vehicle": "telescope"
   }
 }
