@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { fetchWikiSummary, wikiPageUrl } from '../lib/wikiImage';
 import { formatTime, yearToYearsBP } from '../lib/timeScale';
 import catalog from '../data/trails.json';
+import { trailStyle } from './trailStyle';
 
 export interface Stop {
   year: number;
@@ -132,6 +133,17 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
       </select>
     </label>
     {selected && <>
+      <div className="trail-key">
+        <svg width="84" height="21" viewBox="0 0 112 28" aria-hidden="true" focusable="false">
+          <line x1="4" y1="14" x2="78" y2="14" stroke={trailStyle(selected.id).color} strokeWidth="5"
+            strokeLinecap="round" strokeDasharray={trailStyle(selected.id).pattern.dash} />
+          <path transform="translate(84 2) scale(.75)" d={trailStyle(selected.id).pattern.shape}
+            fill="none" stroke={trailStyle(selected.id).color} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span><strong>{selected.name}</strong><br />
+          {trailStyle(selected.id).name} · {trailStyle(selected.id).pattern.name} · {trailStyle(selected.id).pattern.marker}
+        </span>
+      </div>
       <div role="status" aria-atomic="true">
         {active ? <>
             <strong>{active.approximate && 'c. '}{yearLabel(active.year)} · {active.place}</strong>

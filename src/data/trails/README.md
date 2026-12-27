@@ -10,6 +10,11 @@ src/components/globeTrail.ts. Add new SVGs there. Put the stops in a matching
 ID.json file here. The small stop arrays are bundled for immediate timeline
 scrubbing. No tile rebuild is needed.
 
+Add a unique colour and a line pattern for each new person in
+src/components/trailStyle.ts. Keep existing assignments unchanged so each
+person's trail stays recognisable. Use light colours with at least 4.5:1
+contrast against the dark outline and panel.
+
 Each stop has a calendar year (integer), lat and lon (decimal degrees), place,
 short plain English label, evidence ("Fact" or "Theory"), source citation and
 HTTPS url. Set approximate to true for estimated years. Use Theory for a
