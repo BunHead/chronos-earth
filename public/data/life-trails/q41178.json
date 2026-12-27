@@ -1,0 +1,100 @@
+{
+  "stops": [
+    {
+      "year": 1892,
+      "lat": 9.4875,
+      "lon": 42.23111,
+      "place": "Ejersa Goro",
+      "label": "Born in Ejersa Goro.",
+      "evidence": "Fact",
+      "source": "Wikidata · Haile Selassie I (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q41178&oldid=2588712461",
+      "category": "birth",
+      "placeQid": "Q1875896"
+    },
+    {
+      "year": 1966,
+      "lat": 18.18,
+      "lon": -77.4,
+      "place": "Jamaica",
+      "label": "Visited Jamaica.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Haile Selassie",
+      "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004",
+      "category": "travel",
+      "placeQid": "Q766"
+    },
+    {
+      "year": 1967,
+      "lat": 45.50334,
+      "lon": -73.58684,
+      "place": "Montreal",
+      "label": "Visited Montreal.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Haile Selassie",
+      "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004",
+      "category": "travel",
+      "placeQid": "Q340"
+    },
+    {
+      "year": 1970,
+      "lat": 42.5,
+      "lon": 12.5,
+      "place": "Italy",
+      "label": "Visited Italy (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Haile Selassie",
+      "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004",
+      "category": "travel",
+      "placeQid": "Q38"
+    },
+    {
+      "year": 1971,
+      "lat": 35.84472,
+      "lon": 103.45194,
+      "place": "People's Republic of China",
+      "label": "Visited People's Republic of China (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Haile Selassie",
+      "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004",
+      "category": "travel",
+      "placeQid": "Q148"
+    },
+    {
+      "year": 1975,
+      "lat": 9.03583,
+      "lon": 38.7525,
+      "place": "Addis Ababa",
+      "label": "Died in Addis Ababa.",
+      "evidence": "Fact",
+      "source": "Wikidata · Haile Selassie I (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q41178&oldid=2588712461",
+      "category": "death",
+      "placeQid": "Q3624"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Anglo-Egyptian Sudan",
+      "lat": 15.63306,
+      "lon": 32.53306,
+      "label": "Travelled to Anglo-Egyptian Sudan (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Haile Selassie",
+      "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004",
+      "category": "travel",
+      "placeQid": "Q541455"
+    },
+    {
+      "place": "Jerusalem",
+      "lat": 31.77668,
+      "lon": 35.23416,
+      "label": "Visited Jerusalem (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Haile Selassie",
+      "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004",
+      "category": "travel",
+      "placeQid": "Q1218"
+    }
+  ]
+}

@@ -3884,3 +3884,12 @@ a.credit-link:focus-visible {
   outline: 3px solid #ffe08a;
   outline-offset: 2px;
 }
+
+.generated-trail-key { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.generated-trail-key svg { flex: none; }
+.generated-trail-details { margin-top: 12px; }
+.generated-trail-details summary { cursor: pointer; min-height: 32px; font-weight: 700; }
+.generated-trail-details ol, .generated-trail-details ul { padding-left: 1.5em; }
+.generated-trail-details li { margin: 10px 0; }
+.generated-trail-details button { text-align: left; max-width: 100%; }
+.generated-trail-details button[aria-current='step'] { border: 2px solid #ffe08a; }

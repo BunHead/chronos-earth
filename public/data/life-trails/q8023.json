@@ -1,0 +1,167 @@
+{
+  "stops": [
+    {
+      "year": 1918,
+      "lat": -31.95,
+      "lon": 28.516,
+      "place": "Mvezo",
+      "label": "Born in Mvezo.",
+      "evidence": "Fact",
+      "source": "Wikidata · Nelson Mandela (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "birth",
+      "placeQid": "Q1020378"
+    },
+    {
+      "year": 1937,
+      "lat": -32.73194,
+      "lon": 26.705,
+      "place": "Healdtown Comprehensive School",
+      "label": "Travelled to Healdtown Comprehensive School (this visit or location is uncertain).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Nelson Mandela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724",
+      "category": "travel",
+      "placeQid": "Q5690204"
+    },
+    {
+      "year": 1943,
+      "lat": -26.20436,
+      "lon": 28.04164,
+      "place": "Johannesburg",
+      "label": "Returned to Johannesburg.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Nelson Mandela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724",
+      "category": "travel",
+      "placeQid": "Q34647"
+    },
+    {
+      "year": 1962,
+      "lat": -33.80028,
+      "lon": 18.37111,
+      "place": "Robben Island Maximum Security Prison",
+      "label": "Detained in Robben Island Maximum Security Prison.",
+      "evidence": "Fact",
+      "source": "Wikidata · Nelson Mandela (P2632)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "detention",
+      "placeQid": "Q55819532"
+    },
+    {
+      "year": 1982,
+      "lat": -34.06861,
+      "lon": 18.43222,
+      "place": "Pollsmoor prison",
+      "label": "Detained in Pollsmoor prison.",
+      "evidence": "Fact",
+      "source": "Wikidata · Nelson Mandela (P2632)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "detention",
+      "placeQid": "Q7225734"
+    },
+    {
+      "year": 1987,
+      "lat": -33.84361,
+      "lon": 19.01611,
+      "place": "Drakenstein Correctional Centre",
+      "label": "Detained in Drakenstein Correctional Centre.",
+      "evidence": "Fact",
+      "source": "Wikidata · Nelson Mandela (P2632)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "detention",
+      "placeQid": "Q5305654"
+    },
+    {
+      "year": 2013,
+      "lat": -26.15,
+      "lon": 28.05,
+      "place": "Houghton Estate",
+      "label": "Died in Houghton Estate.",
+      "evidence": "Fact",
+      "source": "Wikidata · Nelson Mandela (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "death",
+      "placeQid": "Q5912944"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "University of Fort Hare",
+      "lat": -32.7875,
+      "lon": 26.8475,
+      "label": "Studied at University of Fort Hare (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Nelson Mandela (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "education",
+      "placeQid": "Q2005511"
+    },
+    {
+      "place": "University of South Africa",
+      "lat": -25.76722,
+      "lon": 28.19944,
+      "label": "Studied at University of South Africa (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Nelson Mandela (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "education",
+      "placeQid": "Q677993"
+    },
+    {
+      "place": "University of London",
+      "lat": 51.52111,
+      "lon": -0.12889,
+      "label": "Studied at University of London (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Nelson Mandela (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "education",
+      "placeQid": "Q170027"
+    },
+    {
+      "place": "South Africa",
+      "lat": -29,
+      "lon": 24,
+      "label": "Place of work: South Africa (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikidata · Nelson Mandela (P937)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+      "category": "work",
+      "placeQid": "Q258"
+    },
+    {
+      "place": "Tanganyika",
+      "lat": -6.8,
+      "lon": 39.28333,
+      "label": "Visited Tanganyika (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Nelson Mandela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724",
+      "category": "travel",
+      "placeQid": "Q431731"
+    },
+    {
+      "place": "Egypt",
+      "lat": 27,
+      "lon": 29,
+      "label": "Visited Egypt (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Nelson Mandela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724",
+      "category": "travel",
+      "placeQid": "Q79"
+    },
+    {
+      "place": "Japan",
+      "lat": 35,
+      "lon": 136,
+      "label": "Visited Japan (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Nelson Mandela",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724",
+      "category": "travel",
+      "placeQid": "Q17"
+    }
+  ]
+}

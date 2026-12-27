@@ -1,0 +1,75 @@
+{
+  "stops": [
+    {
+      "year": 1883,
+      "lat": 50.0875,
+      "lon": 14.42139,
+      "place": "Prague",
+      "label": "Born in Prague.",
+      "evidence": "Fact",
+      "source": "Wikidata · Franz Kafka (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q905&oldid=2588758740",
+      "category": "birth",
+      "placeQid": "Q1085"
+    },
+    {
+      "year": 1901,
+      "lat": 50.0884,
+      "lon": 14.4037,
+      "place": "German University in Prague",
+      "label": "Studied at German University in Prague.",
+      "evidence": "Fact",
+      "source": "Wikidata · Franz Kafka (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q905&oldid=2588758740",
+      "category": "education",
+      "placeQid": "Q1729754"
+    },
+    {
+      "year": 1924,
+      "lat": 48.3086,
+      "lon": 16.26921,
+      "place": "Kafka Sterbehaus",
+      "label": "Died in Kafka Sterbehaus.",
+      "evidence": "Fact",
+      "source": "Wikidata · Franz Kafka (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q905&oldid=2588758740",
+      "category": "death",
+      "placeQid": "Q38018317"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Allgemeine Unfallversicherungsanstalt",
+      "lat": 48.20833,
+      "lon": 16.3725,
+      "label": "Place of work: Allgemeine Unfallversicherungsanstalt (marker uses the location of Vienna; employer location; personal presence there is not separately confirmed; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikidata · Franz Kafka (P108)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q905&oldid=2588758740",
+      "category": "work",
+      "placeQid": "Q2648854"
+    },
+    {
+      "place": "Norderney",
+      "lat": 53.70722,
+      "lon": 7.14694,
+      "label": "Place of work: Norderney (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Franz Kafka (P937)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q905&oldid=2588758740",
+      "category": "work",
+      "placeQid": "Q23968"
+    },
+    {
+      "place": "Berlin",
+      "lat": 52.51667,
+      "lon": 13.38333,
+      "label": "Lived in Berlin (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Franz Kafka",
+      "url": "https://en.wikipedia.org/w/index.php?title=Franz_Kafka&oldid=1392899174",
+      "category": "home",
+      "placeQid": "Q64"
+    }
+  ]
+}
