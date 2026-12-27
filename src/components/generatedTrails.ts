@@ -16,9 +16,6 @@ export interface GeneratedStyle { color: string; colorName: string; pattern: num
 
 export const generatedPatterns = [
   { name: 'Long dashes', marker: 'crosses', dash: '12 6', segments: [[-.33, .33]], shape: 'M6 5Q14 15 26 26M5 25Q16 17 25 6' },
-  { name: 'Short dashes', marker: 'circles', dash: '6 6', segments: [[-.22, .22]], shape: 'M16 5A11 11 0 1 0 16 27A11 11 0 1 0 16 5' },
-  { name: 'Dash and dot', marker: 'diamonds', dash: '14 5 2 5', segments: [[-.4, .05], [.27, .37]], shape: 'M16 4L28 16L16 28L4 16Z' },
-  { name: 'Dotted', marker: 'squares', dash: '2 6', segments: [[-.3, -.2], [.2, .3]], shape: 'M6 6H26V26H6Z' },
 ] as const;
 
 export function generatedPattern(style: GeneratedStyle) {

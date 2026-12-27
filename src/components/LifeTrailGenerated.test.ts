@@ -87,11 +87,10 @@ describe('Life Trail generation', () => {
   });
 });
 
-test('generated trial trails are separate, sourced, chronological and distinguishable', () => {
+test('generated trial trails are separate, sourced, chronological and use the original red style', () => {
   expect(generatedPeople.length).toBe(Object.keys(generated).length);
   expect(report.counts.selected).toBe(50);
   expect(report.counts.created).toBe(generatedPeople.length);
-  const colours = new Set<string>();
   const luminance = (hex: string) => {
     const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
       .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
@@ -101,11 +100,11 @@ test('generated trial trails are separate, sourced, chronological and distinguis
     expect(Object.prototype.hasOwnProperty.call(catalog, id)).toBe(false);
     expect(Object.values(catalog).map(p => p.name)).not.toContain(person.name);
     expect(vehicles[person.vehicle]).toBeTruthy();
-    expect(colours.has(person.color)).toBe(false);
-    colours.add(person.color);
-    const contrast = (luminance(person.color) + .05) / (luminance('#102239') + .05);
+    expect(person.color).toBe('#961421');
+    expect(person.colorName).toBe('Red');
+    const contrast = (luminance('#ffffff') + .05) / (luminance(person.color) + .05);
     expect(contrast).toBeGreaterThanOrEqual(4.5);
-    expect(generatedPattern(person).marker).toBeTruthy();
+    expect(generatedPattern(person).marker).toBe('crosses');
 
     const data = JSON.parse(fs.readFileSync(path.join(root, 'public/data/life-trails', id + '.json'), 'utf8'));
     const stops: Stop[] = data.stops;

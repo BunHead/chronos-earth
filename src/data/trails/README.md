@@ -62,7 +62,7 @@ samples before expanding the collection.
 
 Generated metadata is in `src/data/generated-trails.json`. Each trail's stops
 are in `public/data/life-trails/ID.json` and are fetched only when that person is
-opened. Generated trails have individual colours, named markers and text labels.
+opened. Generated trails use the same red (#961421), white outlines, dashed lines and cross markers as the existing trails, with text labels.
 Keep generated controls keyboard accessible and WCAG 2.2 AA compliant.
 
 ### Scaling and nightly harvest

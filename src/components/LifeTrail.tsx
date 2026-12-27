@@ -177,10 +177,14 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
     {selected && <>
       {style && <div className="generated-trail-key">
         <svg width="112" height="28" viewBox="0 0 112 28" aria-hidden="true" focusable="false">
+          <line x1="4" y1="14" x2="78" y2="14" stroke="white" strokeWidth="8"
+            strokeLinecap="round" strokeDasharray={generatedPattern(style).dash} />
           <line x1="4" y1="14" x2="78" y2="14" stroke={style.color} strokeWidth="5"
             strokeLinecap="round" strokeDasharray={generatedPattern(style).dash} />
           <path transform="translate(84 2) scale(.75)" d={generatedPattern(style).shape}
-            fill="none" stroke={style.color} strokeWidth="5" strokeLinejoin="round" />
+            fill="none" stroke="white" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+          <path transform="translate(84 2) scale(.75)" d={generatedPattern(style).shape}
+            fill="none" stroke={style.color} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <span><strong>{selected.name}</strong><br />
           {style.colorName} · {generatedPattern(style).marker}

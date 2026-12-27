@@ -165,27 +165,27 @@ export function drawTrail(viewer: C.Viewer, { stops, vehicle, generatedStyle, ad
     const bowed = C.Cartographic.fromCartesian(C.Cartesian3.add(surface, normal, surface));
     return C.Cartesian3.fromRadians(bowed.longitude, bowed.latitude, 8000);
   }
-  const generatedCross = (uncertain: boolean) => {
-    const shape = uncertain ? 'M16 4L28 27L4 27Z' : pattern!.shape;
+  const generatedCross = () => {
+    const shape = 'M16 4L28 27L4 27Z';
     return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-      + '<path d="' + shape + '" stroke="#101820" stroke-width="8"/>'
+      + '<path d="' + shape + '" stroke="white" stroke-width="8"/>'
       + '<path d="' + shape + '" stroke="' + generatedStyle!.color + '" stroke-width="5"/></svg>';
   };
   const marks = stops.map((stop, i) => crosses.add({
-    position: position(i), image: 'data:image/svg+xml,' + encodeURIComponent(generatedStyle ? generatedCross(stop.evidence === 'Theory') : cross), width: 22, height: 22,
+    position: position(i), image: 'data:image/svg+xml,' + encodeURIComponent(generatedStyle && stop.evidence === 'Theory' ? generatedCross() : cross), width: 22, height: 22,
   }));
   if (generatedStyle) {
     for (const place of additionalPlaces) {
       crosses.add({
         position: C.Cartesian3.fromDegrees(place.lon, place.lat, 8000),
-        image: 'data:image/svg+xml,' + encodeURIComponent(generatedCross(true)),
+        image: 'data:image/svg+xml,' + encodeURIComponent(generatedCross()),
         width: 18, height: 18,
       });
     }
   }
   const ink = () => C.Material.fromType('PolylineOutline', {
     color: C.Color.fromCssColorString(generatedStyle?.color ?? '#961421'),
-    outlineColor: generatedStyle ? C.Color.fromCssColorString('#101820') : C.Color.WHITE, outlineWidth: 2,
+    outlineColor: C.Color.WHITE, outlineWidth: 2,
   });
   const dashes: { at: number; line: C.Polyline }[] = [];
   legs.forEach((leg, i) => {

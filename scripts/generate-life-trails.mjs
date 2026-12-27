@@ -527,42 +527,12 @@ export function classify(birth, others) {
   return { status: 'within', maxDistanceKm: Math.round(max), reason: 'No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.' };
 }
 
-// Light colours keep contrast against the dark map outline and panel.
-export function colourFor(index, used = new Set()) {
-  for (let n = index; ; n++) {
-    const hue = ((n * 137.507764 + 190) % 360) / 60;
-    const l = .68 + (Math.floor(n / 24) % 3) * .06;
-    const s = .85;
-    const c = (1 - Math.abs(2 * l - 1)) * s;
-    const x = c * (1 - Math.abs(hue % 2 - 1));
-    const m = l - c / 2;
-    const rgb = [[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][Math.floor(hue) % 6];
-    // Lighten darker hues (especially blue and purple) to meet text contrast.
-    let channels = rgb.map(v => Math.round((v + m) * 255));
-    const lum = values => values.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
-      .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
-    const background = lum([16, 34, 57]);
-    while ((lum(channels) + .05) / (background + .05) < 4.7) {
-      channels = channels.map(v => Math.min(255, v + Math.max(1, Math.ceil((255 - v) * .08))));
-    }
-    const accessible = '#' + channels.map(v => v.toString(16).padStart(2, '0')).join('');
-    if (!used.has(accessible)) return accessible;
-  }
+// All Life Trails use the original red with a contrasting white outline.
+export function colourFor() {
+  return '#961421';
 }
 export function colourName(hex) {
-  const [r,g,b] = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255);
-  const max=Math.max(r,g,b), min=Math.min(r,g,b), d=max-min;
-  if(d<.08)return 'Light grey';
-  let h=max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4;
-  h=(h*60+360)%360;
-  if(h<15||h>=345)return 'Red';
-  if(h<40)return 'Orange';
-  if(h<70)return 'Yellow';
-  if(h<160)return 'Green';
-  if(h<195)return 'Cyan';
-  if(h<255)return 'Blue';
-  if(h<290)return 'Purple';
-  return 'Pink';
+  return hex.toLowerCase() === '#961421' ? 'Red' : hex;
 }
 
 function publicStop(s) {
@@ -944,16 +914,14 @@ export async function run(options, root=ROOT) {
 
   const counts={selected:selected.length,created:0,within:0,insufficient:0,skipped:0,error:0};
   for(const r of results) counts[r.status]++;
-  const used=new Set(Object.values(generated).map(p=>p.color).filter(Boolean));
   const usedNames=new Set([...Object.values(catalog),...Object.values(generated)].map(p=>norm(p.name)));
   for(const r of results) if(r.status==='created') {
     if(generated[r.id]||catalog[r.id]||usedNames.has(norm(r.name))) {
       r.status='skipped';r.reason='A duplicate trail was preserved.';counts.created--;counts.skipped++;
       delete r.stops;continue;
     }
-    const index=Object.keys(generated).length;
-    const color=colourFor(index,used);used.add(color);usedNames.add(norm(r.name));
-    r.trail={...r.trail,wikidataId:r.wikidataId,color,colorName:colourName(color),pattern:index%4};
+    const color=colourFor();usedNames.add(norm(r.name));
+    r.trail={...r.trail,wikidataId:r.wikidataId,color,colorName:colourName(color),pattern:0};
     if(options.write) {
       const file=path.join(root,'public/data/life-trails',r.id+'.json');
       if(fs.existsSync(file)) throw new Error('Refusing to overwrite '+file);

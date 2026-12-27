@@ -5,8 +5,8 @@
     "end": -322,
     "vehicle": "horse",
     "wikidataId": "Q868",
-    "color": "#68dcf3",
-    "colorName": "Cyan",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q9372": {
@@ -15,9 +15,9 @@
     "end": -86,
     "vehicle": "horse",
     "wikidataId": "Q9372",
-    "color": "#f368b3",
-    "colorName": "Pink",
-    "pattern": 1
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q8589": {
     "name": "Ashoka",
@@ -25,9 +25,9 @@
     "end": -232,
     "vehicle": "horse",
     "wikidataId": "Q8589",
-    "color": "#8bf368",
-    "colorName": "Green",
-    "pattern": 2
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q8018": {
     "name": "Augustine of Hippo",
@@ -35,9 +35,9 @@
     "end": 430,
     "vehicle": "horse",
     "wikidataId": "Q8018",
-    "color": "#8581f5",
-    "colorName": "Blue",
-    "pattern": 3
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q42063": {
     "name": "Xuanzang",
@@ -45,8 +45,8 @@
     "end": 664,
     "vehicle": "horse",
     "wikidataId": "Q42063",
-    "color": "#f39668",
-    "colorName": "Orange",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q8011": {
@@ -55,9 +55,9 @@
     "end": 1037,
     "vehicle": "horse",
     "wikidataId": "Q8011",
-    "color": "#68f3bf",
-    "colorName": "Green",
-    "pattern": 1
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q37594": {
     "name": "William the Conqueror",
@@ -65,9 +65,9 @@
     "end": 1087,
     "vehicle": "horse",
     "wikidataId": "Q37594",
-    "color": "#e768f3",
-    "colorName": "Pink",
-    "pattern": 2
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q43347": {
     "name": "Rumi",
@@ -75,9 +75,9 @@
     "end": 1273,
     "vehicle": "horse",
     "wikidataId": "Q43347",
-    "color": "#d6f368",
-    "colorName": "Green",
-    "pattern": 3
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q9294": {
     "name": "Ibn Khaldun",
@@ -85,8 +85,8 @@
     "end": 1406,
     "vehicle": "horse",
     "wikidataId": "Q9294",
-    "color": "#68adf3",
-    "colorName": "Blue",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q1067": {
@@ -95,9 +95,9 @@
     "end": 1321,
     "vehicle": "horse",
     "wikidataId": "Q1067",
-    "color": "#f36885",
+    "color": "#961421",
     "colorName": "Red",
-    "pattern": 1
+    "pattern": 0
   },
   "q5592": {
     "name": "Michelangelo",
@@ -105,9 +105,9 @@
     "end": 1564,
     "vehicle": "carriage",
     "wikidataId": "Q5592",
-    "color": "#68f374",
-    "colorName": "Green",
-    "pattern": 2
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q8597": {
     "name": "Akbar",
@@ -115,9 +115,9 @@
     "end": 1605,
     "vehicle": "carriage",
     "wikidataId": "Q8597",
-    "color": "#a475f4",
-    "colorName": "Purple",
-    "pattern": 3
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q5676": {
     "name": "Matsuo Bashō",
@@ -125,8 +125,8 @@
     "end": 1694,
     "vehicle": "carriage",
     "wikidataId": "Q5676",
-    "color": "#f3c568",
-    "colorName": "Yellow",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q254": {
@@ -135,9 +135,9 @@
     "end": 1791,
     "vehicle": "carriage",
     "wikidataId": "Q254",
-    "color": "#68f3ed",
-    "colorName": "Cyan",
-    "pattern": 1
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q8605": {
     "name": "Simón Bolívar",
@@ -145,9 +145,9 @@
     "end": 1830,
     "vehicle": "carriage",
     "wikidataId": "Q8605",
-    "color": "#f368d0",
-    "colorName": "Pink",
-    "pattern": 2
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q214910": {
     "name": "Kamehameha I",
@@ -155,9 +155,9 @@
     "end": 1819,
     "vehicle": "carriage",
     "wikidataId": "Q214910",
-    "color": "#a7f368",
-    "colorName": "Green",
-    "pattern": 3
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q37970": {
     "name": "Gregor Mendel",
@@ -165,8 +165,8 @@
     "end": 1884,
     "vehicle": "gripsack",
     "wikidataId": "Q37970",
-    "color": "#758af4",
-    "colorName": "Blue",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q6512": {
@@ -175,9 +175,9 @@
     "end": 1855,
     "vehicle": "gripsack",
     "wikidataId": "Q6512",
-    "color": "#f37a68",
+    "color": "#961421",
     "colorName": "Red",
-    "pattern": 1
+    "pattern": 0
   },
   "q215562": {
     "name": "Frederick Douglass",
@@ -185,9 +185,9 @@
     "end": 1895,
     "vehicle": "gripsack",
     "wikidataId": "Q215562",
-    "color": "#68f3a2",
-    "colorName": "Green",
-    "pattern": 2
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q5582": {
     "name": "Vincent van Gogh",
@@ -195,9 +195,9 @@
     "end": 1890,
     "vehicle": "gripsack",
     "wikidataId": "Q5582",
-    "color": "#cb68f3",
-    "colorName": "Purple",
-    "pattern": 3
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q7241": {
     "name": "Rabindranath Tagore",
@@ -205,8 +205,8 @@
     "end": 1941,
     "vehicle": "gripsack",
     "wikidataId": "Q7241",
-    "color": "#f2f368",
-    "colorName": "Yellow",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q1001": {
@@ -215,9 +215,9 @@
     "end": 1948,
     "vehicle": "gripsack",
     "wikidataId": "Q1001",
-    "color": "#68caf3",
-    "colorName": "Blue",
-    "pattern": 1
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q8573": {
     "name": "Sun Yat-sen",
@@ -225,9 +225,9 @@
     "end": 1925,
     "vehicle": "gripsack",
     "wikidataId": "Q8573",
-    "color": "#f368a1",
-    "colorName": "Pink",
-    "pattern": 2
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q905": {
     "name": "Franz Kafka",
@@ -235,9 +235,9 @@
     "end": 1924,
     "vehicle": "gripsack",
     "wikidataId": "Q905",
-    "color": "#79f368",
-    "colorName": "Green",
-    "pattern": 3
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q7251": {
     "name": "Alan Turing",
@@ -245,8 +245,8 @@
     "end": 1954,
     "vehicle": "gripsack",
     "wikidataId": "Q7251",
-    "color": "#9784f5",
-    "colorName": "Blue",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q8023": {
@@ -255,9 +255,9 @@
     "end": 2013,
     "vehicle": "gripsack",
     "wikidataId": "Q8023",
-    "color": "#f5b884",
-    "colorName": "Orange",
-    "pattern": 1
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q892": {
     "name": "J. R. R. Tolkien",
@@ -265,9 +265,9 @@
     "end": 1973,
     "vehicle": "gripsack",
     "wikidataId": "Q892",
-    "color": "#84f5d9",
-    "colorName": "Cyan",
-    "pattern": 2
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q7071": {
     "name": "Li Bai",
@@ -275,9 +275,9 @@
     "end": 762,
     "vehicle": "horse",
     "wikidataId": "Q7071",
-    "color": "#f584f0",
-    "colorName": "Pink",
-    "pattern": 3
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q17892": {
     "name": "Sappho",
@@ -285,8 +285,8 @@
     "end": -570,
     "vehicle": "horse",
     "wikidataId": "Q17892",
-    "color": "#cff584",
-    "colorName": "Green",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q270632": {
@@ -295,9 +295,9 @@
     "end": 1923,
     "vehicle": "gripsack",
     "wikidataId": "Q270632",
-    "color": "#84aef5",
-    "colorName": "Blue",
-    "pattern": 1
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q8581": {
     "name": "Saladin",
@@ -305,9 +305,9 @@
     "end": 1193,
     "vehicle": "horse",
     "wikidataId": "Q8581",
-    "color": "#f5848d",
+    "color": "#961421",
     "colorName": "Red",
-    "pattern": 2
+    "pattern": 0
   },
   "q132805": {
     "name": "Thomas Hardy",
@@ -315,9 +315,9 @@
     "end": 1928,
     "vehicle": "gripsack",
     "wikidataId": "Q132805",
-    "color": "#84f59c",
-    "colorName": "Green",
-    "pattern": 3
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q80871": {
     "name": "Gabriela Mistral",
@@ -325,8 +325,8 @@
     "end": 1957,
     "vehicle": "gripsack",
     "wikidataId": "Q80871",
-    "color": "#bd84f5",
-    "colorName": "Purple",
+    "color": "#961421",
+    "colorName": "Red",
     "pattern": 0
   },
   "q155845": {
@@ -335,9 +335,9 @@
     "end": 2013,
     "vehicle": "gripsack",
     "wikidataId": "Q155845",
-    "color": "#f5de84",
-    "colorName": "Yellow",
-    "pattern": 1
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   },
   "q41178": {
     "name": "Haile Selassie",
@@ -345,8 +345,8 @@
     "end": 1975,
     "vehicle": "gripsack",
     "wikidataId": "Q41178",
-    "color": "#84ebf5",
-    "colorName": "Cyan",
-    "pattern": 2
+    "color": "#961421",
+    "colorName": "Red",
+    "pattern": 0
   }
 }
