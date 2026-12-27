@@ -117,3 +117,21 @@ test('globe follows timeline years, rewinds and dismisses without covering the r
   await page.getByRole('button', { name: 'Life Trails', exact: true }).press('Enter');
   await expect(trail.getByRole('combobox')).toBeFocused();
 });
+
+test('Scientists & Inventors can be explored by keyboard in text view', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?text=1');
+  const trail = page.getByRole('region', { name: 'Life Trails' });
+  for (const name of ['Galileo Galilei', 'Charles Darwin', 'Nikola Tesla', 'Marie Curie']) {
+    await trail.getByRole('combobox').selectOption({ label: name });
+    const status = trail.getByRole('status');
+    await expect(status).toContainText('Born ');
+    await expect(trail.getByRole('link', { name: 'Wikipedia · ' + name })).toHaveAttribute(
+      'href', 'https://en.wikipedia.org/wiki/' + name.replaceAll(' ', '_'));
+    await trail.getByRole('button', { name: 'Next' }).press('Enter');
+    await expect(status).toContainText('Stop 2 of');
+    await trail.getByRole('button', { name: 'Previous' }).press('Space');
+    await expect(status).toContainText('Stop 1 of');
+    expect((await new AxeBuilder({ page }).include('.life-trail').analyze()).violations).toEqual([]);
+  }
+});

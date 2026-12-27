@@ -1,0 +1,102 @@
+[
+  {
+    "year": 1934,
+    "lat": 55.671,
+    "lon": 35.053,
+    "place": "Klushino",
+    "label": "Born on 9 March to a carpenter and a dairy farmer on a Soviet state farm.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Yuri Gagarin",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "year": 1946,
+    "lat": 55.55,
+    "lon": 35.017,
+    "place": "Gzhatsk, now Gagarin",
+    "label": "Moved with his family to the town that was renamed in his honour after his death.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Yuri Gagarin",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "year": 1950,
+    "lat": 55.678,
+    "lon": 37.894,
+    "place": "Lyubertsy, near Moscow",
+    "label": "Began training as a foundryman at a steel plant when he was 16.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Yuri Gagarin",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "year": 1951,
+    "lat": 51.53,
+    "lon": 46.035,
+    "place": "Saratov",
+    "label": "Studied at a technical school and learned to fly at a local club.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Yuri Gagarin",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "year": 1955,
+    "lat": 51.783,
+    "lon": 55.1,
+    "place": "Orenburg",
+    "label": "Entered military flying school, where he trained on the MiG-15 jet.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Yuri Gagarin",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "year": 1957,
+    "lat": 69.4,
+    "lon": 30.988,
+    "place": "Luostari air base",
+    "label": "Posted to the Arctic, close to the Norwegian border, as a fighter pilot.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Yuri Gagarin",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "year": 1961,
+    "lat": 45.92,
+    "lon": 63.342,
+    "place": "Baikonur Cosmodrome",
+    "label": "Launched aboard Vostok 1 on 12 April and became the first human in space.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Vostok 1",
+    "url": "https://en.wikipedia.org/wiki/Vostok_1"
+  },
+  {
+    "year": 1961,
+    "lat": 51.271,
+    "lon": 45.997,
+    "place": "Near Engels, Saratov region",
+    "label": "Landed by parachute after one orbit of Earth and a flight of 108 minutes.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Vostok 1",
+    "url": "https://en.wikipedia.org/wiki/Vostok_1"
+  },
+  {
+    "year": 1961,
+    "lat": 51.507,
+    "lon": -0.128,
+    "place": "London",
+    "label": "Visited Britain in July on a tour that also drew cheering crowds in Manchester.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Yuri Gagarin",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "year": 1968,
+    "lat": 56.047,
+    "lon": 39.027,
+    "place": "Near Kirzhach",
+    "label": "Died on 27 March when his MiG-15 training jet crashed.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Yuri Gagarin",
+    "url": "https://en.wikipedia.org/wiki/Yuri_Gagarin"
+  }
+]

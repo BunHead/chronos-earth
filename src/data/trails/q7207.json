@@ -1,0 +1,93 @@
+[
+  {
+    "year": 1533,
+    "lat": 51.482,
+    "lon": -0.007,
+    "place": "Greenwich Palace",
+    "label": "Born on 7 September to Henry VIII and his second wife, Anne Boleyn.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Elizabeth I",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_I"
+  },
+  {
+    "year": 1547,
+    "lat": 51.483,
+    "lon": -0.171,
+    "place": "Chelsea",
+    "label": "Joined the household of her stepmother Catherine Parr after Henry VIII’s death.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Elizabeth I",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_I",
+    "approximate": true
+  },
+  {
+    "year": 1554,
+    "lat": 51.508,
+    "lon": -0.076,
+    "place": "Tower of London",
+    "label": "Imprisoned by her half-sister Mary I on 18 March on suspicion of supporting a rebellion.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Elizabeth I",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_I"
+  },
+  {
+    "year": 1554,
+    "lat": 51.846,
+    "lon": -1.364,
+    "place": "Woodstock Palace",
+    "label": "Moved here in May and held under house arrest for almost a year.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Elizabeth I",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_I"
+  },
+  {
+    "year": 1558,
+    "lat": 51.761,
+    "lon": -0.209,
+    "place": "Hatfield",
+    "label": "Became queen on 17 November and addressed her new council here.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Elizabeth I",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_I"
+  },
+  {
+    "year": 1559,
+    "lat": 51.499,
+    "lon": -0.128,
+    "place": "Westminster Abbey",
+    "label": "Crowned Queen of England and Ireland on 15 January.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Elizabeth I",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_I"
+  },
+  {
+    "year": 1575,
+    "lat": 52.348,
+    "lon": -1.592,
+    "place": "Kenilworth Castle",
+    "label": "Entertained lavishly by her favourite, Robert Dudley, Earl of Leicester.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Kenilworth Castle",
+    "url": "https://en.wikipedia.org/wiki/Kenilworth_Castle"
+  },
+  {
+    "year": 1588,
+    "lat": 51.453,
+    "lon": 0.375,
+    "place": "Tilbury",
+    "label": "Addressed the troops gathered against the Spanish Armada on 9 August in the old calendar.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Speech to the Troops at Tilbury",
+    "url": "https://en.wikipedia.org/wiki/Speech_to_the_Troops_at_Tilbury"
+  },
+  {
+    "year": 1603,
+    "lat": 51.461,
+    "lon": -0.309,
+    "place": "Richmond Palace",
+    "label": "Died on 24 March after 44 years as queen, ending the Tudor dynasty.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Elizabeth I",
+    "url": "https://en.wikipedia.org/wiki/Elizabeth_I"
+  }
+]

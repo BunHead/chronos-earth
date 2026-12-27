@@ -1,0 +1,172 @@
+[
+  {
+    "year": 1802,
+    "lat": 47.24,
+    "lon": 6.02,
+    "place": "Besançon",
+    "label": "Born on 26 February. His father was an army officer, so the family moved often.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1807,
+    "lat": 40.914,
+    "lon": 14.791,
+    "place": "Avellino, Italy",
+    "label": "Travelled here with his mother and brothers to join his father, who governed the province.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1808,
+    "lat": 48.842,
+    "lon": 2.341,
+    "place": "Les Feuillantines, Paris",
+    "label": "Returned to Paris with his mother and lived in an old convent in a lonely part of the city.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1811,
+    "lat": 40.4169,
+    "lon": -3.7033,
+    "place": "Madrid",
+    "label": "Went to a boarding school here while his father served Spain’s French-backed king.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1822,
+    "lat": 48.857,
+    "lon": 2.352,
+    "place": "Paris",
+    "label": "Married his childhood friend Adèle Foucher in October.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1825,
+    "lat": 49.2539,
+    "lon": 4.0342,
+    "place": "Reims Cathedral",
+    "label": "Attended the coronation of King Charles X.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1831,
+    "lat": 48.8531,
+    "lon": 2.35,
+    "place": "Notre-Dame de Paris",
+    "label": "Published his novel about the cathedral and its bell-ringer. It helped to shame Paris into repairing the building.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1832,
+    "lat": 48.8549,
+    "lon": 2.3661,
+    "place": "Place des Vosges, Paris",
+    "label": "Moved into a flat on this square, then called the Place Royale. He lived here until 1848, and it is now a museum.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Maison de Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Maison_de_Victor_Hugo"
+  },
+  {
+    "year": 1851,
+    "lat": 50.8467,
+    "lon": 4.3525,
+    "place": "Brussels",
+    "label": "Fled France in December after Louis-Napoleon seized power. Hugo had called him a traitor.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1852,
+    "lat": 49.1858,
+    "lon": -2.11,
+    "place": "St Helier, Jersey",
+    "label": "Landed on 5 August and joined other French exiles on the island.",
+    "evidence": "Fact",
+    "source": "George Barnett Smith, Victor Hugo: His Life and Work (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/37635"
+  },
+  {
+    "year": 1855,
+    "lat": 49.4555,
+    "lon": -2.5368,
+    "place": "Saint Peter Port, Guernsey",
+    "label": "Forced to leave Jersey in October. He later settled at Hauteville House, now a museum. He published Les Misérables in 1862.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1870,
+    "lat": 48.857,
+    "lon": 2.352,
+    "place": "Paris",
+    "label": "Came home to a hero’s welcome after Napoleon III fell. He stayed through the Prussian siege.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1871,
+    "lat": 50.8467,
+    "lon": 4.3525,
+    "place": "Brussels",
+    "label": "Offered shelter to defeated rebels from the Paris Commune. A crowd stoned his house and Belgium expelled him.",
+    "evidence": "Fact",
+    "source": "George Barnett Smith, Victor Hugo: His Life and Work (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/37635"
+  },
+  {
+    "year": 1871,
+    "lat": 49.9,
+    "lon": 6.2,
+    "place": "Vianden, Luxembourg",
+    "label": "Stayed for about three months, writing and sketching the town and its castle.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Vianden",
+    "url": "https://en.wikipedia.org/wiki/Vianden"
+  },
+  {
+    "year": 1872,
+    "lat": 49.4513,
+    "lon": -2.5377,
+    "place": "Hauteville House, Guernsey",
+    "label": "Went back to live in his old house of exile for about a year.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1873,
+    "lat": 48.857,
+    "lon": 2.352,
+    "place": "Paris",
+    "label": "Returned to France for the rest of his life.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "year": 1885,
+    "lat": 48.8689,
+    "lon": 2.2833,
+    "place": "Avenue Victor-Hugo, Paris",
+    "label": "Died on 22 May, aged 83, on the avenue already named after him. More than two million people joined his funeral procession to the Panthéon.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Victor Hugo",
+    "url": "https://en.wikipedia.org/wiki/Victor_Hugo"
+  }
+]

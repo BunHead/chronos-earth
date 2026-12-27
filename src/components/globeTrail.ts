@@ -4,6 +4,17 @@ import type { Stop } from './LifeTrail';
 
 // Original silhouettes. Keep the dark keyline and light ground over any imagery.
 export const vehicles: Record<string, string> = {
+  telescope: `<path d="M11 42l13-21 13 21M24 21v21" fill="none" stroke-width="4"/>
+    <g transform="rotate(-25 24 19)">
+      <path d="M4 16h16v6H4Z" fill="#72361c"/>
+      <path d="M13 14h27v10H13Z" fill="#d9a22b"/>
+      <path d="M35 12h6v14h-6ZM14 14v10" fill="#ffd573"/>
+    </g><circle cx="24" cy="23" r="3" fill="#bb3025"/>`,
+  'tesla-coil': `<path d="M19 14h10v24H19Z" fill="#c76432"/>
+    <path d="M19 21l10-2m-10 7 10-2m-10 7 10-2m-10 7 10-2"/>
+    <path d="M10 37h28v5H10Z" fill="#72361c"/>
+    <rect x="11" y="7" width="26" height="9" rx="4.5" fill="#a9c5da"/>
+    <path d="M12 12 4 23h6l-3 10 9-14h-6Zm24 0 8 11h-6l3 10-9-14h6Z" fill="#ffd573"/>`,
   junk: `<path d="M9 13l11-5v22H7q4-8 2-17M23 5l14 4q4 11 0 22H23Z" fill="#bb3025"/>
     <path d="M9 19h11M8 25h12m3-14h15M23 18h16M23 25h16" stroke="#ffd573"/>
     <path d="M4 32l5 3h27l8-6-4 13H11Z" fill="#72361c"/>`,
@@ -30,6 +41,27 @@ export const vehicles: Record<string, string> = {
     <path d="M17 12q-6 10 0 18m10-18q-6 10 0 18" stroke="#fff2cd" stroke-width="4"/>
     <path d="M8 29q-5-6-5 1 2 15 20 14 16 0 21-13Q23 42 6 33" fill="#72361c"/>
     <path d="M15 39h1m6 0h1m6 0h1" stroke="#ffd573" stroke-width="4"/> `,
+  dogsled: `<path d="M5 9v24h22M5 17l20 9M12 20v13M19 23v10" fill="none" stroke="#72361c" stroke-width="4"/>
+    <path d="M2 38h27q5 0 5-6" fill="none" stroke-width="3"/>
+    <path d="M28 27l5-3" fill="none"/>
+    <path d="M32 31l1-9h8l1-5 3 3 2 3-4 3-1 9h-3v-5h-3v5Z" fill="white"/>`,
+  steamship: `<path d="M15 13h6v11h-6ZM26 13h6v11h-6Z" fill="#bb3025"/>
+    <path d="M18 9q3-5 8-3m3 3q3-5 8-3" fill="none"/>
+    <path d="M10 23h27v8H10Z" fill="white"/>
+    <path d="M3 30h42l-6 11H9Z" fill="#72361c"/>`,
+  carriage: `<path d="M9 12q15-7 30 0l-3 18H12Z" fill="#bb3025"/>
+    <path d="M18 15h12v8H18Z" fill="white"/>
+    <path d="M36 27h9" fill="none" stroke-width="3"/>
+    <circle cx="14" cy="35" r="7" fill="#ffd573"/><circle cx="34" cy="35" r="7" fill="#ffd573"/>
+    <path d="M14 28v14m-7-7h14m13-7v14m-7-7h14" fill="none"/>`,
+  canoe: `<path d="M2 23q6 5 22 5t22-5q-2 16-22 16T2 23Z" fill="#c98b45"/>
+    <path d="M8 32q16 4 32 0" fill="none" stroke="#bb3025" stroke-width="3"/>
+    <path d="M32 7L17 33" fill="none" stroke-width="4"/>
+    <path d="M36 3q1 8-4 11l-4-3q1-6 8-8Z" fill="#bb3025"/>`,
+  rocket: `<path d="M17 29l-8 9 9-1m13-8l8 9-9-1" fill="#bb3025"/>
+    <path d="M20 37l4 8 4-8Z" fill="#ffd573"/>
+    <path d="M17 37V17Q18 7 24 3q6 4 7 14v20Z" fill="white"/>
+    <circle cx="24" cy="18" r="4" fill="#72361c"/>`,
   caravel: `<path d="M21 40V5l10 3-10 3M34 37V15" fill="#bb3025"/>
     <path d="M10 13h19q-5 10 0 17H9q-4-8 1-17M34 16l10 14-10 2Z" fill="white"/>
     <path stroke="#b22e20" stroke-width="3" d="M18 16v11m-5-6h10"/>
@@ -52,6 +84,49 @@ export const vehicles: Record<string, string> = {
   horse: `<g transform="translate(2.9 2.9) scale(.88)"><path d="M10 22L8 44h4l5-13h12l3 13h4l-2-18 4-9 6 3 2-4-7-9V3l-4 4q-6 3-8 13H15q-8-2-11 13" fill="#8a4a25"/>
     <path d="M17 19h9v9h-9Z" fill="#bb3025"/>
     <path stroke="#ffd573" d="M17 25h9"/></g>`,
+  'spirit-of-st-louis': `<path d="M20 19h8l-1 19-3 5-3-5Z" fill="#c3ccd4"/>
+    <path d="M1 15h46v8H1Z" fill="#c3ccd4"/><path d="M15 37h18v5H15Z" fill="#c3ccd4"/>
+    <path d="M20 8h8v11h-8Z" fill="#d9a22b"/><path d="M14 6h20" stroke-width="3"/>`,
+  'lunar-module': `<path d="M14 7h20l5 7-3 10H12L9 14Z" fill="#c3ccd4"/>
+    <path d="M14 14l6-3v6Zm20 0-6-3v6Z" fill="#231b16"/><path d="M10 24h28v9H10Z" fill="#d9a22b"/>
+    <path d="M12 32 8 41m28-9 4 9M5 41h7m24 0h7" fill="none" stroke-width="3"/><path d="M20 33h8l3 6H17Z" fill="#72361c"/>`,
+  sledge: `<path d="M4 34h34q7 0 7-8M9 34v-6m12 6v-6m12 6v-6" fill="none" stroke="#72361c" stroke-width="4"/>
+    <path d="M6 18h13v10H6Z" fill="#c98b45"/><path d="M19 14h16v14H19Z" fill="#8d95a0"/>
+    <path d="M25 14V3" fill="none"/><path d="M25 3h13l-3 4 3 4H25Z" fill="#bb3025"/>`,
+  gripsack: `<path d="M16 16q0-10 8-10t8 10" fill="none" stroke-width="4"/>
+    <path d="M10 16h28l6 25H4Z" fill="#72361c"/><path d="M10 16h28l1 6H9Z" fill="#bb3025"/>
+    <path d="M20 19h8v7h-8Z" fill="#ffd573"/>`,
+  banner: `<path d="M11 45V3" fill="none" stroke-width="4"/>
+    <path d="M12 6h32l-9 9 9 9H12Z" fill="white"/>
+    <path d="M23 9q-4 5 0 11 4-6 0-11M17 13q0 5 6 5 6 0 6-5M19 20h8" fill="#d9a22b"/>`,
+  'eagle-standard': `<path d="M24 45V22" fill="none" stroke="#72361c" stroke-width="4"/>
+    <path d="M24 9Q13 1 4 7q2 11 16 13l4 4 4-4Q42 18 44 7 35 1 24 9Z" fill="#d9a22b"/>
+    <path d="M21 9q0-6 6-5l3 3-4 2" fill="#d9a22b"/><path d="M14 26h20v10H14Z" fill="#bb3025"/>`,
+  bicorne: `<path d="M2 34Q6 10 24 8q18 2 22 26-10-7-22-7T2 34Z" fill="#2c3a57"/>
+    <path d="M4 32q8-8 20-8t20 8" fill="none" stroke="#d9a22b" stroke-width="3"/>
+    <circle cx="32" cy="17" r="5" fill="#bb3025"/><circle cx="32" cy="17" r="2" fill="white"/>`,
+  'montgomery-bus': `<path d="M3 11h38q4 0 4 5v21H3Z" fill="#d9a22b"/>
+    <path d="M7 16h7v8H7Zm10 0h7v8h-7Zm10 0h7v8h-7Zm10 0h6v8h-6Z" fill="white"/>
+    <path d="M4 29h40" stroke="#bb3025" stroke-width="3"/>
+    <circle cx="13" cy="37" r="5" fill="#8d95a0"/><circle cx="35" cy="37" r="5" fill="#8d95a0"/>`,
+  'turkish-lamp': `<path d="M17 11q0-7 7-7t7 7" fill="none"/><path d="M15 11h18v5H15Z" fill="#72361c"/>
+    <path d="M15 16h18l3 19H12Z" fill="#ffd573"/><path d="M14 22h20M13 29h22" fill="none"/>
+    <path d="M24 19q-5 7 0 12 5-5 0-12Z" fill="#bb3025"/><path d="M11 35h26v7H11Z" fill="#72361c"/>`,
+  playhouse: `<path d="M5 20l19-9 19 9v22H5Z" fill="white"/><path d="M3 21 24 10l21 11v4L24 15 3 25Z" fill="#c98b45"/>
+    <path d="M13 21v21m22-21v21M5 31h38" stroke="#72361c" stroke-width="3"/>
+    <path d="M19 42V32h10v10Z" fill="#72361c"/><path d="M24 11V2" fill="none"/><path d="M24 2h11l-3 3 3 3H24Z" fill="#bb3025"/>`,
+  'sailing-dinghy': `<path d="M23 34V3" fill="none" stroke-width="3"/><path d="M26 5q14 11 15 25H26Z" fill="white"/>
+    <path d="M20 9v21H7Q9 18 20 9Z" fill="#bb3025"/><path d="M3 33h42q-4 10-12 10H13Q6 42 3 33Z" fill="#72361c"/>
+    <path d="M9 38h30" stroke="#ffd573"/>`,
+  'ox-cart': `<path d="M3 13q10-7 20 0v4H3Z" fill="#bb3025"/><path d="M5 17v11m16-11v11" fill="none" stroke-width="3"/>
+    <path d="M2 26h22l5-3" fill="none" stroke="#72361c" stroke-width="4"/>
+    <path d="M27 22h11l3-5q6 0 6 6l-4 4-1 13h-4v-8h-6v8h-4V27Z" fill="#8a4a25"/><path d="M40 17q-3-3-1-6m5 6q3-2 2-6" fill="none"/>
+    <circle cx="13" cy="33" r="9" fill="#ffd573"/><path d="M13 24v18m-9-9h18" fill="none"/>`,
+  apple: `<path d="M24 15Q14 8 8 17 3 27 12 38q6 7 12 3 6 4 12-3 9-11 4-21-6-9-16-2Z" fill="#bb3025"/>
+    <path d="M24 15q-1-6 2-11" fill="none" stroke="#72361c" stroke-width="4"/><path d="M27 9q5-8 13-5-3 8-13 5Z" fill="#4c7a34"/>
+    <path d="M13 21q-3 5 0 10" fill="none" stroke="white" stroke-width="3"/>`,
+  quill: `<g transform="translate(4 2.5) scale(.84)"><path d="M17 34Q15 14 43 3q3 20-14 25l-9 4Z" fill="white"/><path d="M38 9Q22 18 14 41" fill="none" stroke="#72361c" stroke-width="3"/>
+    <path d="M4 31h15v-4H8v4M4 31q-3 6-1 13h19q2-7-2-13Z" fill="#2c3a57"/><path d="M6 37h13" stroke="#ffd573" stroke-width="3"/></g>`,
 };
 
 export interface GlobeTrail { stops: Stop[]; vehicle: string }
