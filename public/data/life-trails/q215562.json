@@ -1,0 +1,76 @@
+{
+  "stops": [
+    {
+      "year": 1818,
+      "lat": 38.8778,
+      "lon": -75.9911,
+      "place": "Cordova",
+      "label": "Born in Cordova (sources differ on the date).",
+      "evidence": "Fact",
+      "source": "Wikidata · Frederick Douglass (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q215562&oldid=2580710736",
+      "approximate": true,
+      "category": "birth",
+      "placeQid": "Q753682"
+    },
+    {
+      "year": 1847,
+      "lat": 39.82818,
+      "lon": -98.5795,
+      "place": "United States",
+      "label": "Returned to United States (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Frederick Douglass",
+      "url": "https://en.wikipedia.org/w/index.php?title=Frederick_Douglass&oldid=1393351255",
+      "category": "travel",
+      "placeQid": "Q30"
+    },
+    {
+      "year": 1895,
+      "lat": 38.895,
+      "lon": -77.03667,
+      "place": "Washington, D.C.",
+      "label": "Died in Washington, D.C.",
+      "evidence": "Fact",
+      "source": "Wikidata · Frederick Douglass (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q215562&oldid=2580710736",
+      "category": "death",
+      "placeQid": "Q61"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Baltimore",
+      "lat": 39.28639,
+      "lon": -76.615,
+      "label": "Lived in Baltimore (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Frederick Douglass (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q215562&oldid=2580710736",
+      "category": "home",
+      "placeQid": "Q5092"
+    },
+    {
+      "place": "Havre de Grace",
+      "lat": 39.5483,
+      "lon": -76.0975,
+      "label": "Travelled to Havre de Grace (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Frederick Douglass",
+      "url": "https://en.wikipedia.org/w/index.php?title=Frederick_Douglass&oldid=1393351255",
+      "category": "travel",
+      "placeQid": "Q754475"
+    },
+    {
+      "place": "New Bedford",
+      "lat": 41.63611,
+      "lon": -70.93472,
+      "label": "Settled in New Bedford (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Frederick Douglass",
+      "url": "https://en.wikipedia.org/w/index.php?title=Frederick_Douglass&oldid=1393351255",
+      "category": "home",
+      "placeQid": "Q49147"
+    }
+  ]
+}

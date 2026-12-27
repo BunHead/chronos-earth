@@ -1,0 +1,78 @@
+{
+  "stops": [
+    {
+      "year": -384,
+      "lat": 40.59083,
+      "lon": 23.79417,
+      "place": "Stageira",
+      "label": "Born in Stageira (sources differ on the date).",
+      "evidence": "Fact",
+      "source": "Wikidata · Aristotle (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q868&oldid=2588500498",
+      "approximate": true,
+      "category": "birth",
+      "placeQid": "Q846127"
+    },
+    {
+      "year": -366,
+      "lat": 37.98417,
+      "lon": 23.72806,
+      "place": "Athens",
+      "label": "Lived in Athens.",
+      "evidence": "Fact",
+      "source": "Wikidata · Aristotle (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q868&oldid=2588500498",
+      "category": "home",
+      "placeQid": "Q1524"
+    },
+    {
+      "year": -347,
+      "lat": 39.49056,
+      "lon": 26.33667,
+      "place": "Assos",
+      "label": "Lived in Assos.",
+      "evidence": "Fact",
+      "source": "Wikidata · Aristotle (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q868&oldid=2588500498",
+      "category": "home",
+      "placeQid": "Q744631"
+    },
+    {
+      "year": -335,
+      "lat": 37.98417,
+      "lon": 23.72806,
+      "place": "Athens",
+      "label": "Lived in Athens.",
+      "evidence": "Fact",
+      "source": "Wikidata · Aristotle (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q868&oldid=2588500498",
+      "category": "home",
+      "placeQid": "Q1524"
+    },
+    {
+      "year": -322,
+      "lat": 38.4624,
+      "lon": 23.5971,
+      "place": "Chalcis",
+      "label": "Died in Chalcis.",
+      "evidence": "Fact",
+      "source": "Wikidata · Aristotle (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q868&oldid=2588500498",
+      "category": "death",
+      "placeQid": "Q21235810"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Pella",
+      "lat": 40.76003,
+      "lon": 22.52564,
+      "label": "Returned to Pella (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Aristotle",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aristotle&oldid=1392632791",
+      "category": "travel",
+      "placeQid": "Q213679"
+    }
+  ]
+}

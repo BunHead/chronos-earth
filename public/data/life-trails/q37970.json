@@ -1,0 +1,76 @@
+{
+  "stops": [
+    {
+      "year": 1822,
+      "lat": 49.61889,
+      "lon": 17.83528,
+      "place": "Hynčice",
+      "label": "Born in Hynčice.",
+      "evidence": "Fact",
+      "source": "Wikidata · Gregor Mendel (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q37970&oldid=2584493953",
+      "category": "birth",
+      "placeQid": "Q2711986"
+    },
+    {
+      "year": 1851,
+      "lat": 48.21306,
+      "lon": 16.35972,
+      "place": "University of Vienna",
+      "label": "Travelled to University of Vienna.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Gregor Mendel",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gregor_Mendel&oldid=1390259380",
+      "category": "travel",
+      "placeQid": "Q165980"
+    },
+    {
+      "year": 1862,
+      "lat": 51.50039,
+      "lon": -0.17589,
+      "place": "1862 International Exhibition",
+      "label": "Visited 1862 International Exhibition (this visit or location is uncertain).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Gregor Mendel",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gregor_Mendel&oldid=1390259380",
+      "category": "travel",
+      "placeQid": "Q1372700"
+    },
+    {
+      "year": 1884,
+      "lat": 49.19528,
+      "lon": 16.60833,
+      "place": "Brno",
+      "label": "Died in Brno.",
+      "evidence": "Fact",
+      "source": "Wikidata · Gregor Mendel (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q37970&oldid=2584493953",
+      "category": "death",
+      "placeQid": "Q14960"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Palacký University Olomouc",
+      "lat": 49.59508,
+      "lon": 17.25914,
+      "label": "Studied at Palacký University Olomouc (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Gregor Mendel (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q37970&oldid=2584493953",
+      "category": "education",
+      "placeQid": "Q1637611"
+    },
+    {
+      "place": "Lipník nad Bečvou",
+      "lat": 49.52755,
+      "lon": 17.58634,
+      "label": "Place of work: Lipník nad Bečvou (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Gregor Mendel (P937)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q37970&oldid=2584493953",
+      "category": "work",
+      "placeQid": "Q1021080"
+    }
+  ]
+}

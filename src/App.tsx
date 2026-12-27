@@ -1119,7 +1119,7 @@ export default function App() {
     const centre = trailCentre(stops);
     globeRef.current?.flyTo(centre.lon, centre.lat, 10500000);
   });
-  const showTrail = !!trail.person && !panel && !view.hidden && !activeTour && !textMode && !globeFailed;
+  const showTrail = (!!trail.person || trail.pending) && !panel && !view.hidden && !activeTour && !textMode && !globeFailed;
   useEscape(trail.close, showTrail);
   const selectPanel = (content: PanelContent) => {
     if (trail.pick(content.event?.id)) return true;

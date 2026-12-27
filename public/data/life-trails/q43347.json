@@ -1,0 +1,53 @@
+{
+  "stops": [
+    {
+      "year": 1207,
+      "lat": 37.71083,
+      "lon": 68.83111,
+      "place": "Vakhsh",
+      "label": "Born in Vakhsh.",
+      "evidence": "Fact",
+      "source": "Wikidata · Rumi (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q43347&oldid=2588716211",
+      "category": "birth",
+      "placeQid": "Q2064329"
+    },
+    {
+      "year": 1212,
+      "lat": 39.65472,
+      "lon": 66.97583,
+      "place": "Samarkand",
+      "label": "Travelled to Samarkand (this visit or location is uncertain).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Rumi",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rumi&oldid=1392966648",
+      "category": "travel",
+      "placeQid": "Q5753"
+    },
+    {
+      "year": 1273,
+      "lat": 37.87277,
+      "lon": 32.49214,
+      "place": "Konya",
+      "label": "Died in Konya.",
+      "evidence": "Fact",
+      "source": "Wikidata · Rumi (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q43347&oldid=2588716211",
+      "category": "death",
+      "placeQid": "Q79857"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Damascus",
+      "lat": 33.51306,
+      "lon": 36.29194,
+      "label": "Travelled to Damascus (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Rumi",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rumi&oldid=1392966648",
+      "category": "travel",
+      "placeQid": "Q3766"
+    }
+  ]
+}

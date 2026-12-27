@@ -1,6 +1,7 @@
 import * as C from 'cesium';
 import { reducedMotion } from '../lib/motion';
 import type { Stop } from './LifeTrail';
+import { generatedPattern, type AdditionalPlace, type GeneratedStyle } from './generatedTrails';
 
 // Original silhouettes. Keep the dark keyline and light ground over any imagery.
 export const vehicles: Record<string, string> = {
@@ -129,9 +130,10 @@ export const vehicles: Record<string, string> = {
     <path d="M4 31h15v-4H8v4M4 31q-3 6-1 13h19q2-7-2-13Z" fill="#2c3a57"/><path d="M6 37h13" stroke="#ffd573" stroke-width="3"/></g>`,
 };
 
-export interface GlobeTrail { stops: Stop[]; vehicle: string }
+export interface GlobeTrail { stops: Stop[]; vehicle: string; generatedStyle?: GeneratedStyle; additionalPlaces?: AdditionalPlace[] }
 
-export function drawTrail(viewer: C.Viewer, { stops, vehicle }: GlobeTrail, initial: number) {
+export function drawTrail(viewer: C.Viewer, { stops, vehicle, generatedStyle, additionalPlaces = [] }: GlobeTrail, initial: number) {
+  const pattern = generatedStyle ? generatedPattern(generatedStyle) : undefined;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-4 -4 56 56"
     stroke="#231b16" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
     <circle cx="24" cy="24" r="26" fill="#ffedbb"/>${vehicles[vehicle]}</svg>`;
@@ -163,16 +165,42 @@ export function drawTrail(viewer: C.Viewer, { stops, vehicle }: GlobeTrail, init
     const bowed = C.Cartographic.fromCartesian(C.Cartesian3.add(surface, normal, surface));
     return C.Cartesian3.fromRadians(bowed.longitude, bowed.latitude, 8000);
   }
-  const marks = stops.map((_, i) => crosses.add({
-    position: position(i), image: 'data:image/svg+xml,' + encodeURIComponent(cross), width: 22, height: 22,
+  const generatedCross = () => {
+    const shape = 'M16 4L28 27L4 27Z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="' + shape + '" stroke="white" stroke-width="8"/>'
+      + '<path d="' + shape + '" stroke="' + generatedStyle!.color + '" stroke-width="5"/></svg>';
+  };
+  const marks = stops.map((stop, i) => crosses.add({
+    position: position(i), image: 'data:image/svg+xml,' + encodeURIComponent(generatedStyle && stop.evidence === 'Theory' ? generatedCross() : cross), width: 22, height: 22,
   }));
+  if (generatedStyle) {
+    for (const place of additionalPlaces) {
+      crosses.add({
+        position: C.Cartesian3.fromDegrees(place.lon, place.lat, 8000),
+        image: 'data:image/svg+xml,' + encodeURIComponent(generatedCross()),
+        width: 18, height: 18,
+      });
+    }
+  }
   const ink = () => C.Material.fromType('PolylineOutline', {
-    color: C.Color.fromCssColorString('#961421'), outlineColor: C.Color.WHITE, outlineWidth: 2,
+    color: C.Color.fromCssColorString(generatedStyle?.color ?? '#961421'),
+    outlineColor: C.Color.WHITE, outlineWidth: 2,
   });
   const dashes: { at: number; line: C.Polyline }[] = [];
   legs.forEach((leg, i) => {
     const count = Math.ceil(leg.surfaceDistance / 245000);
     for (let j = 0; j < count; j++) {
+      if (pattern) {
+        const uncertain = stops[i + 1].evidence === 'Theory' || stops[i].evidence === 'Theory';
+        const segments = uncertain ? [[-.3, -.22], [.0, .08], [.22, .3]] : pattern.segments;
+        for (const [start, end] of segments) {
+          const at = i + (j + .5 + (start + end) / 2) / count;
+          const positions = [start, (start + end) / 2, end].map(offset => position(i + (j + .5 + offset) / count));
+          dashes.push({ at, line: lines.add({ positions, width: 5, material: ink() }) });
+        }
+        continue;
+      }
       const at = i + (j + .5) / count;
       const positions = [-.33, 0, .33].map(offset => position(at + offset/count));
       dashes.push({ at, line: lines.add({ positions, width: 5, material: ink() }) });

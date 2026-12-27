@@ -1,0 +1,74 @@
+{
+  "stops": [
+    {
+      "year": 1542,
+      "lat": 25.36361,
+      "lon": 69.73389,
+      "place": "Umarkot Fort",
+      "label": "Born in Umarkot Fort.",
+      "evidence": "Fact",
+      "source": "Wikidata · Akbar (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8597&oldid=2588335607",
+      "category": "birth",
+      "placeQid": "Q7881165"
+    },
+    {
+      "year": 1605,
+      "lat": 27.09111,
+      "lon": 77.66111,
+      "place": "Fatehpur Sikri",
+      "label": "Died in Fatehpur Sikri.",
+      "evidence": "Fact",
+      "source": "Wikidata · Akbar (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8597&oldid=2588335607",
+      "category": "death",
+      "placeQid": "Q179046"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Ahmedabad",
+      "lat": 23.02194,
+      "lon": 72.57972,
+      "label": "Travelled to Ahmedabad (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Akbar",
+      "url": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958",
+      "category": "travel",
+      "placeQid": "Q1070"
+    },
+    {
+      "place": "India",
+      "lat": 22.8,
+      "lon": 83,
+      "label": "Returned to India (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Akbar",
+      "url": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958",
+      "category": "travel",
+      "placeQid": "Q668"
+    },
+    {
+      "place": "Lahore",
+      "lat": 31.54972,
+      "lon": 74.34361,
+      "label": "Travelled to Lahore (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Akbar",
+      "url": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958",
+      "category": "travel",
+      "placeQid": "Q11739"
+    },
+    {
+      "place": "Punjab",
+      "lat": 31,
+      "lon": 74,
+      "label": "Travelled to Punjab (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Akbar",
+      "url": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958",
+      "category": "travel",
+      "placeQid": "Q169132"
+    }
+  ]
+}

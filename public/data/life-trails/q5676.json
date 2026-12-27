@@ -1,0 +1,97 @@
+{
+  "stops": [
+    {
+      "year": 1644,
+      "lat": 34.76862,
+      "lon": 136.13545,
+      "place": "Bashō's birth house",
+      "label": "Born in Bashō's birth house.",
+      "evidence": "Fact",
+      "source": "Wikidata · Matsuo Bashō (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q5676&oldid=2588333836",
+      "category": "birth",
+      "placeQid": "Q11614939"
+    },
+    {
+      "year": 1685,
+      "lat": 35.68389,
+      "lon": 139.77444,
+      "place": "Edo",
+      "label": "Returned to Edo.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Matsuo Bashō",
+      "url": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940",
+      "category": "travel",
+      "placeQid": "Q215646"
+    },
+    {
+      "year": 1694,
+      "lat": 34.69375,
+      "lon": 135.50211,
+      "place": "Midōsuji",
+      "label": "Died in Midōsuji (marker uses the location of Osaka).",
+      "evidence": "Fact",
+      "source": "Wikidata · Matsuo Bashō (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q5676&oldid=2588333836",
+      "category": "death",
+      "placeQid": "Q6843510"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Sekiguchi Bashōan",
+      "lat": 35.71231,
+      "lon": 139.7235,
+      "label": "Lived in Sekiguchi Bashōan (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Matsuo Bashō (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q5676&oldid=2588333836",
+      "category": "home",
+      "placeQid": "Q11655663"
+    },
+    {
+      "place": "Genjū-an",
+      "lat": 34.96553,
+      "lon": 135.88986,
+      "label": "Lived in Genjū-an (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Matsuo Bashō (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q5676&oldid=2588333836",
+      "category": "home",
+      "placeQid": "Q11484130"
+    },
+    {
+      "place": "Tsuru",
+      "lat": 35.55153,
+      "lon": 138.90544,
+      "label": "Travelled to Tsuru (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Matsuo Bashō",
+      "url": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940",
+      "category": "travel",
+      "placeQid": "Q747362"
+    },
+    {
+      "place": "Ueno",
+      "lat": 35.71333,
+      "lon": 139.77639,
+      "label": "Returned to Ueno (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Matsuo Bashō",
+      "url": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940",
+      "category": "travel",
+      "placeQid": "Q576781"
+    },
+    {
+      "place": "Ōgaki-shi",
+      "lat": 35.35994,
+      "lon": 136.61269,
+      "label": "Travelled to Ōgaki-shi (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Matsuo Bashō",
+      "url": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940",
+      "category": "travel",
+      "placeQid": "Q384926"
+    }
+  ]
+}
