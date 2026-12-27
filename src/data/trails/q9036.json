@@ -1,0 +1,133 @@
+[
+  {
+    "year": 1856,
+    "lat": 44.564,
+    "lon": 15.318,
+    "place": "Smiljan",
+    "label": "Born to a Serbian Orthodox priest’s family in a village that was then in the Austrian Empire and is now in Croatia.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1862,
+    "lat": 44.546,
+    "lon": 15.375,
+    "place": "Gospić",
+    "label": "Moved to the nearby town, where his father became parish priest and Nikola finished primary school.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1870,
+    "lat": 45.483,
+    "lon": 15.55,
+    "place": "Karlovac",
+    "label": "Attended high school, where a physics teacher’s demonstrations sparked his interest in electricity.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1875,
+    "lat": 47.071,
+    "lon": 15.439,
+    "place": "Graz",
+    "label": "Won a scholarship to study engineering at the technical college but left without a degree.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1880,
+    "lat": 50.088,
+    "lon": 14.421,
+    "place": "Prague",
+    "label": "Arrived too late to enrol at the university but attended lectures there.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1881,
+    "lat": 47.493,
+    "lon": 19.051,
+    "place": "Budapest",
+    "label": "Worked for the city’s new telephone exchange.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1882,
+    "lat": 48.857,
+    "lon": 2.352,
+    "place": "Paris",
+    "label": "Joined the Continental Edison Company, which was installing electric lighting across the city.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1884,
+    "lat": 40.716,
+    "lon": -73.978,
+    "place": "New York City",
+    "label": "Emigrated to the United States and briefly worked at the Edison Machine Works in Manhattan.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1888,
+    "lat": 40.44,
+    "lon": -79.996,
+    "place": "Pittsburgh",
+    "label": "Spent about a year as a consultant to Westinghouse, which had licensed his alternating-current motor.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "approximate": true
+  },
+  {
+    "year": 1899,
+    "lat": 38.835,
+    "lon": -104.801,
+    "place": "Colorado Springs",
+    "label": "Built a high-altitude laboratory for experiments with very high voltages.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1902,
+    "lat": 40.948,
+    "lon": -72.898,
+    "place": "Wardenclyffe, Long Island",
+    "label": "Moved his laboratory to the site of a giant wireless tower that he never managed to finish.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1934,
+    "lat": 40.753,
+    "lon": -73.994,
+    "place": "Hotel New Yorker, New York City",
+    "label": "Moved into the hotel that became his final home, with Westinghouse paying the rent.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  },
+  {
+    "year": 1943,
+    "lat": 40.753,
+    "lon": -73.994,
+    "place": "Hotel New Yorker, New York City",
+    "label": "Died alone in his room on 7 January, aged 86.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Nikola Tesla",
+    "url": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+  }
+]

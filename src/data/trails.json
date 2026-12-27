@@ -44,6 +44,56 @@
     "start": 970,
     "vehicle": "longship"
   },
+  "cur-genghis": {
+    "name": "Genghis Khan",
+    "start": 1162,
+    "vehicle": "horse"
+  },
+  "cur-person-mansamusa": {
+    "name": "Mansa Musa",
+    "start": 1280,
+    "vehicle": "camel"
+  },
+  "q9036": {
+    "name": "Nikola Tesla",
+    "start": 1856,
+    "vehicle": "steamship"
+  },
+  "q926": {
+    "name": "Roald Amundsen",
+    "start": 1872,
+    "vehicle": "dogsled"
+  },
+  "q957543": {
+    "name": "Ernest Shackleton",
+    "start": 1874,
+    "vehicle": "steamship"
+  },
+  "cur-ada-lovelace": {
+    "name": "Ada Lovelace",
+    "start": 1815,
+    "vehicle": "carriage"
+  },
+  "q238960": {
+    "name": "Sacagawea",
+    "start": 1788,
+    "vehicle": "canoe"
+  },
+  "q5588": {
+    "name": "Frida Kahlo",
+    "start": 1907,
+    "vehicle": "steamship"
+  },
+  "q7327": {
+    "name": "Yuri Gagarin",
+    "start": 1934,
+    "vehicle": "rocket"
+  },
+  "q7207": {
+    "name": "Elizabeth I",
+    "start": 1533,
+    "vehicle": "carriage"
+  },
   "q7322": {
     "name": "Christopher Columbus",
     "start": 1451,

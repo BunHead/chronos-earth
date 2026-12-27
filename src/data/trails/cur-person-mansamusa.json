@@ -1,0 +1,98 @@
+[
+  {
+    "year": 1280,
+    "lat": 11.38,
+    "lon": -8.38,
+    "place": "Mali Empire",
+    "label": "Born into Mali’s ruling Keita dynasty at an unrecorded place, represented here by Niani, a possible capital.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Mansa Musa",
+    "url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+    "approximate": true
+  },
+  {
+    "year": 1312,
+    "lat": 11.38,
+    "lon": -8.38,
+    "place": "Niani, Mali Empire",
+    "label": "Became mansa, or ruler, probably around 1312, although historians debate both the date and the site of the capital.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Niani, Guinea",
+    "url": "https://en.wikipedia.org/wiki/Niani,_Guinea",
+    "approximate": true
+  },
+  {
+    "year": 1324,
+    "lat": 29.976,
+    "lon": 31.133,
+    "place": "Giza",
+    "label": "Camped for three days beside the Pyramids in July with a vast caravan bound for Mecca.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Mansa Musa",
+    "url": "https://en.wikipedia.org/wiki/Mansa_Musa"
+  },
+  {
+    "year": 1324,
+    "lat": 30.044,
+    "lon": 31.236,
+    "place": "Cairo",
+    "label": "Met Sultan al-Nasir Muhammad and gave away so much gold that its value in Egypt reportedly fell.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Mansa Musa",
+    "url": "https://en.wikipedia.org/wiki/Mansa_Musa"
+  },
+  {
+    "year": 1324,
+    "lat": 21.423,
+    "lon": 39.823,
+    "place": "Mecca",
+    "label": "Completed the hajj and gave generously to the people and pilgrims of the holy city.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Mansa Musa",
+    "url": "https://en.wikipedia.org/wiki/Mansa_Musa"
+  },
+  {
+    "year": 1325,
+    "lat": 30.044,
+    "lon": 31.236,
+    "place": "Cairo",
+    "label": "Borrowed money from Egyptian merchants after a return from Mecca that cost many of his companions their lives.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Mansa Musa",
+    "url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+    "approximate": true
+  },
+  {
+    "year": 1325,
+    "lat": 16.267,
+    "lon": -0.05,
+    "place": "Gao",
+    "label": "A later chronicle says the Songhai city submitted as he travelled home, though historians question that account.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Mansa Musa",
+    "url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+    "approximate": true
+  },
+  {
+    "year": 1325,
+    "lat": 16.776,
+    "lon": -3.009,
+    "place": "Timbuktu",
+    "label": "Reportedly passed through on his way home, and his support helped to make the city a centre of Islamic learning.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Mansa Musa",
+    "url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+    "approximate": true
+  },
+  {
+    "year": 1337,
+    "lat": 11.38,
+    "lon": -8.38,
+    "place": "Mali Empire",
+    "label": "Probably died around 1337, though some evidence points to 1332; the place is unrecorded and Niani is only representative.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Mansa Musa",
+    "url": "https://en.wikipedia.org/wiki/Mansa_Musa",
+    "approximate": true
+  }
+]
