@@ -112,6 +112,21 @@ export const vehicles: Record<string, string> = {
   'turkish-lamp': `<path d="M17 11q0-7 7-7t7 7" fill="none"/><path d="M15 11h18v5H15Z" fill="#72361c"/>
     <path d="M15 16h18l3 19H12Z" fill="#ffd573"/><path d="M14 22h20M13 29h22" fill="none"/>
     <path d="M24 19q-5 7 0 12 5-5 0-12Z" fill="#bb3025"/><path d="M11 35h26v7H11Z" fill="#72361c"/>`,
+  playhouse: `<path d="M5 20l19-9 19 9v22H5Z" fill="white"/><path d="M3 21 24 10l21 11v4L24 15 3 25Z" fill="#c98b45"/>
+    <path d="M13 21v21m22-21v21M5 31h38" stroke="#72361c" stroke-width="3"/>
+    <path d="M19 42V32h10v10Z" fill="#72361c"/><path d="M24 11V2" fill="none"/><path d="M24 2h11l-3 3 3 3H24Z" fill="#bb3025"/>`,
+  'sailing-dinghy': `<path d="M23 34V3" fill="none" stroke-width="3"/><path d="M26 5q14 11 15 25H26Z" fill="white"/>
+    <path d="M20 9v21H7Q9 18 20 9Z" fill="#bb3025"/><path d="M3 33h42q-4 10-12 10H13Q6 42 3 33Z" fill="#72361c"/>
+    <path d="M9 38h30" stroke="#ffd573"/>`,
+  'ox-cart': `<path d="M3 13q10-7 20 0v4H3Z" fill="#bb3025"/><path d="M5 17v11m16-11v11" fill="none" stroke-width="3"/>
+    <path d="M2 26h22l5-3" fill="none" stroke="#72361c" stroke-width="4"/>
+    <path d="M27 22h11l3-5q6 0 6 6l-4 4-1 13h-4v-8h-6v8h-4V27Z" fill="#8a4a25"/><path d="M40 17q-3-3-1-6m5 6q3-2 2-6" fill="none"/>
+    <circle cx="13" cy="33" r="9" fill="#ffd573"/><path d="M13 24v18m-9-9h18" fill="none"/>`,
+  apple: `<path d="M24 15Q14 8 8 17 3 27 12 38q6 7 12 3 6 4 12-3 9-11 4-21-6-9-16-2Z" fill="#bb3025"/>
+    <path d="M24 15q-1-6 2-11" fill="none" stroke="#72361c" stroke-width="4"/><path d="M27 9q5-8 13-5-3 8-13 5Z" fill="#4c7a34"/>
+    <path d="M13 21q-3 5 0 10" fill="none" stroke="white" stroke-width="3"/>`,
+  quill: `<g transform="translate(4 2.5) scale(.84)"><path d="M17 34Q15 14 43 3q3 20-14 25l-9 4Z" fill="white"/><path d="M38 9Q22 18 14 41" fill="none" stroke="#72361c" stroke-width="3"/>
+    <path d="M4 31h15v-4H8v4M4 31q-3 6-1 13h19q2-7-2-13Z" fill="#2c3a57"/><path d="M6 37h13" stroke="#ffd573" stroke-width="3"/></g>`,
 };
 
 export interface GlobeTrail { stops: Stop[]; vehicle: string }

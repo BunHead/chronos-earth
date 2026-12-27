@@ -173,5 +173,30 @@
     "name": "Galileo Galilei",
     "start": 1564,
     "vehicle": "telescope"
+  },
+  "q692": {
+    "name": "William Shakespeare",
+    "start": 1564,
+    "vehicle": "playhouse"
+  },
+  "q937": {
+    "name": "Albert Einstein",
+    "start": 1879,
+    "vehicle": "sailing-dinghy"
+  },
+  "q4604": {
+    "name": "Confucius",
+    "start": -551,
+    "vehicle": "ox-cart"
+  },
+  "q935": {
+    "name": "Isaac Newton",
+    "start": 1643,
+    "vehicle": "apple"
+  },
+  "q535": {
+    "name": "Victor Hugo",
+    "start": 1802,
+    "vehicle": "quill"
   }
 }
