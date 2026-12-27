@@ -20,11 +20,11 @@
     "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
   },
   {
-    "year": 1581,
+    "year": 1580,
     "lat": 43.71,
     "lon": 10.4,
     "place": "Pisa",
-    "label": "Enrolled at the university to study medicine. Mathematics soon caught his interest, and he later returned to teach it.",
+    "label": "Enrolled at the university to study medicine. Mathematics soon caught his interest, and he returned to teach it in 1589.",
     "evidence": "Fact",
     "source": "Wikipedia · Galileo Galilei",
     "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
@@ -44,7 +44,7 @@
     "lat": 45.44,
     "lon": 12.33,
     "place": "Venice",
-    "label": "Demonstrated his telescope to Venetian officials. It could bring distant ships into view long before the naked eye could see them.",
+    "label": "On 25 August he showed one of his first telescopes to Venetian lawmakers. It made distant things look eight or nine times bigger.",
     "evidence": "Fact",
     "source": "Wikipedia · Galileo Galilei",
     "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
@@ -54,20 +54,20 @@
     "lat": 45.41,
     "lon": 11.89,
     "place": "Padua",
-    "label": "On 7 January he spotted three points of light near Jupiter. Over the following nights he worked out that four moons circled the planet.",
+    "label": "On 7 January he spotted what looked like three small stars near Jupiter. Over the following nights he worked out that they were moons circling the planet. There were four.",
     "evidence": "Fact",
-    "source": "Wikipedia · Galilean moons",
-    "url": "https://en.wikipedia.org/wiki/Galilean_moons"
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
   },
   {
     "year": 1610,
     "lat": 43.78,
     "lon": 11.25,
     "place": "Florence",
-    "label": "Returned to Tuscany as court mathematician and philosopher to Grand Duke Cosimo II.",
+    "label": "Returned to Tuscany as chief mathematician and philosopher to the Medici family, led by Grand Duke Cosimo II.",
     "evidence": "Fact",
-    "source": "Wikipedia · Galileo Galilei",
-    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+    "source": "Wikipedia · Sidereus Nuncius",
+    "url": "https://en.wikipedia.org/wiki/Sidereus_Nuncius"
   },
   {
     "year": 1616,
@@ -104,17 +104,17 @@
     "lat": 43.32,
     "lon": 11.33,
     "place": "Siena",
-    "label": "Spent several months under house arrest as a guest of Archbishop Ascanio Piccolomini.",
+    "label": "Stayed with the friendly Archbishop Ascanio Piccolomini under house arrest. He was allowed home to Arcetri in 1634.",
     "evidence": "Fact",
-    "source": "Wikipedia · Galileo affair",
-    "url": "https://en.wikipedia.org/wiki/Galileo_affair"
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
   },
   {
     "year": 1642,
     "lat": 43.75,
     "lon": 11.25,
     "place": "Arcetri, near Florence",
-    "label": "Died on 8 January at his villa. During house arrest he had completed Two New Sciences, a book about motion and the strength of materials.",
+    "label": "Died on 8 January, aged 77, still under house arrest. During that time he had written Two New Sciences, a book about motion and the strength of materials.",
     "evidence": "Fact",
     "source": "Wikipedia · Galileo Galilei",
     "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
