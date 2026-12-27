@@ -3868,6 +3868,15 @@ a.credit-link:focus-visible {
 .life-trail select { display: block; width: 100%; margin: 6px 0 10px; }
 .life-trail p { margin: 6px 0; }
 .life-trail b, .life-trail a, .text-history .life-trail a { color: #ffe08a; }
+.life-trail .trail-key {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 8px;
+  margin: 0 0 10px; padding: 8px; border-radius: 8px;
+  background: #101820; color: #fff;
+}
+.life-trail .trail-key svg { flex: none; max-width: 100%; }
+@media (forced-colors: active) {
+  .life-trail .trail-key svg { forced-color-adjust: none; }
+}
 .trail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
 .life-trail select, .life-trail button {
   color: white;

@@ -1,6 +1,7 @@
 import * as C from 'cesium';
 import { reducedMotion } from '../lib/motion';
 import type { Stop } from './LifeTrail';
+import { trailStyle } from './trailStyle';
 
 // Original silhouettes. Keep the dark keyline and light ground over any imagery.
 export const vehicles: Record<string, string> = {
@@ -129,12 +130,13 @@ export const vehicles: Record<string, string> = {
     <path d="M4 31h15v-4H8v4M4 31q-3 6-1 13h19q2-7-2-13Z" fill="#2c3a57"/><path d="M6 37h13" stroke="#ffd573" stroke-width="3"/></g>`,
 };
 
-export interface GlobeTrail { stops: Stop[]; vehicle: string }
+export interface GlobeTrail { id?: string; stops: Stop[]; vehicle: string }
 
-export function drawTrail(viewer: C.Viewer, { stops, vehicle }: GlobeTrail, initial: number) {
+export function drawTrail(viewer: C.Viewer, { id, stops, vehicle }: GlobeTrail, initial: number) {
+  const style = trailStyle(id);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-4 -4 56 56"
     stroke="#231b16" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-    <circle cx="24" cy="24" r="26" fill="#ffedbb"/>${vehicles[vehicle]}</svg>`;
+    <circle cx="24" cy="24" r="26" fill="#ffedbb"/>${vehicles[vehicle]}<circle cx="24" cy="24" r="26" fill="none" stroke="${style.color}" stroke-width="3"/></svg>`;
   const marker = viewer.entities.add({
     id: 'life-trail-location',
     billboard: { image: 'data:image/svg+xml,' + encodeURIComponent(svg), width: 44, height: 44, pixelOffset: new C.Cartesian2(0, -33) },
@@ -142,9 +144,9 @@ export function drawTrail(viewer: C.Viewer, { stops, vehicle }: GlobeTrail, init
   const lines = viewer.scene.primitives.add(new C.PolylineCollection()) as C.PolylineCollection;
   const crosses = viewer.scene.primitives.add(new C.BillboardCollection()) as C.BillboardCollection;
   const cross = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32"
-    fill="none" stroke-linecap="round">
-    <path id="x" d="M6 5Q14 15 26 26M5 25Q16 17 25 6" stroke="white" stroke-width="8"/>
-    <path d="M6 5Q14 15 26 26M5 25Q16 17 25 6" stroke="#961421" stroke-width="5"/>
+    fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="${style.pattern.shape}" stroke="#101820" stroke-width="8"/>
+    <path d="${style.pattern.shape}" stroke="${style.color}" stroke-width="5"/>
   </svg>`;
   const coords = stops.map(s => C.Cartographic.fromDegrees(s.lon, s.lat));
   const legs = coords.slice(1).map((end, i) => new C.EllipsoidGeodesic(coords[i], end));
@@ -167,15 +169,17 @@ export function drawTrail(viewer: C.Viewer, { stops, vehicle }: GlobeTrail, init
     position: position(i), image: 'data:image/svg+xml,' + encodeURIComponent(cross), width: 22, height: 22,
   }));
   const ink = () => C.Material.fromType('PolylineOutline', {
-    color: C.Color.fromCssColorString('#961421'), outlineColor: C.Color.WHITE, outlineWidth: 2,
+    color: C.Color.fromCssColorString(style.color), outlineColor: C.Color.fromCssColorString('#101820'), outlineWidth: 2,
   });
   const dashes: { at: number; line: C.Polyline }[] = [];
   legs.forEach((leg, i) => {
     const count = Math.ceil(leg.surfaceDistance / 245000);
     for (let j = 0; j < count; j++) {
-      const at = i + (j + .5) / count;
-      const positions = [-.33, 0, .33].map(offset => position(at + offset/count));
-      dashes.push({ at, line: lines.add({ positions, width: 5, material: ink() }) });
+      for (const [start, end] of style.pattern.segments) {
+        const at = i + (j + .5 + (start + end) / 2) / count;
+        const positions = [start, (start + end) / 2, end].map(offset => position(i + (j + .5 + offset) / count));
+        dashes.push({ at, line: lines.add({ positions, width: 5, material: ink() }) });
+      }
     }
   });
 
