@@ -1,0 +1,118 @@
+{
+  "stops": [
+    {
+      "year": 602,
+      "lat": 34.72296,
+      "lon": 112.77955,
+      "place": "Yanshi District",
+      "label": "Born in Yanshi District.",
+      "evidence": "Fact",
+      "source": "Wikidata · Xuanzang (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q42063&oldid=2583071862",
+      "category": "birth",
+      "placeQid": "Q1337479"
+    },
+    {
+      "year": 664,
+      "lat": 34.90574,
+      "lon": 108.94219,
+      "place": "Tongchuan",
+      "label": "Died in Tongchuan.",
+      "evidence": "Fact",
+      "source": "Wikidata · Xuanzang (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q42063&oldid=2583071862",
+      "category": "death",
+      "placeQid": "Q514608"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Chang'an",
+      "lat": 34.30833,
+      "lon": 108.85833,
+      "label": "Travelled to Chang'an (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Xuanzang",
+      "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903",
+      "category": "travel",
+      "placeQid": "Q6501000"
+    },
+    {
+      "place": "India",
+      "lat": 22.8,
+      "lon": 83,
+      "label": "Travelled to India (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Xuanzang",
+      "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903",
+      "category": "travel",
+      "placeQid": "Q668"
+    },
+    {
+      "place": "Pushkalavati",
+      "lat": 34.168,
+      "lon": 71.736,
+      "label": "Travelled to Pushkalavati (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Xuanzang",
+      "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903",
+      "category": "travel",
+      "placeQid": "Q625407"
+    },
+    {
+      "place": "Rajgir",
+      "lat": 25.03,
+      "lon": 85.42,
+      "label": "Travelled to Rajgir (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Xuanzang",
+      "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903",
+      "category": "travel",
+      "placeQid": "Q863683"
+    },
+    {
+      "place": "Nalanda mahavihara",
+      "lat": 25.1368,
+      "lon": 85.44383,
+      "label": "Studied at Nalanda mahavihara (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Xuanzang",
+      "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903",
+      "category": "education",
+      "placeQid": "Q216243"
+    },
+    {
+      "place": "Kamarupa",
+      "lat": 26,
+      "lon": 91,
+      "label": "Visited Kamarupa (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Xuanzang",
+      "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903",
+      "category": "travel",
+      "placeQid": "Q1194765"
+    },
+    {
+      "place": "Multan",
+      "lat": 30.19778,
+      "lon": 71.47111,
+      "label": "Travelled to Multan (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Xuanzang",
+      "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903",
+      "category": "travel",
+      "placeQid": "Q185453"
+    },
+    {
+      "place": "People's Republic of China",
+      "lat": 35.84472,
+      "lon": 103.45194,
+      "label": "Returned to People's Republic of China (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Xuanzang",
+      "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903",
+      "category": "travel",
+      "placeQid": "Q148"
+    }
+  ]
+}

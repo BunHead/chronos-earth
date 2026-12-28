@@ -1,8 +1,8 @@
 # The AUTOMATED HARVESTER — grows the history dataset with no human (and no
 # AI tokens) involved. Runs nightly, or on demand from the Actions tab ("Run
 # workflow" button). It fetches new Wikidata events (additive union — it can
-# only ADD, never lose), rebuilds the index, and commits; the commit then
-# triggers the normal Pages deploy, so fresh data ships itself.
+# only ADD, never lose), rebuilds the index, and pushes to main. A separate job
+# requests Pages because pushes made with GITHUB_TOKEN do not start workflows.
 name: Harvest history data
 
 on:
@@ -10,8 +10,7 @@ on:
     - cron: '17 3 * * *' # nightly, 03:17 UTC (quiet hours for the query service)
   workflow_dispatch: # the "Run workflow" button — the Captain's one-click harvest
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: harvest
@@ -19,6 +18,10 @@ concurrency:
 
 jobs:
   harvest:
+    permissions:
+      contents: write
+    outputs:
+      pushed: ${{ steps.publish.outputs.pushed }}
     runs-on: ubuntu-latest
     # THE BUDGET MUST FIT, AND IT DID NOT. This was 75 while the two fetch
     # steps below are capped at 55m + 25m = 80m — so whenever the first fetch
@@ -239,6 +242,7 @@ jobs:
         timeout-minutes: 5
         run: node scripts/lint-data.mjs --warn --wikidata
       - name: Commit & push if the dataset grew
+        id: publish
         # Earlier fetch failures can leave a usable partial harvest. Only
         # publish if strict lint passed, regardless of those fetch outcomes.
         if: ${{ !cancelled() && steps.data-lint.outcome == 'success' }}
@@ -274,10 +278,20 @@ jobs:
           fi
           git commit -m "Data: automated nightly harvest (additive)"
 
+          push_harvest() {
+            local status
+            status=$(git push --porcelain origin HEAD:refs/heads/main) || return 1
+            echo "$status"
+            # A rebase can drop the whole change. Git reports "=" for a no-op.
+            if ! grep -q '^=' <<< "$status"; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT" || exit 1
+            fi
+          }
+
           for attempt in 1 2 3; do
             if git pull --rebase --autostash origin main; then
               node scripts/lint-data.mjs || exit 1
-              if git push; then
+              if push_harvest; then
                 echo "Harvest landed cleanly on attempt $attempt."
                 exit 0
               fi
@@ -308,7 +322,7 @@ jobs:
             node scripts/lint-data.mjs || exit 1
             git add public/data
             git diff --cached --quiet || git commit -m "Data: rebuild index after additive merge"
-            if git push; then
+            if push_harvest; then
               echo "Harvest landed after an additive merge, attempt $attempt."
               exit 0
             fi
@@ -317,3 +331,20 @@ jobs:
 
           echo "Could not land the harvest after 3 attempts." >&2
           exit 1
+
+  request-pages:
+    needs: harvest
+    # A failed fetch can leave the job red even after a linted partial push.
+    if: ${{ !cancelled() && needs.harvest.outputs.pushed == 'true' }}
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request Pages for the latest main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main; then
+            echo "::error::Data reached main, but the Pages request failed. Check Actions and run Deploy to GitHub Pages on main if needed."
+            exit 1
+          fi

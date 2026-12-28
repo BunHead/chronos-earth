@@ -1,0 +1,53 @@
+{
+  "stops": [
+    {
+      "year": 1800,
+      "lat": 20.25722,
+      "lon": -155.87667,
+      "place": "Kohala Historical Sites State Monument",
+      "label": "Born in Kohala Historical Sites State Monument (sources differ on the date).",
+      "evidence": "Fact",
+      "source": "Wikidata · Kamehameha I (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q214910&oldid=2580895307",
+      "approximate": true,
+      "category": "birth",
+      "placeQid": "Q6425899"
+    },
+    {
+      "year": 1819,
+      "lat": 19.63901,
+      "lon": -155.99759,
+      "place": "Kamakahonu",
+      "label": "Died in Kamakahonu.",
+      "evidence": "Fact",
+      "source": "Wikidata · Kamehameha I (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q214910&oldid=2580895307",
+      "category": "death",
+      "placeQid": "Q6355288"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Oahu",
+      "lat": 21.485,
+      "lon": -157.965,
+      "label": "Travelled to Oahu (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Kamehameha I",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kamehameha_I&oldid=1386783389",
+      "category": "travel",
+      "placeQid": "Q131347"
+    },
+    {
+      "place": "Hawaii",
+      "lat": 21.5,
+      "lon": -158,
+      "label": "Returned to Hawaii (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Kamehameha I",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kamehameha_I&oldid=1386783389",
+      "category": "travel",
+      "placeQid": "Q782"
+    }
+  ]
+}

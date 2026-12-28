@@ -1,0 +1,106 @@
+{
+  "stops": [
+    {
+      "year": 1756,
+      "lat": 47.8,
+      "lon": 13.045,
+      "place": "Salzburg",
+      "label": "Born in Salzburg.",
+      "evidence": "Fact",
+      "source": "Wikidata · Wolfgang Amadeus Mozart (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q254&oldid=2589021155",
+      "category": "birth",
+      "placeQid": "Q34713"
+    },
+    {
+      "year": 1767,
+      "lat": 48.20833,
+      "lon": 16.3725,
+      "place": "Vienna",
+      "label": "Travelled to Vienna (this visit or location is uncertain).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Wolfgang Amadeus Mozart",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574",
+      "category": "travel",
+      "placeQid": "Q1741"
+    },
+    {
+      "year": 1777,
+      "lat": 48.36889,
+      "lon": 10.89778,
+      "place": "Augsburg",
+      "label": "Travelled to Augsburg.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Wolfgang Amadeus Mozart",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574",
+      "category": "travel",
+      "placeQid": "Q2749"
+    },
+    {
+      "year": 1778,
+      "lat": 48.85667,
+      "lon": 2.35222,
+      "place": "Paris",
+      "label": "Travelled to Paris.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Wolfgang Amadeus Mozart",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574",
+      "category": "travel",
+      "placeQid": "Q90"
+    },
+    {
+      "year": 1779,
+      "lat": 47.8,
+      "lon": 13.045,
+      "place": "Salzburg",
+      "label": "Returned to Salzburg.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Wolfgang Amadeus Mozart",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574",
+      "category": "travel",
+      "placeQid": "Q34713"
+    },
+    {
+      "year": 1791,
+      "lat": 48.20833,
+      "lon": 16.3725,
+      "place": "Vienna",
+      "label": "Died in Vienna.",
+      "evidence": "Fact",
+      "source": "Wikidata · Wolfgang Amadeus Mozart (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q254&oldid=2589021155",
+      "category": "death",
+      "placeQid": "Q1741",
+      "additionalSources": [
+        {
+          "source": "Wikipedia · Wolfgang Amadeus Mozart",
+          "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+        }
+      ]
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Olomouc",
+      "lat": 49.59389,
+      "lon": 17.25083,
+      "label": "Place of work: Olomouc (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Wolfgang Amadeus Mozart (P937)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q254&oldid=2589021155",
+      "category": "work",
+      "placeQid": "Q81137"
+    },
+    {
+      "place": "Italy",
+      "lat": 42.5,
+      "lon": 12.5,
+      "label": "Travelled to Italy (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Wolfgang Amadeus Mozart",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574",
+      "category": "travel",
+      "placeQid": "Q38"
+    }
+  ]
+}

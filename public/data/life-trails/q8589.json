@@ -1,0 +1,52 @@
+{
+  "stops": [
+    {
+      "year": -304,
+      "lat": 25.61,
+      "lon": 85.14139,
+      "place": "Patna",
+      "label": "Born in Patna.",
+      "evidence": "Fact",
+      "source": "Wikidata · Ashoka (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8589&oldid=2582086041",
+      "category": "birth",
+      "placeQid": "Q80484"
+    },
+    {
+      "year": -232,
+      "lat": 25.61,
+      "lon": 85.14139,
+      "place": "Patna",
+      "label": "Died in Patna.",
+      "evidence": "Fact",
+      "source": "Wikidata · Ashoka (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8589&oldid=2582086041",
+      "category": "death",
+      "placeQid": "Q80484"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Vidisha",
+      "lat": 23.5239,
+      "lon": 77.8061,
+      "label": "Visited Vidisha (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Ashoka",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ashoka&oldid=1392107651",
+      "category": "travel",
+      "placeQid": "Q1637471"
+    },
+    {
+      "place": "Lumbini",
+      "lat": 27.4814,
+      "lon": 83.27583,
+      "label": "Visited Lumbini (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Ashoka",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ashoka&oldid=1392107651",
+      "category": "travel",
+      "placeQid": "Q9213"
+    }
+  ]
+}

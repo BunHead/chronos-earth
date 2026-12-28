@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import { EllipsoidGeodesic, Cartographic } from 'cesium';
 import { people, routeProgress, stopAt, trailCentre, type Stop } from './LifeTrail';
 import { vehicles } from './globeTrail';
+import { wikiPageUrl } from '../lib/wikiImage';
 import catalog from '../data/trails.json';
 
 const data = import.meta.glob<Stop[]>('../data/trails/*.json', { eager: true, import: 'default' });
@@ -60,3 +61,31 @@ test('the camera centres a regional trail and opens a world voyage at its birthp
   expect(trailCentre(trail('q3355'))).toEqual({ lat: 39.56, lon: -95.12 });
   expect(trailCentre(trail('q7322')).lon).toBeLessThan(-20);
 });
+
+const scientists = [
+  ['q307', 'Galileo Galilei', 'telescope', 1564, 1642, 1610, 'Florence'],
+  ['q1035', 'Charles Darwin', 'brig', 1809, 1882, 1835, 'Bay of Islands, New Zealand'],
+  ['q9036', 'Nikola Tesla', 'tesla-coil', 1856, 1943, 1899, 'Colorado Springs'],
+  ['q7186', 'Marie Curie', 'x-ray-car', 1867, 1934, 1911, 'Stockholm'],
+] as const;
+
+for (const [id, name, vehicle, birth, death, year, place] of scientists) {
+  test(name + ' has a distinct marker, biography and complete lifetime', () => {
+    const matches = people.filter(p => p.name === name);
+    expect(matches).toHaveLength(1);
+    const [person] = matches;
+    expect(person).toMatchObject({ id, vehicle, start: birth });
+    expect(people.filter(p => vehicles[p.vehicle] === vehicles[vehicle])).toEqual([person]);
+    const { stops } = person;
+    const biography = wikiPageUrl(name);
+    expect(stops[0]).toMatchObject({ year: birth, url: biography, label: expect.stringMatching(/^Born /) });
+    expect(stops[stops.length - 1]).toMatchObject({ year: death, url: biography, label: expect.stringMatching(/^Died /) });
+    expect(stops[stopAt(stops, year)].place).toBe(place);
+    for (const [i, stop] of stops.entries()) {
+      if (i) expect([stop.lat, stop.lon]).not.toEqual([stops[i - 1].lat, stops[i - 1].lon]);
+      if (stop.source.startsWith('Wikipedia · ')) {
+        expect(stop.url).toBe(wikiPageUrl(stop.source.slice('Wikipedia · '.length)));
+      }
+    }
+  });
+}

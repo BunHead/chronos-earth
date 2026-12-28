@@ -1,0 +1,168 @@
+{
+  "stops": [
+    {
+      "year": 1866,
+      "lat": 22.44467,
+      "lon": 113.53674,
+      "place": "Cuiheng",
+      "label": "Born in Cuiheng.",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "birth",
+      "placeQid": "Q588677"
+    },
+    {
+      "year": 1882,
+      "lat": 21.2865,
+      "lon": -157.825,
+      "place": "ʻIolani School",
+      "label": "Studied at ʻIolani School (date is the recorded end of this period).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "education",
+      "placeQid": "Q4164446"
+    },
+    {
+      "year": 1883,
+      "lat": 21.30278,
+      "lon": -157.83,
+      "place": "Punahou School",
+      "label": "Studied at Punahou School (date is the recorded end of this period).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "education",
+      "placeQid": "Q3273124"
+    },
+    {
+      "year": 1887,
+      "lat": 22.2675,
+      "lon": 114.128,
+      "place": "Hong Kong College of Medicine for Chinese",
+      "label": "Studied at Hong Kong College of Medicine for Chinese.",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "education",
+      "placeQid": "Q15715077"
+    },
+    {
+      "year": 1896,
+      "lat": 37.775,
+      "lon": -122.41944,
+      "place": "San Francisco",
+      "label": "Lived in San Francisco.",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "home",
+      "placeQid": "Q62"
+    },
+    {
+      "year": 1896,
+      "lat": 51.4975,
+      "lon": -0.13722,
+      "place": "Haxell's Hotel",
+      "label": "Lived in Haxell's Hotel (marker uses the location of City of Westminster).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "home",
+      "placeQid": "Q19799667"
+    },
+    {
+      "year": 1897,
+      "lat": 35.45033,
+      "lon": 139.63422,
+      "place": "Yokohama",
+      "label": "Travelled to Yokohama.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Sun Yat-sen",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655",
+      "category": "travel",
+      "placeQid": "Q38283"
+    },
+    {
+      "year": 1925,
+      "lat": 39.91128,
+      "lon": 116.40953,
+      "place": "Peking Union Medical College Hospital",
+      "label": "Died in Peking Union Medical College Hospital.",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "death",
+      "placeQid": "Q7161058"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Queen's College",
+      "lat": 22.2809,
+      "lon": 114.1917,
+      "label": "Studied at Queen's College (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "education",
+      "placeQid": "Q836362"
+    },
+    {
+      "place": "Nanjing University",
+      "lat": 32.05611,
+      "lon": 118.775,
+      "label": "Place of work: Nanjing University (employer location; personal presence there is not separately confirmed; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikidata · Sun Yat-sen (P108)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "work",
+      "placeQid": "Q683580"
+    },
+    {
+      "place": "Hong Kong",
+      "lat": 22.27833,
+      "lon": 114.15861,
+      "label": "Place of work: Hong Kong (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sun Yat-sen (P937)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+      "category": "work",
+      "placeQid": "Q8646"
+    },
+    {
+      "place": "Honolulu",
+      "lat": 21.30472,
+      "lon": -157.85722,
+      "label": "Travelled to Honolulu (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Sun Yat-sen",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655",
+      "category": "travel",
+      "placeQid": "Q18094"
+    },
+    {
+      "place": "Tianjin",
+      "lat": 39.14667,
+      "lon": 117.20556,
+      "label": "Travelled to Tianjin (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Sun Yat-sen",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655",
+      "category": "travel",
+      "placeQid": "Q11736"
+    },
+    {
+      "place": "People's Republic of China",
+      "lat": 35.84472,
+      "lon": 103.45194,
+      "label": "Returned to People's Republic of China (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Sun Yat-sen",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655",
+      "category": "travel",
+      "placeQid": "Q148"
+    }
+  ]
+}

@@ -58,6 +58,7 @@ import { useEscape } from './lib/escapeStack';
 import { fetchByName } from './lib/liveFetch';
 import { loadLiveCache, addToLiveCache } from './lib/liveCache';
 import { initPortraits } from './lib/portraits';
+import { battleCandidates } from './lib/battleMatch';
 import { battleToPanel, siteToPanel, eventToPanel, faunaToPanel, BATTLE_FLY_ALTITUDE } from './lib/panel';
 import { faunaMidMa } from './lib/faunaTrack';
 import { synthesizeBattleView } from './lib/synthBattle';
@@ -344,7 +345,14 @@ export default function App() {
   // one picked from the search index is not among the events in memory.
   const [focusEvent, setFocusEvent] = useState<TimelineEvent | null>(null);
   const [campaignLabel, setCampaignLabel] = useState<string | null>(null);
-  const [panel, setPanel] = useState<PanelContent | null>(null);
+  const [selection, setPanel] = useState<PanelContent | null>(null);
+  // Globe, search, timeline and shared links all land here. Recheck a
+  // selection made before the curated data arrived, before panel hydration.
+  const panel = useMemo(() => {
+    if (selection?.event?.category !== 'battle') return selection;
+    const matches = battleCandidates(selection.event, battles);
+    return matches.length === 1 ? battleToPanel(matches[0]) : selection;
+  }, [selection, battles]);
   const closePanel = () => {
     setPanel(null);
     setFocusEvent(null);
@@ -1111,7 +1119,7 @@ export default function App() {
     const centre = trailCentre(stops);
     globeRef.current?.flyTo(centre.lon, centre.lat, 10500000);
   });
-  const showTrail = !!trail.person && !panel && !view.hidden && !activeTour && !textMode && !globeFailed;
+  const showTrail = (!!trail.person || trail.pending) && !panel && !view.hidden && !activeTour && !textMode && !globeFailed;
   useEscape(trail.close, showTrail);
   const selectPanel = (content: PanelContent) => {
     if (trail.pick(content.event?.id)) return true;

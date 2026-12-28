@@ -1,0 +1,135 @@
+{
+  "stops": [
+    {
+      "year": 1028,
+      "lat": 48.89722,
+      "lon": -0.1975,
+      "place": "Falaise",
+      "label": "Born in Falaise (date is approximate).",
+      "evidence": "Fact",
+      "source": "Wikidata · William the Conqueror (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q37594&oldid=2588563816",
+      "approximate": true,
+      "category": "birth",
+      "placeQid": "Q193306"
+    },
+    {
+      "year": 1047,
+      "lat": 49.08333,
+      "lon": -0.25,
+      "place": "Battle of Val-ès-Dunes",
+      "label": "Recorded as taking part in Battle of Val-ès-Dunes.",
+      "evidence": "Fact",
+      "source": "Wikidata · William the Conqueror (P607)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q37594&oldid=2588563816",
+      "category": "battle",
+      "placeQid": "Q1422925"
+    },
+    {
+      "year": 1047,
+      "lat": 49.12234,
+      "lon": -0.43664,
+      "place": "Normandy",
+      "label": "Returned to Normandy (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · William the Conqueror",
+      "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736",
+      "category": "travel",
+      "placeQid": "Q15878"
+    },
+    {
+      "year": 1051,
+      "lat": 53,
+      "lon": -1,
+      "place": "England",
+      "label": "Visited England (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · William the Conqueror",
+      "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736",
+      "category": "travel",
+      "placeQid": "Q21"
+    },
+    {
+      "year": 1067,
+      "lat": 50.72556,
+      "lon": -3.52694,
+      "place": "Exeter",
+      "label": "Travelled to Exeter.",
+      "evidence": "Fact",
+      "source": "Wikipedia · William the Conqueror",
+      "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736",
+      "category": "travel",
+      "placeQid": "Q134672"
+    },
+    {
+      "year": 1073,
+      "lat": 53,
+      "lon": -1,
+      "place": "England",
+      "label": "Returned to England (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · William the Conqueror",
+      "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736",
+      "category": "travel",
+      "placeQid": "Q21"
+    },
+    {
+      "year": 1087,
+      "lat": 49.44306,
+      "lon": 1.1025,
+      "place": "Rouen",
+      "label": "Died in Rouen.",
+      "evidence": "Fact",
+      "source": "Wikidata · William the Conqueror (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q37594&oldid=2588563816",
+      "category": "death",
+      "placeQid": "Q30974"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Hastings",
+      "lat": 50.855,
+      "lon": 0.58333,
+      "label": "Travelled to Hastings (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · William the Conqueror",
+      "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736",
+      "category": "travel",
+      "placeQid": "Q29245"
+    },
+    {
+      "place": "Southwark",
+      "lat": 51.4988,
+      "lon": -0.0901,
+      "label": "Travelled to Southwark (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · William the Conqueror",
+      "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736",
+      "category": "travel",
+      "placeQid": "Q5273898"
+    },
+    {
+      "place": "York",
+      "lat": 53.95,
+      "lon": -1.08333,
+      "label": "Returned to York (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · William the Conqueror",
+      "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736",
+      "category": "travel",
+      "placeQid": "Q42462"
+    },
+    {
+      "place": "River Tees",
+      "lat": 54.63333,
+      "lon": -1.15,
+      "label": "Travelled to River Tees (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · William the Conqueror",
+      "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736",
+      "category": "travel",
+      "placeQid": "Q515022"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "stops": [
+    {
+      "year": 701,
+      "lat": 42.8,
+      "lon": 75.2667,
+      "place": "Suyab",
+      "label": "Born in Suyab (Wikidata records more than one possible place).",
+      "evidence": "Theory",
+      "source": "Wikidata · Li Bai (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q7071&oldid=2588334188",
+      "category": "birth",
+      "placeQid": "Q413452"
+    },
+    {
+      "year": 735,
+      "lat": 37.87333,
+      "lon": 112.56444,
+      "place": "Shanxi",
+      "label": "Travelled to Shanxi (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Li Bai",
+      "url": "https://en.wikipedia.org/w/index.php?title=Li_Bai&oldid=1393117356",
+      "category": "travel",
+      "placeQid": "Q46913"
+    },
+    {
+      "year": 762,
+      "lat": 31.55111,
+      "lon": 118.48889,
+      "place": "Dangtu County",
+      "label": "Died in Dangtu County.",
+      "evidence": "Fact",
+      "source": "Wikidata · Li Bai (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q7071&oldid=2588334188",
+      "category": "death",
+      "placeQid": "Q1159662"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "China",
+      "lat": 35,
+      "lon": 105,
+      "label": "Place of work: China (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikidata · Li Bai (P937)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q7071&oldid=2588334188",
+      "category": "work",
+      "placeQid": "Q29520"
+    }
+  ]
+}
