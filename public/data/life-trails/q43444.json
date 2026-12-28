@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1821,"lat":49.44306,"lon":1.1025,"place":"Rouen","label":"Born in Rouen.","evidence":"Fact","source":"Wikidata · Gustave Flaubert (P19)","url":"https://www.wikidata.org/w/index.php?title=Q43444&oldid=2588716359","category":"birth","placeQid":"Q30974"},
+{"year":1841,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Lived in Paris.","evidence":"Fact","source":"Wikidata · Gustave Flaubert (P551)","url":"https://www.wikidata.org/w/index.php?title=Q43444&oldid=2588716359","category":"home","placeQid":"Q90"},
+{"year":1844,"lat":49.45111,"lon":1.03611,"place":"Canteleu","label":"Lived in Canteleu.","evidence":"Fact","source":"Wikidata · Gustave Flaubert (P551)","url":"https://www.wikidata.org/w/index.php?title=Q43444&oldid=2588716359","category":"home","placeQid":"Q744205"},
+{"year":1858,"lat":36.85256,"lon":10.32346,"place":"Carthage","label":"Travelled to Carthage.","evidence":"Fact","source":"Wikipedia · Gustave Flaubert","url":"https://en.wikipedia.org/w/index.php?title=Gustave_Flaubert&oldid=1388732145","category":"travel","placeQid":"Q6343"},
+{"year":1880,"lat":49.44133,"lon":1.03842,"place":"Croisset","label":"Died in Croisset.","evidence":"Fact","source":"Wikidata · Gustave Flaubert (P20)","url":"https://www.wikidata.org/w/index.php?title=Q43444&oldid=2588716359","category":"death","placeQid":"Q3003231"}
+],"additionalPlaces":[
+{"place":"Reims","lat":49.26528,"lon":4.02861,"label":"Lived in Reims (date unknown).","evidence":"Fact","source":"Wikidata · Gustave Flaubert (P551)","url":"https://www.wikidata.org/w/index.php?title=Q43444&oldid=2588716359","category":"home","placeQid":"Q41876"},
+{"place":"International lycée François-Ier","lat":48.40927,"lon":2.69588,"label":"Studied at International lycée François-Ier (date unknown).","evidence":"Fact","source":"Wikidata · Gustave Flaubert (P69)","url":"https://www.wikidata.org/w/index.php?title=Q43444&oldid=2588716359","category":"education","placeQid":"Q84784869"}
+]}

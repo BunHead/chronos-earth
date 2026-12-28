@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1935,"lat":48.77861,"lon":2.29056,"place":"Sceaux","label":"Born in Sceaux.","evidence":"Fact","source":"Wikidata · Alain Delon (P19)","url":"https://www.wikidata.org/w/index.php?title=Q106529&oldid=2588352726","category":"birth","placeQid":"Q370498"},
+{"year":1956,"lat":47,"lon":2,"place":"France","label":"Returned to France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Alain Delon","url":"https://en.wikipedia.org/w/index.php?title=Alain_Delon&oldid=1393194187","category":"travel","placeQid":"Q142"},
+{"year":2024,"lat":47.94306,"lon":3.05333,"place":"Douchy-Montcorbon","label":"Died in Douchy-Montcorbon.","evidence":"Fact","source":"Wikidata · Alain Delon (P20)","url":"https://www.wikidata.org/w/index.php?title=Q106529&oldid=2588352726","category":"death","placeQid":"Q21979699"}
+],"additionalPlaces":[
+{"place":"École Jeannine Manuel","lat":48.84733,"lon":2.29076,"label":"Studied at École Jeannine Manuel (date unknown).","evidence":"Fact","source":"Wikidata · Alain Delon (P69)","url":"https://www.wikidata.org/w/index.php?title=Q106529&oldid=2588352726","category":"education","placeQid":"Q3577715"},
+{"place":"Switzerland","lat":46.79856,"lon":8.23197,"label":"Place of work: Switzerland (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Alain Delon (P937)","url":"https://www.wikidata.org/w/index.php?title=Q106529&oldid=2588352726","category":"work","placeQid":"Q39"},
+{"place":"Paris","lat":48.85667,"lon":2.35222,"label":"Returned to Paris (date unknown).","evidence":"Fact","source":"Wikipedia · Alain Delon","url":"https://en.wikipedia.org/w/index.php?title=Alain_Delon&oldid=1393194187","category":"travel","placeQid":"Q90"},
+{"place":"Chêne-Bougeries","lat":46.18333,"lon":6.18333,"label":"Lived in Chêne-Bougeries (date unknown).","evidence":"Fact","source":"Wikipedia · Alain Delon","url":"https://en.wikipedia.org/w/index.php?title=Alain_Delon&oldid=1393194187","category":"home","placeQid":"Q69530"}
+]}

@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1898,"lat":48.36889,"lon":10.89778,"place":"Augsburg","label":"Born in Augsburg.","evidence":"Fact","source":"Wikidata · Bertolt Brecht (P19)","url":"https://www.wikidata.org/w/index.php?title=Q38757&oldid=2588709826","category":"birth","placeQid":"Q2749"},
+{"year":1917,"lat":48.15083,"lon":11.58028,"place":"LMU Munich","label":"Studied at LMU Munich.","evidence":"Fact","source":"Wikidata · Bertolt Brecht (P69)","url":"https://www.wikidata.org/w/index.php?title=Q38757&oldid=2588709826","category":"education","placeQid":"Q55044"},
+{"year":1939,"lat":59.32944,"lon":18.06861,"place":"Stockholm","label":"Travelled to Stockholm.","evidence":"Fact","source":"Wikipedia · Bertolt Brecht","url":"https://en.wikipedia.org/w/index.php?title=Bertolt_Brecht&oldid=1388848331","category":"travel","placeQid":"Q1754"},
+{"year":1949,"lat":52.51861,"lon":13.40444,"place":"East Berlin","label":"Travelled to East Berlin.","evidence":"Fact","source":"Wikipedia · Bertolt Brecht","url":"https://en.wikipedia.org/w/index.php?title=Bertolt_Brecht&oldid=1388848331","category":"travel","placeQid":"Q56037"},
+{"year":1953,"lat":52.535,"lon":13.3775,"place":"Chausseestraße","label":"Lived in Chausseestraße.","evidence":"Fact","source":"Wikidata · Bertolt Brecht (P551)","url":"https://www.wikidata.org/w/index.php?title=Q38757&oldid=2588709826","category":"home","placeQid":"Q1068444"},
+{"year":1956,"lat":52.51861,"lon":13.40444,"place":"East Berlin","label":"Died in East Berlin.","evidence":"Fact","source":"Wikidata · Bertolt Brecht (P20)","url":"https://www.wikidata.org/w/index.php?title=Q38757&oldid=2588709826","category":"death","placeQid":"Q56037"}
+],"additionalPlaces":[
+{"place":"Zurich","lat":47.37444,"lon":8.54111,"label":"Lived in Zurich (date unknown).","evidence":"Fact","source":"Wikipedia · Bertolt Brecht","url":"https://en.wikipedia.org/w/index.php?title=Bertolt_Brecht&oldid=1388848331","category":"home","placeQid":"Q72"}
+]}

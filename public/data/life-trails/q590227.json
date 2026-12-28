@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1894,"lat":51.4452,"lon":-0.2648,"place":"White Lodge","label":"Born in White Lodge.","evidence":"Fact","source":"Wikidata · Edward VIII (P19)","url":"https://www.wikidata.org/w/index.php?title=Q590227&oldid=2583952887","category":"birth","placeQid":"Q1887338"},
+{"year":1952,"lat":51.48361,"lon":-0.60694,"place":"death and state funeral of George VI","label":"Attended death and state funeral of George VI (marker uses the location of St George's Chapel, Windsor).","evidence":"Fact","source":"Wikipedia · Edward VIII","url":"https://en.wikipedia.org/w/index.php?title=Edward_VIII&oldid=1390855955","category":"travel","placeQid":"Q106391503"},
+{"year":1972,"lat":47,"lon":2,"place":"France","label":"Lived in France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Edward VIII","url":"https://en.wikipedia.org/w/index.php?title=Edward_VIII&oldid=1390855955","category":"home","placeQid":"Q142"},
+{"year":1972,"lat":48.86361,"lon":2.27649,"place":"16th arrondissement of Paris","label":"Died in 16th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · Edward VIII (P20)","url":"https://www.wikidata.org/w/index.php?title=Q590227&oldid=2583952887","category":"death","placeQid":"Q194420"}
+],"additionalPlaces":[
+{"place":"Magdalen College","lat":51.75194,"lon":-1.24639,"label":"Studied at Magdalen College (date unknown).","evidence":"Fact","source":"Wikidata · Edward VIII (P69)","url":"https://www.wikidata.org/w/index.php?title=Q590227&oldid=2583952887","category":"education","placeQid":"Q81162"},
+{"place":"Britannia Royal Naval College","lat":50.35722,"lon":-3.58278,"label":"Studied at Britannia Royal Naval College (date unknown).","evidence":"Fact","source":"Wikidata · Edward VIII (P69)","url":"https://www.wikidata.org/w/index.php?title=Q590227&oldid=2583952887","category":"education","placeQid":"Q1795492"}
+]}

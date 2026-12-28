@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1709,"lat":52.6835,"lon":-1.82653,"place":"Lichfield","label":"Born in Lichfield.","evidence":"Fact","source":"Wikidata · Samuel Johnson (P19)","url":"https://www.wikidata.org/w/index.php?title=Q183266&oldid=2588789325","category":"birth","placeQid":"Q207371"},
+{"year":1728,"lat":51.75,"lon":-1.25778,"place":"Pembroke College","label":"Studied at Pembroke College.","evidence":"Fact","source":"Wikidata · Samuel Johnson (P69)","url":"https://www.wikidata.org/w/index.php?title=Q183266&oldid=2588789325","category":"education","placeQid":"Q82606"},
+{"year":1737,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Samuel Johnson","url":"https://en.wikipedia.org/w/index.php?title=Samuel_Johnson&oldid=1392216813","category":"travel","placeQid":"Q84"},
+{"year":1784,"lat":51.75194,"lon":-1.25778,"place":"Oxford","label":"Travelled to Oxford.","evidence":"Fact","source":"Wikipedia · Samuel Johnson","url":"https://en.wikipedia.org/w/index.php?title=Samuel_Johnson&oldid=1392216813","category":"travel","placeQid":"Q34217"},
+{"year":1784,"lat":51.544,"lon":-0.1027,"place":"Islington","label":"Travelled to Islington (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Samuel Johnson","url":"https://en.wikipedia.org/w/index.php?title=Samuel_Johnson&oldid=1392216813","category":"travel","placeQid":"Q125163"},
+{"year":1784,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Samuel Johnson (P20)","url":"https://www.wikidata.org/w/index.php?title=Q183266&oldid=2588789325","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"King Edward VI College, Stourbridge","lat":52.45856,"lon":-2.14699,"label":"Studied at King Edward VI College, Stourbridge (date unknown).","evidence":"Fact","source":"Wikidata · Samuel Johnson (P69)","url":"https://www.wikidata.org/w/index.php?title=Q183266&oldid=2588789325","category":"education","placeQid":"Q6411521"},
+{"place":"Greenwich","lat":51.48,"lon":0,"label":"Travelled to Greenwich (date unknown).","evidence":"Fact","source":"Wikipedia · Samuel Johnson","url":"https://en.wikipedia.org/w/index.php?title=Samuel_Johnson&oldid=1392216813","category":"travel","placeQid":"Q179385"}
+]}

@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { chooseTrail } from './trailPicker';
 
 test('Text view rewinds, steps within a year and hides stops outside the lifespan', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?text=1');
   const trail = page.getByRole('region', { name: 'Life Trails' });
-  await trail.getByRole('combobox').selectOption('q7322');
+  await chooseTrail(trail, 'q7322');
   await expect(trail).toContainText('Genoa');
   const jump = async (year: number) => {
     await page.locator('#text-year').fill(String(year));
@@ -24,7 +25,7 @@ test('Text view rewinds, steps within a year and hides stops outside the lifespa
     await jump(year);
     await expect(trail).toContainText('Outside this lifetime');
   }
-  await trail.getByRole('combobox').selectOption('q42838');
+  await chooseTrail(trail, 'q42838');
   await jump(1000);
   await expect(trail).toContainText('Vinland');
   await jump(999);
@@ -32,7 +33,7 @@ test('Text view rewinds, steps within a year and hides stops outside the lifespa
   await trail.getByText('Play trail').click();
   await expect(trail).toContainText('Helluland');
   await trail.getByText('Pause trail').click();
-  await trail.getByRole('combobox').selectOption({ label: 'Hannibal Barca' });
+  await chooseTrail(trail, 'Hannibal Barca');
   await expect(trail).toContainText('c. 247 BCE · Carthage');
   await jump(-210);
   await expect(trail).toContainText('Last known stop by 210 BCE');
@@ -41,7 +42,7 @@ test('Text view rewinds, steps within a year and hides stops outside the lifespa
   await trail.getByText('Previous').press('Enter');
   await expect(trail).toContainText('216 BCE · Cannae');
   expect((await new AxeBuilder({ page }).include('.life-trail').analyze()).violations).toEqual([]);
-  await trail.getByRole('combobox').selectOption('q8409');
+  await chooseTrail(trail, 'q8409');
   await expect(trail).toContainText('356 BCE · Pella');
   await expect(trail).toContainText('Timeline 356 BCE');
   await jump(-323);
@@ -103,7 +104,7 @@ test('globe follows timeline years, rewinds and dismisses without covering the r
   await expect(trail.getByRole('img', { name: /Leif Erikson/ })).toBeVisible();
   expect(await page.locator('.info-panel').evaluate(el =>
     el.getBoundingClientRect().bottom <= document.querySelector('.timeline')!.getBoundingClientRect().top)).toBe(true);
-  await trail.getByRole('combobox').selectOption('q7322');
+  await chooseTrail(trail, 'q7322');
   await expect(trail).toContainText('Genoa');
   await expect(trail.getByRole('img', { name: /Christopher Columbus/ })).toBeVisible();
   await page.getByRole('button', { name: 'Close Life Trails' }).press('Enter');
@@ -123,7 +124,7 @@ test('Scientists & Inventors can be explored by keyboard in text view', async ({
   await page.goto('/?text=1');
   const trail = page.getByRole('region', { name: 'Life Trails' });
   for (const name of ['Galileo Galilei', 'Charles Darwin', 'Nikola Tesla', 'Marie Curie']) {
-    await trail.getByRole('combobox').selectOption({ label: name });
+    await chooseTrail(trail, name);
     const status = trail.getByRole('status');
     await expect(status).toContainText('Born ');
     await expect(trail.getByRole('link', { name: 'Wikipedia · ' + name })).toHaveAttribute(

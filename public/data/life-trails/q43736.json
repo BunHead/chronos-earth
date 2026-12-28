@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1899,"lat":34.70556,"lon":135.51,"place":"Kita-ku","label":"Born in Kita-ku.","evidence":"Fact","source":"Wikidata · Yasunari Kawabata (P19)","url":"https://www.wikidata.org/w/index.php?title=Q43736&oldid=2589250658","category":"birth","placeQid":"Q1207746"},
+{"year":1902,"lat":34.83975,"lon":135.51467,"place":"Toyokawa","label":"Lived in Toyokawa.","evidence":"Fact","source":"Wikidata · Yasunari Kawabata (P551)","url":"https://www.wikidata.org/w/index.php?title=Q43736&oldid=2589250658","category":"home","placeQid":"Q18989352"},
+{"year":1917,"lat":35.68944,"lon":139.69167,"place":"Tokyo","label":"Travelled to Tokyo.","evidence":"Fact","source":"Wikipedia · Yasunari Kawabata","url":"https://en.wikipedia.org/w/index.php?title=Yasunari_Kawabata&oldid=1391185055","category":"travel","placeQid":"Q1490"},
+{"year":1946,"lat":35.31917,"lon":139.54722,"place":"Kamakura","label":"Lived in Kamakura.","evidence":"Fact","source":"Wikidata · Yasunari Kawabata (P551)","url":"https://www.wikidata.org/w/index.php?title=Q43736&oldid=2589250658","category":"home","placeQid":"Q200267"},
+{"year":1972,"lat":35.29561,"lon":139.58033,"place":"Zushi","label":"Died in Zushi.","evidence":"Fact","source":"Wikidata · Yasunari Kawabata (P20)","url":"https://www.wikidata.org/w/index.php?title=Q43736&oldid=2589250658","category":"death","placeQid":"Q230843"}
+],"additionalPlaces":[
+{"place":"University of Tokyo","lat":35.71339,"lon":139.76232,"label":"Studied at University of Tokyo (date unknown).","evidence":"Fact","source":"Wikidata · Yasunari Kawabata (P69)","url":"https://www.wikidata.org/w/index.php?title=Q43736&oldid=2589250658","category":"education","placeQid":"Q7842"},
+{"place":"Japan","lat":35,"lon":136,"label":"Place of work: Japan (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Yasunari Kawabata (P937)","url":"https://www.wikidata.org/w/index.php?title=Q43736&oldid=2589250658","category":"work","placeQid":"Q17"}
+]}

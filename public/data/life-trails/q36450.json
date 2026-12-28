@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1729,"lat":53.42472,"lon":14.55528,"place":"Szczecin","label":"Born in Szczecin.","evidence":"Fact","source":"Wikidata · Catherine II of Russia (P19)","url":"https://www.wikidata.org/w/index.php?title=Q36450&oldid=2590127958","category":"birth","placeQid":"Q393"},
+{"year":1744,"lat":66.41667,"lon":94.25,"place":"Russia","label":"Travelled to Russia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Catherine the Great","url":"https://en.wikipedia.org/w/index.php?title=Catherine_the_Great&oldid=1393006389","category":"travel","placeQid":"Q159"},
+{"year":1796,"lat":59.72333,"lon":30.41583,"place":"Tsarskoye Selo","label":"Died in Tsarskoye Selo.","evidence":"Fact","source":"Wikidata · Catherine II of Russia (P20)","url":"https://www.wikidata.org/w/index.php?title=Q36450&oldid=2590127958","category":"death","placeQid":"Q1621200"}
+],"additionalPlaces":[
+{"place":"Saint Petersburg","lat":59.95,"lon":30.31667,"label":"Lived in Saint Petersburg (date unknown).","evidence":"Fact","source":"Wikidata · Catherine II of Russia (P551)","url":"https://www.wikidata.org/w/index.php?title=Q36450&oldid=2590127958","category":"home","placeQid":"Q656"},
+{"place":"Jever","lat":53.57444,"lon":7.90083,"label":"Place of work: Jever (date unknown).","evidence":"Fact","source":"Wikidata · Catherine II of Russia (P937)","url":"https://www.wikidata.org/w/index.php?title=Q36450&oldid=2590127958","category":"work","placeQid":"Q31084"}
+]}

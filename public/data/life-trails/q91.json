@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1809,"lat":37.53333,"lon":-85.73333,"place":"Sinking Spring Farm","label":"Born in Sinking Spring Farm.","evidence":"Fact","source":"Wikidata · Abraham Lincoln (P19)","url":"https://www.wikidata.org/w/index.php?title=Q91&oldid=2588324479","category":"birth","placeQid":"Q113363481"},
+{"year":1816,"lat":39.93333,"lon":-86.21667,"place":"Indiana","label":"Travelled to Indiana (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Abraham Lincoln","url":"https://en.wikipedia.org/w/index.php?title=Abraham_Lincoln&oldid=1393065660","category":"travel","placeQid":"Q1415"},
+{"year":1865,"lat":38.89667,"lon":-77.02583,"place":"Petersen House","label":"Died in Petersen House.","evidence":"Fact","source":"Wikidata · Abraham Lincoln (P20)","url":"https://www.wikidata.org/w/index.php?title=Q91&oldid=2588324479","category":"death","placeQid":"Q4799733"}
+],"additionalPlaces":[
+{"place":"Springfield","lat":39.7975,"lon":-89.645,"label":"Lived in Springfield (date unknown).","evidence":"Fact","source":"Wikidata · Abraham Lincoln (P551)","url":"https://www.wikidata.org/w/index.php?title=Q91&oldid=2588324479","category":"home","placeQid":"Q28515"},
+{"place":"Perry County","lat":38.08,"lon":-86.64,"label":"Lived in Perry County (date unknown).","evidence":"Fact","source":"Wikidata · Abraham Lincoln (P551)","url":"https://www.wikidata.org/w/index.php?title=Q91&oldid=2588324479","category":"home","placeQid":"Q512799"},
+{"place":"Hodgenville","lat":37.57111,"lon":-85.73861,"label":"Lived in Hodgenville (date unknown).","evidence":"Fact","source":"Wikidata · Abraham Lincoln (P551)","url":"https://www.wikidata.org/w/index.php?title=Q91&oldid=2588324479","category":"home","placeQid":"Q547313"},
+{"place":"Lincoln's New Salem","lat":39.9737,"lon":-89.8397,"label":"Lived in Lincoln's New Salem (date unknown).","evidence":"Fact","source":"Wikidata · Abraham Lincoln (P551)","url":"https://www.wikidata.org/w/index.php?title=Q91&oldid=2588324479","category":"home","placeQid":"Q3658797"}
+]}

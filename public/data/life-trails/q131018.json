@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1500,"lat":47.13417,"lon":0.17167,"place":"Seuilly","label":"Born in Seuilly (sources differ on the date).","evidence":"Fact","source":"Wikidata · François Rabelais (P19)","url":"https://www.wikidata.org/w/index.php?title=Q131018&oldid=2588578966","approximate":true,"category":"birth","placeQid":"Q1137180"},
+{"year":1530,"lat":43.61092,"lon":3.87723,"place":"University of Montpellier (1289–1969)","label":"Studied at University of Montpellier (1289–1969) (marker uses the location of Montpellier).","evidence":"Fact","source":"Wikidata · François Rabelais (P69)","url":"https://www.wikidata.org/w/index.php?title=Q131018&oldid=2588578966","category":"education","placeQid":"Q64690423"},
+{"year":1532,"lat":45.7675,"lon":4.835,"place":"Lyon","label":"Travelled to Lyon.","evidence":"Fact","source":"Wikipedia · François Rabelais","url":"https://en.wikipedia.org/w/index.php?title=Fran%C3%A7ois_Rabelais&oldid=1385040238","category":"travel","placeQid":"Q456"},
+{"year":1545,"lat":49.1185,"lon":6.17834,"place":"House of Rabelais","label":"Lived in House of Rabelais.","evidence":"Fact","source":"Wikidata · François Rabelais (P551)","url":"https://www.wikidata.org/w/index.php?title=Q131018&oldid=2588578966","category":"home","placeQid":"Q3279531"},
+{"year":1553,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · François Rabelais (P20)","url":"https://www.wikidata.org/w/index.php?title=Q131018&oldid=2588578966","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[
+{"place":"University of Poitiers","lat":46.58611,"lon":0.34389,"label":"Studied at University of Poitiers (date unknown).","evidence":"Fact","source":"Wikidata · François Rabelais (P69)","url":"https://www.wikidata.org/w/index.php?title=Q131018&oldid=2588578966","category":"education","placeQid":"Q661056"}
+]}

@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1810,"lat":41.6,"lon":13.08333,"place":"Carpineto Romano","label":"Born in Carpineto Romano.","evidence":"Fact","source":"Wikidata · Leo XIII (P19)","url":"https://www.wikidata.org/w/index.php?title=Q43922&oldid=2586898941","category":"birth","placeQid":"Q242000"},
+{"year":1841,"lat":43.11192,"lon":12.38855,"place":"Perugia","label":"Travelled to Perugia.","evidence":"Fact","source":"Wikipedia · Pope Leo XIII","url":"https://en.wikipedia.org/w/index.php?title=Pope_Leo_XIII&oldid=1391237957","category":"travel","placeQid":"Q3437"},
+{"year":1843,"lat":50.84667,"lon":4.35167,"place":"Brussels","label":"Lived in Brussels.","evidence":"Fact","source":"Wikidata · Leo XIII (P551)","url":"https://www.wikidata.org/w/index.php?title=Q43922&oldid=2586898941","category":"home","placeQid":"Q239"},
+{"year":1903,"lat":41.904,"lon":12.453,"place":"Vatican City","label":"Lived in Vatican City (date is the recorded end of this period; the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Leo XIII (P551)","url":"https://www.wikidata.org/w/index.php?title=Q43922&oldid=2586898941","category":"home","placeQid":"Q237"},
+{"year":1903,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Died in Rome.","evidence":"Fact","source":"Wikidata · Leo XIII (P20)","url":"https://www.wikidata.org/w/index.php?title=Q43922&oldid=2586898941","category":"death","placeQid":"Q220"}
+],"additionalPlaces":[]}

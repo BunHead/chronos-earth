@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1923,"lat":52.24068,"lon":17.08867,"place":"Prowent","label":"Born in Prowent.","evidence":"Fact","source":"Wikidata · Wisława Szymborska (P19)","url":"https://www.wikidata.org/w/index.php?title=Q42552&oldid=2588714615","category":"birth","placeQid":"Q11828000"},
+{"year":1924,"lat":53.01667,"lon":18.61667,"place":"Toruń","label":"Travelled to Toruń (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Wisława Szymborska","url":"https://en.wikipedia.org/w/index.php?title=Wis%C5%82awa_Szymborska&oldid=1387972472","category":"travel","placeQid":"Q47554"},
+{"year":2012,"lat":50.06139,"lon":19.93722,"place":"Kraków","label":"Died in Kraków.","evidence":"Fact","source":"Wikidata · Wisława Szymborska (P20)","url":"https://www.wikidata.org/w/index.php?title=Q42552&oldid=2588714615","category":"death","placeQid":"Q31487"}
+],"additionalPlaces":[]}

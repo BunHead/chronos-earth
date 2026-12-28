@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1837,"lat":40.8369,"lon":-74.2719,"place":"Grover Cleveland Birthplace","label":"Born in Grover Cleveland Birthplace.","evidence":"Fact","source":"Wikidata · Grover Cleveland (P19)","url":"https://www.wikidata.org/w/index.php?title=Q35171&oldid=2588748813","category":"birth","placeQid":"Q5611524"},
+{"year":1897,"lat":40.35129,"lon":-74.6677,"place":"Westland Mansion","label":"Lived in Westland Mansion.","evidence":"Fact","source":"Wikidata · Grover Cleveland (P551)","url":"https://www.wikidata.org/w/index.php?title=Q35171&oldid=2588748813","category":"home","placeQid":"Q7989005"},
+{"year":1908,"lat":40.35222,"lon":-74.65694,"place":"Princeton","label":"Died in Princeton.","evidence":"Fact","source":"Wikidata · Grover Cleveland (P20)","url":"https://www.wikidata.org/w/index.php?title=Q35171&oldid=2588748813","category":"death","placeQid":"Q138518"}
+],"additionalPlaces":[
+{"place":"Buffalo","lat":42.88639,"lon":-78.87806,"label":"Place of work: Buffalo (date unknown).","evidence":"Fact","source":"Wikidata · Grover Cleveland (P937)","url":"https://www.wikidata.org/w/index.php?title=Q35171&oldid=2588748813","category":"work","placeQid":"Q40435"},
+{"place":"New York City","lat":40.71278,"lon":-74.00611,"label":"Returned to New York City (date unknown).","evidence":"Fact","source":"Wikipedia · Grover Cleveland","url":"https://en.wikipedia.org/w/index.php?title=Grover_Cleveland&oldid=1393382367","category":"travel","placeQid":"Q60"}
+]}

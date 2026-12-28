@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1782,"lat":42.3936,"lon":-73.705,"place":"Kinderhook","label":"Born in Kinderhook.","evidence":"Fact","source":"Wikidata · Martin Van Buren (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11820&oldid=2586082409","category":"birth","placeQid":"Q3478629"},
+{"year":1808,"lat":42.25,"lon":-73.78972,"place":"Hudson","label":"Travelled to Hudson (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Martin Van Buren","url":"https://en.wikipedia.org/w/index.php?title=Martin_Van_Buren&oldid=1393382548","category":"travel","placeQid":"Q1023499"},
+{"year":1831,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Martin Van Buren","url":"https://en.wikipedia.org/w/index.php?title=Martin_Van_Buren&oldid=1393382548","category":"travel","placeQid":"Q84"},
+{"year":1862,"lat":42.3936,"lon":-73.705,"place":"Kinderhook","label":"Died in Kinderhook.","evidence":"Fact","source":"Wikidata · Martin Van Buren (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11820&oldid=2586082409","category":"death","placeQid":"Q3478629"}
+],"additionalPlaces":[
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Martin Van Buren (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11820&oldid=2586082409","category":"work","placeQid":"Q61"}
+]}

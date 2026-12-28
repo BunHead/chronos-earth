@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1956,"lat":34.07306,"lon":-118.39944,"place":"Beverly Hills","label":"Born in Beverly Hills.","evidence":"Fact","source":"Wikidata · Carrie Fisher (P19)","url":"https://www.wikidata.org/w/index.php?title=Q108941&oldid=2588745273","category":"birth","placeQid":"Q127856"},
+{"year":1973,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Carrie Fisher","url":"https://en.wikipedia.org/w/index.php?title=Carrie_Fisher&oldid=1393599595","category":"travel","placeQid":"Q84"},
+{"year":2016,"lat":34.0664,"lon":-118.446,"place":"UCLA Ronald Reagan Medical Center","label":"Died in UCLA Ronald Reagan Medical Center.","evidence":"Fact","source":"Wikidata · Carrie Fisher (P20)","url":"https://www.wikidata.org/w/index.php?title=Q108941&oldid=2588745273","category":"death","placeQid":"Q2169282"}
+],"additionalPlaces":[
+{"place":"Sarah Lawrence College","lat":40.93512,"lon":-73.84433,"label":"Studied at Sarah Lawrence College (date unknown).","evidence":"Fact","source":"Wikidata · Carrie Fisher (P69)","url":"https://www.wikidata.org/w/index.php?title=Q108941&oldid=2588745273","category":"education","placeQid":"Q1051840"},
+{"place":"Royal Central School of Speech and Drama","lat":51.54417,"lon":-0.17417,"label":"Studied at Royal Central School of Speech and Drama (date unknown).","evidence":"Fact","source":"Wikidata · Carrie Fisher (P69)","url":"https://www.wikidata.org/w/index.php?title=Q108941&oldid=2588745273","category":"education","placeQid":"Q981195"},
+{"place":"Professional Children's School","lat":40.7705,"lon":-73.9861,"label":"Studied at Professional Children's School (date unknown).","evidence":"Fact","source":"Wikidata · Carrie Fisher (P69)","url":"https://www.wikidata.org/w/index.php?title=Q108941&oldid=2588745273","category":"education","placeQid":"Q7247941"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1876,"lat":24.86,"lon":67.01,"place":"Karachi","label":"Born in Karachi.","evidence":"Fact","source":"Wikidata · Mohammad Ali Jinnah (P19)","url":"https://www.wikidata.org/w/index.php?title=Q160554&oldid=2586537758","category":"birth","placeQid":"Q8660"},
+{"year":1887,"lat":51.755,"lon":-1.255,"place":"University of Oxford","label":"Studied at University of Oxford.","evidence":"Fact","source":"Wikidata · Mohammad Ali Jinnah (P69)","url":"https://www.wikidata.org/w/index.php?title=Q160554&oldid=2586537758","category":"education","placeQid":"Q34433"},
+{"year":1893,"lat":51.51713,"lon":-0.11458,"place":"Lincoln's Inn","label":"Studied at Lincoln's Inn.","evidence":"Fact","source":"Wikidata · Mohammad Ali Jinnah (P69)","url":"https://www.wikidata.org/w/index.php?title=Q160554&oldid=2586537758","category":"education","placeQid":"Q69482"},
+{"year":1948,"lat":30.19583,"lon":67.01722,"place":"Quetta","label":"Returned to Quetta.","evidence":"Fact","source":"Wikipedia · Muhammad Ali Jinnah","url":"https://en.wikipedia.org/w/index.php?title=Muhammad_Ali_Jinnah&oldid=1393389303","category":"travel","placeQid":"Q185458"},
+{"year":1948,"lat":24.86,"lon":67.01,"place":"Karachi","label":"Died in Karachi.","evidence":"Fact","source":"Wikidata · Mohammad Ali Jinnah (P20)","url":"https://www.wikidata.org/w/index.php?title=Q160554&oldid=2586537758","category":"death","placeQid":"Q8660"}
+],"additionalPlaces":[
+{"place":"Cathedral and John Connon School","lat":18.93618,"lon":72.83282,"label":"Studied at Cathedral and John Connon School (date unknown).","evidence":"Fact","source":"Wikidata · Mohammad Ali Jinnah (P69)","url":"https://www.wikidata.org/w/index.php?title=Q160554&oldid=2586537758","category":"education","placeQid":"Q5052294"}
+]}

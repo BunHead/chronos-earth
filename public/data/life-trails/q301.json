@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1541,"lat":35.34028,"lon":25.13444,"place":"Heraklion","label":"Born in Heraklion.","evidence":"Fact","source":"Wikidata · El Greco (P19)","url":"https://www.wikidata.org/w/index.php?title=Q301&oldid=2588666207","category":"birth","placeQid":"Q160544"},
+{"year":1570,"lat":45.43972,"lon":12.33194,"place":"Venice","label":"Lived in Venice (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · El Greco","url":"https://en.wikipedia.org/w/index.php?title=El_Greco&oldid=1392220681","category":"home","placeQid":"Q641"},
+{"year":1570,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Travelled to Rome.","evidence":"Fact","source":"Wikipedia · El Greco","url":"https://en.wikipedia.org/w/index.php?title=El_Greco&oldid=1392220681","category":"travel","placeQid":"Q220"},
+{"year":1575,"lat":40.2,"lon":-3.5,"place":"Spain","label":"Travelled to Spain (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · El Greco","url":"https://en.wikipedia.org/w/index.php?title=El_Greco&oldid=1392220681","approximate":true,"category":"travel","placeQid":"Q29"},
+{"year":1614,"lat":39.86667,"lon":-4.03333,"place":"Toledo","label":"Died in Toledo.","evidence":"Fact","source":"Wikidata · El Greco (P20)","url":"https://www.wikidata.org/w/index.php?title=Q301&oldid=2588666207","category":"death","placeQid":"Q5836","additionalSources":[{"source":"Wikipedia · El Greco","url":"https://en.wikipedia.org/w/index.php?title=El_Greco&oldid=1392220681"}]}
+],"additionalPlaces":[
+{"place":"Madrid","lat":40.41694,"lon":-3.70333,"label":"Place of work: Madrid (date unknown).","evidence":"Fact","source":"Wikidata · El Greco (P937)","url":"https://www.wikidata.org/w/index.php?title=Q301&oldid=2588666207","category":"work","placeQid":"Q2807"}
+]}

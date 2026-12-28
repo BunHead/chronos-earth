@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1491,"lat":48.68194,"lon":-1.96806,"place":"Rothéneuf","label":"Born in Rothéneuf.","evidence":"Fact","source":"Wikidata · Jacques Cartier (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7321&oldid=2573581104","category":"birth","placeQid":"Q2168809"},
+{"year":1534,"lat":47,"lon":2,"place":"France","label":"Returned to France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Jacques Cartier","url":"https://en.wikipedia.org/w/index.php?title=Jacques_Cartier&oldid=1384038643","category":"travel","placeQid":"Q142"},
+{"year":1557,"lat":48.68194,"lon":-1.96806,"place":"Rothéneuf","label":"Died in Rothéneuf.","evidence":"Fact","source":"Wikidata · Jacques Cartier (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7321&oldid=2573581104","category":"death","placeQid":"Q2168809"}
+],"additionalPlaces":[
+{"place":"Stadacona","lat":46.82444,"lon":-71.24344,"label":"Returned to Stadacona (date unknown).","evidence":"Fact","source":"Wikipedia · Jacques Cartier","url":"https://en.wikipedia.org/w/index.php?title=Jacques_Cartier&oldid=1384038643","category":"travel","placeQid":"Q3339246"}
+]}

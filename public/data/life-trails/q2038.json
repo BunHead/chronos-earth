@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1916,"lat":45.6815,"lon":-0.17972,"place":"Maison natale de François Mitterrand","label":"Born in Maison natale de François Mitterrand.","evidence":"Fact","source":"Wikidata · François Mitterrand (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2038&oldid=2588672837","category":"birth","placeQid":"Q3280230"},
+{"year":1943,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Fled to London.","evidence":"Fact","source":"Wikipedia · François Mitterrand","url":"https://en.wikipedia.org/w/index.php?title=Fran%C3%A7ois_Mitterrand&oldid=1393561814","category":"travel","placeQid":"Q84"},
+{"year":1961,"lat":35.84472,"lon":103.45194,"place":"China","label":"Visited China (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · François Mitterrand","url":"https://en.wikipedia.org/w/index.php?title=Fran%C3%A7ois_Mitterrand&oldid=1393561814","category":"travel","placeQid":"Q148"},
+{"year":1988,"lat":65,"lon":90,"place":"Soviet Union","label":"Visited Soviet Union (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · François Mitterrand","url":"https://en.wikipedia.org/w/index.php?title=Fran%C3%A7ois_Mitterrand&oldid=1393561814","category":"travel","placeQid":"Q15180"},
+{"year":1996,"lat":48.85917,"lon":2.31278,"place":"7th arrondissement of Paris","label":"Died in 7th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · François Mitterrand (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2038&oldid=2588672837","category":"death","placeQid":"Q259463"}
+],"additionalPlaces":[
+{"place":"Paris Law Faculty","lat":48.8469,"lon":2.34473,"label":"Studied at Paris Law Faculty (date unknown).","evidence":"Fact","source":"Wikidata · François Mitterrand (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2038&oldid=2588672837","category":"education","placeQid":"Q3064259"}
+]}

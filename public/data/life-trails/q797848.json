@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1483,"lat":40.78333,"lon":72.35056,"place":"Andijan","label":"Born in Andijan.","evidence":"Fact","source":"Wikidata · Babur (P19)","url":"https://www.wikidata.org/w/index.php?title=Q797848&oldid=2584795216","category":"birth","placeQid":"Q487656"},
+{"year":1514,"lat":34.53278,"lon":69.16583,"place":"Kabul","label":"Returned to Kabul.","evidence":"Fact","source":"Wikipedia · Babur","url":"https://en.wikipedia.org/w/index.php?title=Babur&oldid=1393056617","category":"travel","placeQid":"Q5838"},
+{"year":1519,"lat":31.18889,"lon":72.19917,"place":"Chenab River","label":"Travelled to Chenab River (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Babur","url":"https://en.wikipedia.org/w/index.php?title=Babur&oldid=1393056617","category":"travel","placeQid":"Q216875"},
+{"year":1526,"lat":29.3875,"lon":76.97,"place":"Panipat","label":"Travelled to Panipat.","evidence":"Fact","source":"Wikipedia · Babur","url":"https://en.wikipedia.org/w/index.php?title=Babur&oldid=1393056617","category":"travel","placeQid":"Q139706"},
+{"year":1530,"lat":27.18,"lon":78.02,"place":"Agra","label":"Died in Agra.","evidence":"Fact","source":"Wikidata · Babur (P20)","url":"https://www.wikidata.org/w/index.php?title=Q797848&oldid=2584795216","category":"death","placeQid":"Q42941"}
+],"additionalPlaces":[
+{"place":"Tashkent","lat":41.31111,"lon":69.27972,"label":"Travelled to Tashkent (date unknown).","evidence":"Fact","source":"Wikipedia · Babur","url":"https://en.wikipedia.org/w/index.php?title=Babur&oldid=1393056617","category":"travel","placeQid":"Q269"},
+{"place":"Lahore","lat":31.54972,"lon":74.34361,"label":"Travelled to Lahore (date unknown).","evidence":"Fact","source":"Wikipedia · Babur","url":"https://en.wikipedia.org/w/index.php?title=Babur&oldid=1393056617","category":"travel","placeQid":"Q11739"}
+]}

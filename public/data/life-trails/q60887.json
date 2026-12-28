@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1748,"lat":51.5153,"lon":-0.0787,"place":"Houndsditch","label":"Born in Houndsditch (sources differ on the date).","evidence":"Fact","source":"Wikidata · Jeremy Bentham (P19)","url":"https://www.wikidata.org/w/index.php?title=Q60887&oldid=2588731754","approximate":true,"category":"birth","placeQid":"Q5913262"},
+{"year":1755,"lat":51.4984,"lon":-0.1284,"place":"Westminster School","label":"Studied at Westminster School.","evidence":"Fact","source":"Wikidata · Jeremy Bentham (P69)","url":"https://www.wikidata.org/w/index.php?title=Q60887&oldid=2588731754","category":"education","placeQid":"Q1341516"},
+{"year":1760,"lat":51.75333,"lon":-1.25111,"place":"The Queen's College","label":"Studied at The Queen's College.","evidence":"Fact","source":"Wikidata · Jeremy Bentham (P69)","url":"https://www.wikidata.org/w/index.php?title=Q60887&oldid=2588731754","category":"education","placeQid":"Q73094"},
+{"year":1760,"lat":51.4984,"lon":-0.1284,"place":"Westminster School","label":"Studied at Westminster School.","evidence":"Fact","source":"Wikipedia · Jeremy Bentham","url":"https://en.wikipedia.org/w/index.php?title=Jeremy_Bentham&oldid=1392560414","category":"education","placeQid":"Q1341516"},
+{"year":1786,"lat":53.71944,"lon":31.71389,"place":"Krychaw","label":"Travelled to Krychaw.","evidence":"Fact","source":"Wikipedia · Jeremy Bentham","url":"https://en.wikipedia.org/w/index.php?title=Jeremy_Bentham&oldid=1392560414","category":"travel","placeQid":"Q954914"},
+{"year":1832,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Jeremy Bentham (P20)","url":"https://www.wikidata.org/w/index.php?title=Q60887&oldid=2588731754","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"England","lat":53,"lon":-1,"label":"Place of work: England (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Jeremy Bentham (P937)","url":"https://www.wikidata.org/w/index.php?title=Q60887&oldid=2588731754","category":"work","placeQid":"Q21"}
+]}

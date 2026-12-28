@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1799,"lat":47.39278,"lon":0.68833,"place":"Tours","label":"Born in Tours.","evidence":"Fact","source":"Wikidata · Honoré de Balzac (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9711&oldid=2588686186","category":"birth","placeQid":"Q288"},
+{"year":1814,"lat":48.85424,"lon":2.36049,"place":"Lycée Charlemagne","label":"Studied at Lycée Charlemagne.","evidence":"Fact","source":"Wikidata · Honoré de Balzac (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9711&oldid=2588686186","category":"education","placeQid":"Q748307"},
+{"year":1816,"lat":48.84861,"lon":2.34361,"place":"University of Paris","label":"Studied at University of Paris.","evidence":"Fact","source":"Wikidata · Honoré de Balzac (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9711&oldid=2588686186","category":"education","placeQid":"Q209842"},
+{"year":1816,"lat":48.8469,"lon":2.34473,"place":"Paris Law Faculty","label":"Studied at Paris Law Faculty.","evidence":"Fact","source":"Wikidata · Honoré de Balzac (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9711&oldid=2588686186","category":"education","placeQid":"Q3064259"},
+{"year":1850,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Honoré de Balzac (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9711&oldid=2588686186","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[
+{"place":"Villeparisis","lat":48.94278,"lon":2.60639,"label":"Travelled to Villeparisis (date unknown).","evidence":"Fact","source":"Wikipedia · Honoré de Balzac","url":"https://en.wikipedia.org/w/index.php?title=Honor%C3%A9_de_Balzac&oldid=1392661841","category":"travel","placeQid":"Q387433"},
+{"place":"Château de Saché","lat":47.24583,"lon":0.54444,"label":"Visited Château de Saché (date unknown).","evidence":"Fact","source":"Wikipedia · Honoré de Balzac","url":"https://en.wikipedia.org/w/index.php?title=Honor%C3%A9_de_Balzac&oldid=1392661841","category":"travel","placeQid":"Q2054341"}
+]}

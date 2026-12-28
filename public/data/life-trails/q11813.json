@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1751,"lat":38.1772,"lon":-77.1861,"place":"Port Conway","label":"Born in Port Conway.","evidence":"Fact","source":"Wikidata · James Madison (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11813&oldid=2579685782","category":"birth","placeQid":"Q1375967"},
+{"year":1769,"lat":40.34528,"lon":-74.65611,"place":"Princeton University","label":"Studied at Princeton University.","evidence":"Fact","source":"Wikidata · James Madison (P69)","url":"https://www.wikidata.org/w/index.php?title=Q11813&oldid=2579685782","category":"education","placeQid":"Q21578"},
+{"year":1836,"lat":38.2197,"lon":-78.1694,"place":"Montpelier","label":"Died in Montpelier.","evidence":"Fact","source":"Wikidata · James Madison (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11813&oldid=2579685782","category":"death","placeQid":"Q2469085"}
+],"additionalPlaces":[
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · James Madison (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11813&oldid=2579685782","category":"work","placeQid":"Q61"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1881,"lat":48.20833,"lon":16.3725,"place":"Vienna","label":"Born in Vienna.","evidence":"Fact","source":"Wikidata · Stefan Zweig (P19)","url":"https://www.wikidata.org/w/index.php?title=Q78491&oldid=2589190514","category":"birth","placeQid":"Q1741"},
+{"year":1934,"lat":53,"lon":-1,"place":"England","label":"Travelled to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Stefan Zweig","url":"https://en.wikipedia.org/w/index.php?title=Stefan_Zweig&oldid=1393270517","category":"travel","placeQid":"Q21"},
+{"year":1940,"lat":47.8,"lon":13.045,"place":"Salzburg","label":"Lived in Salzburg (date is the recorded end of this period; date is approximate).","evidence":"Fact","source":"Wikidata · Stefan Zweig (P551)","url":"https://www.wikidata.org/w/index.php?title=Q78491&oldid=2589190514","approximate":true,"category":"home","placeQid":"Q34713"},
+{"year":1942,"lat":-22.505,"lon":-43.17889,"place":"Petrópolis","label":"Died in Petrópolis.","evidence":"Fact","source":"Wikidata · Stefan Zweig (P20)","url":"https://www.wikidata.org/w/index.php?title=Q78491&oldid=2589190514","category":"death","placeQid":"Q189043"}
+],"additionalPlaces":[
+{"place":"Berlin","lat":52.51667,"lon":13.38333,"label":"Place of work: Berlin (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Stefan Zweig (P937)","url":"https://www.wikidata.org/w/index.php?title=Q78491&oldid=2589190514","category":"work","placeQid":"Q64"},
+{"place":"Rio de Janeiro","lat":-22.91111,"lon":-43.20556,"label":"Place of work: Rio de Janeiro (date unknown).","evidence":"Fact","source":"Wikidata · Stefan Zweig (P937)","url":"https://www.wikidata.org/w/index.php?title=Q78491&oldid=2589190514","category":"work","placeQid":"Q8678"}
+]}

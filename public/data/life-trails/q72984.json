@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1903,"lat":47.2525,"lon":-122.4475,"place":"Tacoma","label":"Born in Tacoma (sources differ on the date).","evidence":"Fact","source":"Wikidata · Bing Crosby (P19)","url":"https://www.wikidata.org/w/index.php?title=Q72984&oldid=2588734093","approximate":true,"category":"birth","placeQid":"Q199797"},
+{"year":1920,"lat":47.66721,"lon":-117.40235,"place":"Gonzaga University","label":"Studied at Gonzaga University.","evidence":"Fact","source":"Wikipedia · Bing Crosby","url":"https://en.wikipedia.org/w/index.php?title=Bing_Crosby&oldid=1393571622","category":"education","placeQid":"Q1537303"},
+{"year":1977,"lat":40.53333,"lon":-3.63333,"place":"Alcobendas","label":"Died in Alcobendas.","evidence":"Fact","source":"Wikidata · Bing Crosby (P20)","url":"https://www.wikidata.org/w/index.php?title=Q72984&oldid=2588734093","category":"death","placeQid":"Q487679"}
+],"additionalPlaces":[
+{"place":"Gonzaga Preparatory School","lat":47.6858,"lon":-117.392,"label":"Studied at Gonzaga Preparatory School (date unknown).","evidence":"Fact","source":"Wikidata · Bing Crosby (P69)","url":"https://www.wikidata.org/w/index.php?title=Q72984&oldid=2588734093","category":"education","placeQid":"Q5582141"}
+]}

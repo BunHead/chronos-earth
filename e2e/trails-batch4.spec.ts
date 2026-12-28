@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { chooseTrail } from './trailPicker';
 
 const batch = [
   ['q1618', '1902 CE · Detroit', '1974 CE · Kipahulu'],
@@ -18,7 +19,7 @@ test('Batch 4 trails step from birth to death with no accessibility violations',
   await page.goto('/?text=1');
   const trail = page.getByRole('region', { name: 'Life Trails' });
   for (const [id, birth, death] of batch) {
-    await trail.getByRole('combobox').selectOption(id);
+    await chooseTrail(trail, id);
     await expect(trail.getByRole('status')).toContainText(birth);
     const axe = new AxeBuilder({ page }).include('.life-trail')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']);
@@ -60,7 +61,7 @@ test('the globe keeps Batch 4 controls in the side panel, under the portrait', a
   await expect(trail).toContainText('100 BCE · Rome');
   // One controls component serves everyone, so a BCE, a polar and a world trail are enough.
   for (const [id, birth] of batch.filter(([id]) => ['q102527', 'q230299', 'q1048'].includes(id))) {
-    await trail.getByRole('combobox').selectOption(id);
+    await chooseTrail(trail, id);
     await expect(trail).toContainText(birth);
     const portrait = (await trail.getByRole('img').boundingBox())!;
     const picker = (await trail.getByRole('combobox').boundingBox())!;

@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1607,"lat":43.88306,"lon":0.98833,"place":"Beaumont-de-Lomagne","label":"Born in Beaumont-de-Lomagne.","evidence":"Fact","source":"Wikidata · Pierre de Fermat (P19)","url":"https://www.wikidata.org/w/index.php?title=Q75655&oldid=2588350839","category":"birth","placeQid":"Q660118"},
+{"year":1638,"lat":43.60444,"lon":1.44333,"place":"Parliament of Toulouse","label":"Place of work: Parliament of Toulouse (marker uses the location of Toulouse; employer location; personal presence there is not separately confirmed).","evidence":"Theory","source":"Wikidata · Pierre de Fermat (P108)","url":"https://www.wikidata.org/w/index.php?title=Q75655&oldid=2588350839","category":"work","placeQid":"Q3365529"},
+{"year":1665,"lat":43.60583,"lon":2.24,"place":"Castres","label":"Died in Castres.","evidence":"Fact","source":"Wikidata · Pierre de Fermat (P20)","url":"https://www.wikidata.org/w/index.php?title=Q75655&oldid=2588350839","category":"death","placeQid":"Q188776"}
+],"additionalPlaces":[
+{"place":"University of Orléans","lat":47.84546,"lon":1.93391,"label":"Studied at University of Orléans (date unknown).","evidence":"Fact","source":"Wikipedia · Pierre de Fermat","url":"https://en.wikipedia.org/w/index.php?title=Pierre_de_Fermat&oldid=1380928564","category":"education","placeQid":"Q13334"}
+]}

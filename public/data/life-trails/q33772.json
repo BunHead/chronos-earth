@@ -1,0 +1,7 @@
+{"stops":[
+{"year":712,"lat":34.75128,"lon":112.98541,"place":"Gongyi","label":"Born in Gongyi (location recorded as possibly).","evidence":"Theory","source":"Wikidata · Du Fu (P19)","url":"https://www.wikidata.org/w/index.php?title=Q33772&oldid=2589939427","category":"birth","placeQid":"Q1359997"},
+{"year":757,"lat":34.30833,"lon":108.85833,"place":"Chang'an","label":"Returned to Chang'an.","evidence":"Fact","source":"Wikipedia · Du Fu","url":"https://en.wikipedia.org/w/index.php?title=Du_Fu&oldid=1381278662","category":"travel","placeQid":"Q6501000"},
+{"year":770,"lat":28.24389,"lon":113.13194,"place":"Tanzhou","label":"Died in Tanzhou.","evidence":"Fact","source":"Wikidata · Du Fu (P20)","url":"https://www.wikidata.org/w/index.php?title=Q33772&oldid=2589939427","category":"death","placeQid":"Q10396939"}
+],"additionalPlaces":[
+{"place":"Qinzhou","lat":21.95,"lon":108.61667,"label":"Lived in Qinzhou (date unknown).","evidence":"Fact","source":"Wikipedia · Du Fu","url":"https://en.wikipedia.org/w/index.php?title=Du_Fu&oldid=1381278662","category":"home","placeQid":"Q571766"}
+]}

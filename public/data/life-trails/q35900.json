@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1048,"lat":36.21333,"lon":58.79583,"place":"Nishapur","label":"Born in Nishapur.","evidence":"Fact","source":"Wikidata · Omar Khayyám (P19)","url":"https://www.wikidata.org/w/index.php?title=Q35900&oldid=2589351514","category":"birth","placeQid":"Q131350"},
+{"year":1070,"lat":39.65472,"lon":66.97583,"place":"Samarkand","label":"Travelled to Samarkand.","evidence":"Fact","source":"Wikipedia · Omar Khayyam","url":"https://en.wikipedia.org/w/index.php?title=Omar_Khayyam&oldid=1393653182","approximate":true,"category":"travel","placeQid":"Q5753"},
+{"year":1112,"lat":36.75806,"lon":66.89889,"place":"Balkh","label":"Travelled to Balkh.","evidence":"Fact","source":"Wikipedia · Omar Khayyam","url":"https://en.wikipedia.org/w/index.php?title=Omar_Khayyam&oldid=1393653182","category":"travel","placeQid":"Q182159"},
+{"year":1131,"lat":36.21333,"lon":58.79583,"place":"Nishapur","label":"Died in Nishapur.","evidence":"Fact","source":"Wikidata · Omar Khayyám (P20)","url":"https://www.wikidata.org/w/index.php?title=Q35900&oldid=2589351514","category":"death","placeQid":"Q131350"}
+],"additionalPlaces":[]}

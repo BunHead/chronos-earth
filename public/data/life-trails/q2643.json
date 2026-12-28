@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1943,"lat":53.39903,"lon":-2.91664,"place":"12 Arnold Grove","label":"Born in 12 Arnold Grove.","evidence":"Fact","source":"Wikidata · George Harrison (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2643&oldid=2589946333","category":"birth","placeQid":"Q4548682"},
+{"year":1948,"lat":53.386,"lon":-2.9159,"place":"Dovedale Community Primary School","label":"Studied at Dovedale Community Primary School.","evidence":"Fact","source":"Wikipedia · George Harrison","url":"https://en.wikipedia.org/w/index.php?title=George_Harrison&oldid=1393524670","category":"education","placeQid":"Q5302431"},
+{"year":2001,"lat":34.05223,"lon":-118.24368,"place":"Los Angeles","label":"Died in Los Angeles.","evidence":"Fact","source":"Wikidata · George Harrison (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2643&oldid=2589946333","category":"death","placeQid":"Q65"}
+],"additionalPlaces":[
+{"place":"Liverpool Institute High School for Boys","lat":53.39956,"lon":-2.97231,"label":"Studied at Liverpool Institute High School for Boys (date unknown).","evidence":"Fact","source":"Wikidata · George Harrison (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2643&oldid=2589946333","category":"education","placeQid":"Q15242531"}
+]}

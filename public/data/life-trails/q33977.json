@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1828,"lat":47.21722,"lon":-1.55389,"place":"Nantes","label":"Born in Nantes.","evidence":"Fact","source":"Wikidata · Jules Verne (P19)","url":"https://www.wikidata.org/w/index.php?title=Q33977&oldid=2589186732","category":"birth","placeQid":"Q12191"},
+{"year":1844,"lat":47.2189,"lon":-1.545,"place":"lycée Georges-Clemenceau","label":"Studied at lycée Georges-Clemenceau.","evidence":"Fact","source":"Wikidata · Jules Verne (P69)","url":"https://www.wikidata.org/w/index.php?title=Q33977&oldid=2589186732","category":"education","placeQid":"Q3268696"},
+{"year":1847,"lat":48.84861,"lon":2.34361,"place":"University of Paris","label":"Studied at University of Paris.","evidence":"Fact","source":"Wikidata · Jules Verne (P69)","url":"https://www.wikidata.org/w/index.php?title=Q33977&oldid=2589186732","category":"education","placeQid":"Q209842"},
+{"year":1848,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Lived in Paris.","evidence":"Fact","source":"Wikidata · Jules Verne (P551)","url":"https://www.wikidata.org/w/index.php?title=Q33977&oldid=2589186732","category":"home","placeQid":"Q90"},
+{"year":1856,"lat":49.89194,"lon":2.29778,"place":"Amiens","label":"Travelled to Amiens.","evidence":"Fact","source":"Wikipedia · Jules Verne","url":"https://en.wikipedia.org/w/index.php?title=Jules_Verne&oldid=1385975430","category":"travel","placeQid":"Q41604"},
+{"year":1882,"lat":49.88794,"lon":2.30203,"place":"Maison de Jules Verne","label":"Lived in Maison de Jules Verne.","evidence":"Fact","source":"Wikidata · Jules Verne (P551)","url":"https://www.wikidata.org/w/index.php?title=Q33977&oldid=2589186732","category":"home","placeQid":"Q2415168"},
+{"year":1905,"lat":49.89194,"lon":2.29778,"place":"Amiens","label":"Died in Amiens.","evidence":"Fact","source":"Wikidata · Jules Verne (P20)","url":"https://www.wikidata.org/w/index.php?title=Q33977&oldid=2589186732","category":"death","placeQid":"Q41604"}
+],"additionalPlaces":[]}

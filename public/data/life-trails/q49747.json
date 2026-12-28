@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1862,"lat":51.05361,"lon":3.72528,"place":"Ghent","label":"Born in Ghent.","evidence":"Fact","source":"Wikidata · Maurice Maeterlinck (P19)","url":"https://www.wikidata.org/w/index.php?title=Q49747&oldid=2589171663","category":"birth","placeQid":"Q1296"},
+{"year":1940,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Travelled to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Maurice Maeterlinck","url":"https://en.wikipedia.org/w/index.php?title=Maurice_Maeterlinck&oldid=1385087635","category":"travel","placeQid":"Q30"},
+{"year":1949,"lat":43.70194,"lon":7.26833,"place":"Nice","label":"Died in Nice.","evidence":"Fact","source":"Wikidata · Maurice Maeterlinck (P20)","url":"https://www.wikidata.org/w/index.php?title=Q49747&oldid=2589171663","category":"death","placeQid":"Q33959","additionalSources":[{"source":"Wikipedia · Maurice Maeterlinck","url":"https://en.wikipedia.org/w/index.php?title=Maurice_Maeterlinck&oldid=1385087635"}]}
+],"additionalPlaces":[]}

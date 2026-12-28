@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1862,"lat":48.1976,"lon":16.2807,"place":"Baumgarten","label":"Born in Baumgarten.","evidence":"Fact","source":"Wikidata · Gustav Klimt (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34661&oldid=2588706451","category":"birth","placeQid":"Q687025"},
+{"year":1876,"lat":48.20842,"lon":16.38222,"place":"University of Applied Arts Vienna","label":"Studied at University of Applied Arts Vienna.","evidence":"Fact","source":"Wikidata · Gustav Klimt (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34661&oldid=2588706451","category":"education","placeQid":"Q877686"},
+{"year":1918,"lat":48.20833,"lon":16.3725,"place":"Vienna","label":"Died in Vienna.","evidence":"Fact","source":"Wikidata · Gustav Klimt (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34661&oldid=2588706451","category":"death","placeQid":"Q1741"}
+],"additionalPlaces":[
+{"place":"Brussels-Capital Region","lat":50.84667,"lon":4.3525,"label":"Place of work: Brussels-Capital Region (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Gustav Klimt (P937)","url":"https://www.wikidata.org/w/index.php?title=Q34661&oldid=2588706451","category":"work","placeQid":"Q240"},
+{"place":"Florence","lat":43.77139,"lon":11.25417,"label":"Place of work: Florence (date unknown).","evidence":"Fact","source":"Wikidata · Gustav Klimt (P937)","url":"https://www.wikidata.org/w/index.php?title=Q34661&oldid=2588706451","category":"work","placeQid":"Q2044"},
+{"place":"Ravenna","lat":44.41611,"lon":12.20167,"label":"Place of work: Ravenna (date unknown).","evidence":"Fact","source":"Wikidata · Gustav Klimt (P937)","url":"https://www.wikidata.org/w/index.php?title=Q34661&oldid=2588706451","category":"work","placeQid":"Q13364"},
+{"place":"Venice","lat":45.43972,"lon":12.33194,"label":"Place of work: Venice (date unknown).","evidence":"Fact","source":"Wikidata · Gustav Klimt (P937)","url":"https://www.wikidata.org/w/index.php?title=Q34661&oldid=2588706451","category":"work","placeQid":"Q641"},
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Place of work: London (date unknown).","evidence":"Fact","source":"Wikidata · Gustav Klimt (P937)","url":"https://www.wikidata.org/w/index.php?title=Q34661&oldid=2588706451","category":"work","placeQid":"Q84"}
+]}

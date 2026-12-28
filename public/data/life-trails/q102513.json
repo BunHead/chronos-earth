@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1811,"lat":41.74722,"lon":-73.18972,"place":"Litchfield","label":"Born in Litchfield.","evidence":"Fact","source":"Wikidata · Harriet Beecher Stowe (P19)","url":"https://www.wikidata.org/w/index.php?title=Q102513&oldid=2584219235","category":"birth","placeQid":"Q755403"},
+{"year":1832,"lat":39.1,"lon":-84.5125,"place":"Cincinnati","label":"Travelled to Cincinnati.","evidence":"Fact","source":"Wikipedia · Harriet Beecher Stowe","url":"https://en.wikipedia.org/w/index.php?title=Harriet_Beecher_Stowe&oldid=1392816664","category":"travel","placeQid":"Q43196"},
+{"year":1896,"lat":41.76333,"lon":-72.685,"place":"Hartford","label":"Died in Hartford.","evidence":"Fact","source":"Wikidata · Harriet Beecher Stowe (P20)","url":"https://www.wikidata.org/w/index.php?title=Q102513&oldid=2584219235","category":"death","placeQid":"Q33486"}
+],"additionalPlaces":[
+{"place":"Florida","lat":28.13333,"lon":-81.63167,"label":"Place of work: Florida (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Harriet Beecher Stowe (P937)","url":"https://www.wikidata.org/w/index.php?title=Q102513&oldid=2584219235","category":"work","placeQid":"Q812"}
+]}

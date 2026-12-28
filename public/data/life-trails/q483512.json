@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1877,"lat":37.775,"lon":-122.41944,"place":"San Francisco","label":"Born in San Francisco.","evidence":"Fact","source":"Wikidata · Isadora Duncana (P19)","url":"https://www.wikidata.org/w/index.php?title=Q483512&oldid=2590060643","category":"birth","placeQid":"Q62"},
+{"year":1898,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Isadora Duncan","url":"https://en.wikipedia.org/w/index.php?title=Isadora_Duncan&oldid=1393007886","category":"travel","placeQid":"Q84"},
+{"year":1914,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Travelled to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Isadora Duncan","url":"https://en.wikipedia.org/w/index.php?title=Isadora_Duncan&oldid=1393007886","category":"travel","placeQid":"Q30"},
+{"year":1921,"lat":55.75056,"lon":37.6175,"place":"Moscow","label":"Travelled to Moscow.","evidence":"Fact","source":"Wikipedia · Isadora Duncan","url":"https://en.wikipedia.org/w/index.php?title=Isadora_Duncan&oldid=1393007886","category":"travel","placeQid":"Q649"},
+{"year":1927,"lat":43.70194,"lon":7.26833,"place":"Nice","label":"Died in Nice.","evidence":"Fact","source":"Wikidata · Isadora Duncana (P20)","url":"https://www.wikidata.org/w/index.php?title=Q483512&oldid=2590060643","category":"death","placeQid":"Q33959"}
+],"additionalPlaces":[
+{"place":"Barcelona","lat":41.3825,"lon":2.17694,"label":"Place of work: Barcelona (date unknown).","evidence":"Fact","source":"Wikidata · Isadora Duncana (P937)","url":"https://www.wikidata.org/w/index.php?title=Q483512&oldid=2590060643","category":"work","placeQid":"Q1492"},
+{"place":"Berlin","lat":52.51667,"lon":13.38333,"label":"Place of work: Berlin (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Isadora Duncana (P937)","url":"https://www.wikidata.org/w/index.php?title=Q483512&oldid=2590060643","category":"work","placeQid":"Q64"}
+]}

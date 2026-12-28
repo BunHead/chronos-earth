@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1735,"lat":42.206,"lon":-71.005,"place":"Braintree","label":"Born in Braintree.","evidence":"Fact","source":"Wikidata · John Adams (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11806&oldid=2588529650","category":"birth","placeQid":"Q16101"},
+{"year":1751,"lat":42.374,"lon":-71.117,"place":"Harvard College","label":"Travelled to Harvard College.","evidence":"Fact","source":"Wikipedia · John Adams","url":"https://en.wikipedia.org/w/index.php?title=John_Adams&oldid=1393594945","category":"travel","placeQid":"Q49123"},
+{"year":1780,"lat":52.08,"lon":4.3,"place":"Dutch Republic","label":"Travelled to Dutch Republic (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · John Adams","url":"https://en.wikipedia.org/w/index.php?title=John_Adams&oldid=1393594945","category":"travel","placeQid":"Q170072"},
+{"year":1782,"lat":52.08,"lon":4.31,"place":"The Hague","label":"Travelled to The Hague.","evidence":"Fact","source":"Wikipedia · John Adams","url":"https://en.wikipedia.org/w/index.php?title=John_Adams&oldid=1393594945","category":"travel","placeQid":"Q36600"},
+{"year":1826,"lat":42.25,"lon":-71,"place":"Quincy","label":"Died in Quincy.","evidence":"Fact","source":"Wikidata · John Adams (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11806&oldid=2588529650","category":"death","placeQid":"Q49143"}
+],"additionalPlaces":[
+{"place":"Massachusetts","lat":42.3,"lon":-71.8,"label":"Lived in Massachusetts (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · John Adams (P551)","url":"https://www.wikidata.org/w/index.php?title=Q11806&oldid=2588529650","category":"home","placeQid":"Q771"},
+{"place":"Boston","lat":42.36028,"lon":-71.05778,"label":"Place of work: Boston (date unknown).","evidence":"Fact","source":"Wikidata · John Adams (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11806&oldid=2588529650","category":"work","placeQid":"Q100"},
+{"place":"Philadelphia","lat":39.95278,"lon":-75.16361,"label":"Returned to Philadelphia (date unknown).","evidence":"Fact","source":"Wikipedia · John Adams","url":"https://en.wikipedia.org/w/index.php?title=John_Adams&oldid=1393594945","category":"travel","placeQid":"Q1345"}
+]}

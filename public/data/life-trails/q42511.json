@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1866,"lat":51.40644,"lon":0.01831,"place":"Bromley","label":"Born in Bromley.","evidence":"Fact","source":"Wikidata · H. G. Wells (P19)","url":"https://www.wikidata.org/w/index.php?title=Q42511&oldid=2590086180","category":"birth","placeQid":"Q122892"},
+{"year":1888,"lat":53,"lon":-2.18333,"place":"Stoke-on-Trent","label":"Lived in Stoke-on-Trent.","evidence":"Fact","source":"Wikipedia · H. G. Wells","url":"https://en.wikipedia.org/w/index.php?title=H._G._Wells&oldid=1391886109","category":"home","placeQid":"Q134902"},
+{"year":1895,"lat":51.31611,"lon":-0.56111,"place":"Woking","label":"Travelled to Woking (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · H. G. Wells","url":"https://en.wikipedia.org/w/index.php?title=H._G._Wells&oldid=1391886109","category":"travel","placeQid":"Q646225"},
+{"year":1946,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · H. G. Wells (P20)","url":"https://www.wikidata.org/w/index.php?title=Q42511&oldid=2590086180","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"Royal College of Science","lat":51.50222,"lon":-0.19528,"label":"Studied at Royal College of Science (marker uses the location of Royal Borough of Kensington and Chelsea; date unknown).","evidence":"Fact","source":"Wikidata · H. G. Wells (P69)","url":"https://www.wikidata.org/w/index.php?title=Q42511&oldid=2590086180","category":"education","placeQid":"Q7373985"},
+{"place":"Second Spanish Republic","lat":40.2,"lon":-3.5,"label":"Visited Second Spanish Republic (date unknown).","evidence":"Fact","source":"Wikipedia · H. G. Wells","url":"https://en.wikipedia.org/w/index.php?title=H._G._Wells&oldid=1391886109","category":"travel","placeQid":"Q178038"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1759,"lat":48.94056,"lon":9.2575,"place":"Marbach am Neckar","label":"Born in Marbach am Neckar.","evidence":"Fact","source":"Wikidata · Friedrich Schiller (P19)","url":"https://www.wikidata.org/w/index.php?title=Q22670&oldid=2590043164","category":"birth","placeQid":"Q61890"},
+{"year":1773,"lat":48.7778,"lon":9.1832,"place":"Karlsschule Stuttgart","label":"Travelled to Karlsschule Stuttgart.","evidence":"Fact","source":"Wikipedia · Friedrich Schiller","url":"https://en.wikipedia.org/w/index.php?title=Friedrich_Schiller&oldid=1393669047","category":"travel","placeQid":"Q884150"},
+{"year":1805,"lat":50.98111,"lon":11.32944,"place":"Weimar","label":"Died in Weimar.","evidence":"Fact","source":"Wikidata · Friedrich Schiller (P20)","url":"https://www.wikidata.org/w/index.php?title=Q22670&oldid=2590043164","category":"death","placeQid":"Q3955","additionalSources":[{"source":"Wikipedia · Friedrich Schiller","url":"https://en.wikipedia.org/w/index.php?title=Friedrich_Schiller&oldid=1393669047"}]}
+],"additionalPlaces":[
+{"place":"University of Jena","lat":50.92833,"lon":11.58222,"label":"Studied at University of Jena (date unknown).","evidence":"Fact","source":"Wikidata · Friedrich Schiller (P69)","url":"https://www.wikidata.org/w/index.php?title=Q22670&oldid=2590043164","category":"education","placeQid":"Q154561"},
+{"place":"Mannheim","lat":49.48778,"lon":8.46611,"label":"Place of work: Mannheim (date unknown).","evidence":"Fact","source":"Wikidata · Friedrich Schiller (P937)","url":"https://www.wikidata.org/w/index.php?title=Q22670&oldid=2590043164","category":"work","placeQid":"Q2119"},
+{"place":"The Hague","lat":52.08,"lon":4.31,"label":"Place of work: The Hague (date unknown).","evidence":"Fact","source":"Wikidata · Friedrich Schiller (P937)","url":"https://www.wikidata.org/w/index.php?title=Q22670&oldid=2590043164","category":"work","placeQid":"Q36600"}
+]}

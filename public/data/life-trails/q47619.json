@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1923,"lat":-26.25472,"lon":28.44278,"place":"Springs","label":"Born in Springs.","evidence":"Fact","source":"Wikidata · Nadine Gordimer (P19)","url":"https://www.wikidata.org/w/index.php?title=Q47619&oldid=2586554437","category":"birth","placeQid":"Q761408"},
+{"year":2006,"lat":43.66444,"lon":-79.3975,"place":"Massey College","label":"Place of work: Massey College.","evidence":"Fact","source":"Wikipedia · Nadine Gordimer","url":"https://en.wikipedia.org/w/index.php?title=Nadine_Gordimer&oldid=1387929773","category":"work","placeQid":"Q2983620"},
+{"year":2014,"lat":-26.20436,"lon":28.04164,"place":"Johannesburg","label":"Died in Johannesburg.","evidence":"Fact","source":"Wikidata · Nadine Gordimer (P20)","url":"https://www.wikidata.org/w/index.php?title=Q47619&oldid=2586554437","category":"death","placeQid":"Q34647"}
+],"additionalPlaces":[
+{"place":"Harvard University","lat":42.37444,"lon":-71.11694,"label":"Place of work: Harvard University (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Nadine Gordimer (P108)","url":"https://www.wikidata.org/w/index.php?title=Q47619&oldid=2586554437","category":"work","placeQid":"Q13371"}
+]}

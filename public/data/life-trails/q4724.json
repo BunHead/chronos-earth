@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1887,"lat":47.09963,"lon":6.82956,"place":"La Chaux-de-Fonds","label":"Born in La Chaux-de-Fonds.","evidence":"Fact","source":"Wikidata · Le Corbusier (P19)","url":"https://www.wikidata.org/w/index.php?title=Q4724&oldid=2588679956","category":"birth","placeQid":"Q68124"},
+{"year":1911,"lat":42,"lon":22,"place":"Balkans","label":"Travelled to Balkans (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Le Corbusier","url":"https://en.wikipedia.org/w/index.php?title=Le_Corbusier&oldid=1391447545","category":"travel","placeQid":"Q23522"},
+{"year":1911,"lat":43.95,"lon":20.93333,"place":"Serbia","label":"Visited Serbia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Le Corbusier","url":"https://en.wikipedia.org/w/index.php?title=Le_Corbusier&oldid=1391447545","category":"travel","placeQid":"Q403"},
+{"year":1929,"lat":-14,"lon":-53,"place":"Brazil","label":"Travelled to Brazil (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Le Corbusier","url":"https://en.wikipedia.org/w/index.php?title=Le_Corbusier&oldid=1391447545","category":"travel","placeQid":"Q155"},
+{"year":1965,"lat":43.75722,"lon":7.47417,"place":"Roquebrune-Cap-Martin","label":"Died in Roquebrune-Cap-Martin.","evidence":"Fact","source":"Wikidata · Le Corbusier (P20)","url":"https://www.wikidata.org/w/index.php?title=Q4724&oldid=2588679956","category":"death","placeQid":"Q220668"}
+],"additionalPlaces":[
+{"place":"Paris","lat":48.85667,"lon":2.35222,"label":"Place of work: Paris (date unknown).","evidence":"Fact","source":"Wikidata · Le Corbusier (P937)","url":"https://www.wikidata.org/w/index.php?title=Q4724&oldid=2588679956","category":"work","placeQid":"Q90"},
+{"place":"Vichy","lat":46.12694,"lon":3.42583,"label":"Travelled to Vichy (date unknown).","evidence":"Fact","source":"Wikipedia · Le Corbusier","url":"https://en.wikipedia.org/w/index.php?title=Le_Corbusier&oldid=1391447545","category":"travel","placeQid":"Q93351"}
+]}

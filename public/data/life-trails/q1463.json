@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1917,"lat":18.15778,"lon":120.64472,"place":"Sarrat","label":"Born in Sarrat.","evidence":"Fact","source":"Wikidata · Ferdinand Marcos (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1463&oldid=2588670411","category":"birth","placeQid":"Q39673"},
+{"year":1975,"lat":39.90403,"lon":116.40753,"place":"Beijing","label":"Visited Beijing.","evidence":"Fact","source":"Wikipedia · Ferdinand Marcos","url":"https://en.wikipedia.org/w/index.php?title=Ferdinand_Marcos&oldid=1393011341","category":"travel","placeQid":"Q956"},
+{"year":1989,"lat":21.30472,"lon":-157.85722,"place":"Honolulu","label":"Died in Honolulu.","evidence":"Fact","source":"Wikidata · Ferdinand Marcos (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1463&oldid=2588670411","category":"death","placeQid":"Q18094"}
+],"additionalPlaces":[
+{"place":"University of the Philippines College of Law","lat":14.6564,"lon":121.072,"label":"Studied at University of the Philippines College of Law (date unknown).","evidence":"Fact","source":"Wikidata · Ferdinand Marcos (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1463&oldid=2588670411","category":"education","placeQid":"Q7896725"},
+{"place":"University of the Philippines Manila","lat":14.57913,"lon":120.98342,"label":"Studied at University of the Philippines Manila (date unknown).","evidence":"Fact","source":"Wikipedia · Ferdinand Marcos","url":"https://en.wikipedia.org/w/index.php?title=Ferdinand_Marcos&oldid=1393011341","category":"education","placeQid":"Q7896753"}
+]}

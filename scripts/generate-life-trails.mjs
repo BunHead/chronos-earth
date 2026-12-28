@@ -9,11 +9,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const THRESHOLD_KM = 160.9344;
-const UA = 'ChronosEarthLifeTrails/1.0 (https://github.com/BunHead/chronos-earth; free historical globe)';
+const UA = process.env.LIFE_TRAILS_USER_AGENT || 'ChronosEarthLifeTrails/1.0 (https://github.com/BunHead/chronos-earth; free historical globe)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 const readJSON = (p, fallback) => fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : fallback;
 const writeJSON = (p, v) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n'); };
+// One record per line: compact, but still reviewable in a diff.
+const rows = list => list.length ? '[\n' + list.map(x => JSON.stringify(x)).join(',\n') + '\n]' : '[]';
+const writeText = (p, text) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); };
 const norm = s => String(s ?? '').normalize('NFKC').replace(/_/g, ' ').trim().toLowerCase();
 
 export function distanceKm(a, b) {
@@ -105,6 +108,8 @@ export function yearsIn(text, birth, death) {
     const after = text.slice(m.index + m[0].length);
     if (/^\s*(?:years? old|miles|km|kilometres|kilometers|metres|meters|people|men|soldiers|%|books|days|months)\b/i.test(after)) continue;
     if (/\bage(?:d)?\s*$/i.test(text.slice(Math.max(0, m.index - 8), m.index))) continue;
+    // "the 1911 Revolution" names an event; it does not date the journey.
+    if (/\bthe\s+$/i.test(before) && /^\s+\p{L}/u.test(after) && !suffix) continue;
     let year = Number(raw);
     if (suffix === 'BC' || suffix === 'BCE') year = -year;
     else if (!suffix && !ad && death < 0) year = -year;
@@ -147,6 +152,16 @@ function subjectKind(prefix, names) {
   return 'other';
 }
 
+const TITLES = /^(?:(?:President|Pope|King|Queen|Emperor|Empress|Prince|Princess|Lord|Lady|Sir|Dame|Saint|St\.?|Dr\.?|Mr\.?|Mrs\.?|Captain|General|Admiral|Colonel|Professor|Chairman|Father|Sultan|Tsar|Count|Duke)\s+)+/;
+const OPENERS = /^(?:In|On|At|After|Before|During|From|When|While|By|As|Despite|Although|Following|Until|Since|With|For|Upon|Under|Around|About|Between|Throughout|Because|If|Though|Once)\b[^,]{0,120},\s*/;
+const NOT_NAMES = /^(?:The|A|An|He|She|His|Her|They|Their|It|Its|This|That|These|Those|There|Here|Then|Later|Soon|Eventually|Finally|Both|Some|Many|Most|One|Two|Another|Other|However|Early|Late|In|On|At|After|Before|During|From|When|While|By|As|Despite|Although|Following|Until|Since|With|For|What|Who|Such|Only|Also|Yet|But|And|So|Not|No|To|Of|All|Upon|Under|Around|About|Between|Throughout|Because|If|Though|Once|January|February|March|April|May|June|July|August|September|October|November|December)$/;
+// The person or thing a sentence opens with, or null if it opens another way.
+export function leadingName(text) {
+  const m = /^((?:\p{Lu}[\p{L}\p{M}'’.-]*)(?:\s+(?:(?:of|de|van|von|da|di|al|ibn|the)\s+)?\p{Lu}[\p{L}\p{M}'’.-]*){0,4})\s+(?=\p{Ll}|\()/u.exec(text.replace(OPENERS, '').replace(TITLES, ''));
+  if (!m || NOT_NAMES.test(m[1].split(/\s+/)[0]) || /['’]s?$/.test(m[1])) return null;
+  return m[1];
+}
+
 export function extractWikipedia(text, person, birth, death) {
   const cleaned = cleanWiki(text);
   const full = [...new Set([person.name, person.wikiTitle, person.label, ...(person.aliases ?? [])].filter(Boolean).map(n => n.replace(/\s*\([^)]*\)/g, '')))];
@@ -162,7 +177,12 @@ export function extractWikipedia(text, person, birth, death) {
   for (const paragraph of cleaned.split(/\n+/)) {
     if (!paragraph.trim() || /^\s*[|!*#]/.test(paragraph) && !paragraph.includes('[[')) continue;
     const sentences = paragraph.split(/(?<=[.!?])\s+(?=[A-Z\u00c0-\u024f\[(])/u);
+    let othersParagraph = false;
     for (const sentence of sentences) {
+      // "He" after a sentence about someone else, such as a son, is not this person.
+      const subject = leadingName(plain(sentence));
+      const aboutOther = othersParagraph;
+      if (subject) othersParagraph = ![...names].some(n => n.toLowerCase() === subject.toLowerCase());
       if (sentence.length > 1400) continue;
       const textPlain = plain(sentence);
       MOVE.lastIndex = 0;
@@ -171,6 +191,7 @@ export function extractWikipedia(text, person, birth, death) {
         const verb = m[1].toLowerCase();
         const unlinked = !m[2];
         let title = (m[2] ?? m[4] ?? '').trim();
+        let matched = m[0];
         if (unlinked) {
           if (!/^\p{Lu}/u.test(title)) continue;
           const parts = title.split(/\s+/);
@@ -182,6 +203,9 @@ export function extractWikipedia(text, person, birth, death) {
           }
           title = kept.join(' ');
           title = title.replace(/\.+$/, '').replace(/['’]s$/, '');
+          // The pattern can run on past the name, into the next clause.
+          matched = m[0].slice(0, m[0].length - m[4].length + m[4].indexOf(kept[kept.length - 1], title.lastIndexOf(' ') + 1) + kept[kept.length - 1].length);
+          MOVE.lastIndex = m.index + matched.length;
           if (/^(January|February|March|April|May|June|July|August|September|October|November|December|God|Christmas|Easter|Parliament|Congress|War|World|Europe)$/i.test(title)) continue;
         }
         if (!title) continue;
@@ -199,17 +223,19 @@ export function extractWikipedia(text, person, birth, death) {
           kind = own ? 'direct' : 'other';
         }
         if (kind === 'reject' || kind === 'other' || kind === 'fragment') continue;
+        if (aboutOther && ![...names].some(n => new RegExp('(?<![\\p{L}])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'iu').test(plain(prefix)))) continue;
         // Keep dates tied to the clause describing this journey.
-        const beforeParts = prefix.split(/;|,\s+(?=(?:where|which|while|when)\b)/i);
+        const beforeParts = prefix.split(/;|,\s+(?=(?:where|which|while|when|who|whose)\b)/i);
         const localPrefix = beforeParts[beforeParts.length - 1];
-        const localSuffix = sentence.slice(m.index + m[0].length).split(/;|,\s+(?=(?:where|which|while|when|and then)\b)|\s+and\s+(?=then\b)/i)[0];
-        let ys = yearsIn(plain(localPrefix + m[0] + localSuffix), birth, death);
+        const localSuffix = sentence.slice(m.index + matched.length)
+          .split(/;|,\s+(?=(?:where|which|while|when|who|whose|whom|but|and then)\b)|\s+but\s+(?=(?:was|were|had)\b)|,?\s+and\s+(?=(?:then|later|in|on|by|from|during)\b)/i)[0];
+        let ys = yearsIn(plain(localPrefix + matched + localSuffix), birth, death);
         if (!ys.length) {
           const leadingText = /^(?:(?:in|by|during|on|from|early in|late in)\s+)?[^,]{0,45},/i.exec(textPlain)?.[0] ?? '';
           ys = yearsIn(leadingText, birth, death);
         }
         // A relative expression such as "a year after ... in 336 BC" does not date the journey itself.
-        const relative = /\b(?:a|an|one|two|three|four|five|several|few|many|\d+)\s+(?:years?|months?|days?|decades?)\s+(?:after|before|later|earlier)\b/i.test(plain(localPrefix + m[0] + localSuffix));
+        const relative = /\b(?:a|an|one|two|three|four|five|several|few|many|\d+)\s+(?:years?|months?|days?|decades?)\s+(?:after|before|later|earlier)\b/i.test(plain(localPrefix + matched + localSuffix));
         let chosen = null;
         const unique = [...new Set(ys.map(y => y.year))];
         if (unique.length === 1) chosen = ys[0];
@@ -217,7 +243,7 @@ export function extractWikipedia(text, person, birth, death) {
           const beforePlain = plain(prefix);
           const lead = /^(?:in|by|during|around|about|c\.)\s+(?:c\.\s*)?(?:\d{1,2}\s+\p{L}+\s+|\p{L}+\s+)?(?:\d{1,4})/iu.exec(beforePlain);
           const leading = lead ? yearsIn(lead[0], birth, death) : [];
-          const suffix = plain(sentence.slice(m.index + m[0].length)).split(/[;,]/)[0];
+          const suffix = plain(sentence.slice(m.index + matched.length)).split(/[;,]/)[0];
           const following = /^\s*(?:in|during|by|around|c\.)\s+[^]{0,30}/i.exec(suffix);
           const after = following ? yearsIn(following[0], birth, death) : [];
           if (after.length) chosen = after[0];
@@ -270,9 +296,24 @@ export function extractInfobox(text) {
   return found;
 }
 
+// Famous people carry hundreds of kilobytes of unrelated claims. Keep only what
+// the generator reads, so thousands of records fit in memory and in the cache.
+const USED_PROPERTIES = ['P19','P20','P21','P31','P39','P69','P108','P131','P276','P551','P569','P570','P580','P582','P585','P607','P625','P793','P937','P1344','P2046','P2632'];
+export function slimEntity(e) {
+  if (!e) return null;
+  return {
+    id: e.id, lastrevid: e.lastrevid, labels: e.labels, descriptions: e.descriptions, aliases: e.aliases,
+    ...(e.sitelinks?.enwiki ? { sitelinks: { enwiki: { title: e.sitelinks.enwiki.title } } } : {}),
+    claims: Object.fromEntries(USED_PROPERTIES.filter(p => e.claims?.[p]).map(p => [p,
+      e.claims[p].map(({ rank, mainsnak, qualifiers }) => ({ rank, mainsnak: { datavalue: mainsnak?.datavalue }, ...(qualifiers ? { qualifiers } : {}) }))])),
+  };
+}
+
 export function createClient({ cacheDir = path.join(os.tmpdir(), 'chronos-life-trails-cache'), offline = false, refresh = false } = {}) {
   fs.mkdirSync(cacheDir, { recursive: true });
-  let last = 0;
+  // Pace each site separately. Wikipedia's shared limits are stricter.
+  const last = new Map();
+  const gap = { 'en.wikipedia.org': 2500 };
   async function api(host, params) {
     const body = new URLSearchParams({ format: 'json', formatversion: '2', ...params });
     const key = crypto.createHash('sha256').update(host + '?' + body.toString()).digest('hex');
@@ -283,10 +324,10 @@ export function createClient({ cacheDir = path.join(os.tmpdir(), 'chronos-life-t
     }
     if (offline) throw new Error('Offline cache miss for ' + host);
     let error;
-    for (let attempt = 0; attempt < 5; attempt++) {
-      const wait = 250 - (Date.now() - last);
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const wait = (gap[host] ?? 400) - (Date.now() - (last.get(host) ?? 0));
       if (wait > 0) await sleep(wait);
-      last = Date.now();
+      last.set(host, Date.now());
       try {
         const res = await fetch('https://' + host + '/w/api.php', {
           method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -294,16 +335,21 @@ export function createClient({ cacheDir = path.join(os.tmpdir(), 'chronos-life-t
         });
         if (!res.ok) {
           const retry = Number(res.headers.get('retry-after'));
-          if (retry > 0) await sleep(Math.min(retry, 60) * 1000);
-          throw new Error(host + ' HTTP ' + res.status);
+          const limited = new Error(host + ' HTTP ' + res.status);
+          // Wait as long as the site asks before trying again.
+          if (retry > 0) limited.wait = Math.min(retry, 120) * 1000 + 1500;
+          throw limited;
         }
         const data = await res.json();
         if (data.error) throw new Error(host + ': ' + JSON.stringify(data.error));
+        for (const [id, e] of Object.entries(data.entities ?? {})) {
+          if (!('missing' in e)) data.entities[id] = { ...slimEntity(e), ...(e.redirects ? { redirects: e.redirects } : {}) };
+        }
         fs.writeFileSync(file, JSON.stringify({ at: Date.now(), data }));
         return data;
       } catch (e) {
         error = e;
-        if (attempt < 4) await sleep(1000 * 2 ** attempt);
+        if (attempt < 11) await sleep(e.wait ?? Math.min(60000, 1000 * 2 ** attempt));
       }
     }
     throw error;
@@ -324,9 +370,9 @@ export function createClient({ cacheDir = path.join(os.tmpdir(), 'chronos-life-t
       for (const id of batch) {
         let e = d.entities?.[id];
         if (!e) e = Object.values(d.entities ?? {}).find(x => x.redirects?.from === id);
-        const entity = e && !('missing' in e) ? e : null;
-        entities.set(id, entity);
-        if (entity) fs.writeFileSync(path.join(entityDir, id + '.json'), JSON.stringify({ at: Date.now(), entity }));
+        const entity = e && !('missing' in e) ? slimEntity(e) : null;
+        if (entity) remember(id, entity);
+        else entities.set(id, null);
       }
     }
     return ids.map(id => entities.get(id) ?? null);
@@ -356,9 +402,31 @@ export function createClient({ cacheDir = path.join(os.tmpdir(), 'chronos-life-t
     }
     return result;
   }
+  // Most links use the article's own title, which Wikidata can match directly.
+  // Wikipedia is asked only about the rest, such as redirects.
+  const knownFile = path.join(cacheDir, 'titles.json');
+  const known = new Map(refresh ? [] : readJSON(knownFile, []));
+  const remember = (id, entity) => {
+    entities.set(id, entity);
+    fs.writeFileSync(path.join(entityDir, id + '.json'), JSON.stringify({ at: Date.now(), entity }));
+  };
   async function linkTargets(titles) {
+    const wanted = [...new Set(titles.filter(Boolean))];
+    const canonical = t => t.replace(/_/g, ' ').replace(/#.*$/, '').trim();
+    for (const batch of chunks(wanted.filter(t => !known.has(t)), 50)) {
+      const names = [...new Set(batch.map(canonical))].filter(t => t && !t.includes('|'));
+      if (!names.length) continue;
+      const d = await api('www.wikidata.org', { action: 'wbgetentities', sites: 'enwiki', titles: names.join('|'), props: 'claims|labels|descriptions|aliases|sitelinks|info', languages: 'en|mul', sitefilter: 'enwiki' });
+      const byTitle = new Map();
+      for (const e of Object.values(d.entities ?? {})) {
+        if (!e.id || 'missing' in e || !e.sitelinks?.enwiki) continue;
+        remember(e.id, slimEntity(e));
+        byTitle.set(e.sitelinks.enwiki.title, items(e, 'P31').includes('Q4167410') ? null : e.id);
+      }
+      for (const t of batch) if (byTitle.has(canonical(t))) known.set(t, byTitle.get(canonical(t)));
+    }
     const result = new Map();
-    for (const batch of chunks([...new Set(titles.filter(Boolean))], 50)) {
+    for (const batch of chunks(wanted.filter(t => !known.has(t)), 50)) {
       const d = await api('en.wikipedia.org', { action: 'query', titles: batch.join('|'), prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', redirects: '1' });
       for (const title of batch) {
         let t = title;
@@ -368,22 +436,34 @@ export function createClient({ cacheDir = path.join(os.tmpdir(), 'chronos-life-t
           t = n;
         }
         const p = d.query?.pages?.find(x => x.title === t);
-        if (p?.pageprops?.wikibase_item && !('disambiguation' in p.pageprops)) result.set(title, p.pageprops.wikibase_item);
+        known.set(title, p?.pageprops?.wikibase_item && !('disambiguation' in p.pageprops) ? p.pageprops.wikibase_item : null);
       }
+      fs.writeFileSync(knownFile, JSON.stringify([...known]));
     }
+    for (const t of wanted) if (known.get(t)) result.set(t, known.get(t));
     return result;
   }
   return { api, entities, getEntities, articles, linkTargets };
 }
 
-const BROAD = /\b(country|continent|sovereign state|historical state|empire|kingdom|region|republic|province|civilisation|civilization|federation|dynasty|caliphate|sultanate|colony|nation|geographic area|geographical area|world region|historical territory|former state|subcontinent)\b/i;
+const BROAD = /\b(state|peninsula|archipelago|island group|country|continent|sovereign state|historical state|empire|kingdom|region|republic|province|civilisation|civilization|federation|dynasty|caliphate|sultanate|colony|nation|geographic area|geographical area|world region|historical territory|former state|subcontinent)\b/i;
+const SCHOOL = /\b(universit|college|school|academ|seminar|institut|gymnasium|conservato|lyc|faculty|polytechnic|madras)/i;
 const NOT_PLACE = /\b(human|person|writer|book|battle|war|concept|language|religion|political party|movement|painting|musical|film|poem|deity|family|ethnic group|people of)\b/i;
+
+const AREA_UNITS = { Q712226: 1, Q232291: 2.589988, Q35852: .01, Q25343: 1e-6, Q81292: .004046856 };
+function areaKm2(e) {
+  const v = value(claims(e, 'P2046', true)[0]?.mainsnak);
+  return v ? Math.abs(Number(v.amount)) * (AREA_UNITS[/Q\d+$/.exec(v.unit ?? '')?.[0]] ?? 0) : 0;
+}
 
 export function isBroad(e) {
   const d = e?.descriptions?.en?.value ?? '';
   // Classify the entity itself, not a country mentioned as its location.
   const head = d.split(/\b(?:in|of|on|at|near|within|from|between)\b|[,;(]/i)[0];
-  if (/\b(city|town|village|municipality|district|university|college|school|monastery|castle|building|island|hotel)\b/i.test(head)) return false;
+  if (/\b(city|town|village|municipality|capital|university|college|school|monastery|castle|building|hotel)\b/i.test(head)) return false;
+  // Large islands, counties and districts are areas, not places someone stood.
+  if (areaKm2(e) > 10000) return true;
+  if (/\b(island|district)\b/i.test(head)) return false;
   return BROAD.test(head.replace(/\bcountry house\b/gi, 'house'));
 }
 
@@ -401,7 +481,15 @@ function parentLocation(e) {
   return items(e, 'P276', true)[0] ?? items(e, 'P131', true)[0] ?? null;
 }
 
+// The modern state's formal name is wrong for most of history.
+const placeName = e => e?.id === 'Q148' ? 'China' : label(e);
+
+// Some houses and streets have no English name; use the place they are in instead.
+const unnamed = e => label(e) === e.id;
+
 export function resolveLocation(client, id) {
+  for (let n = 0; n < 2 && client.entities.get(id) && unnamed(client.entities.get(id)); n++) id = parentLocation(client.entities.get(id));
+  if (!client.entities.get(id) || unnamed(client.entities.get(id))) return null;
   let current = id;
   const seen = new Set();
   for (let depth = 0; current && depth < 3 && !seen.has(current); depth++) {
@@ -412,7 +500,7 @@ export function resolveLocation(client, id) {
     if (c) {
       const original = client.entities.get(id);
       return {
-        ...c, qid: id, place: label(original), broad: isBroad(original) || (depth > 0 && isBroad(e)),
+        ...c, qid: id, place: placeName(original), broad: isBroad(original) || (depth > 0 && isBroad(e)),
         ...(depth > 0 ? { coordinateVia: label(e), coordinateQid: current } : {}),
       };
     }
@@ -425,7 +513,7 @@ async function loadLocations(client, ids) {
   let pending = [...new Set(ids.filter(Boolean))];
   for (let depth = 0; depth < 3 && pending.length; depth++) {
     await client.getEntities(pending);
-    pending = [...new Set(pending.map(id => client.entities.get(id)).filter(e => e && !coordinate(e)).map(parentLocation).filter(Boolean))];
+    pending = [...new Set(pending.map(id => client.entities.get(id)).filter(e => e && (!coordinate(e) || unnamed(e))).map(parentLocation).filter(Boolean))];
   }
 }
 
@@ -497,11 +585,13 @@ function describe(category, name, verb) {
     case 'death': return 'Died in ' + name;
     case 'home': return verb?.includes('settled') ? 'Settled in ' + name : 'Lived in ' + name;
     case 'education': return 'Studied at ' + name;
+    case 'study': return 'Studied in ' + name;
     case 'work': return 'Place of work: ' + name;
     case 'battle': return 'Recorded as taking part in ' + name;
     case 'detention': return 'Detained in ' + name;
     case 'event': return 'Recorded event: ' + name;
     default:
+      if (verb === 'attended') return 'Attended ' + name;
       if (verb?.startsWith('returned')) return 'Returned to ' + name;
       if (verb?.startsWith('fled') || verb?.startsWith('escaped')) return 'Fled to ' + name;
       if (verb?.includes('exiled')) return 'Exiled to ' + name;
@@ -521,18 +611,10 @@ export function classify(birth, others) {
   const max = specific.length ? Math.max(...specific.map(s => distanceKm(birth, s))) : 0;
   if (birth.broad) return { status: 'insufficient', reason: 'Birthplace is recorded only as a broad area.', maxDistanceKm: Math.round(max) };
   if (confirmed.length) return { status: 'travelled', maxDistanceKm: Math.round(max) };
-  if (far.length) return { status: 'travelled', uncertainOnly: true, maxDistanceKm: Math.round(max) };
+  if (far.length) return { status: 'insufficient', reason: 'Only uncertain places suggest travel beyond 100 miles.', maxDistanceKm: Math.round(max) };
   if (!specific.length) return { status: 'insufficient', reason: 'No other specific location could be mapped.' };
   if (mapped.some(s => s.broad && distanceKm(birth, s) > THRESHOLD_KM)) return { status: 'insufficient', reason: 'Only broad areas suggest travel beyond 100 miles.', maxDistanceKm: Math.round(max) };
   return { status: 'within', maxDistanceKm: Math.round(max), reason: 'No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.' };
-}
-
-// All Life Trails use the original red with a contrasting white outline.
-export function colourFor() {
-  return '#961421';
-}
-export function colourName(hex) {
-  return hex.toLowerCase() === '#961421' ? 'Red' : hex;
 }
 
 function publicStop(s) {
@@ -558,14 +640,15 @@ export function buildTrail(person, e, article, wikiCandidates, client) {
   if (!e) return { ...base, status: 'insufficient', reason: 'No Wikidata record was found.' };
   if (!items(e, 'P31').includes('Q5') || person.attestation === 'legendary') return { ...base, status: 'skipped', reason: 'Not recorded as a historical human.' };
   const deaths = claims(e, 'P570');
-  if (!deaths.length) return { ...base, status: 'skipped', reason: 'No recorded death; skipped because this trial only includes confirmed deceased people.' };
+  if (!deaths.length) return { ...base, status: 'skipped', reason: 'No recorded death; skipped because only people with a confirmed death are included.' };
 
   const birthTime = pickTime(client, e, 'P569', person.startYear);
   const deathTime = pickTime(client, e, 'P570', person.endYear);
   if (!birthTime || !deathTime) return { ...base, status: 'insufficient', reason: 'Birth or death year is missing from Wikidata.' };
   const birth = birthTime.year, death = deathTime.year;
-  if (death > new Date().getUTCFullYear()) return { ...base, status: 'skipped', reason: 'Recorded death is in the future.' };
-  if (birth > death) return { ...base, status: 'insufficient', reason: 'Birth and death years are inconsistent.' };
+  // A false report of a death can sit on Wikidata for a while. Wait for the record to settle.
+  if (death > new Date().getUTCFullYear() - 2) return { ...base, status: 'skipped', reason: 'The recorded death is too recent.' };
+  if (birth > death || death - birth > 115) return { ...base, status: 'insufficient', reason: 'Birth and death years are inconsistent.' };
 
   const omitted = [];
   const make = (loc, category, time, source, extra = {}) => {
@@ -613,11 +696,12 @@ export function buildTrail(person, e, article, wikiCandidates, client) {
       let locId = qualifierLocation(c);
       // An administrative qualifier is usually broader than the recorded place itself.
       if (locId && !item(c.qualifiers?.P276?.[0]) && resolveLocation(client,target)) locId = target;
-      if (!locId && ['P39','P793','P1344'].includes(p)) {
-        // Only use an event's own location, never an office's headquarters.
-        if (p === 'P39') continue;
-        locId = items(t,'P276',true)[0] ?? null;
-      }
+      // An office or a significant event says nothing about where the person was,
+      // unless the statement itself records a location.
+      if (!locId && ['P39','P793','P1344'].includes(p)) continue;
+      if (category === 'event' && /\b(funeral|burial|death|assassination|execution|exhumation|exhibition|will|uprising|revolution|war)\b/i.test(label(t))) continue;
+      // Work locations at museums are usually exhibitions of the work.
+      if (p === 'P937' && /\b(museum|gallery|exhibition)\b/i.test(t.descriptions?.en?.value + ' ' + label(t))) continue;
       if (!locId) locId = target;
       const loc = resolveLocation(client,locId);
       let time = qualifierTime(c);
@@ -626,16 +710,23 @@ export function buildTrail(person, e, article, wikiCandidates, client) {
         if (!time) {
           const usable = eventTimes.find(x => x.year>=birth && x.year<=death);
           if (usable) time=usable;
+        } else if (eventTimes.length && !eventTimes.some(x => Math.abs(x.year-time.year)<=1)) {
+          omitted.push({ place:label(t), property:p, reason:'Recorded date does not match the date of the battle.' });
+          continue;
         }
         // Wars and long campaigns do not identify a single place visited by the person.
         const desc = t.descriptions?.en?.value ?? '';
-        if (/\b(wars?|conflicts?|campaigns?|revolutions?|revolts?|rebellions?|crusades?|invasions?|conquests?)\b/i.test(desc + ' ' + label(t)) && !/\b(battle|siege)\b/i.test(label(t))) {
+        if (/\b(wars?|conflicts?|campaigns?|revolutions?|revolts?|rebellions?|crusades?|invasions?|conquests?|cris[ie]s|occupations?|uprisings?|offensives?|operations?|guerrillas?|coups?|putsch)\b/i.test(desc + ' ' + label(t)) && !/\b(battle|siege)\b/i.test(label(t))) {
           omitted.push({ place:label(t), property:p, reason:'Broad conflict does not identify a specific personal visit.' });
           continue;
         }
       }
       if (!loc) {
         omitted.push({ place:label(t), property:p, reason:'No coordinates found.' });
+        continue;
+      }
+      if (category === 'battle' && loc.broad && loc.coordinateVia) {
+        omitted.push({ place:label(t), property:p, reason:'Only a broad area is recorded for this battle.' });
         continue;
       }
       if (time && (time.year < birth || time.year > death)) {
@@ -672,6 +763,8 @@ export function buildTrail(person, e, article, wikiCandidates, client) {
       Object.assign(undated,candidate);
       continue;
     }
+    // Without a date or a definite visit there is too little to show.
+    if(candidate.year===null && candidate.evidence==='Theory') continue;
     if(candidate.year===null && (matches.length || samePlace(start,candidate) || samePlace(end,candidate))) continue;
     // A matching place in the same year is already represented.
     if(matches.some(s => s.year!==null && candidate.year!==null && Math.abs(s.year-candidate.year)<=0)) continue;
@@ -733,7 +826,7 @@ export function buildTrail(person, e, article, wikiCandidates, client) {
   }));
   return {
     ...result,status:'created',
-    trail:{name,start:birth,end:death,vehicle:death<1500?'horse':death<1850?'carriage':'gripsack'},
+    trail:{name,start:birth,end:death},
     stops:output,additionalPlaces:additional,
     wikipediaEvidence:middle.filter(s=>s.excerpt).map(s=>({place:s.place,year:s.year,excerpt:s.excerpt,url:s.url})),
   };
@@ -773,12 +866,25 @@ function parseArgs(argv) {
   return o;
 }
 
+// Fetched by the browser only when the person picker is used, never bundled.
+export const TRAIL_INDEX='public/data/life-trails-index.json';
+export function readTrailIndex(file) {
+  const {people}=readJSON(file,{people:[]});
+  return Object.fromEntries(people.map(([id,name,start,end,wikidataId])=>[id,{name,start,end,wikidataId:wikidataId??id.toUpperCase()}]));
+}
+export function trailIndexText(generated) {
+  const people=Object.entries(generated).sort(([a,x],[b,y])=>x.start-y.start||x.name.localeCompare(y.name,'en')||a.localeCompare(b))
+    // The Wikidata ID is stored only when it differs from the trail ID.
+    .map(([id,p])=>[id,p.name,p.start,p.end,...(p.wikidataId&&p.wikidataId!==id.toUpperCase()?[p.wikidataId]:[])]);
+  return '{"version":1,"fields":["id","name","start","end","wikidataId"],"people":'+rows(people)+'}\n';
+}
+
 export async function run(options, root=ROOT) {
   const events=readJSON(path.join(root,'public/data/imported/events.json')).events;
   const core=readJSON(path.join(root,'public/data/core-index.json'),{});
   const catalog=readJSON(path.join(root,'src/data/trails.json'),{});
-  const indexPath=path.join(root,'src/data/generated-trails.json');
-  const generated=readJSON(indexPath,{});
+  const indexPath=path.join(root,TRAIL_INDEX);
+  const generated=readTrailIndex(indexPath);
   const reportPath=path.resolve(root,options.report??'scripts/data/life-trails-report.json');
   const savedReport=readJSON(reportPath,{people:[]});
   const previous={people:[...(savedReport.people??[]),...(savedReport.insufficient??[])]};
@@ -806,6 +912,13 @@ export async function run(options, root=ROOT) {
     const done=new Set(previous.people.filter(p=>p.status!=='error').map(p=>p.id));
     selected=selected.filter(p=>!done.has(p.id)&&!exists(p));
   }
+  // Best known first, so a bounded wave covers the people visitors look for.
+  if(options.order==='notability') selected=[...selected].sort((a,b)=>(b.notability??0)-(a.notability??0)||a.id.localeCompare(b.id));
+  else if(options.order!==undefined) throw new Error('Unknown --order. Use notability.');
+  const target=options.target===undefined?Infinity:Number(options.target);
+  if(!(target>=1)) throw new Error('Invalid target.');
+  const minStops=Number(options['min-stops']??2);
+  if(!Number.isInteger(minStops)||minStops<2) throw new Error('Invalid min-stops.');
   const offset=Number(options.offset??0);
   const limit=options.limit===undefined?(options.all||options.unprocessed?50:selected.length):Number(options.limit);
   if(!Number.isInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1) throw new Error('Invalid offset or limit.');
@@ -821,7 +934,10 @@ export async function run(options, root=ROOT) {
     if(q && core.category?.[i]==='person' && !coreByQid.has(q)) coreByQid.set(q,id);
   }
 
-  for(const batch of chunks(selected,10)) {
+  let handled=0;
+  for(const batch of chunks(selected,options.target===undefined?50:Math.min(50,Math.max(10,target)))) {
+    if(results.filter(x=>x.status==='created').length>=target) break;
+    handled+=batch.length;
     const active=[];
     for(const p of batch) {
       if(exists(p)) {results.push({id:p.id,name:p.wikiTitle||p.name,status:'skipped',reason:'An existing trail was preserved.'});continue;}
@@ -845,7 +961,7 @@ export async function run(options, root=ROOT) {
         const p={...original,wikidataId:e?.id??q};
         if(exists(p)){results.push({id:p.id,name:p.wikiTitle||p.name,status:'skipped',reason:'An existing trail was preserved.'});continue;}
         if(e && (!items(e,'P31').includes('Q5') || !claims(e,'P570').length)) {
-          results.push({id:p.id,name:p.wikiTitle||p.name,status:'skipped',reason:!items(e,'P31').includes('Q5')?'Not recorded as a historical human.':'No recorded death; skipped because this trial only includes confirmed deceased people.'});
+          results.push({id:p.id,name:p.wikiTitle||p.name,status:'skipped',reason:!items(e,'P31').includes('Q5')?'Not recorded as a historical human.':'No recorded death; skipped because only people with a confirmed death are included.'});
           continue;
         }
         records.push({p,e});
@@ -891,13 +1007,22 @@ export async function run(options, root=ROOT) {
           if(!target) continue;
           const desc=target.descriptions?.en?.value??'';
           if(items(target,'P31').includes('Q5') || (!coordinate(target)&&NOT_PLACE.test(desc))) continue;
+          const what=desc+' '+label(target);
+          const event=/\b(battles?|wars?|front|campaign|offensive|siege|election|convention|conference|congress|summit|funeral|council|games|olympics|festival|exhibition|exposition|treaty|party)\b/i.test(desc.split(/\b(?:in|of|on|at|near|within|from|between)\b|[,;(]/i)[0]+' '+label(target)) && !/\b(city|town|village|building|museum|hall|centre|center)\b/i.test(desc);
+          if(event && w.verb!=='attended') continue;
+          if(w.verb==='attended' && !event && !SCHOOL.test(what)) continue;
+          if(w.category==='education' && !SCHOOL.test(what)) w.category=w.verb.startsWith('studied')?'study':'travel';
           if(w.unlinked) {
             // Accept unlinked names only when they resolve directly to a geographic place.
             if(!coordinate(target) || !/\b(city|town|village|capital|municipality|island|country|region|province|university|college|school|monastery|castle|settlement|commune|port|district|borough|state|empire|kingdom)\b/i.test(desc)) continue;
           }
           w.loc=resolveLocation(client,q);
         }
-        const r=buildTrail(p,e,article,wiki,client);
+        let r=buildTrail(p,e,article,wiki,client);
+        if(r.status==='created' && r.stops.length<minStops) {
+          const {stops,additionalPlaces,trail,...rest}=r;
+          r={...rest,status:'insufficient',reason:'Fewer than '+minStops+' dated places.'};
+        }
         if(r.status==='created') {
           r.id=coreIds.has(p.id)?p.id:(coreByQid.get(p.wikidataId)??p.wikidataId.toLowerCase());
           if(!/^[a-zA-Z0-9_-]+$/.test(r.id)) throw new Error('Unsafe trail ID: '+r.id);
@@ -909,10 +1034,10 @@ export async function run(options, root=ROOT) {
       const done=new Set(results.map(r=>r.id));
       for(const p of active) if(!done.has(p.id)) results.push({id:p.id,name:p.wikiTitle||p.name,status:'error',reason:String(err.message??err)});
     }
-    console.error('Processed '+Math.min(results.length,selected.length)+' / '+selected.length);
+    console.error('Processed '+handled+' / '+selected.length+', '+results.filter(x=>x.status==='created').length+' trails');
   }
 
-  const counts={selected:selected.length,created:0,within:0,insufficient:0,skipped:0,error:0};
+  const counts={selected:results.length,created:0,within:0,insufficient:0,skipped:0,error:0};
   for(const r of results) counts[r.status]++;
   const usedNames=new Set([...Object.values(catalog),...Object.values(generated)].map(p=>norm(p.name)));
   for(const r of results) if(r.status==='created') {
@@ -920,29 +1045,29 @@ export async function run(options, root=ROOT) {
       r.status='skipped';r.reason='A duplicate trail was preserved.';counts.created--;counts.skipped++;
       delete r.stops;continue;
     }
-    const color=colourFor();usedNames.add(norm(r.name));
-    r.trail={...r.trail,wikidataId:r.wikidataId,color,colorName:colourName(color),pattern:0};
+    usedNames.add(norm(r.name));
+    r.trail={...r.trail,wikidataId:r.wikidataId};
     if(options.write) {
       const file=path.join(root,'public/data/life-trails',r.id+'.json');
       if(fs.existsSync(file)) throw new Error('Refusing to overwrite '+file);
-      writeJSON(file,{stops:r.stops,additionalPlaces:r.additionalPlaces});
+      writeText(file,'{"stops":'+rows(r.stops)+',"additionalPlaces":'+rows(r.additionalPlaces)+'}\n');
       generated[r.id]=r.trail;
     } else generated[r.id]=r.trail;
   }
+  if(options.details) writeJSON(path.resolve(root,options.details),results);
   if(options.write) {
-    writeJSON(indexPath,generated);
-    const reportRows=results.map(({stops,additionalPlaces,trail,...r})=>({
+    writeText(indexPath,trailIndexText(generated));
+    // The report is committed, so keep it short. --details FILE has the evidence.
+    const reportRows=results.map(({stops,additionalPlaces,trail,sources,wikipediaEvidence,recordedPlaces,omitted,...r})=>({
       ...r,...(stops?{stopCount:stops.length,wikipediaStops:stops.filter(s=>s.source.startsWith('Wikipedia')).length,additionalPlaceCount:additionalPlaces.length}:{}),
     }));
     const merged=options.unprocessed?[...previous.people.filter(p=>!reportRows.some(r=>r.id===p.id)),...reportRows]:reportRows;
     const total={selected:merged.length,created:0,within:0,insufficient:0,skipped:0,error:0};
     for(const r of merged)total[r.status]++;
     // Keep insufficient-data cases in their own list for later review.
-    writeJSON(reportPath,{
-      thresholdKm:THRESHOLD_KM,counts:total,
-      people:merged.filter(r=>r.status!=='insufficient'),
-      insufficient:merged.filter(r=>r.status==='insufficient'),
-    });
+    writeText(reportPath,'{"thresholdKm":'+THRESHOLD_KM+',"counts":'+JSON.stringify(total)+
+      ',\n"people":'+rows(merged.filter(r=>r.status!=='insufficient'))+
+      ',\n"insufficient":'+rows(merged.filter(r=>r.status==='insufficient'))+'}\n');
   }
   return {counts,results};
 }
@@ -951,7 +1076,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[
   try {
     const options=parseArgs(process.argv.slice(2));
     if(options.help) {
-      console.log('Usage: node scripts/generate-life-trails.mjs --sample scripts/data/life-trails-trial.json [--write]\nOther selections: --ids ID,ID | --all | --unprocessed. Options: --limit 50 --offset 0 --cache DIR --offline --refresh --report FILE.\nWithout --write, this is a dry run.');
+      console.log('Usage: node scripts/generate-life-trails.mjs --sample scripts/data/life-trails-trial.json [--write]\nOther selections: --ids ID,ID | --all | --unprocessed. Options: --order notability --target TRAILS --min-stops 2 --limit 50 --offset 0 --cache DIR --details FILE --offline --refresh --report FILE.\nWithout --write, this is a dry run.');
     } else {
       const {counts,results}=await run(options);
       for(const r of results) console.log([r.status,r.id,r.name,r.stops?.length??'',r.maxDistanceKm??'',r.reason??''].join('\t'));

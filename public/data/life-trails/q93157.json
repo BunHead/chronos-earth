@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1888,"lat":40.76417,"lon":-73.99222,"place":"Hell's Kitchen","label":"Born in Hell's Kitchen.","evidence":"Fact","source":"Wikidata · Eugene O'Neill (P19)","url":"https://www.wikidata.org/w/index.php?title=Q93157&oldid=2588740826","category":"birth","placeQid":"Q840133"},
+{"year":1914,"lat":42.37444,"lon":-71.11694,"place":"Harvard University","label":"Studied at Harvard University.","evidence":"Fact","source":"Wikipedia · Eugene O'Neill","url":"https://en.wikipedia.org/w/index.php?title=Eugene_O'Neill&oldid=1392571696","category":"education","placeQid":"Q13371"},
+{"year":1953,"lat":42.36028,"lon":-71.05778,"place":"Boston","label":"Died in Boston.","evidence":"Fact","source":"Wikidata · Eugene O'Neill (P20)","url":"https://www.wikidata.org/w/index.php?title=Q93157&oldid=2588740826","category":"death","placeQid":"Q100"}
+],"additionalPlaces":[
+{"place":"Princeton University","lat":40.34528,"lon":-74.65611,"label":"Studied at Princeton University (date unknown).","evidence":"Fact","source":"Wikidata · Eugene O'Neill (P69)","url":"https://www.wikidata.org/w/index.php?title=Q93157&oldid=2588740826","category":"education","placeQid":"Q21578"},
+{"place":"Danville","lat":37.82167,"lon":-122,"label":"Travelled to Danville (date unknown).","evidence":"Fact","source":"Wikipedia · Eugene O'Neill","url":"https://en.wikipedia.org/w/index.php?title=Eugene_O'Neill&oldid=1392571696","category":"travel","placeQid":"Q846586"}
+]}

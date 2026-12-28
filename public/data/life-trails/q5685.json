@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1860,"lat":47.23333,"lon":38.9,"place":"Taganrog","label":"Born in Taganrog.","evidence":"Fact","source":"Wikidata · Anton Chekhov (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5685&oldid=2588680826","category":"birth","placeQid":"Q170513"},
+{"year":1868,"lat":47.215,"lon":38.92139,"place":"Chekhov Gymnasium","label":"Studied at Chekhov Gymnasium.","evidence":"Fact","source":"Wikidata · Anton Chekhov (P69)","url":"https://www.wikidata.org/w/index.php?title=Q5685&oldid=2588680826","category":"education","placeQid":"Q4138556"},
+{"year":1892,"lat":55.11537,"lon":37.64854,"place":"Melikhovo","label":"Lived in Melikhovo.","evidence":"Fact","source":"Wikidata · Anton Chekhov (P551)","url":"https://www.wikidata.org/w/index.php?title=Q5685&oldid=2588680826","category":"home","placeQid":"Q564901"},
+{"year":1903,"lat":55.75056,"lon":37.6175,"place":"Moscow","label":"Visited Moscow.","evidence":"Fact","source":"Wikipedia · Anton Chekhov","url":"https://en.wikipedia.org/w/index.php?title=Anton_Chekhov&oldid=1393447099","category":"travel","placeQid":"Q649"},
+{"year":1904,"lat":47.80167,"lon":7.67194,"place":"Badenweiler","label":"Died in Badenweiler.","evidence":"Fact","source":"Wikidata · Anton Chekhov (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5685&oldid=2588680826","category":"death","placeQid":"Q25430"}
+],"additionalPlaces":[
+{"place":"I.M. Sechenov First Moscow State Medical University","lat":55.72806,"lon":37.575,"label":"Studied at I.M. Sechenov First Moscow State Medical University (date unknown).","evidence":"Fact","source":"Wikidata · Anton Chekhov (P69)","url":"https://www.wikidata.org/w/index.php?title=Q5685&oldid=2588680826","category":"education","placeQid":"Q1962613"}
+]}

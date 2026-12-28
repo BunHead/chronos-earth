@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1795,"lat":35.08574,"lon":-80.88817,"place":"Pineville","label":"Born in Pineville.","evidence":"Fact","source":"Wikidata · James K. Polk (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11891&oldid=2589071689","category":"birth","placeQid":"Q2029607"},
+{"year":1816,"lat":35.90861,"lon":-79.04917,"place":"University of North Carolina at Chapel Hill","label":"Travelled to University of North Carolina at Chapel Hill.","evidence":"Fact","source":"Wikipedia · James K. Polk","url":"https://en.wikipedia.org/w/index.php?title=James_K._Polk&oldid=1393382479","category":"travel","placeQid":"Q192334"},
+{"year":1825,"lat":38.895,"lon":-77.03667,"place":"Washington, D.C.","label":"Travelled to Washington, D.C.","evidence":"Fact","source":"Wikipedia · James K. Polk","url":"https://en.wikipedia.org/w/index.php?title=James_K._Polk&oldid=1393382479","category":"travel","placeQid":"Q61"},
+{"year":1849,"lat":36.16222,"lon":-86.77444,"place":"Nashville","label":"Died in Nashville.","evidence":"Fact","source":"Wikidata · James K. Polk (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11891&oldid=2589071689","category":"death","placeQid":"Q23197"}
+],"additionalPlaces":[]}

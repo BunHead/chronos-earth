@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1890,"lat":41.82399,"lon":-71.41283,"place":"Providence","label":"Born in Providence.","evidence":"Fact","source":"Wikidata · H. P. Lovecraft (P19)","url":"https://www.wikidata.org/w/index.php?title=Q169566&oldid=2588359782","category":"birth","placeQid":"Q18383"},
+{"year":1924,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Travelled to New York City.","evidence":"Fact","source":"Wikipedia · H. P. Lovecraft","url":"https://en.wikipedia.org/w/index.php?title=H._P._Lovecraft&oldid=1392898869","category":"travel","placeQid":"Q60"},
+{"year":1937,"lat":41.82399,"lon":-71.41283,"place":"Providence","label":"Died in Providence.","evidence":"Fact","source":"Wikidata · H. P. Lovecraft (P20)","url":"https://www.wikidata.org/w/index.php?title=Q169566&oldid=2588359782","category":"death","placeQid":"Q18383"}
+],"additionalPlaces":[]}

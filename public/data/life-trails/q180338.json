@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1922,"lat":51.49795,"lon":-0.15453,"place":"Belgravia","label":"Born in Belgravia.","evidence":"Fact","source":"Wikidata · Christopher Lee (P19)","url":"https://www.wikidata.org/w/index.php?title=Q180338&oldid=2588786158","category":"birth","placeQid":"Q123024"},
+{"year":1936,"lat":51.3643,"lon":-0.8067,"place":"Wellington College","label":"Studied at Wellington College.","evidence":"Fact","source":"Wikidata · Christopher Lee (P69)","url":"https://www.wikidata.org/w/index.php?title=Q180338&oldid=2588786158","category":"education","placeQid":"Q114306"},
+{"year":1944,"lat":41.49,"lon":13.81389,"place":"Battle of Monte Cassino","label":"Recorded as taking part in Battle of Monte Cassino.","evidence":"Fact","source":"Wikidata · Christopher Lee (P607)","url":"https://www.wikidata.org/w/index.php?title=Q180338&oldid=2588786158","category":"battle","placeQid":"Q335288"},
+{"year":2015,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Christopher Lee (P20)","url":"https://www.wikidata.org/w/index.php?title=Q180338&oldid=2588786158","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"Summer Fields School","lat":51.7781,"lon":-1.26306,"label":"Studied at Summer Fields School (date unknown).","evidence":"Fact","source":"Wikidata · Christopher Lee (P69)","url":"https://www.wikidata.org/w/index.php?title=Q180338&oldid=2588786158","category":"education","placeQid":"Q7637318"},
+{"place":"Mazowe Dam","lat":-17.5217,"lon":30.9886,"label":"Visited Mazowe Dam (date unknown).","evidence":"Fact","source":"Wikipedia · Christopher Lee","url":"https://en.wikipedia.org/w/index.php?title=Christopher_Lee&oldid=1392676637","category":"travel","placeQid":"Q6798647"},
+{"place":"Los Angeles","lat":34.05223,"lon":-118.24368,"label":"Travelled to Los Angeles (date unknown).","evidence":"Fact","source":"Wikipedia · Christopher Lee","url":"https://en.wikipedia.org/w/index.php?title=Christopher_Lee&oldid=1392676637","category":"travel","placeQid":"Q65"}
+]}

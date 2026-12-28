@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1817,"lat":35.68281,"lon":51.42542,"place":"Mirza Bozorg Nuri House","label":"Born in Mirza Bozorg Nuri House.","evidence":"Fact","source":"Wikidata · Baháʼu'lláh (P19)","url":"https://www.wikidata.org/w/index.php?title=Q101054&oldid=2583481362","category":"birth","placeQid":"Q42711413"},
+{"year":1863,"lat":41.67694,"lon":26.55556,"place":"Orestias","label":"Travelled to Orestias.","evidence":"Fact","source":"Wikipedia · Baháʼu'lláh","url":"https://en.wikipedia.org/w/index.php?title=Bah%C3%A1%CA%BCu'll%C3%A1h&oldid=1391044751","category":"travel","placeQid":"Q7101665"},
+{"year":1877,"lat":32.81378,"lon":34.98655,"place":"Bahá'í World Centre buildings","label":"Lived in Bahá'í World Centre buildings.","evidence":"Fact","source":"Wikipedia · Baháʼu'lláh","url":"https://en.wikipedia.org/w/index.php?title=Bah%C3%A1%CA%BCu'll%C3%A1h&oldid=1391044751","category":"home","placeQid":"Q2149036"},
+{"year":1892,"lat":32.92611,"lon":35.08389,"place":"Acre","label":"Died in Acre.","evidence":"Fact","source":"Wikidata · Baháʼu'lláh (P20)","url":"https://www.wikidata.org/w/index.php?title=Q101054&oldid=2583481362","category":"death","placeQid":"Q126084"}
+],"additionalPlaces":[
+{"place":"Tehran","lat":35.68889,"lon":51.38972,"label":"Lived in Tehran (date unknown).","evidence":"Fact","source":"Wikidata · Baháʼu'lláh (P551)","url":"https://www.wikidata.org/w/index.php?title=Q101054&oldid=2583481362","category":"home","placeQid":"Q3616"}
+]}

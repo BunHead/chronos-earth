@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1723,"lat":56.11073,"lon":-3.16737,"place":"Kirkcaldy","label":"Born in Kirkcaldy.","evidence":"Fact","source":"Wikidata · Adam Smith (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9381&oldid=2579354952","category":"birth","placeQid":"Q691685"},
+{"year":1751,"lat":55.87222,"lon":-4.28806,"place":"University of Glasgow","label":"Place of work: University of Glasgow (employer location; personal presence there is not separately confirmed).","evidence":"Theory","source":"Wikidata · Adam Smith (P108)","url":"https://www.wikidata.org/w/index.php?title=Q9381&oldid=2579354952","category":"work","placeQid":"Q192775"},
+{"year":1790,"lat":55.95333,"lon":-3.18917,"place":"Edinburgh","label":"Died in Edinburgh.","evidence":"Fact","source":"Wikidata · Adam Smith (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9381&oldid=2579354952","category":"death","placeQid":"Q23436"}
+],"additionalPlaces":[
+{"place":"Balliol College","lat":51.7547,"lon":-1.2578,"label":"Studied at Balliol College (date unknown).","evidence":"Fact","source":"Wikidata · Adam Smith (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9381&oldid=2579354952","category":"education","placeQid":"Q805285"},
+{"place":"Scotland","lat":57,"lon":-5,"label":"Place of work: Scotland (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Adam Smith (P937)","url":"https://www.wikidata.org/w/index.php?title=Q9381&oldid=2579354952","category":"work","placeQid":"Q22"},
+{"place":"Kirkcaldy High School","lat":56.1315,"lon":-3.1675,"label":"Studied at Kirkcaldy High School (date unknown).","evidence":"Fact","source":"Wikipedia · Adam Smith","url":"https://en.wikipedia.org/w/index.php?title=Adam_Smith&oldid=1392499187","category":"education","placeQid":"Q6415615"}
+]}

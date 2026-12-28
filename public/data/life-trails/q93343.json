@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1792,"lat":51.062,"lon":-0.325,"place":"Horsham","label":"Born in Horsham.","evidence":"Fact","source":"Wikidata · Percy Bysshe Shelley (P19)","url":"https://www.wikidata.org/w/index.php?title=Q93343&oldid=2588741066","category":"birth","placeQid":"Q177544"},
+{"year":1802,"lat":51.4767,"lon":-0.3125,"place":"Syon House","label":"Travelled to Syon House.","evidence":"Fact","source":"Wikipedia · Percy Bysshe Shelley","url":"https://en.wikipedia.org/w/index.php?title=Percy_Bysshe_Shelley&oldid=1392214044","category":"travel","placeQid":"Q2121329"},
+{"year":1804,"lat":51.49167,"lon":-0.60944,"place":"Eton College","label":"Studied at Eton College.","evidence":"Fact","source":"Wikidata · Percy Bysshe Shelley (P69)","url":"https://www.wikidata.org/w/index.php?title=Q93343&oldid=2588741066","category":"education","placeQid":"Q192088"},
+{"year":1810,"lat":51.75245,"lon":-1.252,"place":"University College, Oxford","label":"Studied at University College, Oxford.","evidence":"Fact","source":"Wikidata · Percy Bysshe Shelley (P69)","url":"https://www.wikidata.org/w/index.php?title=Q93343&oldid=2588741066","category":"education","placeQid":"Q81087"},
+{"year":1822,"lat":44.06389,"lon":9.88333,"place":"Gulf of La Spezia","label":"Died in Gulf of La Spezia.","evidence":"Fact","source":"Wikidata · Percy Bysshe Shelley (P20)","url":"https://www.wikidata.org/w/index.php?title=Q93343&oldid=2588741066","category":"death","placeQid":"Q1223267"}
+],"additionalPlaces":[
+{"place":"Elan Valley","lat":52.26222,"lon":-3.58861,"label":"Lived in Elan Valley (date unknown).","evidence":"Fact","source":"Wikidata · Percy Bysshe Shelley (P551)","url":"https://www.wikidata.org/w/index.php?title=Q93343&oldid=2588741066","category":"home","placeQid":"Q1324865"},
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Returned to London (date unknown).","evidence":"Fact","source":"Wikipedia · Percy Bysshe Shelley","url":"https://en.wikipedia.org/w/index.php?title=Percy_Bysshe_Shelley&oldid=1392214044","category":"travel","placeQid":"Q84"}
+]}

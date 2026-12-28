@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1856,"lat":53.504,"lon":-2.231,"place":"Cheetham Hill","label":"Born in Cheetham Hill.","evidence":"Fact","source":"Wikidata · Joseph John Thomson (P19)","url":"https://www.wikidata.org/w/index.php?title=Q47285&oldid=2583387756","category":"birth","placeQid":"Q2015708"},
+{"year":1876,"lat":52.20694,"lon":0.11694,"place":"Trinity College","label":"Travelled to Trinity College.","evidence":"Fact","source":"Wikipedia · J. J. Thomson","url":"https://en.wikipedia.org/w/index.php?title=J._J._Thomson&oldid=1392858905","category":"travel","placeQid":"Q332342"},
+{"year":1940,"lat":52.20806,"lon":0.1225,"place":"Cambridge","label":"Died in Cambridge.","evidence":"Fact","source":"Wikidata · Joseph John Thomson (P20)","url":"https://www.wikidata.org/w/index.php?title=Q47285&oldid=2583387756","category":"death","placeQid":"Q350"}
+],"additionalPlaces":[
+{"place":"University of Manchester","lat":53.46611,"lon":-2.23194,"label":"Studied at University of Manchester (date unknown).","evidence":"Fact","source":"Wikidata · Joseph John Thomson (P69)","url":"https://www.wikidata.org/w/index.php?title=Q47285&oldid=2583387756","category":"education","placeQid":"Q230899"}
+]}

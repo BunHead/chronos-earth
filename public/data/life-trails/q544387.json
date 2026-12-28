@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1930,"lat":31.58222,"lon":-84.16556,"place":"Albany","label":"Born in Albany.","evidence":"Fact","source":"Wikidata · Ray Charles (P19)","url":"https://www.wikidata.org/w/index.php?title=Q544387&oldid=2588911614","category":"birth","placeQid":"Q285599"},
+{"year":1937,"lat":29.91387,"lon":-81.31568,"place":"Florida School for the Deaf and Blind","label":"Studied at Florida School for the Deaf and Blind.","evidence":"Fact","source":"Wikidata · Ray Charles (P69)","url":"https://www.wikidata.org/w/index.php?title=Q544387&oldid=2588911614","category":"education","placeQid":"Q5461583"},
+{"year":1947,"lat":27.9475,"lon":-82.45861,"place":"Tampa","label":"Travelled to Tampa.","evidence":"Fact","source":"Wikipedia · Ray Charles","url":"https://en.wikipedia.org/w/index.php?title=Ray_Charles&oldid=1392310712","category":"travel","placeQid":"Q49255"},
+{"year":1950,"lat":34.05223,"lon":-118.24368,"place":"Los Angeles","label":"Travelled to Los Angeles.","evidence":"Fact","source":"Wikipedia · Ray Charles","url":"https://en.wikipedia.org/w/index.php?title=Ray_Charles&oldid=1392310712","category":"travel","placeQid":"Q65"},
+{"year":2004,"lat":34.07306,"lon":-118.39944,"place":"Beverly Hills","label":"Died in Beverly Hills.","evidence":"Fact","source":"Wikidata · Ray Charles (P20)","url":"https://www.wikidata.org/w/index.php?title=Q544387&oldid=2588911614","category":"death","placeQid":"Q127856"}
+],"additionalPlaces":[
+{"place":"Greenville","lat":30.46722,"lon":-83.635,"label":"Lived in Greenville (date unknown).","evidence":"Fact","source":"Wikidata · Ray Charles (P551)","url":"https://www.wikidata.org/w/index.php?title=Q544387&oldid=2588911614","category":"home","placeQid":"Q2092701"},
+{"place":"Seattle","lat":47.605,"lon":-122.33,"label":"Lived in Seattle (date unknown).","evidence":"Fact","source":"Wikidata · Ray Charles (P551)","url":"https://www.wikidata.org/w/index.php?title=Q544387&oldid=2588911614","category":"home","placeQid":"Q5083"},
+{"place":"Jacksonville","lat":30.31667,"lon":-81.65,"label":"Travelled to Jacksonville (date unknown).","evidence":"Fact","source":"Wikipedia · Ray Charles","url":"https://en.wikipedia.org/w/index.php?title=Ray_Charles&oldid=1392310712","category":"travel","placeQid":"Q16568"}
+]}

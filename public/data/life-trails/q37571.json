@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1912,"lat":44.52333,"lon":-109.05722,"place":"Cody","label":"Born in Cody.","evidence":"Fact","source":"Wikidata · Jackson Pollock (P19)","url":"https://www.wikidata.org/w/index.php?title=Q37571&oldid=2588344696","category":"birth","placeQid":"Q916603"},
+{"year":1930,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Travelled to New York City.","evidence":"Fact","source":"Wikipedia · Jackson Pollock","url":"https://en.wikipedia.org/w/index.php?title=Jackson_Pollock&oldid=1392708533","category":"travel","placeQid":"Q60"},
+{"year":1956,"lat":41.02528,"lon":-72.15861,"place":"Springs","label":"Died in Springs.","evidence":"Fact","source":"Wikidata · Jackson Pollock (P20)","url":"https://www.wikidata.org/w/index.php?title=Q37571&oldid=2588344696","category":"death","placeQid":"Q3111100"}
+],"additionalPlaces":[
+{"place":"Art Students League of New York","lat":40.76608,"lon":-73.98086,"label":"Studied at Art Students League of New York (date unknown).","evidence":"Fact","source":"Wikidata · Jackson Pollock (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37571&oldid=2588344696","category":"education","placeQid":"Q705737"},
+{"place":"Manual Arts High School","lat":34.0083,"lon":-118.29217,"label":"Studied at Manual Arts High School (date unknown).","evidence":"Fact","source":"Wikidata · Jackson Pollock (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37571&oldid=2588344696","category":"education","placeQid":"Q6752299"},
+{"place":"East Hampton","lat":40.96343,"lon":-72.1848,"label":"Place of work: East Hampton (date unknown).","evidence":"Fact","source":"Wikidata · Jackson Pollock (P937)","url":"https://www.wikidata.org/w/index.php?title=Q37571&oldid=2588344696","category":"work","placeQid":"Q994372"},
+{"place":"Dartmouth College","lat":43.70333,"lon":-72.28833,"label":"Travelled to Dartmouth College (date unknown).","evidence":"Fact","source":"Wikipedia · Jackson Pollock","url":"https://en.wikipedia.org/w/index.php?title=Jackson_Pollock&oldid=1392708533","category":"travel","placeQid":"Q49116"}
+]}

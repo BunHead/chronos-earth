@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1901,"lat":-7.24628,"lon":112.73777,"place":"Surabaya","label":"Born in Surabaya.","evidence":"Fact","source":"Wikidata · Sukarno (P19)","url":"https://www.wikidata.org/w/index.php?title=Q76127&oldid=2590090051","category":"birth","placeQid":"Q11462"},
+{"year":1922,"lat":-6.92194,"lon":107.60694,"place":"Technische Hoogeschool te Bandoeng","label":"Studied at Technische Hoogeschool te Bandoeng (marker uses the location of Bandung).","evidence":"Fact","source":"Wikidata · Sukarno (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76127&oldid=2590090051","category":"education","placeQid":"Q31204378"},
+{"year":1970,"lat":-6.17528,"lon":106.82694,"place":"Jakarta","label":"Died in Jakarta.","evidence":"Fact","source":"Wikidata · Sukarno (P20)","url":"https://www.wikidata.org/w/index.php?title=Q76127&oldid=2590090051","category":"death","placeQid":"Q3630"}
+],"additionalPlaces":[
+{"place":"Sukamiskin prison","lat":-6.91425,"lon":107.68423,"label":"Detained in Sukamiskin prison (marker uses the location of Cisaranten Bina Harapan; date unknown).","evidence":"Fact","source":"Wikidata · Sukarno (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q76127&oldid=2590090051","category":"detention","placeQid":"Q97104546"}
+]}

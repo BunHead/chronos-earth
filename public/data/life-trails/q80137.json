@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1818,"lat":53.791,"lon":-1.84867,"place":"The Brontë Birthplace","label":"Born in The Brontë Birthplace.","evidence":"Fact","source":"Wikidata · Emily Brontë (P19)","url":"https://www.wikidata.org/w/index.php?title=Q80137&oldid=2589886319","category":"birth","placeQid":"Q17534538"},
+{"year":1818,"lat":53.7898,"lon":-1.8504,"place":"Thornton","label":"Lived in Thornton.","evidence":"Fact","source":"Wikidata · Emily Brontë (P551)","url":"https://www.wikidata.org/w/index.php?title=Q80137&oldid=2589886319","category":"home","placeQid":"Q2406502"},
+{"year":1820,"lat":53.8315,"lon":-1.95515,"place":"Haworth","label":"Lived in Haworth.","evidence":"Fact","source":"Wikidata · Emily Brontë (P551)","url":"https://www.wikidata.org/w/index.php?title=Q80137&oldid=2589886319","category":"home","placeQid":"Q384570"},
+{"year":1838,"lat":53.725,"lon":-1.863,"place":"Halifax","label":"Place of work: Halifax.","evidence":"Fact","source":"Wikidata · Emily Brontë (P937)","url":"https://www.wikidata.org/w/index.php?title=Q80137&oldid=2589886319","category":"work","placeQid":"Q826561"},
+{"year":1842,"lat":50.84667,"lon":4.35167,"place":"Brussels","label":"Lived in Brussels.","evidence":"Fact","source":"Wikidata · Emily Brontë (P551)","url":"https://www.wikidata.org/w/index.php?title=Q80137&oldid=2589886319","category":"home","placeQid":"Q239"},
+{"year":1848,"lat":53.8315,"lon":-1.95515,"place":"Haworth","label":"Died in Haworth.","evidence":"Fact","source":"Wikidata · Emily Brontë (P20)","url":"https://www.wikidata.org/w/index.php?title=Q80137&oldid=2589886319","category":"death","placeQid":"Q384570"}
+],"additionalPlaces":[
+{"place":"Cowan Bridge School","lat":54.1841,"lon":-2.5621,"label":"Studied at Cowan Bridge School (date unknown).","evidence":"Fact","source":"Wikidata · Emily Brontë (P69)","url":"https://www.wikidata.org/w/index.php?title=Q80137&oldid=2589886319","category":"education","placeQid":"Q5179435"},
+{"place":"Yorkshire","lat":53.95833,"lon":-1.08333,"label":"Place of work: Yorkshire (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Emily Brontë (P937)","url":"https://www.wikidata.org/w/index.php?title=Q80137&oldid=2589886319","category":"work","placeQid":"Q163"}
+]}

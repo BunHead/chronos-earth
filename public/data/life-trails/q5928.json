@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1942,"lat":47.605,"lon":-122.33,"place":"Seattle","label":"Born in Seattle.","evidence":"Fact","source":"Wikidata · Jimi Hendrix (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5928&oldid=2588653521","category":"birth","placeQid":"Q5083"},
+{"year":1966,"lat":53,"lon":-1,"place":"England","label":"Travelled to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Jimi Hendrix","url":"https://en.wikipedia.org/w/index.php?title=Jimi_Hendrix&oldid=1389600573","category":"travel","placeQid":"Q21"},
+{"year":1970,"lat":36.16222,"lon":-86.77444,"place":"Nashville","label":"Lived in Nashville (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Jimi Hendrix","url":"https://en.wikipedia.org/w/index.php?title=Jimi_Hendrix&oldid=1389600573","category":"home","placeQid":"Q23197"},
+{"year":1970,"lat":51.5004,"lon":-0.1909,"place":"Kensington","label":"Died in Kensington.","evidence":"Fact","source":"Wikidata · Jimi Hendrix (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5928&oldid=2588653521","category":"death","placeQid":"Q288781"}
+],"additionalPlaces":[
+{"place":"Fort Campbell","lat":36.65,"lon":-87.4667,"label":"Studied at Fort Campbell (date unknown).","evidence":"Fact","source":"Wikidata · Jimi Hendrix (P69)","url":"https://www.wikidata.org/w/index.php?title=Q5928&oldid=2588653521","category":"education","placeQid":"Q1385040"},
+{"place":"Garfield High School","lat":47.605,"lon":-122.302,"label":"Studied at Garfield High School (date unknown).","evidence":"Fact","source":"Wikidata · Jimi Hendrix (P69)","url":"https://www.wikidata.org/w/index.php?title=Q5928&oldid=2588653521","category":"education","placeQid":"Q5523079"}
+]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1847,"lat":52.40644,"lon":16.92926,"place":"6 Podgórna Street in Poznań","label":"Born in 6 Podgórna Street in Poznań.","evidence":"Fact","source":"Wikidata · Paul von Hindenburg (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2667&oldid=2588675265","category":"birth","placeQid":"Q33050082"},
+{"year":1919,"lat":52.37444,"lon":9.73861,"place":"Hanover","label":"Lived in Hanover.","evidence":"Fact","source":"Wikipedia · Paul von Hindenburg","url":"https://en.wikipedia.org/w/index.php?title=Paul_von_Hindenburg&oldid=1392727972","category":"home","placeQid":"Q1715"},
+{"year":1934,"lat":53.60278,"lon":19.31306,"place":"Ogrodzieniec","label":"Died in Ogrodzieniec.","evidence":"Fact","source":"Wikidata · Paul von Hindenburg (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2667&oldid=2588675265","category":"death","placeQid":"Q380082"}
+],"additionalPlaces":[
+{"place":"Prussian Military Academy","lat":52.5176,"lon":13.38126,"label":"Studied at Prussian Military Academy (date unknown).","evidence":"Fact","source":"Wikidata · Paul von Hindenburg (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2667&oldid=2588675265","category":"education","placeQid":"Q144242"},
+{"place":"Neudeck Palace","lat":50.43201,"lon":18.95486,"label":"Travelled to Neudeck Palace (date unknown).","evidence":"Fact","source":"Wikipedia · Paul von Hindenburg","url":"https://en.wikipedia.org/w/index.php?title=Paul_von_Hindenburg&oldid=1392727972","category":"travel","placeQid":"Q2242606"}
+]}
