@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1632,"lat":51.3617,"lon":-2.7606,"place":"Wrington","label":"Born in Wrington.","evidence":"Fact","source":"Wikidata · John Locke (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9353&oldid=2588685537","category":"birth","placeQid":"Q1825419"},
+{"year":1647,"lat":51.4984,"lon":-0.1284,"place":"Westminster School","label":"Studied at Westminster School.","evidence":"Fact","source":"Wikidata · John Locke (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9353&oldid=2588685537","category":"education","placeQid":"Q1341516"},
+{"year":1652,"lat":51.7502,"lon":-1.25585,"place":"Christ Church","label":"Studied at Christ Church.","evidence":"Fact","source":"Wikidata · John Locke (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9353&oldid=2588685537","category":"education","placeQid":"Q745967"},
+{"year":1679,"lat":53,"lon":-1,"place":"England","label":"Returned to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · John Locke","url":"https://en.wikipedia.org/w/index.php?title=John_Locke&oldid=1390553396","category":"travel","placeQid":"Q21"},
+{"year":1704,"lat":51.756,"lon":0.212,"place":"High Laver","label":"Died in High Laver.","evidence":"Fact","source":"Wikidata · John Locke (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9353&oldid=2588685537","category":"death","placeQid":"Q2233631"}
+],"additionalPlaces":[]}

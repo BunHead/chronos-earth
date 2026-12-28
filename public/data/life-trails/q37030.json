@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1875,"lat":53.86972,"lon":10.68639,"place":"Lübeck","label":"Born in Lübeck.","evidence":"Fact","source":"Wikidata · Thomas Mann (P19)","url":"https://www.wikidata.org/w/index.php?title=Q37030&oldid=2590040766","category":"birth","placeQid":"Q2843"},
+{"year":1933,"lat":46.79856,"lon":8.23197,"place":"Switzerland","label":"Fled to Switzerland (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Thomas Mann","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Mann&oldid=1393312287","category":"travel","placeQid":"Q39"},
+{"year":1933,"lat":46.78306,"lon":9.68306,"place":"Arosa","label":"Travelled to Arosa.","evidence":"Fact","source":"Wikipedia · Thomas Mann","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Mann&oldid=1393312287","category":"travel","placeQid":"Q63954"},
+{"year":1939,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Travelled to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Thomas Mann","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Mann&oldid=1393312287","category":"travel","placeQid":"Q30"},
+{"year":1955,"lat":47.37444,"lon":8.54111,"place":"Zurich","label":"Died in Zurich.","evidence":"Fact","source":"Wikidata · Thomas Mann (P20)","url":"https://www.wikidata.org/w/index.php?title=Q37030&oldid=2590040766","category":"death","placeQid":"Q72"}
+],"additionalPlaces":[
+{"place":"LMU Munich","lat":48.15083,"lon":11.58028,"label":"Studied at LMU Munich (date unknown).","evidence":"Fact","source":"Wikidata · Thomas Mann (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37030&oldid=2590040766","category":"education","placeQid":"Q55044"},
+{"place":"Princeton University","lat":40.34528,"lon":-74.65611,"label":"Place of work: Princeton University (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Thomas Mann (P108)","url":"https://www.wikidata.org/w/index.php?title=Q37030&oldid=2590040766","category":"work","placeQid":"Q21578"}
+]}

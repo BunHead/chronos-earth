@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1594,"lat":59.32667,"lon":18.07167,"place":"Stockholm Palace","label":"Born in Stockholm Palace.","evidence":"Fact","source":"Wikidata · Gustavus Adolphus of Sweden (P19)","url":"https://www.wikidata.org/w/index.php?title=Q52938&oldid=2588564528","category":"birth","placeQid":"Q750444"},
+{"year":1631,"lat":51.4,"lon":12.33333,"place":"Battle of Breitenfeld","label":"Recorded as taking part in Battle of Breitenfeld.","evidence":"Fact","source":"Wikipedia · Gustavus Adolphus","url":"https://en.wikipedia.org/w/index.php?title=Gustavus_Adolphus&oldid=1391235671","category":"battle","placeQid":"Q205379"},
+{"year":1632,"lat":51.25972,"lon":12.14167,"place":"Lützen","label":"Died in Lützen.","evidence":"Fact","source":"Wikidata · Gustavus Adolphus of Sweden (P20)","url":"https://www.wikidata.org/w/index.php?title=Q52938&oldid=2588564528","category":"death","placeQid":"Q517174"}
+],"additionalPlaces":[
+{"place":"Riga","lat":56.9475,"lon":24.10694,"label":"Place of work: Riga (date unknown).","evidence":"Fact","source":"Wikidata · Gustavus Adolphus of Sweden (P937)","url":"https://www.wikidata.org/w/index.php?title=Q52938&oldid=2588564528","category":"work","placeQid":"Q1773"}
+]}

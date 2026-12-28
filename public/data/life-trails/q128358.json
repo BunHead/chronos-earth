@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1360,"lat":41.67304,"lon":26.57361,"place":"Edirne","label":"Born in Edirne (sources differ on the date).","evidence":"Fact","source":"Wikidata · Bayezid I (P19)","url":"https://www.wikidata.org/w/index.php?title=Q128358&oldid=2583864608","approximate":true,"category":"birth","placeQid":"Q43387"},
+{"year":1402,"lat":40.15,"lon":32.95,"place":"Battle of Ankara","label":"Recorded as taking part in Battle of Ankara.","evidence":"Fact","source":"Wikipedia · Bayezid I","url":"https://en.wikipedia.org/w/index.php?title=Bayezid_I&oldid=1392147672","category":"battle","placeQid":"Q209387"},
+{"year":1403,"lat":38.35917,"lon":31.41639,"place":"Akşehir","label":"Died in Akşehir.","evidence":"Fact","source":"Wikidata · Bayezid I (P20)","url":"https://www.wikidata.org/w/index.php?title=Q128358&oldid=2583864608","category":"death","placeQid":"Q169974"}
+],"additionalPlaces":[]}

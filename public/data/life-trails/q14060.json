@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1891,"lat":48.67611,"lon":10.15444,"place":"Heidenheim an der Brenz","label":"Born in Heidenheim an der Brenz.","evidence":"Fact","source":"Wikidata · Erwin Rommel (P19)","url":"https://www.wikidata.org/w/index.php?title=Q14060&oldid=2583394773","category":"birth","placeQid":"Q6869"},
+{"year":1942,"lat":30.84139,"lon":28.94278,"place":"First Battle of El Alamein","label":"Recorded as taking part in First Battle of El Alamein.","evidence":"Fact","source":"Wikidata · Erwin Rommel (P607)","url":"https://www.wikidata.org/w/index.php?title=Q14060&oldid=2583394773","category":"battle","placeQid":"Q162250"},
+{"year":1942,"lat":30.84139,"lon":28.94306,"place":"Second Battle of El Alamein","label":"Recorded as taking part in Second Battle of El Alamein.","evidence":"Fact","source":"Wikidata · Erwin Rommel (P607)","url":"https://www.wikidata.org/w/index.php?title=Q14060&oldid=2583394773","category":"battle","placeQid":"Q153376"},
+{"year":1944,"lat":48.4211,"lon":9.8967,"place":"Herrlingen","label":"Died in Herrlingen.","evidence":"Fact","source":"Wikidata · Erwin Rommel (P20)","url":"https://www.wikidata.org/w/index.php?title=Q14060&oldid=2583394773","category":"death","placeQid":"Q224701"}
+],"additionalPlaces":[
+{"place":"Goslar","lat":51.906,"lon":10.42916,"label":"Place of work: Goslar (date unknown).","evidence":"Fact","source":"Wikidata · Erwin Rommel (P937)","url":"https://www.wikidata.org/w/index.php?title=Q14060&oldid=2583394773","category":"work","placeQid":"Q3896"},
+{"place":"Avesnes","lat":50.55,"lon":1.97167,"label":"Travelled to Avesnes (date unknown).","evidence":"Fact","source":"Wikipedia · Erwin Rommel","url":"https://en.wikipedia.org/w/index.php?title=Erwin_Rommel&oldid=1392947888","category":"travel","placeQid":"Q854480"},
+{"place":"Arras","lat":50.28917,"lon":2.78,"label":"Travelled to Arras (date unknown).","evidence":"Fact","source":"Wikipedia · Erwin Rommel","url":"https://en.wikipedia.org/w/index.php?title=Erwin_Rommel&oldid=1392947888","category":"travel","placeQid":"Q131329"}
+]}

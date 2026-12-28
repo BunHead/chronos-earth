@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1915,"lat":42.58222,"lon":-87.84556,"place":"Kenosha","label":"Born in Kenosha.","evidence":"Fact","source":"Wikidata · Orson Welles (P19)","url":"https://www.wikidata.org/w/index.php?title=Q24829&oldid=2588698025","category":"birth","placeQid":"Q462161"},
+{"year":1919,"lat":41.88194,"lon":-87.62778,"place":"Chicago","label":"Travelled to Chicago (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Orson Welles","url":"https://en.wikipedia.org/w/index.php?title=Orson_Welles&oldid=1392345635","category":"travel","placeQid":"Q1297"},
+{"year":1942,"lat":-14,"lon":-53,"place":"Brazil","label":"Travelled to Brazil (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Orson Welles","url":"https://en.wikipedia.org/w/index.php?title=Orson_Welles&oldid=1392345635","category":"travel","placeQid":"Q155"},
+{"year":1942,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Returned to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Orson Welles","url":"https://en.wikipedia.org/w/index.php?title=Orson_Welles&oldid=1392345635","category":"travel","placeQid":"Q30"},
+{"year":1985,"lat":34.09833,"lon":-118.32667,"place":"Hollywood","label":"Died in Hollywood.","evidence":"Fact","source":"Wikidata · Orson Welles (P20)","url":"https://www.wikidata.org/w/index.php?title=Q24829&oldid=2588698025","category":"death","placeQid":"Q34006"}
+],"additionalPlaces":[]}

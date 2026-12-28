@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1895,"lat":13.55,"lon":78.5,"place":"Madanapalle","label":"Born in Madanapalle (date is approximate).","evidence":"Fact","source":"Wikidata · Jiddu Krishnamurti (P19)","url":"https://www.wikidata.org/w/index.php?title=Q179266&oldid=2584968935","approximate":true,"category":"birth","placeQid":"Q1017723"},
+{"year":1903,"lat":14.46667,"lon":78.81667,"place":"Kadapa","label":"Settled in Kadapa (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Jiddu Krishnamurti","url":"https://en.wikipedia.org/w/index.php?title=Jiddu_Krishnamurti&oldid=1390635483","category":"home","placeQid":"Q30651"},
+{"year":1947,"lat":22.8,"lon":83,"place":"India","label":"Travelled to India (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Jiddu Krishnamurti","url":"https://en.wikipedia.org/w/index.php?title=Jiddu_Krishnamurti&oldid=1390635483","category":"travel","placeQid":"Q668"},
+{"year":1986,"lat":34.44825,"lon":-119.24658,"place":"Ojai","label":"Died in Ojai.","evidence":"Fact","source":"Wikidata · Jiddu Krishnamurti (P20)","url":"https://www.wikidata.org/w/index.php?title=Q179266&oldid=2584968935","category":"death","placeQid":"Q837420"}
+],"additionalPlaces":[
+{"place":"Paris-Sorbonne University - Paris IV","lat":48.84833,"lon":2.34278,"label":"Studied at Paris-Sorbonne University - Paris IV (date unknown).","evidence":"Fact","source":"Wikidata · Jiddu Krishnamurti (P69)","url":"https://www.wikidata.org/w/index.php?title=Q179266&oldid=2584968935","category":"education","placeQid":"Q546118"}
+]}

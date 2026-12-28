@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1304,"lat":43.46306,"lon":11.87806,"place":"Arezzo","label":"Born in Arezzo.","evidence":"Fact","source":"Wikidata · Petrarch (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1401&oldid=2588669821","category":"birth","placeQid":"Q13378"},
+{"year":1316,"lat":43.61092,"lon":3.87723,"place":"University of Montpellier (1289–1969)","label":"Studied at University of Montpellier (1289–1969) (marker uses the location of Montpellier).","evidence":"Fact","source":"Wikidata · Petrarch (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1401&oldid=2588669821","category":"education","placeQid":"Q64690423"},
+{"year":1320,"lat":44.49389,"lon":11.34278,"place":"University of Bologna","label":"Studied at University of Bologna.","evidence":"Fact","source":"Wikidata · Petrarch (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1401&oldid=2588669821","category":"education","placeQid":"Q131262"},
+{"year":1368,"lat":45.40778,"lon":11.87333,"place":"Padua","label":"Travelled to Padua (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Petrarch","url":"https://en.wikipedia.org/w/index.php?title=Petrarch&oldid=1392643131","category":"travel","placeQid":"Q617"},
+{"year":1374,"lat":45.26667,"lon":11.71667,"place":"Arquà Petrarca","label":"Died in Arquà Petrarca.","evidence":"Fact","source":"Wikidata · Petrarch (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1401&oldid=2588669821","category":"death","placeQid":"Q34638"}
+],"additionalPlaces":[]}

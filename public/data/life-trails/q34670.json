@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1913,"lat":36.68333,"lon":7.75,"place":"Dréan","label":"Born in Dréan.","evidence":"Fact","source":"Wikidata · Albert Camus (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34670&oldid=2588706475","category":"birth","placeQid":"Q1924629"},
+{"year":1935,"lat":36.7708,"lon":3.05542,"place":"University of Algiers 1","label":"Studied at University of Algiers 1.","evidence":"Fact","source":"Wikidata · Albert Camus (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34670&oldid=2588706475","category":"education","placeQid":"Q1190852"},
+{"year":1940,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Travelled to Paris.","evidence":"Fact","source":"Wikipedia · Albert Camus","url":"https://en.wikipedia.org/w/index.php?title=Albert_Camus&oldid=1391066973","category":"travel","placeQid":"Q90"},
+{"year":1942,"lat":28,"lon":1,"place":"Algeria","label":"Travelled to Algeria (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Albert Camus","url":"https://en.wikipedia.org/w/index.php?title=Albert_Camus&oldid=1391066973","category":"travel","placeQid":"Q262"},
+{"year":1960,"lat":48.32444,"lon":3.08167,"place":"Villeblevin","label":"Died in Villeblevin.","evidence":"Fact","source":"Wikidata · Albert Camus (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34670&oldid=2588706475","category":"death","placeQid":"Q471870"}
+],"additionalPlaces":[
+{"place":"France","lat":47,"lon":2,"label":"Lived in France (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Albert Camus (P551)","url":"https://www.wikidata.org/w/index.php?title=Q34670&oldid=2588706475","category":"home","placeQid":"Q142"}
+]}

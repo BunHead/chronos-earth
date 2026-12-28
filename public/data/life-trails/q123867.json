@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1740,"lat":48.85062,"lon":2.33853,"place":"Hôtel de Condé","label":"Born in Hôtel de Condé.","evidence":"Fact","source":"Wikidata · Marquis de Sade (P19)","url":"https://www.wikidata.org/w/index.php?title=Q123867&oldid=2588748621","category":"birth","placeQid":"Q3145819"},
+{"year":1764,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Returned to Paris.","evidence":"Fact","source":"Wikipedia · Marquis de Sade","url":"https://en.wikipedia.org/w/index.php?title=Marquis_de_Sade&oldid=1392346176","category":"travel","placeQid":"Q90"},
+{"year":1773,"lat":47,"lon":2,"place":"France","label":"Returned to France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Marquis de Sade","url":"https://en.wikipedia.org/w/index.php?title=Marquis_de_Sade&oldid=1392346176","category":"travel","placeQid":"Q142"},
+{"year":1784,"lat":48.85333,"lon":2.36917,"place":"Bastille","label":"Detained in Bastille.","evidence":"Fact","source":"Wikidata · Marquis de Sade (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q123867&oldid=2588748621","category":"detention","placeQid":"Q1865480"},
+{"year":1790,"lat":48.84778,"lon":2.43917,"place":"Vincennes","label":"Detained in Vincennes (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Marquis de Sade (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q123867&oldid=2588748621","category":"detention","placeQid":"Q193819"},
+{"year":1814,"lat":48.81861,"lon":2.42972,"place":"Charenton asylum","label":"Died in Charenton asylum.","evidence":"Fact","source":"Wikidata · Marquis de Sade (P20)","url":"https://www.wikidata.org/w/index.php?title=Q123867&oldid=2588748621","category":"death","placeQid":"Q183356"}
+],"additionalPlaces":[
+{"place":"Château de Saumur","lat":47.25611,"lon":-0.0725,"label":"Travelled to Château de Saumur (date unknown).","evidence":"Fact","source":"Wikipedia · Marquis de Sade","url":"https://en.wikipedia.org/w/index.php?title=Marquis_de_Sade&oldid=1392346176","category":"travel","placeQid":"Q1150222"}
+]}

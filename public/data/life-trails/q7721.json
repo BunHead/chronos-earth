@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1808,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Napoleon III (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7721&oldid=2588683405","category":"birth","placeQid":"Q90"},
+{"year":1836,"lat":48.57333,"lon":7.75222,"place":"Strasbourg","label":"Travelled to Strasbourg.","evidence":"Fact","source":"Wikipedia · Napoleon III","url":"https://en.wikipedia.org/w/index.php?title=Napoleon_III&oldid=1391252416","category":"travel","placeQid":"Q6602"},
+{"year":1838,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Returned to London.","evidence":"Fact","source":"Wikipedia · Napoleon III","url":"https://en.wikipedia.org/w/index.php?title=Napoleon_III&oldid=1391252416","category":"travel","placeQid":"Q84"},
+{"year":1858,"lat":47.70361,"lon":-2.95389,"place":"shrine of Sainte-Anne d'Auray","label":"Recorded event: pilgrimage (marker uses the location of Sainte-Anne-d'Auray).","evidence":"Fact","source":"Wikidata · Napoleon III (P793)","url":"https://www.wikidata.org/w/index.php?title=Q7721&oldid=2588683405","category":"event","placeQid":"Q116767231"},
+{"year":1873,"lat":51.415,"lon":0.0789,"place":"Chislehurst","label":"Died in Chislehurst.","evidence":"Fact","source":"Wikidata · Napoleon III (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7721&oldid=2588683405","category":"death","placeQid":"Q122917"}
+],"additionalPlaces":[
+{"place":"Waffenplatz Thun","lat":46.75943,"lon":7.61994,"label":"Studied at Waffenplatz Thun (date unknown).","evidence":"Fact","source":"Wikidata · Napoleon III (P69)","url":"https://www.wikidata.org/w/index.php?title=Q7721&oldid=2588683405","category":"education","placeQid":"Q99547122"},
+{"place":"Château de Ham","lat":49.7434,"lon":3.0731,"label":"Detained in Château de Ham (date unknown).","evidence":"Fact","source":"Wikidata · Napoleon III (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q7721&oldid=2588683405","category":"detention","placeQid":"Q1405143"}
+]}

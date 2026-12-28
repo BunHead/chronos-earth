@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1762,"lat":51.8475,"lon":5.8625,"place":"Nijmegen","label":"Born in Nijmegen.","evidence":"Fact","source":"Wikidata · Jan Willem Janssens (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2201389&oldid=2585205229","category":"birth","placeQid":"Q47887"},
+{"year":1806,"lat":-33.75611,"lon":18.46556,"place":"Battle of Blaauwberg","label":"Recorded as taking part in Battle of Blaauwberg.","evidence":"Fact","source":"Wikipedia · Jan Willem Janssens","url":"https://en.wikipedia.org/w/index.php?title=Jan_Willem_Janssens&oldid=1360136243","category":"battle","placeQid":"Q2786767"},
+{"year":1838,"lat":52.08,"lon":4.31,"place":"The Hague","label":"Died in The Hague.","evidence":"Fact","source":"Wikidata · Jan Willem Janssens (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2201389&oldid=2585205229","category":"death","placeQid":"Q36600"}
+],"additionalPlaces":[]}

@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1870,"lat":51.67167,"lon":39.21056,"place":"Voronezh","label":"Born in Voronezh.","evidence":"Fact","source":"Wikidata · Ivan Bunin (P19)","url":"https://www.wikidata.org/w/index.php?title=Q46602&oldid=2585323701","category":"birth","placeQid":"Q3426"},
+{"year":1889,"lat":52.96861,"lon":36.06944,"place":"Oryol","label":"Travelled to Oryol.","evidence":"Fact","source":"Wikipedia · Ivan Bunin","url":"https://en.wikipedia.org/w/index.php?title=Ivan_Bunin&oldid=1382126215","category":"travel","placeQid":"Q3118"},
+{"year":1898,"lat":46.48417,"lon":30.7325,"place":"Odesa","label":"Travelled to Odesa.","evidence":"Fact","source":"Wikipedia · Ivan Bunin","url":"https://en.wikipedia.org/w/index.php?title=Ivan_Bunin&oldid=1382126215","category":"travel","placeQid":"Q1874"},
+{"year":1953,"lat":48.86361,"lon":2.27649,"place":"16th arrondissement of Paris","label":"Died in 16th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · Ivan Bunin (P20)","url":"https://www.wikidata.org/w/index.php?title=Q46602&oldid=2585323701","category":"death","placeQid":"Q194420"}
+],"additionalPlaces":[]}

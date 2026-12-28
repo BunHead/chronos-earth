@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1889,"lat":38.26822,"lon":140.86942,"place":"Sendai","label":"Born in Sendai.","evidence":"Fact","source":"Wikidata · Shigeyoshi Inoue (P19)","url":"https://www.wikidata.org/w/index.php?title=Q713497&oldid=2588533966","category":"birth","placeQid":"Q46747"},
+{"year":1941,"lat":19.29,"lon":166.601,"place":"Battle of Wake Island","label":"Recorded as taking part in Battle of Wake Island.","evidence":"Fact","source":"Wikidata · Shigeyoshi Inoue (P607)","url":"https://www.wikidata.org/w/index.php?title=Q713497&oldid=2588533966","category":"battle","placeQid":"Q1141380"},
+{"year":1942,"lat":-16.26667,"lon":162.33333,"place":"Battle of the Coral Sea","label":"Recorded as taking part in Battle of the Coral Sea.","evidence":"Fact","source":"Wikidata · Shigeyoshi Inoue (P607)","url":"https://www.wikidata.org/w/index.php?title=Q713497&oldid=2588533966","category":"battle","placeQid":"Q207165"},
+{"year":1975,"lat":35.28131,"lon":139.67208,"place":"Yokosuka","label":"Died in Yokosuka.","evidence":"Fact","source":"Wikidata · Shigeyoshi Inoue (P20)","url":"https://www.wikidata.org/w/index.php?title=Q713497&oldid=2588533966","category":"death","placeQid":"Q200578"}
+],"additionalPlaces":[
+{"place":"Naval War College","lat":35.68944,"lon":139.69167,"label":"Studied at Naval War College (marker uses the location of Tokyo; date unknown).","evidence":"Fact","source":"Wikidata · Shigeyoshi Inoue (P69)","url":"https://www.wikidata.org/w/index.php?title=Q713497&oldid=2588533966","category":"education","placeQid":"Q1808259"},
+{"place":"Imperial Japanese Naval Academy","lat":34.24486,"lon":132.47392,"label":"Studied at Imperial Japanese Naval Academy (date unknown).","evidence":"Fact","source":"Wikidata · Shigeyoshi Inoue (P69)","url":"https://www.wikidata.org/w/index.php?title=Q713497&oldid=2588533966","category":"education","placeQid":"Q2238519"}
+]}

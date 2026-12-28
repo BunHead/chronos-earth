@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1808,"lat":35.78,"lon":-78.64,"place":"Raleigh","label":"Born in Raleigh.","evidence":"Fact","source":"Wikidata · Andrew Johnson (P19)","url":"https://www.wikidata.org/w/index.php?title=Q8612&oldid=2576012774","category":"birth","placeQid":"Q41087"},
+{"year":1875,"lat":36,"lon":-86,"place":"Tennessee","label":"Returned to Tennessee (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Andrew Johnson","url":"https://en.wikipedia.org/w/index.php?title=Andrew_Johnson&oldid=1391934073","category":"travel","placeQid":"Q1509"},
+{"year":1875,"lat":36.33639,"lon":-82.23917,"place":"Elizabethton","label":"Died in Elizabethton.","evidence":"Fact","source":"Wikidata · Andrew Johnson (P20)","url":"https://www.wikidata.org/w/index.php?title=Q8612&oldid=2576012774","category":"death","placeQid":"Q1389138"}
+],"additionalPlaces":[
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Andrew Johnson (P937)","url":"https://www.wikidata.org/w/index.php?title=Q8612&oldid=2576012774","category":"work","placeQid":"Q61"},
+{"place":"Nashville","lat":36.16222,"lon":-86.77444,"label":"Travelled to Nashville (date unknown).","evidence":"Fact","source":"Wikipedia · Andrew Johnson","url":"https://en.wikipedia.org/w/index.php?title=Andrew_Johnson&oldid=1391934073","category":"travel","placeQid":"Q23197"}
+]}

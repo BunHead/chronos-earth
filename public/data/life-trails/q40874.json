@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1919,"lat":34.31667,"lon":47.06861,"place":"Kermanshah","label":"Born in Kermanshah.","evidence":"Fact","source":"Wikidata · Doris Lessing (P19)","url":"https://www.wikidata.org/w/index.php?title=Q40874&oldid=2590085611","category":"birth","placeQid":"Q180078"},
+{"year":1937,"lat":-17.82917,"lon":31.05222,"place":"Harare","label":"Travelled to Harare.","evidence":"Fact","source":"Wikipedia · Doris Lessing","url":"https://en.wikipedia.org/w/index.php?title=Doris_Lessing&oldid=1392876913","category":"travel","placeQid":"Q3921"},
+{"year":2013,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Doris Lessing (P20)","url":"https://www.wikidata.org/w/index.php?title=Q40874&oldid=2590085611","category":"death","placeQid":"Q84","additionalSources":[{"source":"Wikipedia · Doris Lessing","url":"https://en.wikipedia.org/w/index.php?title=Doris_Lessing&oldid=1392876913"}]}
+],"additionalPlaces":[]}

@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1930,"lat":20.74006,"lon":-76.32561,"place":"Cacocum","label":"Born in Cacocum.","evidence":"Fact","source":"Wikidata · Arnaldo Ochoa (P19)","url":"https://www.wikidata.org/w/index.php?title=Q690502&oldid=2583215658","category":"birth","placeQid":"Q281104"},
+{"year":1989,"lat":23.13667,"lon":-82.35889,"place":"Havana","label":"Died in Havana.","evidence":"Fact","source":"Wikidata · Arnaldo Ochoa (P20)","url":"https://www.wikidata.org/w/index.php?title=Q690502&oldid=2583215658","category":"death","placeQid":"Q1563"}
+],"additionalPlaces":[
+{"place":"M.V. Frunze Military Academy","lat":55.738,"lon":37.579,"label":"Studied at M.V. Frunze Military Academy (date unknown).","evidence":"Fact","source":"Wikidata · Arnaldo Ochoa (P69)","url":"https://www.wikidata.org/w/index.php?title=Q690502&oldid=2583215658","category":"education","placeQid":"Q14404494"}
+]}

@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1623,"lat":45.77841,"lon":3.08526,"place":"birth house of Blaise Pascal","label":"Born in birth house of Blaise Pascal.","evidence":"Fact","source":"Wikidata · Blaise Pascal (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1290&oldid=2588331667","category":"birth","placeQid":"Q111362759"},
+{"year":1623,"lat":45.77972,"lon":3.08694,"place":"Clermont-Ferrand","label":"Lived in Clermont-Ferrand.","evidence":"Fact","source":"Wikidata · Blaise Pascal (P551)","url":"https://www.wikidata.org/w/index.php?title=Q1290&oldid=2588331667","category":"home","placeQid":"Q42168"},
+{"year":1631,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Lived in Paris.","evidence":"Fact","source":"Wikidata · Blaise Pascal (P551)","url":"https://www.wikidata.org/w/index.php?title=Q1290&oldid=2588331667","category":"home","placeQid":"Q90"},
+{"year":1640,"lat":49.44306,"lon":1.1025,"place":"Rouen","label":"Lived in Rouen.","evidence":"Fact","source":"Wikidata · Blaise Pascal (P551)","url":"https://www.wikidata.org/w/index.php?title=Q1290&oldid=2588331667","category":"home","placeQid":"Q30974"},
+{"year":1662,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Blaise Pascal (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1290&oldid=2588331667","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

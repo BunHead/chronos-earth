@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1400,"lat":49.99944,"lon":8.27361,"place":"Mainz","label":"Born in Mainz (date is approximate).","evidence":"Fact","source":"Wikidata · Johannes Gutenberg (P19)","url":"https://www.wikidata.org/w/index.php?title=Q8958&oldid=2584788951","approximate":true,"category":"birth","placeQid":"Q1720"},
+{"year":1418,"lat":50.97806,"lon":11.02889,"place":"University of Erfurt (1392-1816)","label":"Studied at University of Erfurt (1392-1816) (marker uses the location of Erfurt).","evidence":"Fact","source":"Wikidata · Johannes Gutenberg (P69)","url":"https://www.wikidata.org/w/index.php?title=Q8958&oldid=2584788951","category":"education","placeQid":"Q1585513"},
+{"year":1434,"lat":48.57333,"lon":7.75222,"place":"Strasbourg","label":"Travelled to Strasbourg (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Johannes Gutenberg","url":"https://en.wikipedia.org/w/index.php?title=Johannes_Gutenberg&oldid=1389942070","category":"travel","placeQid":"Q6602"},
+{"year":1468,"lat":49.99944,"lon":8.27361,"place":"Mainz","label":"Died in Mainz.","evidence":"Fact","source":"Wikidata · Johannes Gutenberg (P20)","url":"https://www.wikidata.org/w/index.php?title=Q8958&oldid=2584788951","category":"death","placeQid":"Q1720"}
+],"additionalPlaces":[]}

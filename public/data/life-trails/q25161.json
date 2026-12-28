@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1916,"lat":51.49333,"lon":-3.21333,"place":"Llandaff","label":"Born in Llandaff.","evidence":"Fact","source":"Wikidata · Roald Dahl (P19)","url":"https://www.wikidata.org/w/index.php?title=Q25161&oldid=2589149771","category":"birth","placeQid":"Q1244613"},
+{"year":1929,"lat":52.8409,"lon":-1.551,"place":"Repton School","label":"Studied at Repton School.","evidence":"Fact","source":"Wikipedia · Roald Dahl","url":"https://en.wikipedia.org/w/index.php?title=Roald_Dahl&oldid=1391692068","category":"education","placeQid":"Q3933220"},
+{"year":1953,"lat":51.69956,"lon":-0.70894,"place":"Gipsy House","label":"Lived in Gipsy House.","evidence":"Fact","source":"Wikidata · Roald Dahl (P551)","url":"https://www.wikidata.org/w/index.php?title=Q25161&oldid=2589149771","category":"home","placeQid":"Q96379501"},
+{"year":1990,"lat":51.75194,"lon":-1.25778,"place":"Oxford","label":"Died in Oxford.","evidence":"Fact","source":"Wikidata · Roald Dahl (P20)","url":"https://www.wikidata.org/w/index.php?title=Q25161&oldid=2589149771","category":"death","placeQid":"Q34217"}
+],"additionalPlaces":[
+{"place":"Weston-super-Mare","lat":51.34778,"lon":-2.97806,"label":"Studied at Weston-super-Mare (date unknown).","evidence":"Fact","source":"Wikidata · Roald Dahl (P69)","url":"https://www.wikidata.org/w/index.php?title=Q25161&oldid=2589149771","category":"education","placeQid":"Q845623"}
+]}

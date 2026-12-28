@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1855,"lat":54.46667,"lon":17.03333,"place":"Słupsk","label":"Born in Słupsk.","evidence":"Fact","source":"Wikidata · Otto Liman von Sanders (P19)","url":"https://www.wikidata.org/w/index.php?title=Q57470&oldid=2586658338","category":"birth","placeQid":"Q105048"},
+{"year":1929,"lat":48.1375,"lon":11.575,"place":"Munich","label":"Died in Munich.","evidence":"Fact","source":"Wikidata · Otto Liman von Sanders (P20)","url":"https://www.wikidata.org/w/index.php?title=Q57470&oldid=2586658338","category":"death","placeQid":"Q1726"}
+],"additionalPlaces":[
+{"place":"Friedrich-Wilhelms-Gymnasium","lat":52.5057,"lon":13.3894,"label":"Studied at Friedrich-Wilhelms-Gymnasium (date unknown).","evidence":"Fact","source":"Wikidata · Otto Liman von Sanders (P69)","url":"https://www.wikidata.org/w/index.php?title=Q57470&oldid=2586658338","category":"education","placeQid":"Q1457922"},
+{"place":"Istanbul","lat":41.01,"lon":28.96028,"label":"Place of work: Istanbul (date unknown).","evidence":"Fact","source":"Wikidata · Otto Liman von Sanders (P937)","url":"https://www.wikidata.org/w/index.php?title=Q57470&oldid=2586658338","category":"work","placeQid":"Q406"}
+]}

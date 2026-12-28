@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1813,"lat":44.95222,"lon":10.07208,"place":"Le Roncole","label":"Born in Le Roncole.","evidence":"Fact","source":"Wikidata · Giuseppe Verdi (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7317&oldid=2588717748","category":"birth","placeQid":"Q1810148"},
+{"year":1843,"lat":48.20833,"lon":16.3725,"place":"Vienna","label":"Visited Vienna.","evidence":"Fact","source":"Wikipedia · Giuseppe Verdi","url":"https://en.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=1393662995","category":"travel","placeQid":"Q1741"},
+{"year":1848,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Travelled to Rome.","evidence":"Fact","source":"Wikipedia · Giuseppe Verdi","url":"https://en.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=1393662995","category":"travel","placeQid":"Q220"},
+{"year":1858,"lat":40.83583,"lon":14.24861,"place":"Naples","label":"Travelled to Naples.","evidence":"Fact","source":"Wikipedia · Giuseppe Verdi","url":"https://en.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=1393662995","category":"travel","placeQid":"Q2634"},
+{"year":1901,"lat":45.46694,"lon":9.19,"place":"Milan","label":"Died in Milan.","evidence":"Fact","source":"Wikidata · Giuseppe Verdi (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7317&oldid=2588717748","category":"death","placeQid":"Q490"}
+],"additionalPlaces":[
+{"place":"Venice","lat":45.43972,"lon":12.33194,"label":"Place of work: Venice (date unknown).","evidence":"Fact","source":"Wikidata · Giuseppe Verdi (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7317&oldid=2588717748","category":"work","placeQid":"Q641"},
+{"place":"Busseto","lat":44.98083,"lon":10.0425,"label":"Returned to Busseto (date unknown).","evidence":"Fact","source":"Wikipedia · Giuseppe Verdi","url":"https://en.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=1393662995","category":"travel","placeQid":"Q100772"},
+{"place":"Parma","lat":44.80147,"lon":10.328,"label":"Lived in Parma (date unknown).","evidence":"Fact","source":"Wikipedia · Giuseppe Verdi","url":"https://en.wikipedia.org/w/index.php?title=Giuseppe_Verdi&oldid=1393662995","category":"home","placeQid":"Q2683"}
+]}

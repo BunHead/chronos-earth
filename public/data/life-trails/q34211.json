@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1929,"lat":30.04444,"lon":31.23583,"place":"Cairo","label":"Born in Cairo.","evidence":"Fact","source":"Wikidata · Yasser Arafat (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34211&oldid=2587292903","category":"birth","placeQid":"Q85"},
+{"year":1944,"lat":30.0276,"lon":31.21014,"place":"Cairo University","label":"Studied at Cairo University.","evidence":"Fact","source":"Wikidata · Yasser Arafat (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34211&oldid=2587292903","category":"education","placeQid":"Q194445"},
+{"year":1949,"lat":30.04444,"lon":31.23583,"place":"Cairo","label":"Returned to Cairo.","evidence":"Fact","source":"Wikipedia · Yasser Arafat","url":"https://en.wikipedia.org/w/index.php?title=Yasser_Arafat&oldid=1392433717","category":"travel","placeQid":"Q85"},
+{"year":1994,"lat":32,"lon":35.25,"place":"Palestine","label":"Returned to Palestine (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Yasser Arafat","url":"https://en.wikipedia.org/w/index.php?title=Yasser_Arafat&oldid=1392433717","category":"travel","placeQid":"Q219060"},
+{"year":1994,"lat":31.5075,"lon":34.45972,"place":"Gaza City","label":"Travelled to Gaza City.","evidence":"Fact","source":"Wikipedia · Yasser Arafat","url":"https://en.wikipedia.org/w/index.php?title=Yasser_Arafat&oldid=1392433717","category":"travel","placeQid":"Q47492"},
+{"year":2004,"lat":48.81427,"lon":2.25569,"place":"Hôpital d'instruction des armées Percy","label":"Died in Hôpital d'instruction des armées Percy.","evidence":"Fact","source":"Wikidata · Yasser Arafat (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34211&oldid=2587292903","category":"death","placeQid":"Q1779588"}
+],"additionalPlaces":[
+{"place":"Al-Maghariba Quarter","lat":31.77665,"lon":35.2341,"label":"Lived in Al-Maghariba Quarter (date unknown).","evidence":"Fact","source":"Wikidata · Yasser Arafat (P551)","url":"https://www.wikidata.org/w/index.php?title=Q34211&oldid=2587292903","category":"home","placeQid":"Q928641"},
+{"place":"Mukataa Ramallah","lat":31.91233,"lon":35.20856,"label":"Lived in Mukataa Ramallah (date unknown).","evidence":"Fact","source":"Wikidata · Yasser Arafat (P551)","url":"https://www.wikidata.org/w/index.php?title=Q34211&oldid=2587292903","category":"home","placeQid":"Q1953449"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1823,"lat":51.70361,"lon":-2.90194,"place":"Usk","label":"Born in Usk.","evidence":"Fact","source":"Wikidata · Alfred Russel Wallace (P19)","url":"https://www.wikidata.org/w/index.php?title=Q160627&oldid=2583425571","category":"birth","placeQid":"Q573757"},
+{"year":1837,"lat":51.7925,"lon":-0.07769,"place":"Richard Hale School","label":"Studied at Richard Hale School.","evidence":"Fact","source":"Wikipedia · Alfred Russel Wallace","url":"https://en.wikipedia.org/w/index.php?title=Alfred_Russel_Wallace&oldid=1391401543","category":"education","placeQid":"Q7326210"},
+{"year":1862,"lat":53,"lon":-1,"place":"England","label":"Returned to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Alfred Russel Wallace","url":"https://en.wikipedia.org/w/index.php?title=Alfred_Russel_Wallace&oldid=1391401543","category":"travel","placeQid":"Q21"},
+{"year":1913,"lat":50.76046,"lon":-1.99495,"place":"Broadstone","label":"Died in Broadstone.","evidence":"Fact","source":"Wikidata · Alfred Russel Wallace (P20)","url":"https://www.wikidata.org/w/index.php?title=Q160627&oldid=2583425571","category":"death","placeQid":"Q2925857"}
+],"additionalPlaces":[
+{"place":"Birkbeck, University of London","lat":51.52188,"lon":-0.13033,"label":"Studied at Birkbeck, University of London (date unknown).","evidence":"Fact","source":"Wikidata · Alfred Russel Wallace (P69)","url":"https://www.wikidata.org/w/index.php?title=Q160627&oldid=2583425571","category":"education","placeQid":"Q375606"},
+{"place":"Simunjan","lat":1.38333,"lon":110.75,"label":"Travelled to Simunjan (date unknown).","evidence":"Fact","source":"Wikipedia · Alfred Russel Wallace","url":"https://en.wikipedia.org/w/index.php?title=Alfred_Russel_Wallace&oldid=1391401543","category":"travel","placeQid":"Q2004362"}
+]}

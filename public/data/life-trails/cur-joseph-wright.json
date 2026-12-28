@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1734,"lat":52.92167,"lon":-1.47667,"place":"Derby","label":"Born in Derby.","evidence":"Fact","source":"Wikidata · Joseph Wright of Derby (P19)","url":"https://www.wikidata.org/w/index.php?title=Q214062&oldid=2583404149","category":"birth","placeQid":"Q43475"},
+{"year":1751,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Joseph Wright of Derby","url":"https://en.wikipedia.org/w/index.php?title=Joseph_Wright_of_Derby&oldid=1384848236","category":"travel","placeQid":"Q84"},
+{"year":1797,"lat":52.92167,"lon":-1.47667,"place":"Derby","label":"Died in Derby.","evidence":"Fact","source":"Wikidata · Joseph Wright of Derby (P20)","url":"https://www.wikidata.org/w/index.php?title=Q214062&oldid=2583404149","category":"death","placeQid":"Q43475"}
+],"additionalPlaces":[
+{"place":"Naples","lat":40.83583,"lon":14.24861,"label":"Place of work: Naples (date unknown).","evidence":"Fact","source":"Wikidata · Joseph Wright of Derby (P937)","url":"https://www.wikidata.org/w/index.php?title=Q214062&oldid=2583404149","category":"work","placeQid":"Q2634"},
+{"place":"Rome","lat":41.89306,"lon":12.48278,"label":"Place of work: Rome (date unknown).","evidence":"Fact","source":"Wikidata · Joseph Wright of Derby (P937)","url":"https://www.wikidata.org/w/index.php?title=Q214062&oldid=2583404149","category":"work","placeQid":"Q220"},
+{"place":"Bath","lat":51.38139,"lon":-2.35972,"label":"Place of work: Bath (date unknown).","evidence":"Fact","source":"Wikidata · Joseph Wright of Derby (P937)","url":"https://www.wikidata.org/w/index.php?title=Q214062&oldid=2583404149","category":"work","placeQid":"Q22889"},
+{"place":"Liverpool","lat":53.40722,"lon":-2.99167,"label":"Place of work: Liverpool (date unknown).","evidence":"Fact","source":"Wikidata · Joseph Wright of Derby (P937)","url":"https://www.wikidata.org/w/index.php?title=Q214062&oldid=2583404149","category":"work","placeQid":"Q24826"}
+]}

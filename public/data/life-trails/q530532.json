@@ -1,0 +1,5 @@
+{"stops":[
+{"year":-401,"lat":37.08194,"lon":22.42361,"place":"Sparta","label":"Born in Sparta (date is approximate).","evidence":"Fact","source":"Wikidata · Clearchus of Sparta (P19)","url":"https://www.wikidata.org/w/index.php?title=Q530532&oldid=2561426131","approximate":true,"category":"birth","placeQid":"Q5690"},
+{"year":-401,"lat":33.325,"lon":44.08,"place":"Battle of Cunaxa","label":"Recorded as taking part in Battle of Cunaxa.","evidence":"Fact","source":"Wikipedia · Clearchus of Sparta","url":"https://en.wikipedia.org/w/index.php?title=Clearchus_of_Sparta&oldid=1360216323","category":"battle","placeQid":"Q431205"},
+{"year":-401,"lat":32.5425,"lon":44.42111,"place":"Babylon","label":"Died in Babylon.","evidence":"Fact","source":"Wikidata · Clearchus of Sparta (P20)","url":"https://www.wikidata.org/w/index.php?title=Q530532&oldid=2561426131","category":"death","placeQid":"Q5684"}
+],"additionalPlaces":[]}

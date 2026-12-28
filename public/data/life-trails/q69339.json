@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1804,"lat":42.51685,"lon":-70.8985,"place":"Salem","label":"Born in Salem.","evidence":"Fact","source":"Wikidata · Nathaniel Hawthorne (P19)","url":"https://www.wikidata.org/w/index.php?title=Q69339&oldid=2588733438","category":"birth","placeQid":"Q54140"},
+{"year":1821,"lat":43.90861,"lon":-69.96278,"place":"Bowdoin College","label":"Travelled to Bowdoin College.","evidence":"Fact","source":"Wikipedia · Nathaniel Hawthorne","url":"https://en.wikipedia.org/w/index.php?title=Nathaniel_Hawthorne&oldid=1393520964","category":"travel","placeQid":"Q895401"},
+{"year":1864,"lat":43.7575,"lon":-71.68861,"place":"Plymouth","label":"Died in Plymouth.","evidence":"Fact","source":"Wikidata · Nathaniel Hawthorne (P20)","url":"https://www.wikidata.org/w/index.php?title=Q69339&oldid=2588733438","category":"death","placeQid":"Q2076221"}
+],"additionalPlaces":[
+{"place":"Dorchester","lat":42.31667,"lon":-71.05,"label":"Settled in Dorchester (date unknown).","evidence":"Fact","source":"Wikipedia · Nathaniel Hawthorne","url":"https://en.wikipedia.org/w/index.php?title=Nathaniel_Hawthorne&oldid=1393520964","category":"home","placeQid":"Q1024037"}
+]}

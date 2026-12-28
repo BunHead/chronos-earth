@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1841,"lat":45.88333,"lon":10.6,"place":"Condino","label":"Born in Condino.","evidence":"Fact","source":"Wikidata · Oreste Baratieri (P19)","url":"https://www.wikidata.org/w/index.php?title=Q733360&oldid=2583459553","category":"birth","placeQid":"Q269720"},
+{"year":1896,"lat":14.01889,"lon":38.97333,"place":"Battle of Adwa","label":"Recorded as taking part in Battle of Adwa.","evidence":"Fact","source":"Wikipedia · Oreste Baratieri","url":"https://en.wikipedia.org/w/index.php?title=Oreste_Baratieri&oldid=1349703875","category":"battle","placeQid":"Q302519"},
+{"year":1901,"lat":46.89632,"lon":11.43194,"place":"Sterzing","label":"Died in Sterzing.","evidence":"Fact","source":"Wikidata · Oreste Baratieri (P20)","url":"https://www.wikidata.org/w/index.php?title=Q733360&oldid=2583459553","category":"death","placeQid":"Q263305"}
+],"additionalPlaces":[
+{"place":"Arco","lat":45.91667,"lon":10.88333,"label":"Lived in Arco (date unknown).","evidence":"Fact","source":"Wikipedia · Oreste Baratieri","url":"https://en.wikipedia.org/w/index.php?title=Oreste_Baratieri&oldid=1349703875","category":"home","placeQid":"Q138473"}
+]}

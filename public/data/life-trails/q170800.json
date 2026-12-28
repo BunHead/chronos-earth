@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1600,"lat":40.41694,"lon":-3.70333,"place":"Madrid","label":"Born in Madrid.","evidence":"Fact","source":"Wikidata · Pedro Calderón de la Barca (P19)","url":"https://www.wikidata.org/w/index.php?title=Q170800&oldid=2579768384","category":"birth","placeQid":"Q2807"},
+{"year":1608,"lat":40.41304,"lon":-3.70742,"place":"Colegio Imperial de Madrid","label":"Studied at Colegio Imperial de Madrid.","evidence":"Fact","source":"Wikidata · Pedro Calderón de la Barca (P69)","url":"https://www.wikidata.org/w/index.php?title=Q170800&oldid=2579768384","category":"education","placeQid":"Q578047"},
+{"year":1615,"lat":40.96139,"lon":-5.66667,"place":"University of Salamanca","label":"Studied at University of Salamanca (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Pedro Calderón de la Barca (P69)","url":"https://www.wikidata.org/w/index.php?title=Q170800&oldid=2579768384","category":"education","placeQid":"Q308963"},
+{"year":1681,"lat":40.41694,"lon":-3.70333,"place":"Madrid","label":"Died in Madrid.","evidence":"Fact","source":"Wikidata · Pedro Calderón de la Barca (P20)","url":"https://www.wikidata.org/w/index.php?title=Q170800&oldid=2579768384","category":"death","placeQid":"Q2807"}
+],"additionalPlaces":[
+{"place":"University of Alcalá","lat":40.4829,"lon":-3.36321,"label":"Studied at University of Alcalá (date unknown).","evidence":"Fact","source":"Wikidata · Pedro Calderón de la Barca (P69)","url":"https://www.wikidata.org/w/index.php?title=Q170800&oldid=2579768384","category":"education","placeQid":"Q495225"}
+]}

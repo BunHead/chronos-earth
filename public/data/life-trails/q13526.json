@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1766,"lat":51.2242,"lon":-0.3617,"place":"Westcott","label":"Born in Westcott.","evidence":"Fact","source":"Wikidata · Thomas Robert Malthus (P19)","url":"https://www.wikidata.org/w/index.php?title=Q13526&oldid=2587155057","category":"birth","placeQid":"Q7987310"},
+{"year":1784,"lat":52.20911,"lon":0.12339,"place":"Jesus College","label":"Studied at Jesus College.","evidence":"Fact","source":"Wikidata · Thomas Robert Malthus (P69)","url":"https://www.wikidata.org/w/index.php?title=Q13526&oldid=2587155057","category":"education","placeQid":"Q1146700"},
+{"year":1834,"lat":51.38139,"lon":-2.35972,"place":"Bath","label":"Died in Bath.","evidence":"Fact","source":"Wikidata · Thomas Robert Malthus (P20)","url":"https://www.wikidata.org/w/index.php?title=Q13526&oldid=2587155057","category":"death","placeQid":"Q22889"}
+],"additionalPlaces":[
+{"place":"Warrington Academy","lat":53.3889,"lon":-2.59,"label":"Studied at Warrington Academy (date unknown).","evidence":"Fact","source":"Wikidata · Thomas Robert Malthus (P69)","url":"https://www.wikidata.org/w/index.php?title=Q13526&oldid=2587155057","category":"education","placeQid":"Q3025751"}
+]}

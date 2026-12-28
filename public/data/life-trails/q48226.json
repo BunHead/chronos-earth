@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1803,"lat":42.36028,"lon":-71.05778,"place":"Boston","label":"Born in Boston.","evidence":"Fact","source":"Wikidata · Ralph Waldo Emerson (P19)","url":"https://www.wikidata.org/w/index.php?title=Q48226&oldid=2588722375","category":"birth","placeQid":"Q100"},
+{"year":1817,"lat":42.374,"lon":-71.117,"place":"Harvard College","label":"Travelled to Harvard College.","evidence":"Fact","source":"Wikipedia · Ralph Waldo Emerson","url":"https://en.wikipedia.org/w/index.php?title=Ralph_Waldo_Emerson&oldid=1393668512","category":"travel","placeQid":"Q49123"},
+{"year":1833,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Returned to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Ralph Waldo Emerson","url":"https://en.wikipedia.org/w/index.php?title=Ralph_Waldo_Emerson&oldid=1393668512","category":"travel","placeQid":"Q30"},
+{"year":1834,"lat":42.46028,"lon":-71.34944,"place":"Concord","label":"Travelled to Concord.","evidence":"Fact","source":"Wikipedia · Ralph Waldo Emerson","url":"https://en.wikipedia.org/w/index.php?title=Ralph_Waldo_Emerson&oldid=1393668512","category":"travel","placeQid":"Q523240"},
+{"year":1848,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Visited Paris.","evidence":"Fact","source":"Wikipedia · Ralph Waldo Emerson","url":"https://en.wikipedia.org/w/index.php?title=Ralph_Waldo_Emerson&oldid=1393668512","category":"travel","placeQid":"Q90"},
+{"year":1882,"lat":42.46028,"lon":-71.34944,"place":"Concord","label":"Died in Concord.","evidence":"Fact","source":"Wikidata · Ralph Waldo Emerson (P20)","url":"https://www.wikidata.org/w/index.php?title=Q48226&oldid=2588722375","category":"death","placeQid":"Q523240"}
+],"additionalPlaces":[
+{"place":"Charleston","lat":32.78333,"lon":-79.93194,"label":"Travelled to Charleston (date unknown).","evidence":"Fact","source":"Wikipedia · Ralph Waldo Emerson","url":"https://en.wikipedia.org/w/index.php?title=Ralph_Waldo_Emerson&oldid=1393668512","category":"travel","placeQid":"Q47716"}
+]}

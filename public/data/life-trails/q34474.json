@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1918,"lat":43.91,"lon":42.72,"place":"Kislovodsk","label":"Born in Kislovodsk.","evidence":"Fact","source":"Wikidata · Aleksandr Solzhenitsyn (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34474&oldid=2585442436","category":"birth","placeQid":"Q153676"},
+{"year":1936,"lat":47.2225,"lon":39.71,"place":"Rostov State University","label":"Studied at Rostov State University (marker uses the location of Rostov-on-Don).","evidence":"Fact","source":"Wikidata · Aleksandr Solzhenitsyn (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34474&oldid=2585442436","category":"education","placeQid":"Q4398500"},
+{"year":1990,"lat":66.41667,"lon":94.25,"place":"Russia","label":"Returned to Russia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Aleksandr Solzhenitsyn","url":"https://en.wikipedia.org/w/index.php?title=Aleksandr_Solzhenitsyn&oldid=1391153412","category":"travel","placeQid":"Q159"},
+{"year":2008,"lat":55.75056,"lon":37.6175,"place":"Moscow","label":"Died in Moscow.","evidence":"Fact","source":"Wikidata · Aleksandr Solzhenitsyn (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34474&oldid=2585442436","category":"death","placeQid":"Q649"}
+],"additionalPlaces":[
+{"place":"Lefortovo Prison","lat":55.76177,"lon":37.70513,"label":"Detained in Lefortovo Prison (date unknown).","evidence":"Fact","source":"Wikidata · Aleksandr Solzhenitsyn (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q34474&oldid=2585442436","category":"detention","placeQid":"Q1346321"},
+{"place":"Zurich","lat":47.37444,"lon":8.54111,"label":"Travelled to Zurich (date unknown).","evidence":"Fact","source":"Wikipedia · Aleksandr Solzhenitsyn","url":"https://en.wikipedia.org/w/index.php?title=Aleksandr_Solzhenitsyn&oldid=1391153412","category":"travel","placeQid":"Q72"}
+]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1859,"lat":50.90667,"lon":-1.40444,"place":"Southampton","label":"Born in Southampton.","evidence":"Fact","source":"Wikidata · John Jellicoe, 1st Earl Jellicoe (P19)","url":"https://www.wikidata.org/w/index.php?title=Q335028&oldid=2574991118","category":"birth","placeQid":"Q79848"},
+{"year":1916,"lat":56.7,"lon":5.9,"place":"Battle of Jutland","label":"Recorded as taking part in Battle of Jutland.","evidence":"Fact","source":"Wikidata · John Jellicoe, 1st Earl Jellicoe (P607)","url":"https://www.wikidata.org/w/index.php?title=Q335028&oldid=2574991118","category":"battle","placeQid":"Q156554"},
+{"year":1935,"lat":51.5004,"lon":-0.1909,"place":"Kensington","label":"Died in Kensington.","evidence":"Fact","source":"Wikidata · John Jellicoe, 1st Earl Jellicoe (P20)","url":"https://www.wikidata.org/w/index.php?title=Q335028&oldid=2574991118","category":"death","placeQid":"Q288781"}
+],"additionalPlaces":[
+{"place":"Scapa Flow","lat":58.9,"lon":-3.05,"label":"Place of work: Scapa Flow (date unknown).","evidence":"Fact","source":"Wikidata · John Jellicoe, 1st Earl Jellicoe (P937)","url":"https://www.wikidata.org/w/index.php?title=Q335028&oldid=2574991118","category":"work","placeQid":"Q213965"},
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Place of work: London (date unknown).","evidence":"Fact","source":"Wikidata · John Jellicoe, 1st Earl Jellicoe (P937)","url":"https://www.wikidata.org/w/index.php?title=Q335028&oldid=2574991118","category":"work","placeQid":"Q84"}
+]}

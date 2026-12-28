@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1917,"lat":51.2038,"lon":-3.4738,"place":"Minehead","label":"Born in Minehead.","evidence":"Fact","source":"Wikidata · Arthur C. Clarke (P19)","url":"https://www.wikidata.org/w/index.php?title=Q47087&oldid=2588720709","category":"birth","placeQid":"Q1020217"},
+{"year":1936,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Arthur C. Clarke","url":"https://en.wikipedia.org/w/index.php?title=Arthur_C._Clarke&oldid=1392029301","category":"travel","placeQid":"Q84"},
+{"year":1956,"lat":7,"lon":81,"place":"Sri Lanka","label":"Lived in Sri Lanka (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Arthur C. Clarke (P551)","url":"https://www.wikidata.org/w/index.php?title=Q47087&oldid=2588720709","category":"home","placeQid":"Q854"},
+{"year":2008,"lat":6.92667,"lon":79.86056,"place":"Colombo","label":"Died in Colombo.","evidence":"Fact","source":"Wikidata · Arthur C. Clarke (P20)","url":"https://www.wikidata.org/w/index.php?title=Q47087&oldid=2588720709","category":"death","placeQid":"Q35381"}
+],"additionalPlaces":[
+{"place":"Richard Huish College, Taunton","lat":51.0079,"lon":-3.09247,"label":"Studied at Richard Huish College, Taunton (date unknown).","evidence":"Fact","source":"Wikidata · Arthur C. Clarke (P69)","url":"https://www.wikidata.org/w/index.php?title=Q47087&oldid=2588720709","category":"education","placeQid":"Q7326593"}
+]}

@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1875,"lat":48.13917,"lon":7.26083,"place":"Kaysersberg","label":"Born in Kaysersberg.","evidence":"Fact","source":"Wikidata · Albert Schweitzer (P19)","url":"https://www.wikidata.org/w/index.php?title=Q49325&oldid=2585258295","category":"birth","placeQid":"Q83485"},
+{"year":1898,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Returned to Paris.","evidence":"Fact","source":"Wikipedia · Albert Schweitzer","url":"https://en.wikipedia.org/w/index.php?title=Albert_Schweitzer&oldid=1386281249","category":"travel","placeQid":"Q90"},
+{"year":1913,"lat":48.0475,"lon":7.17583,"place":"Gunsbach","label":"Lived in Gunsbach (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Albert Schweitzer (P551)","url":"https://www.wikidata.org/w/index.php?title=Q49325&oldid=2585258295","category":"home","placeQid":"Q392034"},
+{"year":1923,"lat":48.13833,"lon":8.42139,"place":"Königsfeld im Schwarzwald","label":"Travelled to Königsfeld im Schwarzwald (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Albert Schweitzer","url":"https://en.wikipedia.org/w/index.php?title=Albert_Schweitzer&oldid=1386281249","category":"travel","placeQid":"Q81421"},
+{"year":1965,"lat":-0.68833,"lon":10.23194,"place":"Lambaréné","label":"Died in Lambaréné.","evidence":"Fact","source":"Wikidata · Albert Schweitzer (P20)","url":"https://www.wikidata.org/w/index.php?title=Q49325&oldid=2585258295","category":"death","placeQid":"Q874197"}
+],"additionalPlaces":[
+{"place":"Strasbourg","lat":48.57333,"lon":7.75222,"label":"Lived in Strasbourg (date unknown).","evidence":"Fact","source":"Wikidata · Albert Schweitzer (P551)","url":"https://www.wikidata.org/w/index.php?title=Q49325&oldid=2585258295","category":"home","placeQid":"Q6602"},
+{"place":"University of Tübingen","lat":48.525,"lon":9.05889,"label":"Studied at University of Tübingen (date unknown).","evidence":"Fact","source":"Wikidata · Albert Schweitzer (P69)","url":"https://www.wikidata.org/w/index.php?title=Q49325&oldid=2585258295","category":"education","placeQid":"Q153978"}
+]}

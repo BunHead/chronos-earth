@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1175,"lat":48.78333,"lon":109.16667,"place":"Burkhan Khaldun","label":"Born in Burkhan Khaldun (date is approximate).","evidence":"Fact","source":"Wikidata · Subutai (P19)","url":"https://www.wikidata.org/w/index.php?title=Q162217&oldid=2582124037","approximate":true,"category":"birth","placeQid":"Q1010335"},
+{"year":1223,"lat":47.25079,"lon":37.49569,"place":"Battle of the Kalka River","label":"Recorded as taking part in Battle of the Kalka River.","evidence":"Fact","source":"Wikipedia · Subutai","url":"https://en.wikipedia.org/w/index.php?title=Subutai&oldid=1393502968","category":"battle","placeQid":"Q570204"},
+{"year":1248,"lat":46,"lon":105,"place":"Mongolia","label":"Returned to Mongolia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Subutai","url":"https://en.wikipedia.org/w/index.php?title=Subutai&oldid=1393502968","category":"travel","placeQid":"Q711"},
+{"year":1248,"lat":48.94806,"lon":104.79861,"place":"Tuul River","label":"Died in Tuul River.","evidence":"Fact","source":"Wikidata · Subutai (P20)","url":"https://www.wikidata.org/w/index.php?title=Q162217&oldid=2582124037","category":"death","placeQid":"Q643058"}
+],"additionalPlaces":[]}

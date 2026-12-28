@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1940,"lat":53.4032,"lon":-2.9647,"place":"Liverpool Maternity Hospital","label":"Born in Liverpool Maternity Hospital.","evidence":"Fact","source":"Wikidata · John Lennon (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1203&oldid=2588668691","category":"birth","placeQid":"Q60135106"},
+{"year":1946,"lat":53.37722,"lon":-2.88139,"place":"Mendips, Menlove Avenue","label":"Lived in Mendips, Menlove Avenue.","evidence":"Fact","source":"Wikidata · John Lennon (P551)","url":"https://www.wikidata.org/w/index.php?title=Q1203&oldid=2588668691","category":"home","placeQid":"Q2702874"},
+{"year":1952,"lat":53.3825,"lon":-2.9009,"place":"Calderstones School","label":"Studied at Calderstones School.","evidence":"Fact","source":"Wikidata · John Lennon (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1203&oldid=2588668691","category":"education","placeQid":"Q5019068"},
+{"year":1971,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Travelled to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · John Lennon","url":"https://en.wikipedia.org/w/index.php?title=John_Lennon&oldid=1393484932","category":"travel","placeQid":"Q30"},
+{"year":1980,"lat":-33.92528,"lon":18.42389,"place":"Cape Town","label":"Visited Cape Town.","evidence":"Fact","source":"Wikipedia · John Lennon","url":"https://en.wikipedia.org/w/index.php?title=John_Lennon&oldid=1393484932","category":"travel","placeQid":"Q5465"},
+{"year":1980,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Died in New York City.","evidence":"Fact","source":"Wikidata · John Lennon (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1203&oldid=2588668691","category":"death","placeQid":"Q60"}
+],"additionalPlaces":[
+{"place":"Hamburg","lat":53.55,"lon":10,"label":"Travelled to Hamburg (date unknown).","evidence":"Fact","source":"Wikipedia · John Lennon","url":"https://en.wikipedia.org/w/index.php?title=John_Lennon&oldid=1393484932","category":"travel","placeQid":"Q1055"}
+]}

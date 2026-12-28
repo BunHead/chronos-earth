@@ -1,0 +1,6 @@
+{"stops":[
+{"year":272,"lat":43.31917,"lon":21.89611,"place":"Niš","label":"Born in Niš (sources differ on the date).","evidence":"Fact","source":"Wikidata · Constantine the Great (P19)","url":"https://www.wikidata.org/w/index.php?title=Q8413&oldid=2588684509","approximate":true,"category":"birth","placeQid":"Q129259"},
+{"year":303,"lat":40.7625,"lon":29.9175,"place":"Nicomedia","label":"Returned to Nicomedia.","evidence":"Fact","source":"Wikipedia · Constantine the Great","url":"https://en.wikipedia.org/w/index.php?title=Constantine_the_Great&oldid=1392841420","category":"travel","placeQid":"Q209349"},
+{"year":312,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Travelled to Rome.","evidence":"Fact","source":"Wikipedia · Constantine the Great","url":"https://en.wikipedia.org/w/index.php?title=Constantine_the_Great&oldid=1392841420","category":"travel","placeQid":"Q220"},
+{"year":337,"lat":40.7625,"lon":29.9175,"place":"Nicomedia","label":"Died in Nicomedia.","evidence":"Fact","source":"Wikidata · Constantine the Great (P20)","url":"https://www.wikidata.org/w/index.php?title=Q8413&oldid=2588684509","category":"death","placeQid":"Q209349"}
+],"additionalPlaces":[]}

@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1885,"lat":44.83778,"lon":-0.57944,"place":"Bordeaux","label":"Born in Bordeaux.","evidence":"Fact","source":"Wikidata · François Mauriac (P19)","url":"https://www.wikidata.org/w/index.php?title=Q81685&oldid=2589171950","category":"birth","placeQid":"Q1479"},
+{"year":1908,"lat":48.8673,"lon":2.33761,"place":"École des chartes","label":"Studied in École des chartes.","evidence":"Fact","source":"Wikipedia · François Mauriac","url":"https://en.wikipedia.org/w/index.php?title=Fran%C3%A7ois_Mauriac&oldid=1391610165","category":"study","placeQid":"Q273570"},
+{"year":1970,"lat":48.86361,"lon":2.27649,"place":"16th arrondissement of Paris","label":"Died in 16th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · François Mauriac (P20)","url":"https://www.wikidata.org/w/index.php?title=Q81685&oldid=2589171950","category":"death","placeQid":"Q194420"}
+],"additionalPlaces":[
+{"place":"Sainte-Marie Grand Lebrun","lat":44.8498,"lon":-0.60656,"label":"Studied at Sainte-Marie Grand Lebrun (date unknown).","evidence":"Fact","source":"Wikidata · François Mauriac (P69)","url":"https://www.wikidata.org/w/index.php?title=Q81685&oldid=2589171950","category":"education","placeQid":"Q3268942"}
+]}

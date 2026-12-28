@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1882,"lat":37.8356,"lon":-87.5808,"place":"Henderson","label":"Born in Henderson.","evidence":"Fact","source":"Wikidata · Husband E. Kimmel (P19)","url":"https://www.wikidata.org/w/index.php?title=Q353110&oldid=2525823833","category":"birth","placeQid":"Q734134"},
+{"year":1941,"lat":21.365,"lon":-157.95,"place":"Attack on Pearl Harbor","label":"Recorded as taking part in Attack on Pearl Harbor.","evidence":"Fact","source":"Wikipedia · Husband E. Kimmel","url":"https://en.wikipedia.org/w/index.php?title=Husband_E._Kimmel&oldid=1391400546","category":"battle","placeQid":"Q52418"},
+{"year":1968,"lat":41.35016,"lon":-72.0762,"place":"Groton","label":"Died in Groton.","evidence":"Fact","source":"Wikidata · Husband E. Kimmel (P20)","url":"https://www.wikidata.org/w/index.php?title=Q353110&oldid=2525823833","category":"death","placeQid":"Q10385027"}
+],"additionalPlaces":[
+{"place":"United States Naval Academy","lat":38.9825,"lon":-76.485,"label":"Studied at United States Naval Academy (date unknown).","evidence":"Fact","source":"Wikidata · Husband E. Kimmel (P69)","url":"https://www.wikidata.org/w/index.php?title=Q353110&oldid=2525823833","category":"education","placeQid":"Q559549"}
+]}

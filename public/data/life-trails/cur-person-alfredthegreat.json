@@ -1,0 +1,7 @@
+{"stops":[
+{"year":849,"lat":51.589,"lon":-1.427,"place":"Wantage","label":"Born in Wantage.","evidence":"Fact","source":"Wikidata · Alfred the Great (P19)","url":"https://www.wikidata.org/w/index.php?title=Q83476&oldid=2585750075","category":"birth","placeQid":"Q953957"},
+{"year":871,"lat":51.2704,"lon":-1.0473,"place":"Battle of Basing","label":"Recorded as taking part in Battle of Basing.","evidence":"Fact","source":"Wikidata · Alfred the Great (P607)","url":"https://www.wikidata.org/w/index.php?title=Q83476&oldid=2585750075","category":"battle","placeQid":"Q1992574"},
+{"year":878,"lat":51.44028,"lon":-2.24222,"place":"Battle of Edington","label":"Recorded as taking part in Battle of Edington.","evidence":"Fact","source":"Wikidata · Alfred the Great (P607)","url":"https://www.wikidata.org/w/index.php?title=Q83476&oldid=2585750075","category":"battle","placeQid":"Q2305651"},
+{"year":893,"lat":52.672,"lon":-3.09,"place":"Battle of Buttington","label":"Recorded as taking part in Battle of Buttington.","evidence":"Fact","source":"Wikidata · Alfred the Great (P607)","url":"https://www.wikidata.org/w/index.php?title=Q83476&oldid=2585750075","category":"battle","placeQid":"Q16822586"},
+{"year":899,"lat":51.06333,"lon":-1.30861,"place":"Winchester","label":"Died in Winchester (date is approximate).","evidence":"Fact","source":"Wikidata · Alfred the Great (P20)","url":"https://www.wikidata.org/w/index.php?title=Q83476&oldid=2585750075","approximate":true,"category":"death","placeQid":"Q172157"}
+],"additionalPlaces":[]}

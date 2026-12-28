@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1880,"lat":52.58833,"lon":14.66667,"place":"Kostrzyn nad Odrą","label":"Born in Kostrzyn nad Odrą (Wikidata records more than one possible place).","evidence":"Theory","source":"Wikidata · Fedor von Bock (P19)","url":"https://www.wikidata.org/w/index.php?title=Q70534&oldid=2589379089","category":"birth","placeQid":"Q156837"},
+{"year":1908,"lat":52.5176,"lon":13.38126,"place":"Prussian Military Academy","label":"Travelled to Prussian Military Academy.","evidence":"Fact","source":"Wikipedia · Fedor von Bock","url":"https://en.wikipedia.org/w/index.php?title=Fedor_von_Bock&oldid=1379816255","category":"travel","placeQid":"Q144242"},
+{"year":1941,"lat":55.75222,"lon":37.63222,"place":"Battle of Moscow","label":"Recorded as taking part in Battle of Moscow (date is approximate).","evidence":"Fact","source":"Wikipedia · Fedor von Bock","url":"https://en.wikipedia.org/w/index.php?title=Fedor_von_Bock&oldid=1379816255","approximate":true,"category":"battle","placeQid":"Q151290"},
+{"year":1945,"lat":54.29222,"lon":10.88667,"place":"Oldenburg in Holstein","label":"Died in Oldenburg in Holstein.","evidence":"Fact","source":"Wikidata · Fedor von Bock (P20)","url":"https://www.wikidata.org/w/index.php?title=Q70534&oldid=2589379089","category":"death","placeQid":"Q496435"}
+],"additionalPlaces":[]}

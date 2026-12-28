@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1892,"lat":38.13806,"lon":-80.2125,"place":"Hillsboro","label":"Born in Hillsboro.","evidence":"Fact","source":"Wikidata · Pearl S. Buck (P19)","url":"https://www.wikidata.org/w/index.php?title=Q80900&oldid=2590085149","category":"birth","placeQid":"Q2485801"},
+{"year":1892,"lat":35.84472,"lon":103.45194,"place":"China","label":"Travelled to China (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Pearl S. Buck","url":"https://en.wikipedia.org/w/index.php?title=Pearl_S._Buck&oldid=1393112479","category":"travel","placeQid":"Q148"},
+{"year":1973,"lat":43.36667,"lon":-73.05,"place":"Danby","label":"Died in Danby.","evidence":"Fact","source":"Wikidata · Pearl S. Buck (P20)","url":"https://www.wikidata.org/w/index.php?title=Q80900&oldid=2590085149","category":"death","placeQid":"Q2972574"}
+],"additionalPlaces":[
+{"place":"Cornell University","lat":42.44917,"lon":-76.48389,"label":"Studied at Cornell University (date unknown).","evidence":"Fact","source":"Wikidata · Pearl S. Buck (P69)","url":"https://www.wikidata.org/w/index.php?title=Q80900&oldid=2590085149","category":"education","placeQid":"Q49115"},
+{"place":"Randolph–Macon College","lat":37.7606,"lon":-77.4797,"label":"Studied at Randolph–Macon College (date unknown).","evidence":"Fact","source":"Wikidata · Pearl S. Buck (P69)","url":"https://www.wikidata.org/w/index.php?title=Q80900&oldid=2590085149","category":"education","placeQid":"Q7291901"},
+{"place":"Nanjing University","lat":32.05611,"lon":118.775,"label":"Place of work: Nanjing University (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Pearl S. Buck (P108)","url":"https://www.wikidata.org/w/index.php?title=Q80900&oldid=2590085149","category":"work","placeQid":"Q683580"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1926,"lat":34.05223,"lon":-118.24368,"place":"Los Angeles","label":"Born in Los Angeles.","evidence":"Fact","source":"Wikidata · Marilyn Monroe (P19)","url":"https://www.wikidata.org/w/index.php?title=Q4616&oldid=2589730149","category":"birth","placeQid":"Q65"},
+{"year":1951,"lat":34.07222,"lon":-118.44278,"place":"University of California, Los Angeles","label":"Studied at University of California, Los Angeles.","evidence":"Fact","source":"Wikidata · Marilyn Monroe (P69)","url":"https://www.wikidata.org/w/index.php?title=Q4616&oldid=2589730149","category":"education","placeQid":"Q174710"},
+{"year":1955,"lat":40.72833,"lon":-73.99417,"place":"Manhattan","label":"Travelled to Manhattan.","evidence":"Fact","source":"Wikipedia · Marilyn Monroe","url":"https://en.wikipedia.org/w/index.php?title=Marilyn_Monroe&oldid=1392147710","category":"travel","placeQid":"Q11299"},
+{"year":1962,"lat":34.05194,"lon":-118.47444,"place":"Brentwood","label":"Died in Brentwood.","evidence":"Fact","source":"Wikidata · Marilyn Monroe (P20)","url":"https://www.wikidata.org/w/index.php?title=Q4616&oldid=2589730149","category":"death","placeQid":"Q909975"}
+],"additionalPlaces":[
+{"place":"Van Nuys High School","lat":34.18954,"lon":-118.45359,"label":"Studied at Van Nuys High School (date unknown).","evidence":"Fact","source":"Wikidata · Marilyn Monroe (P69)","url":"https://www.wikidata.org/w/index.php?title=Q4616&oldid=2589730149","category":"education","placeQid":"Q4008476"},
+{"place":"Actors Studio","lat":40.76022,"lon":-73.99331,"label":"Studied at Actors Studio (date unknown).","evidence":"Fact","source":"Wikidata · Marilyn Monroe (P69)","url":"https://www.wikidata.org/w/index.php?title=Q4616&oldid=2589730149","category":"education","placeQid":"Q216458"}
+]}

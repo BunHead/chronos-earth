@@ -1,0 +1,5 @@
+{"stops":[
+{"year":650,"lat":22,"lon":40,"place":"Tihamah","label":"Born in Tihamah (location from Wikipedia; date is approximate).","evidence":"Fact","source":"Wikipedia · Abd al-Rahman ibn Abd Allah al-Ghafiqi","url":"https://en.wikipedia.org/w/index.php?title=Abd_al-Rahman_ibn_Abd_Allah_al-Ghafiqi&oldid=1392314526","approximate":true,"category":"birth","placeQid":"Q1127195"},
+{"year":732,"lat":46.98761,"lon":0.53439,"place":"Battle of Tours","label":"Recorded as taking part in Battle of Tours.","evidence":"Fact","source":"Wikidata · Abd al-Rahman al-Ghafiqi (P607)","url":"https://www.wikidata.org/w/index.php?title=Q220228&oldid=2581853025","category":"battle","placeQid":"Q173077"},
+{"year":732,"lat":46.58111,"lon":0.33528,"place":"Poitiers","label":"Died in Poitiers.","evidence":"Fact","source":"Wikidata · Abd al-Rahman al-Ghafiqi (P20)","url":"https://www.wikidata.org/w/index.php?title=Q220228&oldid=2581853025","category":"death","placeQid":"Q6616"}
+],"additionalPlaces":[]}

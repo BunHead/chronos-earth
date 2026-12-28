@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1804,"lat":38.70804,"lon":-9.13902,"place":"Lisbon","label":"Born in Lisbon.","evidence":"Fact","source":"Wikidata · Francisco Manuel Barroso, Baron of Amazonas (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5483649&oldid=2566958367","category":"birth","placeQid":"Q597"},
+{"year":1865,"lat":-27.56222,"lon":-58.83917,"place":"Battle of Riachuelo","label":"Recorded as taking part in Battle of Riachuelo.","evidence":"Fact","source":"Wikipedia · Francisco Manuel Barroso, Baron of Amazonas","url":"https://en.wikipedia.org/w/index.php?title=Francisco_Manuel_Barroso%2C_Baron_of_Amazonas&oldid=1379845242","category":"battle","placeQid":"Q2236812"},
+{"year":1882,"lat":-34.90592,"lon":-56.19131,"place":"Montevideo","label":"Died in Montevideo.","evidence":"Fact","source":"Wikidata · Francisco Manuel Barroso, Baron of Amazonas (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5483649&oldid=2566958367","category":"death","placeQid":"Q1335"}
+],"additionalPlaces":[]}

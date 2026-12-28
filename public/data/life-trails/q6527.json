@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1712,"lat":46.2,"lon":6.15,"place":"Geneva","label":"Born in Geneva.","evidence":"Fact","source":"Wikidata · Jean-Jacques Rousseau (P19)","url":"https://www.wikidata.org/w/index.php?title=Q6527&oldid=2588681569","category":"birth","placeQid":"Q71"},
+{"year":1742,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Travelled to Paris.","evidence":"Fact","source":"Wikipedia · Jean-Jacques Rousseau","url":"https://en.wikipedia.org/w/index.php?title=Jean-Jacques_Rousseau&oldid=1393668997","category":"travel","placeQid":"Q90"},
+{"year":1766,"lat":52.80694,"lon":-2.11611,"place":"Staffordshire","label":"Lived in Staffordshire.","evidence":"Fact","source":"Wikidata · Jean-Jacques Rousseau (P551)","url":"https://www.wikidata.org/w/index.php?title=Q6527&oldid=2588681569","category":"home","placeQid":"Q23105"},
+{"year":1778,"lat":49.12611,"lon":2.69583,"place":"Ermenonville","label":"Died in Ermenonville.","evidence":"Fact","source":"Wikidata · Jean-Jacques Rousseau (P20)","url":"https://www.wikidata.org/w/index.php?title=Q6527&oldid=2588681569","category":"death","placeQid":"Q391953"}
+],"additionalPlaces":[
+{"place":"Turin","lat":45.07917,"lon":7.67611,"label":"Lived in Turin (date unknown).","evidence":"Fact","source":"Wikidata · Jean-Jacques Rousseau (P551)","url":"https://www.wikidata.org/w/index.php?title=Q6527&oldid=2588681569","category":"home","placeQid":"Q495"}
+]}

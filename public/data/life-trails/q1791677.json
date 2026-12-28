@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1757,"lat":55.91667,"lon":-2.75,"place":"East Lothian","label":"Born in East Lothian.","evidence":"Fact","source":"Wikidata · Sir David Baird, 1st Baronet (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1791677&oldid=2579859176","category":"birth","placeQid":"Q207257"},
+{"year":1779,"lat":22.8,"lon":83,"place":"India","label":"Travelled to India (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Sir David Baird, 1st Baronet","url":"https://en.wikipedia.org/w/index.php?title=Sir_David_Baird%2C_1st_Baronet&oldid=1393477676","category":"travel","placeQid":"Q668"},
+{"year":1806,"lat":-33.75611,"lon":18.46556,"place":"Battle of Blaauwberg","label":"Recorded as taking part in Battle of Blaauwberg.","evidence":"Fact","source":"Wikipedia · Sir David Baird, 1st Baronet","url":"https://en.wikipedia.org/w/index.php?title=Sir_David_Baird%2C_1st_Baronet&oldid=1393477676","category":"battle","placeQid":"Q2786767"},
+{"year":1829,"lat":56.37361,"lon":-3.84306,"place":"Crieff","label":"Died in Crieff.","evidence":"Fact","source":"Wikidata · Sir David Baird, 1st Baronet (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1791677&oldid=2579859176","category":"death","placeQid":"Q639666"}
+],"additionalPlaces":[
+{"place":"Jeddah","lat":21.52917,"lon":39.16111,"label":"Travelled to Jeddah (date unknown).","evidence":"Fact","source":"Wikipedia · Sir David Baird, 1st Baronet","url":"https://en.wikipedia.org/w/index.php?title=Sir_David_Baird%2C_1st_Baronet&oldid=1393477676","category":"travel","placeQid":"Q374365"}
+]}

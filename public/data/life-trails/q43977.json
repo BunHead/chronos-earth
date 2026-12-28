@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1370,"lat":49.05505,"lon":13.98699,"place":"Husinec","label":"Born in Husinec (sources differ on the date).","evidence":"Fact","source":"Wikidata · Jan Hus (P19)","url":"https://www.wikidata.org/w/index.php?title=Q43977&oldid=2588717030","approximate":true,"category":"birth","placeQid":"Q1638949"},
+{"year":1393,"lat":50.0884,"lon":14.4037,"place":"Charles University","label":"Studied at Charles University (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Jan Hus (P69)","url":"https://www.wikidata.org/w/index.php?title=Q43977&oldid=2588717030","category":"education","placeQid":"Q31519"},
+{"year":1415,"lat":47.66333,"lon":9.17528,"place":"Constance","label":"Died in Constance.","evidence":"Fact","source":"Wikidata · Jan Hus (P20)","url":"https://www.wikidata.org/w/index.php?title=Q43977&oldid=2588717030","category":"death","placeQid":"Q3834"}
+],"additionalPlaces":[]}

@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1822,"lat":38.89444,"lon":-84.23389,"place":"Point Pleasant","label":"Born in Point Pleasant.","evidence":"Fact","source":"Wikidata · Ulysses S. Grant (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34836&oldid=2587213390","category":"birth","placeQid":"Q1002654"},
+{"year":1823,"lat":38.8669,"lon":-83.9025,"place":"Georgetown","label":"Travelled to Georgetown (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Ulysses S. Grant","url":"https://en.wikipedia.org/w/index.php?title=Ulysses_S._Grant&oldid=1393382747","category":"travel","placeQid":"Q1023488"},
+{"year":1885,"lat":43.18,"lon":-73.74417,"place":"Wilton","label":"Died in Wilton.","evidence":"Fact","source":"Wikidata · Ulysses S. Grant (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34836&oldid=2587213390","category":"death","placeQid":"Q3710319"}
+],"additionalPlaces":[
+{"place":"New York City","lat":40.71278,"lon":-74.00611,"label":"Lived in New York City (date unknown).","evidence":"Fact","source":"Wikidata · Ulysses S. Grant (P551)","url":"https://www.wikidata.org/w/index.php?title=Q34836&oldid=2587213390","category":"home","placeQid":"Q60"},
+{"place":"United States Military Academy","lat":41.3925,"lon":-73.9575,"label":"Studied at United States Military Academy (date unknown).","evidence":"Fact","source":"Wikidata · Ulysses S. Grant (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34836&oldid=2587213390","category":"education","placeQid":"Q9219"},
+{"place":"San Francisco","lat":37.775,"lon":-122.41944,"label":"Travelled to San Francisco (date unknown).","evidence":"Fact","source":"Wikipedia · Ulysses S. Grant","url":"https://en.wikipedia.org/w/index.php?title=Ulysses_S._Grant&oldid=1393382747","category":"travel","placeQid":"Q62"},
+{"place":"Cairo","lat":37.01306,"lon":-89.18028,"label":"Travelled to Cairo (date unknown).","evidence":"Fact","source":"Wikipedia · Ulysses S. Grant","url":"https://en.wikipedia.org/w/index.php?title=Ulysses_S._Grant&oldid=1393382747","category":"travel","placeQid":"Q575306"},
+{"place":"Chattanooga","lat":35.04556,"lon":-85.26722,"label":"Travelled to Chattanooga (date unknown).","evidence":"Fact","source":"Wikipedia · Ulysses S. Grant","url":"https://en.wikipedia.org/w/index.php?title=Ulysses_S._Grant&oldid=1393382747","category":"travel","placeQid":"Q186702"}
+]}

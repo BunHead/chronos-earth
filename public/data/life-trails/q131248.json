@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1923,"lat":1.3,"lon":103.8,"place":"Singapore","label":"Born in Singapore.","evidence":"Fact","source":"Wikidata · Kuan Yew Lee (P19)","url":"https://www.wikidata.org/w/index.php?title=Q131248&oldid=2588752211","category":"birth","placeQid":"Q334"},
+{"year":1940,"lat":1.29792,"lon":103.84078,"place":"38 Oxley Road","label":"Lived in 38 Oxley Road (date is approximate).","evidence":"Fact","source":"Wikidata · Kuan Yew Lee (P551)","url":"https://www.wikidata.org/w/index.php?title=Q131248&oldid=2588752211","approximate":true,"category":"home","placeQid":"Q30645623"},
+{"year":1957,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Returned to London.","evidence":"Fact","source":"Wikipedia · Lee Kuan Yew","url":"https://en.wikipedia.org/w/index.php?title=Lee_Kuan_Yew&oldid=1393190764","category":"travel","placeQid":"Q84"},
+{"year":2015,"lat":1.27867,"lon":103.83436,"place":"Singapore General Hospital","label":"Lived in Singapore General Hospital.","evidence":"Fact","source":"Wikidata · Kuan Yew Lee (P551)","url":"https://www.wikidata.org/w/index.php?title=Q131248&oldid=2588752211","category":"home","placeQid":"Q7522983"},
+{"year":2015,"lat":1.3,"lon":103.8,"place":"Singapore","label":"Died in Singapore.","evidence":"Fact","source":"Wikidata · Kuan Yew Lee (P20)","url":"https://www.wikidata.org/w/index.php?title=Q131248&oldid=2588752211","category":"death","placeQid":"Q334"}
+],"additionalPlaces":[
+{"place":"Fitzwilliam College","lat":52.21447,"lon":0.10489,"label":"Studied at Fitzwilliam College (date unknown).","evidence":"Fact","source":"Wikidata · Kuan Yew Lee (P69)","url":"https://www.wikidata.org/w/index.php?title=Q131248&oldid=2588752211","category":"education","placeQid":"Q797897"},
+{"place":"Raffles Institution","lat":1.3476,"lon":103.84395,"label":"Studied at Raffles Institution (date unknown).","evidence":"Fact","source":"Wikidata · Kuan Yew Lee (P69)","url":"https://www.wikidata.org/w/index.php?title=Q131248&oldid=2588752211","category":"education","placeQid":"Q3244528"},
+{"place":"National University of Singapore","lat":1.29556,"lon":103.77667,"label":"Studied at National University of Singapore (date unknown).","evidence":"Fact","source":"Wikidata · Kuan Yew Lee (P69)","url":"https://www.wikidata.org/w/index.php?title=Q131248&oldid=2588752211","category":"education","placeQid":"Q738236"}
+]}

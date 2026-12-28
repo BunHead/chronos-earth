@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1940,"lat":37.79556,"lon":-122.4092,"place":"San Francisco Chinese Hospital","label":"Born in San Francisco Chinese Hospital.","evidence":"Fact","source":"Wikidata · Bruce Lee (P19)","url":"https://www.wikidata.org/w/index.php?title=Q16397&oldid=2588339254","category":"birth","placeQid":"Q7413971"},
+{"year":1959,"lat":47.605,"lon":-122.33,"place":"Seattle","label":"Travelled to Seattle.","evidence":"Fact","source":"Wikipedia · Bruce Lee","url":"https://en.wikipedia.org/w/index.php?title=Bruce_Lee&oldid=1392872607","category":"travel","placeQid":"Q5083"},
+{"year":1961,"lat":47.65417,"lon":-122.30806,"place":"University of Washington","label":"Studied at University of Washington.","evidence":"Fact","source":"Wikidata · Bruce Lee (P69)","url":"https://www.wikidata.org/w/index.php?title=Q16397&oldid=2588339254","category":"education","placeQid":"Q219563"},
+{"year":1964,"lat":37.8,"lon":-122.25,"place":"Oakland","label":"Travelled to Oakland.","evidence":"Fact","source":"Wikipedia · Bruce Lee","url":"https://en.wikipedia.org/w/index.php?title=Bruce_Lee&oldid=1392872607","category":"travel","placeQid":"Q17042"},
+{"year":1973,"lat":22.27833,"lon":114.15861,"place":"Kowloon Tong","label":"Died in Kowloon Tong (marker uses the location of Hong Kong).","evidence":"Fact","source":"Wikidata · Bruce Lee (P20)","url":"https://www.wikidata.org/w/index.php?title=Q16397&oldid=2588339254","category":"death","placeQid":"Q15278","additionalSources":[{"source":"Wikipedia · Bruce Lee","url":"https://en.wikipedia.org/w/index.php?title=Bruce_Lee&oldid=1392872607"}]}
+],"additionalPlaces":[
+{"place":"San Francisco","lat":37.775,"lon":-122.41944,"label":"Lived in San Francisco (date unknown).","evidence":"Fact","source":"Wikidata · Bruce Lee (P551)","url":"https://www.wikidata.org/w/index.php?title=Q16397&oldid=2588339254","category":"home","placeQid":"Q62"}
+]}

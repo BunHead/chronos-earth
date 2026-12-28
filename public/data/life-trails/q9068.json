@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1694,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Voltaire (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9068&oldid=2588685157","category":"birth","placeQid":"Q90"},
+{"year":1740,"lat":52.08,"lon":4.31,"place":"The Hague","label":"Travelled to The Hague.","evidence":"Fact","source":"Wikipedia · Voltaire","url":"https://en.wikipedia.org/w/index.php?title=Voltaire&oldid=1390799226","category":"travel","placeQid":"Q36600"},
+{"year":1778,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Voltaire (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9068&oldid=2588685157","category":"death","placeQid":"Q90","additionalSources":[{"source":"Wikipedia · Voltaire","url":"https://en.wikipedia.org/w/index.php?title=Voltaire&oldid=1390799226"}]}
+],"additionalPlaces":[
+{"place":"Göttingen","lat":51.53389,"lon":9.93556,"label":"Place of work: Göttingen (date unknown).","evidence":"Fact","source":"Wikidata · Voltaire (P937)","url":"https://www.wikidata.org/w/index.php?title=Q9068&oldid=2588685157","category":"work","placeQid":"Q3033"},
+{"place":"Bückeburg","lat":52.26083,"lon":9.04917,"label":"Place of work: Bückeburg (date unknown).","evidence":"Fact","source":"Wikidata · Voltaire (P937)","url":"https://www.wikidata.org/w/index.php?title=Q9068&oldid=2588685157","category":"work","placeQid":"Q157035"}
+]}

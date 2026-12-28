@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1898,"lat":54.59667,"lon":-5.93,"place":"Belfast","label":"Born in Belfast.","evidence":"Fact","source":"Wikidata · C. S. Lewis (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9204&oldid=2574794621","category":"birth","placeQid":"Q10686"},
+{"year":1913,"lat":52.10416,"lon":-2.32619,"place":"Malvern College","label":"Studied at Malvern College.","evidence":"Fact","source":"Wikidata · C. S. Lewis (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9204&oldid=2574794621","category":"education","placeQid":"Q1536562"},
+{"year":1917,"lat":51.75245,"lon":-1.252,"place":"University College, Oxford","label":"Studied at University College, Oxford.","evidence":"Fact","source":"Wikidata · C. S. Lewis (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9204&oldid=2574794621","category":"education","placeQid":"Q81087"},
+{"year":1925,"lat":51.75194,"lon":-1.24639,"place":"Magdalen College","label":"Place of work: Magdalen College (employer location; personal presence there is not separately confirmed).","evidence":"Theory","source":"Wikidata · C. S. Lewis (P108)","url":"https://www.wikidata.org/w/index.php?title=Q9204&oldid=2574794621","category":"work","placeQid":"Q81162"},
+{"year":1963,"lat":51.75194,"lon":-1.25778,"place":"Oxford","label":"Died in Oxford.","evidence":"Fact","source":"Wikidata · C. S. Lewis (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9204&oldid=2574794621","category":"death","placeQid":"Q34217"}
+],"additionalPlaces":[
+{"place":"Campbell College","lat":54.602,"lon":-5.84928,"label":"Studied at Campbell College (date unknown).","evidence":"Fact","source":"Wikidata · C. S. Lewis (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9204&oldid=2574794621","category":"education","placeQid":"Q5028025"},
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Place of work: London (date unknown).","evidence":"Fact","source":"Wikidata · C. S. Lewis (P937)","url":"https://www.wikidata.org/w/index.php?title=Q9204&oldid=2574794621","category":"work","placeQid":"Q84"}
+]}

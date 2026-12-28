@@ -1,0 +1,12 @@
+{"stops":[
+{"year":1868,"lat":56.32694,"lon":44.0075,"place":"Nizhny Novgorod","label":"Born in Nizhny Novgorod.","evidence":"Fact","source":"Wikidata · Maxim Gorky (P19)","url":"https://www.wikidata.org/w/index.php?title=Q12706&oldid=2589157188","category":"birth","placeQid":"Q891"},
+{"year":1905,"lat":59.95,"lon":30.31667,"place":"Peter and Paul Fortress","label":"Detained in Peter and Paul Fortress.","evidence":"Fact","source":"Wikidata · Maxim Gorky (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q12706&oldid=2589157188","category":"detention","placeQid":"Q38646"},
+{"year":1906,"lat":40.55,"lon":14.23333,"place":"Capri","label":"Lived in Capri.","evidence":"Fact","source":"Wikidata · Maxim Gorky (P551)","url":"https://www.wikidata.org/w/index.php?title=Q12706&oldid=2589157188","category":"home","placeQid":"Q173292"},
+{"year":1906,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Visited New York City.","evidence":"Fact","source":"Wikipedia · Maxim Gorky","url":"https://en.wikipedia.org/w/index.php?title=Maxim_Gorky&oldid=1388168285","category":"travel","placeQid":"Q60"},
+{"year":1920,"lat":40.62778,"lon":14.37361,"place":"Sorrento","label":"Lived in Sorrento (date is approximate).","evidence":"Fact","source":"Wikidata · Maxim Gorky (P551)","url":"https://www.wikidata.org/w/index.php?title=Q12706&oldid=2589157188","approximate":true,"category":"home","placeQid":"Q72672"},
+{"year":1928,"lat":65,"lon":90,"place":"Soviet Union","label":"Returned to Soviet Union (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Maxim Gorky","url":"https://en.wikipedia.org/w/index.php?title=Maxim_Gorky&oldid=1388168285","category":"travel","placeQid":"Q15180"},
+{"year":1936,"lat":55.70564,"lon":37.02449,"place":"Gorki-10","label":"Died in Gorki-10.","evidence":"Fact","source":"Wikidata · Maxim Gorky (P20)","url":"https://www.wikidata.org/w/index.php?title=Q12706&oldid=2589157188","category":"death","placeQid":"Q4144333"}
+],"additionalPlaces":[
+{"place":"Moscow","lat":55.75056,"lon":37.6175,"label":"Lived in Moscow (date unknown).","evidence":"Fact","source":"Wikidata · Maxim Gorky (P551)","url":"https://www.wikidata.org/w/index.php?title=Q12706&oldid=2589157188","category":"home","placeQid":"Q649"},
+{"place":"Saimaa","lat":61.25,"lon":28.25,"label":"Fled to Saimaa (date unknown).","evidence":"Fact","source":"Wikipedia · Maxim Gorky","url":"https://en.wikipedia.org/w/index.php?title=Maxim_Gorky&oldid=1388168285","category":"travel","placeQid":"Q192770"}
+]}

@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1924,"lat":41.25861,"lon":-95.9375,"place":"Omaha","label":"Born in Omaha.","evidence":"Fact","source":"Wikidata · Marlon Brando (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34012&oldid=2589728127","category":"birth","placeQid":"Q43199"},
+{"year":1930,"lat":42.04722,"lon":-87.685,"place":"Evanston","label":"Travelled to Evanston (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Marlon Brando","url":"https://en.wikipedia.org/w/index.php?title=Marlon_Brando&oldid=1391582210","category":"travel","placeQid":"Q462799"},
+{"year":1967,"lat":60.17083,"lon":24.9375,"place":"Helsinki","label":"Visited Helsinki.","evidence":"Fact","source":"Wikipedia · Marlon Brando","url":"https://en.wikipedia.org/w/index.php?title=Marlon_Brando&oldid=1391582210","category":"travel","placeQid":"Q1757"},
+{"year":2004,"lat":34.05223,"lon":-118.24368,"place":"Los Angeles","label":"Died in Los Angeles.","evidence":"Fact","source":"Wikidata · Marlon Brando (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34012&oldid=2589728127","category":"death","placeQid":"Q65"}
+],"additionalPlaces":[
+{"place":"Libertyville","lat":42.28422,"lon":-87.96067,"label":"Lived in Libertyville (date unknown).","evidence":"Fact","source":"Wikidata · Marlon Brando (P551)","url":"https://www.wikidata.org/w/index.php?title=Q34012&oldid=2589728127","category":"home","placeQid":"Q1787181"},
+{"place":"Actors Studio","lat":40.76022,"lon":-73.99331,"label":"Studied at Actors Studio (date unknown).","evidence":"Fact","source":"Wikidata · Marlon Brando (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34012&oldid=2589728127","category":"education","placeQid":"Q216458"},
+{"place":"Shattuck-Saint Mary's School","lat":44.3025,"lon":-93.2594,"label":"Studied at Shattuck-Saint Mary's School (date unknown).","evidence":"Fact","source":"Wikidata · Marlon Brando (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34012&oldid=2589728127","category":"education","placeQid":"Q7490730"},
+{"place":"The New School","lat":40.73534,"lon":-73.99704,"label":"Studied at The New School (date unknown).","evidence":"Fact","source":"Wikidata · Marlon Brando (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34012&oldid=2589728127","category":"education","placeQid":"Q599316"}
+]}

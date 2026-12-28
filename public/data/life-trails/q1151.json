@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1803,"lat":45.39361,"lon":5.26056,"place":"La Côte-Saint-André","label":"Born in La Côte-Saint-André.","evidence":"Fact","source":"Wikidata · Hector Berlioz (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1151&oldid=2588562226","category":"birth","placeQid":"Q864123"},
+{"year":1821,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Travelled to Paris (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Hector Berlioz","url":"https://en.wikipedia.org/w/index.php?title=Hector_Berlioz&oldid=1393660892","category":"travel","placeQid":"Q90"},
+{"year":1852,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Returned to London.","evidence":"Fact","source":"Wikipedia · Hector Berlioz","url":"https://en.wikipedia.org/w/index.php?title=Hector_Berlioz&oldid=1393660892","category":"travel","placeQid":"Q84"},
+{"year":1869,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Hector Berlioz (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1151&oldid=2588562226","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[
+{"place":"Conservatoire de Paris","lat":48.88889,"lon":2.39083,"label":"Studied at Conservatoire de Paris (date unknown).","evidence":"Fact","source":"Wikidata · Hector Berlioz (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1151&oldid=2588562226","category":"education","placeQid":"Q463055"},
+{"place":"Rome","lat":41.89306,"lon":12.48278,"label":"Place of work: Rome (date unknown).","evidence":"Fact","source":"Wikidata · Hector Berlioz (P937)","url":"https://www.wikidata.org/w/index.php?title=Q1151&oldid=2588562226","category":"work","placeQid":"Q220"},
+{"place":"Nice","lat":43.70194,"lon":7.26833,"label":"Travelled to Nice (date unknown).","evidence":"Fact","source":"Wikipedia · Hector Berlioz","url":"https://en.wikipedia.org/w/index.php?title=Hector_Berlioz&oldid=1393660892","category":"travel","placeQid":"Q33959"}
+]}

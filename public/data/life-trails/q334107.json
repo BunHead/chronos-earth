@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1560,"lat":35.38083,"lon":136.27833,"place":"Nagahama","label":"Born in Nagahama.","evidence":"Fact","source":"Wikidata · Ishida Mitsunari (P19)","url":"https://www.wikidata.org/w/index.php?title=Q334107&oldid=2588864038","category":"birth","placeQid":"Q844130"},
+{"year":1590,"lat":36.1371,"lon":139.453,"place":"Siege of Oshi","label":"Recorded as taking part in Siege of Oshi.","evidence":"Fact","source":"Wikidata · Ishida Mitsunari (P607)","url":"https://www.wikidata.org/w/index.php?title=Q334107&oldid=2588864038","category":"battle","placeQid":"Q15663170"},
+{"year":1600,"lat":35.3705,"lon":136.4616,"place":"Battle of Sekigahara","label":"Recorded as taking part in Battle of Sekigahara.","evidence":"Fact","source":"Wikidata · Ishida Mitsunari (P607)","url":"https://www.wikidata.org/w/index.php?title=Q334107&oldid=2588864038","category":"battle","placeQid":"Q234188"},
+{"year":1600,"lat":35.01114,"lon":135.76693,"place":"Rokujō Riverbed","label":"Died in Rokujō Riverbed (marker uses the location of Kyōto).","evidence":"Fact","source":"Wikidata · Ishida Mitsunari (P20)","url":"https://www.wikidata.org/w/index.php?title=Q334107&oldid=2588864038","category":"death","placeQid":"Q11237726"}
+],"additionalPlaces":[
+{"place":"Sawayama Castle","lat":35.2795,"lon":136.26892,"label":"Lived in Sawayama Castle (date unknown).","evidence":"Fact","source":"Wikidata · Ishida Mitsunari (P551)","url":"https://www.wikidata.org/w/index.php?title=Q334107&oldid=2588864038","category":"home","placeQid":"Q1195682"}
+]}

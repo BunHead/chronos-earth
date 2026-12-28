@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1771,"lat":55.95333,"lon":-3.18917,"place":"Edinburgh","label":"Born in Edinburgh.","evidence":"Fact","source":"Wikidata · Walter Scott (P19)","url":"https://www.wikidata.org/w/index.php?title=Q79025&oldid=2590085919","category":"birth","placeQid":"Q23436"},
+{"year":1786,"lat":57,"lon":-5,"place":"Scotland","label":"Place of work: Scotland (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Walter Scott (P937)","url":"https://www.wikidata.org/w/index.php?title=Q79025&oldid=2590085919","category":"work","placeQid":"Q22"},
+{"year":1832,"lat":55.59951,"lon":-2.78212,"place":"Abbotsford House","label":"Died in Abbotsford House.","evidence":"Fact","source":"Wikidata · Walter Scott (P20)","url":"https://www.wikidata.org/w/index.php?title=Q79025&oldid=2590085919","category":"death","placeQid":"Q246076"}
+],"additionalPlaces":[
+{"place":"Royal High School","lat":55.96397,"lon":-3.28461,"label":"Studied at Royal High School (date unknown).","evidence":"Fact","source":"Wikidata · Walter Scott (P69)","url":"https://www.wikidata.org/w/index.php?title=Q79025&oldid=2590085919","category":"education","placeQid":"Q2171033"},
+{"place":"Kelso High School","lat":55.6038,"lon":-2.4386,"label":"Studied at Kelso High School (date unknown).","evidence":"Fact","source":"Wikidata · Walter Scott (P69)","url":"https://www.wikidata.org/w/index.php?title=Q79025&oldid=2590085919","category":"education","placeQid":"Q6386542"},
+{"place":"Jordan High School","lat":33.9442,"lon":-118.231,"label":"Studied at Jordan High School (date unknown).","evidence":"Fact","source":"Wikidata · Walter Scott (P69)","url":"https://www.wikidata.org/w/index.php?title=Q79025&oldid=2590085919","category":"education","placeQid":"Q6276604"}
+]}

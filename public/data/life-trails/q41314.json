@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1943,"lat":41.88194,"lon":-87.62778,"place":"Chicago","label":"Born in Chicago.","evidence":"Fact","source":"Wikidata · Bobby Fischer (P19)","url":"https://www.wikidata.org/w/index.php?title=Q41314&oldid=2588712711","category":"birth","placeQid":"Q1297"},
+{"year":1950,"lat":40.65083,"lon":-73.94972,"place":"Brooklyn","label":"Travelled to Brooklyn (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Bobby Fischer","url":"https://en.wikipedia.org/w/index.php?title=Bobby_Fischer&oldid=1393462817","category":"travel","placeQid":"Q18419"},
+{"year":1958,"lat":40.64944,"lon":-73.95778,"place":"Erasmus Hall High School","label":"Studied at Erasmus Hall High School (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Bobby Fischer (P69)","url":"https://www.wikidata.org/w/index.php?title=Q41314&oldid=2588712711","category":"education","placeQid":"Q5384959"},
+{"year":2000,"lat":16.41194,"lon":120.59333,"place":"Baguio","label":"Lived in Baguio.","evidence":"Fact","source":"Wikipedia · Bobby Fischer","url":"https://en.wikipedia.org/w/index.php?title=Bobby_Fischer&oldid=1393462817","category":"home","placeQid":"Q1822"},
+{"year":2008,"lat":64.1475,"lon":-21.935,"place":"Reykjavík","label":"Died in Reykjavík.","evidence":"Fact","source":"Wikidata · Bobby Fischer (P20)","url":"https://www.wikidata.org/w/index.php?title=Q41314&oldid=2588712711","category":"death","placeQid":"Q1764"}
+],"additionalPlaces":[
+{"place":"Los Angeles","lat":34.05223,"lon":-118.24368,"label":"Travelled to Los Angeles (date unknown).","evidence":"Fact","source":"Wikipedia · Bobby Fischer","url":"https://en.wikipedia.org/w/index.php?title=Bobby_Fischer&oldid=1393462817","category":"travel","placeQid":"Q65"}
+]}

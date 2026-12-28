@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1868,"lat":59.71667,"lon":30.41667,"place":"Pushkin","label":"Born in Pushkin.","evidence":"Fact","source":"Wikidata · Nicholas II of Russia (P19)","url":"https://www.wikidata.org/w/index.php?title=Q40787&oldid=2588629011","category":"birth","placeQid":"Q7947"},
+{"year":1893,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Nicholas II","url":"https://en.wikipedia.org/w/index.php?title=Nicholas_II&oldid=1393007038","category":"travel","placeQid":"Q84"},
+{"year":1894,"lat":50.25847,"lon":10.95787,"place":"Coburg","label":"Recorded event: engagement.","evidence":"Fact","source":"Wikidata · Nicholas II of Russia (P793)","url":"https://www.wikidata.org/w/index.php?title=Q40787&oldid=2588629011","category":"event","placeQid":"Q14821"},
+{"year":1894,"lat":44.47083,"lon":34.14389,"place":"Livadiya","label":"Recorded event: accession of Nicholas II to the throne.","evidence":"Fact","source":"Wikidata · Nicholas II of Russia (P793)","url":"https://www.wikidata.org/w/index.php?title=Q40787&oldid=2588629011","category":"event","placeQid":"Q2287115"},
+{"year":1915,"lat":60.17083,"lon":24.9375,"place":"Helsinki","label":"Visited Helsinki.","evidence":"Fact","source":"Wikipedia · Nicholas II","url":"https://en.wikipedia.org/w/index.php?title=Nicholas_II&oldid=1393007038","category":"travel","placeQid":"Q1757"},
+{"year":1918,"lat":56.84439,"lon":60.60897,"place":"Ipatiev House","label":"Died in Ipatiev House.","evidence":"Fact","source":"Wikidata · Nicholas II of Russia (P20)","url":"https://www.wikidata.org/w/index.php?title=Q40787&oldid=2588629011","category":"death","placeQid":"Q1381934"}
+],"additionalPlaces":[
+{"place":"Saint Petersburg","lat":59.95,"lon":30.31667,"label":"Place of work: Saint Petersburg (date unknown).","evidence":"Fact","source":"Wikidata · Nicholas II of Russia (P937)","url":"https://www.wikidata.org/w/index.php?title=Q40787&oldid=2588629011","category":"work","placeQid":"Q656"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1884,"lat":37.4953,"lon":-94.2711,"place":"Harry S Truman Birthplace State Historic Site","label":"Born in Harry S Truman Birthplace State Historic Site.","evidence":"Fact","source":"Wikidata · Harry S. Truman (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11613&oldid=2589041364","category":"birth","placeQid":"Q5672150"},
+{"year":1918,"lat":48.88917,"lon":5.54361,"place":"Battle of Saint-Mihiel","label":"Recorded as taking part in Battle of Saint-Mihiel.","evidence":"Fact","source":"Wikidata · Harry S. Truman (P607)","url":"https://www.wikidata.org/w/index.php?title=Q11613&oldid=2589041364","category":"battle","placeQid":"Q1095345"},
+{"year":1972,"lat":39.0088,"lon":-94.558,"place":"Research Medical Center","label":"Died in Research Medical Center.","evidence":"Fact","source":"Wikidata · Harry S. Truman (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11613&oldid=2589041364","category":"death","placeQid":"Q7315115"}
+],"additionalPlaces":[
+{"place":"University of Missouri–Kansas City","lat":39.03355,"lon":-94.57558,"label":"Studied at University of Missouri–Kansas City (date unknown).","evidence":"Fact","source":"Wikidata · Harry S. Truman (P69)","url":"https://www.wikidata.org/w/index.php?title=Q11613&oldid=2589041364","category":"education","placeQid":"Q940690"},
+{"place":"William Chrisman High School","lat":39.1033,"lon":-94.4117,"label":"Studied at William Chrisman High School (date unknown).","evidence":"Fact","source":"Wikidata · Harry S. Truman (P69)","url":"https://www.wikidata.org/w/index.php?title=Q11613&oldid=2589041364","category":"education","placeQid":"Q8006792"},
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Harry S. Truman (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11613&oldid=2589041364","category":"work","placeQid":"Q61"}
+]}

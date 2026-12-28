@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1804,"lat":43.11472,"lon":-71.895,"place":"Hillsborough","label":"Born in Hillsborough.","evidence":"Fact","source":"Wikidata · Franklin Pierce (P19)","url":"https://www.wikidata.org/w/index.php?title=Q12312&oldid=2589041404","category":"birth","placeQid":"Q2076252"},
+{"year":1820,"lat":43.90861,"lon":-69.96278,"place":"Bowdoin College","label":"Travelled to Bowdoin College.","evidence":"Fact","source":"Wikipedia · Franklin Pierce","url":"https://en.wikipedia.org/w/index.php?title=Franklin_Pierce&oldid=1393383189","category":"travel","placeQid":"Q895401"},
+{"year":1861,"lat":44.34,"lon":-85.58,"place":"Michigan","label":"Travelled to Michigan (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Franklin Pierce","url":"https://en.wikipedia.org/w/index.php?title=Franklin_Pierce&oldid=1393383189","category":"travel","placeQid":"Q1166"},
+{"year":1869,"lat":43.20667,"lon":-71.53806,"place":"Concord","label":"Died in Concord.","evidence":"Fact","source":"Wikidata · Franklin Pierce (P20)","url":"https://www.wikidata.org/w/index.php?title=Q12312&oldid=2589041404","category":"death","placeQid":"Q28249"}
+],"additionalPlaces":[
+{"place":"Phillips Exeter Academy","lat":42.98,"lon":-70.95111,"label":"Studied at Phillips Exeter Academy (date unknown).","evidence":"Fact","source":"Wikidata · Franklin Pierce (P69)","url":"https://www.wikidata.org/w/index.php?title=Q12312&oldid=2589041404","category":"education","placeQid":"Q1426464"},
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Franklin Pierce (P937)","url":"https://www.wikidata.org/w/index.php?title=Q12312&oldid=2589041404","category":"work","placeQid":"Q61"}
+]}

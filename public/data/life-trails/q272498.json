@@ -1,0 +1,7 @@
+{"stops":[
+{"year":941,"lat":52.8,"lon":-8.45,"place":"Killaloe","label":"Born in Killaloe.","evidence":"Fact","source":"Wikidata · Brian Boru (P19)","url":"https://www.wikidata.org/w/index.php?title=Q272498&oldid=2557822685","category":"birth","placeQid":"Q1522881"},
+{"year":977,"lat":52.5,"lon":-8.75,"place":"Battle of Cathair Cuan","label":"Recorded as taking part in Battle of Cathair Cuan (marker uses the location of County Limerick).","evidence":"Fact","source":"Wikidata · Brian Boru (P607)","url":"https://www.wikidata.org/w/index.php?title=Q272498&oldid=2557822685","category":"battle","placeQid":"Q538947"},
+{"year":999,"lat":53.28,"lon":-6.525,"place":"Battle of Glenmama","label":"Recorded as taking part in Battle of Glenmama.","evidence":"Fact","source":"Wikidata · Brian Boru (P607)","url":"https://www.wikidata.org/w/index.php?title=Q272498&oldid=2557822685","category":"battle","placeQid":"Q1992706"},
+{"year":1014,"lat":53.365,"lon":-6.1975,"place":"Battle of Clontarf","label":"Recorded as taking part in Battle of Clontarf.","evidence":"Fact","source":"Wikidata · Brian Boru (P607)","url":"https://www.wikidata.org/w/index.php?title=Q272498&oldid=2557822685","category":"battle","placeQid":"Q868027"},
+{"year":1014,"lat":53.365,"lon":-6.21,"place":"Clontarf","label":"Died in Clontarf.","evidence":"Fact","source":"Wikidata · Brian Boru (P20)","url":"https://www.wikidata.org/w/index.php?title=Q272498&oldid=2557822685","category":"death","placeQid":"Q2328356"}
+],"additionalPlaces":[]}

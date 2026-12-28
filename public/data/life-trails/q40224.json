@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1844,"lat":49.02278,"lon":8.35778,"place":"Mühlburg","label":"Born in Mühlburg.","evidence":"Fact","source":"Wikidata · Carl Benz (P19)","url":"https://www.wikidata.org/w/index.php?title=Q40224&oldid=2588638393","category":"birth","placeQid":"Q573294"},
+{"year":1868,"lat":48.89088,"lon":8.70295,"place":"Pforzheim","label":"Travelled to Pforzheim.","evidence":"Fact","source":"Wikipedia · Carl Benz","url":"https://en.wikipedia.org/w/index.php?title=Carl_Benz&oldid=1390473438","category":"travel","placeQid":"Q3046"},
+{"year":1929,"lat":49.47194,"lon":8.60917,"place":"Ladenburg","label":"Died in Ladenburg.","evidence":"Fact","source":"Wikidata · Carl Benz (P20)","url":"https://www.wikidata.org/w/index.php?title=Q40224&oldid=2588638393","category":"death","placeQid":"Q83225"}
+],"additionalPlaces":[
+{"place":"University of Karlsruhe","lat":49.00944,"lon":8.41167,"label":"Studied at University of Karlsruhe (date unknown).","evidence":"Fact","source":"Wikidata · Carl Benz (P69)","url":"https://www.wikidata.org/w/index.php?title=Q40224&oldid=2588638393","category":"education","placeQid":"Q29426438"},
+{"place":"Karlsruhe Institute of Technology","lat":49.0996,"lon":8.4319,"label":"Studied at Karlsruhe Institute of Technology (date unknown).","evidence":"Fact","source":"Wikipedia · Carl Benz","url":"https://en.wikipedia.org/w/index.php?title=Carl_Benz&oldid=1390473438","category":"education","placeQid":"Q309988"},
+{"place":"Mannheim","lat":49.48778,"lon":8.46611,"label":"Travelled to Mannheim (date unknown).","evidence":"Fact","source":"Wikipedia · Carl Benz","url":"https://en.wikipedia.org/w/index.php?title=Carl_Benz&oldid=1390473438","category":"travel","placeQid":"Q2119"},
+{"place":"Vienna","lat":48.20833,"lon":16.3725,"label":"Travelled to Vienna (date unknown).","evidence":"Fact","source":"Wikipedia · Carl Benz","url":"https://en.wikipedia.org/w/index.php?title=Carl_Benz&oldid=1390473438","category":"travel","placeQid":"Q1741"}
+]}

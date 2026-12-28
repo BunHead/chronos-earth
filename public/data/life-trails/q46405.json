@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1832,"lat":62.58222,"lon":10.28722,"place":"Kvikne","label":"Born in Kvikne.","evidence":"Fact","source":"Wikidata · Bjørnstjerne Bjørnson (P19)","url":"https://www.wikidata.org/w/index.php?title=Q46405&oldid=2589144530","category":"birth","placeQid":"Q3321646"},
+{"year":1860,"lat":56,"lon":10,"place":"Denmark","label":"Travelled to Denmark (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Bjørnstjerne Bjørnson","url":"https://en.wikipedia.org/w/index.php?title=Bj%C3%B8rnstjerne_Bj%C3%B8rnson&oldid=1393031297","category":"travel","placeQid":"Q35"},
+{"year":1910,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Bjørnstjerne Bjørnson (P20)","url":"https://www.wikidata.org/w/index.php?title=Q46405&oldid=2589144530","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[
+{"place":"University of Oslo","lat":59.93994,"lon":10.72206,"label":"Studied at University of Oslo (date unknown).","evidence":"Fact","source":"Wikidata · Bjørnstjerne Bjørnson (P69)","url":"https://www.wikidata.org/w/index.php?title=Q46405&oldid=2589144530","category":"education","placeQid":"Q486156"},
+{"place":"Bergen","lat":60.3925,"lon":5.32333,"label":"Place of work: Bergen (date unknown).","evidence":"Fact","source":"Wikidata · Bjørnstjerne Bjørnson (P937)","url":"https://www.wikidata.org/w/index.php?title=Q46405&oldid=2589144530","category":"work","placeQid":"Q26793"},
+{"place":"Gausdal Municipality","lat":61.27667,"lon":9.9225,"label":"Place of work: Gausdal Municipality (date unknown).","evidence":"Fact","source":"Wikidata · Bjørnstjerne Bjørnson (P937)","url":"https://www.wikidata.org/w/index.php?title=Q46405&oldid=2589144530","category":"work","placeQid":"Q486713"},
+{"place":"Oslo","lat":59.91333,"lon":10.73889,"label":"Place of work: Oslo (date unknown).","evidence":"Fact","source":"Wikidata · Bjørnstjerne Bjørnson (P937)","url":"https://www.wikidata.org/w/index.php?title=Q46405&oldid=2589144530","category":"work","placeQid":"Q585"}
+]}

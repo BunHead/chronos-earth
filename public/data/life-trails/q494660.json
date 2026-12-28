@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1470,"lat":40.65,"lon":35.83333,"place":"Amasya","label":"Born in Amasya.","evidence":"Fact","source":"Wikidata · Selim I (P19)","url":"https://www.wikidata.org/w/index.php?title=Q494660&oldid=2574885625","category":"birth","placeQid":"Q170532"},
+{"year":1514,"lat":39.08885,"lon":44.327,"place":"Battle of Chaldiran","label":"Recorded as taking part in Battle of Chaldiran.","evidence":"Fact","source":"Wikipedia · Selim I","url":"https://en.wikipedia.org/w/index.php?title=Selim_I&oldid=1390533610","category":"battle","placeQid":"Q745110"},
+{"year":1516,"lat":36.545,"lon":37.275,"place":"Battle of Marj Dabiq","label":"Recorded as taking part in Battle of Marj Dabiq.","evidence":"Fact","source":"Wikipedia · Selim I","url":"https://en.wikipedia.org/w/index.php?title=Selim_I&oldid=1390533610","category":"battle","placeQid":"Q971248"},
+{"year":1520,"lat":41.15972,"lon":27.80278,"place":"Çorlu","label":"Died in Çorlu.","evidence":"Fact","source":"Wikidata · Selim I (P20)","url":"https://www.wikidata.org/w/index.php?title=Q494660&oldid=2574885625","category":"death","placeQid":"Q214655"}
+],"additionalPlaces":[
+{"place":"Damascus","lat":33.51306,"lon":36.29194,"label":"Travelled to Damascus (date unknown).","evidence":"Fact","source":"Wikipedia · Selim I","url":"https://en.wikipedia.org/w/index.php?title=Selim_I&oldid=1390533610","category":"travel","placeQid":"Q3766"}
+]}

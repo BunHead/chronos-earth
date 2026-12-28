@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1790,"lat":46.30667,"lon":4.83194,"place":"Mâcon","label":"Born in Mâcon.","evidence":"Fact","source":"Wikidata · Alphonse de Lamartine (P19)","url":"https://www.wikidata.org/w/index.php?title=Q188697&oldid=2585333470","category":"birth","placeQid":"Q174247"},
+{"year":1832,"lat":33.83333,"lon":35.76667,"place":"Lebanon","label":"Travelled to Lebanon (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Alphonse de Lamartine","url":"https://en.wikipedia.org/w/index.php?title=Alphonse_de_Lamartine&oldid=1389545868","category":"travel","placeQid":"Q822"},
+{"year":1837,"lat":48.8609,"lon":2.31594,"place":"rue de l'Université","label":"Lived in rue de l'Université.","evidence":"Fact","source":"Wikidata · Alphonse de Lamartine (P551)","url":"https://www.wikidata.org/w/index.php?title=Q188697&oldid=2585333470","category":"home","placeQid":"Q3451302"},
+{"year":1869,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Alphonse de Lamartine (P20)","url":"https://www.wikidata.org/w/index.php?title=Q188697&oldid=2585333470","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

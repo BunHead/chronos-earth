@@ -1,0 +1,5 @@
+{"stops":[
+{"year":-231,"lat":33.50532,"lon":119.13993,"place":"Huai'an District","label":"Born in Huai'an District (location from Wikipedia).","evidence":"Fact","source":"Wikipedia · Han Xin","url":"https://en.wikipedia.org/w/index.php?title=Han_Xin&oldid=1393059951","category":"birth","placeQid":"Q973193"},
+{"year":-202,"lat":33.32778,"lon":117.55111,"place":"Battle of Gaixia","label":"Recorded as taking part in Battle of Gaixia.","evidence":"Fact","source":"Wikipedia · Han Xin","url":"https://en.wikipedia.org/w/index.php?title=Han_Xin&oldid=1393059951","category":"battle","placeQid":"Q1349891"},
+{"year":-196,"lat":34.30833,"lon":108.85833,"place":"Chang'an","label":"Died in Chang'an.","evidence":"Fact","source":"Wikidata · Han Xin (P20)","url":"https://www.wikidata.org/w/index.php?title=Q574498&oldid=2588616068","category":"death","placeQid":"Q6501000"}
+],"additionalPlaces":[]}

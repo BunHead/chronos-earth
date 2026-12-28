@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1882,"lat":55.68139,"lon":11.085,"place":"Kalundborg","label":"Born in Kalundborg.","evidence":"Fact","source":"Wikidata · Sigrid Undset (P19)","url":"https://www.wikidata.org/w/index.php?title=Q80889&oldid=2589184268","category":"birth","placeQid":"Q204957"},
+{"year":1919,"lat":61.11464,"lon":10.46743,"place":"Lillehammer","label":"Travelled to Lillehammer.","evidence":"Fact","source":"Wikipedia · Sigrid Undset","url":"https://en.wikipedia.org/w/index.php?title=Sigrid_Undset&oldid=1393613827","category":"travel","placeQid":"Q101341"},
+{"year":1928,"lat":53,"lon":-1,"place":"England","label":"Travelled to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Sigrid Undset","url":"https://en.wikipedia.org/w/index.php?title=Sigrid_Undset&oldid=1393613827","category":"travel","placeQid":"Q21"},
+{"year":1941,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Place of work: New York City.","evidence":"Fact","source":"Wikidata · Sigrid Undset (P937)","url":"https://www.wikidata.org/w/index.php?title=Q80889&oldid=2589184268","category":"work","placeQid":"Q60"},
+{"year":1945,"lat":59.93333,"lon":10.68333,"place":"Norway","label":"Returned to Norway (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Sigrid Undset","url":"https://en.wikipedia.org/w/index.php?title=Sigrid_Undset&oldid=1393613827","category":"travel","placeQid":"Q20"},
+{"year":1949,"lat":61.11464,"lon":10.46743,"place":"Lillehammer","label":"Died in Lillehammer.","evidence":"Fact","source":"Wikidata · Sigrid Undset (P20)","url":"https://www.wikidata.org/w/index.php?title=Q80889&oldid=2589184268","category":"death","placeQid":"Q101341"}
+],"additionalPlaces":[
+{"place":"Fru Ragna Nielsens skole","lat":59.91183,"lon":10.73367,"label":"Studied at Fru Ragna Nielsens skole (marker uses the location of Oslo Municipality; date unknown).","evidence":"Fact","source":"Wikidata · Sigrid Undset (P69)","url":"https://www.wikidata.org/w/index.php?title=Q80889&oldid=2589184268","category":"education","placeQid":"Q11970414"}
+]}

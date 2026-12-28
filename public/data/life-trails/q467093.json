@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1837,"lat":44.26586,"lon":-72.57174,"place":"Montpelier","label":"Born in Montpelier.","evidence":"Fact","source":"Wikidata · George Dewey (P19)","url":"https://www.wikidata.org/w/index.php?title=Q467093&oldid=2589262731","category":"birth","placeQid":"Q26426"},
+{"year":1854,"lat":38.9825,"lon":-76.485,"place":"United States Naval Academy","label":"Travelled to United States Naval Academy (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · George Dewey","url":"https://en.wikipedia.org/w/index.php?title=George_Dewey&oldid=1379809065","category":"travel","placeQid":"Q559549"},
+{"year":1898,"lat":14.49,"lon":120.93,"place":"Battle of Manila Bay","label":"Recorded as taking part in Battle of Manila Bay.","evidence":"Fact","source":"Wikipedia · George Dewey","url":"https://en.wikipedia.org/w/index.php?title=George_Dewey&oldid=1379809065","category":"battle","placeQid":"Q528550"},
+{"year":1917,"lat":38.895,"lon":-77.03667,"place":"Washington, D.C.","label":"Died in Washington, D.C.","evidence":"Fact","source":"Wikidata · George Dewey (P20)","url":"https://www.wikidata.org/w/index.php?title=Q467093&oldid=2589262731","category":"death","placeQid":"Q61"}
+],"additionalPlaces":[
+{"place":"Norwich University","lat":44.1389,"lon":-72.66,"label":"Studied at Norwich University (date unknown).","evidence":"Fact","source":"Wikidata · George Dewey (P69)","url":"https://www.wikidata.org/w/index.php?title=Q467093&oldid=2589262731","category":"education","placeQid":"Q1681928"}
+]}

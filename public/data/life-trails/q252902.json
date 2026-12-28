@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1597,"lat":38.8422,"lon":-7.58808,"place":"Estremoz","label":"Born in Estremoz.","evidence":"Fact","source":"Wikidata · Francisco de Melo (P19)","url":"https://www.wikidata.org/w/index.php?title=Q252902&oldid=2544863316","category":"birth","placeQid":"Q625157"},
+{"year":1643,"lat":49.91944,"lon":4.52778,"place":"Battle of Rocroi","label":"Recorded as taking part in Battle of Rocroi.","evidence":"Fact","source":"Wikipedia · Francisco de Melo","url":"https://en.wikipedia.org/w/index.php?title=Francisco_de_Melo&oldid=1392867111","category":"battle","placeQid":"Q728480"},
+{"year":1644,"lat":40.2,"lon":-3.5,"place":"Spain","label":"Returned to Spain (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Francisco de Melo","url":"https://en.wikipedia.org/w/index.php?title=Francisco_de_Melo&oldid=1392867111","category":"travel","placeQid":"Q29"},
+{"year":1651,"lat":40.41694,"lon":-3.70333,"place":"Madrid","label":"Died in Madrid.","evidence":"Fact","source":"Wikidata · Francisco de Melo (P20)","url":"https://www.wikidata.org/w/index.php?title=Q252902&oldid=2544863316","category":"death","placeQid":"Q2807"}
+],"additionalPlaces":[]}

@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1588,"lat":51.5854,"lon":-2.10135,"place":"Westport","label":"Born in Westport.","evidence":"Fact","source":"Wikidata · Thomas Hobbes (P19)","url":"https://www.wikidata.org/w/index.php?title=Q37621&oldid=2586259906","category":"birth","placeQid":"Q745956"},
+{"year":1603,"lat":51.755,"lon":-1.255,"place":"University of Oxford","label":"Studied at University of Oxford.","evidence":"Fact","source":"Wikidata · Thomas Hobbes (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37621&oldid=2586259906","category":"education","placeQid":"Q34433"},
+{"year":1608,"lat":51.75194,"lon":-1.24639,"place":"Magdalen College","label":"Studied at Magdalen College (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Thomas Hobbes (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37621&oldid=2586259906","category":"education","placeQid":"Q81162"},
+{"year":1679,"lat":53.16878,"lon":-1.30874,"place":"Hardwick Hall","label":"Died in Hardwick Hall.","evidence":"Fact","source":"Wikidata · Thomas Hobbes (P20)","url":"https://www.wikidata.org/w/index.php?title=Q37621&oldid=2586259906","category":"death","placeQid":"Q2526406"}
+],"additionalPlaces":[]}

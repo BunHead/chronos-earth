@@ -1,0 +1,4 @@
+{"stops":[
+{"year":1495,"lat":19.435,"lon":-99.13139,"place":"Tenochtitlan","label":"Born in Tenochtitlan.","evidence":"Fact","source":"Wikidata · Cuauhtémoc (P19)","url":"https://www.wikidata.org/w/index.php?title=Q297050&oldid=2590048467","category":"birth","placeQid":"Q13695"},
+{"year":1525,"lat":18.12194,"lon":-90.83692,"place":"Itzamkanac","label":"Died in Itzamkanac.","evidence":"Fact","source":"Wikidata · Cuauhtémoc (P20)","url":"https://www.wikidata.org/w/index.php?title=Q297050&oldid=2590048467","category":"death","placeQid":"Q1675361"}
+],"additionalPlaces":[]}

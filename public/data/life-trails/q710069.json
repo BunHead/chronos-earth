@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1890,"lat":34.69125,"lon":135.18308,"place":"Hyōgo Prefecture","label":"Born in Hyōgo Prefecture.","evidence":"Fact","source":"Wikidata · Tomitarō Horii (P19)","url":"https://www.wikidata.org/w/index.php?title=Q710069&oldid=2544596465","category":"birth","placeQid":"Q130290"},
+{"year":1942,"lat":-8.5,"lon":148.23333,"place":"Kumusi River","label":"Died in Kumusi River (location from Wikipedia).","evidence":"Fact","source":"Wikipedia · Tomitarō Horii","url":"https://en.wikipedia.org/w/index.php?title=Tomitar%C5%8D_Horii&oldid=1379854860","category":"death","placeQid":"Q6444090"}
+],"additionalPlaces":[
+{"place":"Waseda University","lat":35.7092,"lon":139.71933,"label":"Studied at Waseda University (date unknown).","evidence":"Fact","source":"Wikidata · Tomitarō Horii (P69)","url":"https://www.wikidata.org/w/index.php?title=Q710069&oldid=2544596465","category":"education","placeQid":"Q274486"}
+]}

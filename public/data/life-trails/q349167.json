@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1784,"lat":45.83444,"lon":1.26167,"place":"Limoges","label":"Born in Limoges.","evidence":"Fact","source":"Wikidata · Thomas Robert Bugeaud (P19)","url":"https://www.wikidata.org/w/index.php?title=Q349167&oldid=2577368973","category":"birth","placeQid":"Q45656"},
+{"year":1844,"lat":34.69,"lon":-1.93,"place":"Battle of Isly","label":"Recorded as taking part in Battle of Isly.","evidence":"Fact","source":"Wikipedia · Thomas Robert Bugeaud","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Robert_Bugeaud&oldid=1385086111","category":"battle","placeQid":"Q348998"},
+{"year":1849,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Thomas Robert Bugeaud (P20)","url":"https://www.wikidata.org/w/index.php?title=Q349167&oldid=2577368973","category":"death","placeQid":"Q90","additionalSources":[{"source":"Wikipedia · Thomas Robert Bugeaud","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Robert_Bugeaud&oldid=1385086111"}]}
+],"additionalPlaces":[]}

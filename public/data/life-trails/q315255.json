@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1763,"lat":43.83806,"lon":5.98389,"place":"Valensole","label":"Born in Valensole.","evidence":"Fact","source":"Wikidata · Pierre-Charles Villeneuve (P19)","url":"https://www.wikidata.org/w/index.php?title=Q315255&oldid=2586821665","category":"birth","placeQid":"Q466634"},
+{"year":1805,"lat":36.25,"lon":-6.2,"place":"Battle of Trafalgar","label":"Recorded as taking part in Battle of Trafalgar.","evidence":"Fact","source":"Wikipedia · Pierre-Charles Villeneuve","url":"https://en.wikipedia.org/w/index.php?title=Pierre-Charles_Villeneuve&oldid=1379819217","category":"battle","placeQid":"Q171416"},
+{"year":1805,"lat":47,"lon":2,"place":"France","label":"Returned to France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Pierre-Charles Villeneuve","url":"https://en.wikipedia.org/w/index.php?title=Pierre-Charles_Villeneuve&oldid=1379819217","category":"travel","placeQid":"Q142"},
+{"year":1806,"lat":48.11417,"lon":-1.68083,"place":"Rennes","label":"Died in Rennes.","evidence":"Fact","source":"Wikidata · Pierre-Charles Villeneuve (P20)","url":"https://www.wikidata.org/w/index.php?title=Q315255&oldid=2586821665","category":"death","placeQid":"Q647"}
+],"additionalPlaces":[]}

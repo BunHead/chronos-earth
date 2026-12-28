@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1928,"lat":40.44167,"lon":-80,"place":"Pittsburgh","label":"Born in Pittsburgh.","evidence":"Fact","source":"Wikidata · Andy Warhol (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5603&oldid=2588333821","category":"birth","placeQid":"Q1342"},
+{"year":1949,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Travelled to New York City.","evidence":"Fact","source":"Wikipedia · Andy Warhol","url":"https://en.wikipedia.org/w/index.php?title=Andy_Warhol&oldid=1392579836","category":"travel","placeQid":"Q60"},
+{"year":1977,"lat":28,"lon":45,"place":"Middle East","label":"Returned to Middle East (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Andy Warhol","url":"https://en.wikipedia.org/w/index.php?title=Andy_Warhol&oldid=1392579836","category":"travel","placeQid":"Q7204"},
+{"year":1980,"lat":41.904,"lon":12.453,"place":"Vatican City","label":"Travelled to Vatican City (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Andy Warhol","url":"https://en.wikipedia.org/w/index.php?title=Andy_Warhol&oldid=1392579836","category":"travel","placeQid":"Q237"},
+{"year":1987,"lat":45.46694,"lon":9.19,"place":"Milan","label":"Travelled to Milan.","evidence":"Fact","source":"Wikipedia · Andy Warhol","url":"https://en.wikipedia.org/w/index.php?title=Andy_Warhol&oldid=1392579836","category":"travel","placeQid":"Q490"},
+{"year":1987,"lat":40.72833,"lon":-73.99417,"place":"Manhattan","label":"Died in Manhattan.","evidence":"Fact","source":"Wikidata · Andy Warhol (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5603&oldid=2588333821","category":"death","placeQid":"Q11299"}
+],"additionalPlaces":[
+{"place":"Carnegie Mellon University","lat":40.4425,"lon":-79.94333,"label":"Studied at Carnegie Mellon University (date unknown).","evidence":"Fact","source":"Wikidata · Andy Warhol (P69)","url":"https://www.wikidata.org/w/index.php?title=Q5603&oldid=2588333821","category":"education","placeQid":"Q190080"},
+{"place":"Paris","lat":48.85667,"lon":2.35222,"label":"Place of work: Paris (date unknown).","evidence":"Fact","source":"Wikidata · Andy Warhol (P937)","url":"https://www.wikidata.org/w/index.php?title=Q5603&oldid=2588333821","category":"work","placeQid":"Q90"}
+]}

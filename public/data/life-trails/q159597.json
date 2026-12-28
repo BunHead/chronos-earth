@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1022,"lat":51.75,"lon":0.58333,"place":"Essex","label":"Born in Essex (sources differ on the date).","evidence":"Fact","source":"Wikidata · Harold Godwinson (P19)","url":"https://www.wikidata.org/w/index.php?title=Q159597&oldid=2580125638","approximate":true,"category":"birth","placeQid":"Q23240"},
+{"year":1066,"lat":50.91444,"lon":0.48778,"place":"Battle of Hastings","label":"Recorded as taking part in Battle of Hastings.","evidence":"Fact","source":"Wikidata · Harold Godwinson (P607)","url":"https://www.wikidata.org/w/index.php?title=Q159597&oldid=2580125638","category":"battle","placeQid":"Q83224"},
+{"year":1066,"lat":53.9925,"lon":-0.9125,"place":"Battle of Stamford Bridge","label":"Recorded as taking part in Battle of Stamford Bridge.","evidence":"Fact","source":"Wikidata · Harold Godwinson (P607)","url":"https://www.wikidata.org/w/index.php?title=Q159597&oldid=2580125638","category":"battle","placeQid":"Q203225"},
+{"year":1066,"lat":50.855,"lon":0.58333,"place":"Hastings","label":"Died in Hastings.","evidence":"Fact","source":"Wikidata · Harold Godwinson (P20)","url":"https://www.wikidata.org/w/index.php?title=Q159597&oldid=2580125638","category":"death","placeQid":"Q29245"}
+],"additionalPlaces":[]}

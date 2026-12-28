@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1816,"lat":53.7898,"lon":-1.8504,"place":"Thornton","label":"Born in Thornton.","evidence":"Fact","source":"Wikidata · Charlotte Brontë (P19)","url":"https://www.wikidata.org/w/index.php?title=Q127332&oldid=2588749707","category":"birth","placeQid":"Q2406502"},
+{"year":1820,"lat":53.8315,"lon":-1.95515,"place":"Haworth","label":"Lived in Haworth.","evidence":"Fact","source":"Wikidata · Charlotte Brontë (P551)","url":"https://www.wikidata.org/w/index.php?title=Q127332&oldid=2588749707","category":"home","placeQid":"Q384570"},
+{"year":1842,"lat":50.84667,"lon":4.35167,"place":"Brussels","label":"Lived in Brussels.","evidence":"Fact","source":"Wikidata · Charlotte Brontë (P551)","url":"https://www.wikidata.org/w/index.php?title=Q127332&oldid=2588749707","category":"home","placeQid":"Q239"},
+{"year":1855,"lat":53.8315,"lon":-1.95515,"place":"Haworth","label":"Died in Haworth.","evidence":"Fact","source":"Wikidata · Charlotte Brontë (P20)","url":"https://www.wikidata.org/w/index.php?title=Q127332&oldid=2588749707","category":"death","placeQid":"Q384570","additionalSources":[{"source":"Wikipedia · Charlotte Brontë","url":"https://en.wikipedia.org/w/index.php?title=Charlotte_Bront%C3%AB&oldid=1389422994"}]}
+],"additionalPlaces":[
+{"place":"Yorkshire","lat":53.95833,"lon":-1.08333,"label":"Place of work: Yorkshire (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Charlotte Brontë (P937)","url":"https://www.wikidata.org/w/index.php?title=Q127332&oldid=2588749707","category":"work","placeQid":"Q163"},
+{"place":"Cowan Bridge School","lat":54.1841,"lon":-2.5621,"label":"Travelled to Cowan Bridge School (date unknown).","evidence":"Fact","source":"Wikipedia · Charlotte Brontë","url":"https://en.wikipedia.org/w/index.php?title=Charlotte_Bront%C3%AB&oldid=1389422994","category":"travel","placeQid":"Q5179435"}
+]}

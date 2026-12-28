@@ -1,0 +1,7 @@
+{"stops":[
+{"year":-256,"lat":34.72794,"lon":116.93261,"place":"Pei County","label":"Born in Pei County.","evidence":"Fact","source":"Wikidata · Emperor Gaozu of Han (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7210&oldid=2588334293","category":"birth","placeQid":"Q1361247"},
+{"year":-202,"lat":33.32778,"lon":117.55111,"place":"Battle of Gaixia","label":"Recorded as taking part in Battle of Gaixia.","evidence":"Fact","source":"Wikipedia · Emperor Gaozu of Han","url":"https://en.wikipedia.org/w/index.php?title=Emperor_Gaozu_of_Han&oldid=1388257766","category":"battle","placeQid":"Q1349891"},
+{"year":-195,"lat":34.30833,"lon":108.85833,"place":"Chang'an","label":"Died in Chang'an.","evidence":"Fact","source":"Wikidata · Emperor Gaozu of Han (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7210&oldid=2588334293","category":"death","placeQid":"Q6501000"}
+],"additionalPlaces":[
+{"place":"Yucheng County","lat":34.40009,"lon":115.85744,"label":"Travelled to Yucheng County (date unknown).","evidence":"Fact","source":"Wikipedia · Emperor Gaozu of Han","url":"https://en.wikipedia.org/w/index.php?title=Emperor_Gaozu_of_Han&oldid=1388257766","category":"travel","placeQid":"Q668520"}
+]}

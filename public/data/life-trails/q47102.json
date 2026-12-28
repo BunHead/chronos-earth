@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1805,"lat":43.77361,"lon":-72.44389,"place":"Sharon","label":"Born in Sharon.","evidence":"Fact","source":"Wikidata · Joseph Smith (P19)","url":"https://www.wikidata.org/w/index.php?title=Q47102&oldid=2589337628","category":"birth","placeQid":"Q584609"},
+{"year":1831,"lat":39.0925,"lon":-94.41389,"place":"Independence","label":"Visited Independence.","evidence":"Fact","source":"Wikipedia · Joseph Smith","url":"https://en.wikipedia.org/w/index.php?title=Joseph_Smith&oldid=1392901728","category":"travel","placeQid":"Q24603"},
+{"year":1832,"lat":41.62926,"lon":-81.36145,"place":"Newel K. Whitney Store","label":"Lived in Newel K. Whitney Store.","evidence":"Fact","source":"Wikidata · Joseph Smith (P551)","url":"https://www.wikidata.org/w/index.php?title=Q47102&oldid=2589337628","category":"home","placeQid":"Q138402991"},
+{"year":1832,"lat":41.29667,"lon":-81.16806,"place":"John Johnson Farm","label":"Recorded event: assault.","evidence":"Fact","source":"Wikidata · Joseph Smith (P793)","url":"https://www.wikidata.org/w/index.php?title=Q47102&oldid=2589337628","category":"event","placeQid":"Q6241945"},
+{"year":1832,"lat":38.5,"lon":-92.5,"place":"Missouri","label":"Visited Missouri (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Joseph Smith","url":"https://en.wikipedia.org/w/index.php?title=Joseph_Smith&oldid=1392901728","category":"travel","placeQid":"Q1581"},
+{"year":1844,"lat":40.4144,"lon":-91.1333,"place":"Carthage","label":"Died in Carthage.","evidence":"Fact","source":"Wikidata · Joseph Smith (P20)","url":"https://www.wikidata.org/w/index.php?title=Q47102&oldid=2589337628","category":"death","placeQid":"Q579711"}
+],"additionalPlaces":[
+{"place":"Chenango","lat":42.18278,"lon":-75.88389,"label":"Returned to Chenango (date unknown).","evidence":"Fact","source":"Wikipedia · Joseph Smith","url":"https://en.wikipedia.org/w/index.php?title=Joseph_Smith&oldid=1392901728","category":"travel","placeQid":"Q3708356"}
+]}

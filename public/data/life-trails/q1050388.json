@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1887,"lat":31.59681,"lon":130.55714,"place":"Kagoshima","label":"Born in Kagoshima.","evidence":"Fact","source":"Wikidata · Mitsuru Ushijima (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1050388&oldid=2589014085","category":"birth","placeQid":"Q15674"},
+{"year":1941,"lat":35,"lon":136,"place":"Japan","label":"Returned to Japan (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Mitsuru Ushijima","url":"https://en.wikipedia.org/w/index.php?title=Mitsuru_Ushijima&oldid=1392034553","category":"travel","placeQid":"Q17"},
+{"year":1945,"lat":26.5,"lon":128,"place":"Battle of Okinawa","label":"Recorded as taking part in Battle of Okinawa.","evidence":"Fact","source":"Wikipedia · Mitsuru Ushijima","url":"https://en.wikipedia.org/w/index.php?title=Mitsuru_Ushijima&oldid=1392034553","category":"battle","placeQid":"Q192660"},
+{"year":1945,"lat":26.48333,"lon":127.95,"place":"Okinawa","label":"Died in Okinawa.","evidence":"Fact","source":"Wikidata · Mitsuru Ushijima (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1050388&oldid=2589014085","category":"death","placeQid":"Q600614"}
+],"additionalPlaces":[
+{"place":"Army War College","lat":35.67433,"lon":139.72221,"label":"Studied at Army War College (date unknown).","evidence":"Fact","source":"Wikidata · Mitsuru Ushijima (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1050388&oldid=2589014085","category":"education","placeQid":"Q702605"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1843,"lat":60.3925,"lon":5.32333,"place":"Bergen","label":"Born in Bergen.","evidence":"Fact","source":"Wikidata · Edvard Grieg (P19)","url":"https://www.wikidata.org/w/index.php?title=Q80621&oldid=2590086995","category":"birth","placeQid":"Q26793"},
+{"year":1858,"lat":51.3333,"lon":12.3681,"place":"University of Music and Theatre Leipzig","label":"Studied at University of Music and Theatre Leipzig.","evidence":"Fact","source":"Wikidata · Edvard Grieg (P69)","url":"https://www.wikidata.org/w/index.php?title=Q80621&oldid=2590086995","category":"education","placeQid":"Q312578"},
+{"year":1863,"lat":55.67611,"lon":12.56889,"place":"Copenhagen","label":"Travelled to Copenhagen.","evidence":"Fact","source":"Wikipedia · Edvard Grieg","url":"https://en.wikipedia.org/w/index.php?title=Edvard_Grieg&oldid=1393445553","category":"travel","placeQid":"Q1748"},
+{"year":1907,"lat":60.3925,"lon":5.32333,"place":"Bergen","label":"Died in Bergen.","evidence":"Fact","source":"Wikidata · Edvard Grieg (P20)","url":"https://www.wikidata.org/w/index.php?title=Q80621&oldid=2590086995","category":"death","placeQid":"Q26793"}
+],"additionalPlaces":[
+{"place":"Cambridge","lat":52.20806,"lon":0.1225,"label":"Place of work: Cambridge (date unknown).","evidence":"Fact","source":"Wikidata · Edvard Grieg (P937)","url":"https://www.wikidata.org/w/index.php?title=Q80621&oldid=2590086995","category":"work","placeQid":"Q350"},
+{"place":"Rome","lat":41.89306,"lon":12.48278,"label":"Place of work: Rome (date unknown).","evidence":"Fact","source":"Wikidata · Edvard Grieg (P937)","url":"https://www.wikidata.org/w/index.php?title=Q80621&oldid=2590086995","category":"work","placeQid":"Q220"}
+]}

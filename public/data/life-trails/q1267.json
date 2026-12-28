@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1905,"lat":57.78333,"lon":14.16667,"place":"Jönköping","label":"Born in Jönköping.","evidence":"Fact","source":"Wikidata · Dag Hammarskjöld (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1267&oldid=2581718442","category":"birth","placeQid":"Q25415"},
+{"year":1923,"lat":59.8575,"lon":17.62889,"place":"Uppsala University","label":"Studied at Uppsala University.","evidence":"Fact","source":"Wikidata · Dag Hammarskjöld (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1267&oldid=2581718442","category":"education","placeQid":"Q185246"},
+{"year":1961,"lat":-12.96889,"lon":28.6325,"place":"Ndola","label":"Died in Ndola.","evidence":"Fact","source":"Wikidata · Dag Hammarskjöld (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1267&oldid=2581718442","category":"death","placeQid":"Q219671"}
+],"additionalPlaces":[
+{"place":"Stockholm University","lat":59.36306,"lon":18.06056,"label":"Studied at Stockholm University (date unknown).","evidence":"Fact","source":"Wikidata · Dag Hammarskjöld (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1267&oldid=2581718442","category":"education","placeQid":"Q221645"}
+]}

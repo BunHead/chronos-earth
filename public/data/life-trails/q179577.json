@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1502,"lat":-0.22,"lon":-78.5125,"place":"Quito","label":"Born in Quito (Wikidata records more than one possible place; sources differ on the date).","evidence":"Theory","source":"Wikidata · Atahualpa (P19)","url":"https://www.wikidata.org/w/index.php?title=Q179577&oldid=2589884983","approximate":true,"category":"birth","placeQid":"Q2900"},
+{"year":1532,"lat":-7.15694,"lon":-78.5175,"place":"Battle of Cajamarca","label":"Recorded as taking part in Battle of Cajamarca.","evidence":"Fact","source":"Wikipedia · Atahualpa","url":"https://en.wikipedia.org/w/index.php?title=Atahualpa&oldid=1392673713","category":"battle","placeQid":"Q1425362"},
+{"year":1533,"lat":-7.15695,"lon":-78.51767,"place":"Plaza de Armas of Cajamarca","label":"Died in Plaza de Armas of Cajamarca.","evidence":"Fact","source":"Wikidata · Atahualpa (P20)","url":"https://www.wikidata.org/w/index.php?title=Q179577&oldid=2589884983","category":"death","placeQid":"Q5806976"}
+],"additionalPlaces":[]}

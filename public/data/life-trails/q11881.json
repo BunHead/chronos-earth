@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1790,"lat":37.3542,"lon":-77.1017,"place":"Greenway Plantation","label":"Born in Greenway Plantation.","evidence":"Fact","source":"Wikidata · John Tyler (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11881&oldid=2589041370","category":"birth","placeQid":"Q5604787"},
+{"year":1807,"lat":37.27083,"lon":-76.70833,"place":"College of William & Mary","label":"Studied at College of William & Mary (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · John Tyler (P69)","url":"https://www.wikidata.org/w/index.php?title=Q11881&oldid=2589041370","category":"education","placeQid":"Q875637"},
+{"year":1862,"lat":37.54083,"lon":-77.43667,"place":"Richmond","label":"Died in Richmond.","evidence":"Fact","source":"Wikidata · John Tyler (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11881&oldid=2589041370","category":"death","placeQid":"Q43421"}
+],"additionalPlaces":[
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · John Tyler (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11881&oldid=2589041370","category":"work","placeQid":"Q61"},
+{"place":"Charles City","lat":37.3436,"lon":-77.0731,"label":"Place of work: Charles City (date unknown).","evidence":"Fact","source":"Wikidata · John Tyler (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11881&oldid=2589041370","category":"work","placeQid":"Q3474376"}
+]}

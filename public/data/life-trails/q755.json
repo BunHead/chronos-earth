@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1844,"lat":49.11972,"lon":6.17694,"place":"Metz","label":"Born in Metz.","evidence":"Fact","source":"Wikidata · Paul Verlaine (P19)","url":"https://www.wikidata.org/w/index.php?title=Q755&oldid=2589071508","category":"birth","placeQid":"Q22690"},
+{"year":1871,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Returned to Paris.","evidence":"Fact","source":"Wikipedia · Paul Verlaine","url":"https://en.wikipedia.org/w/index.php?title=Paul_Verlaine&oldid=1384689472","category":"travel","placeQid":"Q90"},
+{"year":1873,"lat":50.84619,"lon":4.35133,"place":"Hotel Amigo","label":"Detained in Hotel Amigo.","evidence":"Fact","source":"Wikidata · Paul Verlaine (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q755&oldid=2589071508","category":"detention","placeQid":"Q79942014"},
+{"year":1877,"lat":47,"lon":2,"place":"France","label":"Returned to France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Paul Verlaine","url":"https://en.wikipedia.org/w/index.php?title=Paul_Verlaine&oldid=1384689472","category":"travel","placeQid":"Q142"},
+{"year":1885,"lat":49.39806,"lon":4.70111,"place":"Vouziers","label":"Detained in Vouziers.","evidence":"Fact","source":"Wikidata · Paul Verlaine (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q755&oldid=2589071508","category":"detention","placeQid":"Q209821"},
+{"year":1896,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Paul Verlaine (P20)","url":"https://www.wikidata.org/w/index.php?title=Q755&oldid=2589071508","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[
+{"place":"Lycée Condorcet","lat":48.8748,"lon":2.32693,"label":"Studied at Lycée Condorcet (date unknown).","evidence":"Fact","source":"Wikidata · Paul Verlaine (P69)","url":"https://www.wikidata.org/w/index.php?title=Q755&oldid=2589071508","category":"education","placeQid":"Q926749"}
+]}

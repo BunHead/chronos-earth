@@ -1,0 +1,9 @@
+{"stops":[
+{"year":155,"lat":25.9427,"lon":119.38548,"place":"Buzhou","label":"Born in Buzhou (marker uses the location of Xiangqian Town).","evidence":"Fact","source":"Wikidata · Cao Cao (P19)","url":"https://www.wikidata.org/w/index.php?title=Q204077&oldid=2588809934","category":"birth","placeQid":"Q10909621"},
+{"year":193,"lat":35.1425,"lon":115.59111,"place":"Dingtao District","label":"Returned to Dingtao District.","evidence":"Fact","source":"Wikipedia · Cao Cao","url":"https://en.wikipedia.org/w/index.php?title=Cao_Cao&oldid=1393111444","category":"travel","placeQid":"Q1198464"},
+{"year":208,"lat":29.86972,"lon":113.62028,"place":"Battle of Red Cliffs","label":"Recorded as taking part in Battle of Red Cliffs.","evidence":"Fact","source":"Wikipedia · Cao Cao","url":"https://en.wikipedia.org/w/index.php?title=Cao_Cao&oldid=1393111444","category":"battle","placeQid":"Q830059"},
+{"year":208,"lat":36.2748,"lon":114.4002,"place":"Ye","label":"Returned to Ye.","evidence":"Fact","source":"Wikipedia · Cao Cao","url":"https://en.wikipedia.org/w/index.php?title=Cao_Cao&oldid=1393111444","category":"travel","placeQid":"Q1274372"},
+{"year":220,"lat":34.65867,"lon":112.42447,"place":"Luoyang","label":"Died in Luoyang.","evidence":"Fact","source":"Wikidata · Cao Cao (P20)","url":"https://www.wikidata.org/w/index.php?title=Q204077&oldid=2588809934","category":"death","placeQid":"Q187136","additionalSources":[{"source":"Wikipedia · Cao Cao","url":"https://en.wikipedia.org/w/index.php?title=Cao_Cao&oldid=1393111444"}]}
+],"additionalPlaces":[
+{"place":"Xuchang","lat":34.02444,"lon":113.82014,"label":"Returned to Xuchang (date unknown).","evidence":"Fact","source":"Wikipedia · Cao Cao","url":"https://en.wikipedia.org/w/index.php?title=Cao_Cao&oldid=1393111444","category":"travel","placeQid":"Q404529"}
+]}

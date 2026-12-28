@@ -1,0 +1,9 @@
+{"stops":[
+{"year":-106,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Born in Rome (Wikidata records more than one possible place).","evidence":"Theory","source":"Wikidata · Pompey (P19)","url":"https://www.wikidata.org/w/index.php?title=Q125414&oldid=2577130807","category":"birth","placeQid":"Q220"},
+{"year":-71,"lat":42.5,"lon":12.5,"place":"Italy","label":"Returned to Italy (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Pompey","url":"https://en.wikipedia.org/w/index.php?title=Pompey&oldid=1393088704","category":"travel","placeQid":"Q38"},
+{"year":-54,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Lived in Rome.","evidence":"Fact","source":"Wikipedia · Pompey","url":"https://en.wikipedia.org/w/index.php?title=Pompey&oldid=1393088704","category":"home","placeQid":"Q220"},
+{"year":-48,"lat":39.3,"lon":22.38333,"place":"Battle of Pharsalus","label":"Recorded as taking part in Battle of Pharsalus.","evidence":"Fact","source":"Wikipedia · Pompey","url":"https://en.wikipedia.org/w/index.php?title=Pompey&oldid=1393088704","category":"battle","placeQid":"Q203681"},
+{"year":-48,"lat":31.05,"lon":32.6,"place":"Pelusium","label":"Died in Pelusium.","evidence":"Fact","source":"Wikidata · Pompey (P20)","url":"https://www.wikidata.org/w/index.php?title=Q125414&oldid=2577130807","category":"death","placeQid":"Q1145715"}
+],"additionalPlaces":[
+{"place":"Phasis","lat":42.15,"lon":41.66667,"label":"Travelled to Phasis (date unknown).","evidence":"Fact","source":"Wikipedia · Pompey","url":"https://en.wikipedia.org/w/index.php?title=Pompey&oldid=1393088704","category":"travel","placeQid":"Q378091"}
+]}

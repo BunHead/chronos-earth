@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1783,"lat":45.18694,"lon":5.72639,"place":"Grenoble","label":"Born in Grenoble.","evidence":"Fact","source":"Wikidata · Stendhal (P19)","url":"https://www.wikidata.org/w/index.php?title=Q502&oldid=2587360681","category":"birth","placeQid":"Q1289"},
+{"year":1807,"lat":52.26917,"lon":10.52111,"place":"Brunswick","label":"Lived in Brunswick.","evidence":"Fact","source":"Wikipedia · Stendhal","url":"https://en.wikipedia.org/w/index.php?title=Stendhal&oldid=1379991639","category":"home","placeQid":"Q2773"},
+{"year":1813,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Travelled to Paris.","evidence":"Fact","source":"Wikipedia · Stendhal","url":"https://en.wikipedia.org/w/index.php?title=Stendhal&oldid=1379991639","category":"travel","placeQid":"Q90"},
+{"year":1831,"lat":41.9,"lon":12.4875,"place":"Papal States","label":"Place of work: Papal States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Stendhal (P39)","url":"https://www.wikidata.org/w/index.php?title=Q502&oldid=2587360681","category":"work","placeQid":"Q170174"},
+{"year":1842,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Stendhal (P20)","url":"https://www.wikidata.org/w/index.php?title=Q502&oldid=2587360681","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

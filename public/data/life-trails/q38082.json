@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1832,"lat":53.34022,"lon":-2.63319,"place":"Daresbury","label":"Born in Daresbury.","evidence":"Fact","source":"Wikidata · Lewis Carroll (P19)","url":"https://www.wikidata.org/w/index.php?title=Q38082&oldid=2588344941","category":"birth","placeQid":"Q990170"},
+{"year":1844,"lat":54.4067,"lon":-1.72463,"place":"Richmond School","label":"Studied at Richmond School.","evidence":"Fact","source":"Wikidata · Lewis Carroll (P69)","url":"https://www.wikidata.org/w/index.php?title=Q38082&oldid=2588344941","category":"education","placeQid":"Q7330984"},
+{"year":1846,"lat":52.36797,"lon":-1.26004,"place":"Rugby School","label":"Studied at Rugby School.","evidence":"Fact","source":"Wikidata · Lewis Carroll (P69)","url":"https://www.wikidata.org/w/index.php?title=Q38082&oldid=2588344941","category":"education","placeQid":"Q1143281"},
+{"year":1849,"lat":51.7502,"lon":-1.25585,"place":"Christ Church","label":"Studied at Christ Church.","evidence":"Fact","source":"Wikidata · Lewis Carroll (P69)","url":"https://www.wikidata.org/w/index.php?title=Q38082&oldid=2588344941","category":"education","placeQid":"Q745967"},
+{"year":1851,"lat":51.755,"lon":-1.255,"place":"University of Oxford","label":"Studied at University of Oxford.","evidence":"Fact","source":"Wikidata · Lewis Carroll (P69)","url":"https://www.wikidata.org/w/index.php?title=Q38082&oldid=2588344941","category":"education","placeQid":"Q34433"},
+{"year":1898,"lat":51.23355,"lon":-0.57244,"place":"The Chestnuts","label":"Died in The Chestnuts.","evidence":"Fact","source":"Wikidata · Lewis Carroll (P20)","url":"https://www.wikidata.org/w/index.php?title=Q38082&oldid=2588344941","category":"death","placeQid":"Q26583003"}
+],"additionalPlaces":[
+{"place":"England","lat":53,"lon":-1,"label":"Lived in England (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Lewis Carroll (P551)","url":"https://www.wikidata.org/w/index.php?title=Q38082&oldid=2588344941","category":"home","placeQid":"Q21"}
+]}
