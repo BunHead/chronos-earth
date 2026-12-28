@@ -41,3 +41,24 @@ test('a failed generated trail can be retried', async ({ page }) => {
   await trail.getByRole('button', { name: 'Try again' }).click();
   await expect(trail).toContainText('Porbandar');
 });
+
+test('a generated trail beside the timeline passes axe in the globe view', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('https://**', route => route.abort());
+  await page.addInitScript(() => {
+    localStorage.setItem('chronos.perf', 'low');
+    localStorage.setItem('ce_seen_intro_v3', '1');
+    localStorage.setItem('ce_seen_welcome', '1');
+  });
+  await page.goto('/');
+  await page.addStyleTag({ content: '.globe { width: 200px; height: 120px; }' });
+  await page.getByRole('button', { name: 'Journeys' }).press('Enter');
+  await page.getByRole('button', { name: 'Life Trails', exact: true }).press('Enter');
+  const trail = page.locator('.info-panel .life-trail');
+  await trail.getByRole('combobox').selectOption('q868');
+  await expect(trail).toContainText('Stageira');
+  // A long timeline title must keep its full words inside the button's name.
+  await expect(page.getByRole('button', { name: 'Hippocratic medicine' })).toHaveText(/Hippocratic medicine$/);
+  expect((await new AxeBuilder({ page }).include('.info-panel').include('.timeline')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+});

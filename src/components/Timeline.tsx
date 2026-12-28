@@ -303,7 +303,6 @@ function MuralCircle({
       ok = false;
     };
   }, [item.wikiTitle]);
-  const label = item.title.length > 18 ? item.title.slice(0, 17) + '…' : item.title;
   // The famous get bigger circles; hand-curated marquee events wear a gold ring.
   const fame = Math.min(1, item.notability / 350);
   const marquee = item.id.startsWith('e-cur-');
@@ -336,7 +335,9 @@ function MuralCircle({
       <span className="mc-disc" style={{ borderColor: item.color }}>
         {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span className="mc-ph">{item.emoji}</span>}
       </span>
-      <span className="mc-label">{label}</span>
+      {/* The whole title: CSS shortens it, so the visible words still match the
+          button's name (WCAG 2.5.3). */}
+      <span className="mc-label">{item.title}</span>
     </button>
   );
 }
