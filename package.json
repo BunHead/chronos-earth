@@ -15,6 +15,7 @@
     "refresh-data": "node scripts/refresh-data.mjs",
     "build:core": "node scripts/build-core-index.mjs",
     "harvest": "node scripts/harvest-world.mjs",
+    "trails:generate": "node scripts/generate-life-trails.mjs",
     "lint:data": "node scripts/lint-data.mjs",
     "lint:scenes": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/lint-battle-scenes.mjs",
     "lint:wikidata": "node scripts/lint-data.mjs --warn --wikidata",

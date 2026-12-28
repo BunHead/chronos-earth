@@ -10,7 +10,8 @@ const offsets = stageOffsets(record, groups);
 describe('Hastings presentation', () => {
   it('holds the scene until the next start in either direction', () => {
     expect(stageHours).toEqual([8, 9, 10.5, 12, 14.5, 16.5]);
-    expect([0, 9, 10.49, 10.5, 23, 14.5, 8].map(stageAtHour)).toEqual([0, 1, 1, 2, 5, 4, 0]);
+    expect([0, 9, 10.49, 10.5, 23, 14.5, 8].map(hour => stageAtHour(hour))).toEqual([0, 1, 1, 2, 5, 4, 0]);
+    expect([0, 13.5, 23].map(hour => stageAtHour(hour, [11.5, 13.5, 16]))).toEqual([0, 1, 2]);
   });
 
   it('matches the scenes in the catalogue and stays within the figure limits', () => {

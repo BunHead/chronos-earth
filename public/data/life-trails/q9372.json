@@ -1,0 +1,43 @@
+{
+  "stops": [
+    {
+      "year": -145,
+      "lat": 35.59136,
+      "lon": 110.70598,
+      "place": "Hejin",
+      "label": "Born in Hejin (date is approximate).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sima Qian (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q9372&oldid=2588685631",
+      "approximate": true,
+      "category": "birth",
+      "placeQid": "Q769598"
+    },
+    {
+      "year": -86,
+      "lat": 35.84472,
+      "lon": 103.45194,
+      "place": "People's Republic of China",
+      "label": "Died in People's Republic of China (date is approximate; the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikidata · Sima Qian (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q9372&oldid=2588685631",
+      "approximate": true,
+      "category": "death",
+      "placeQid": "Q148"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Miluo River",
+      "lat": 29.00111,
+      "lon": 112.95,
+      "label": "Visited Miluo River (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Sima Qian",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sima_Qian&oldid=1391721083",
+      "category": "travel",
+      "placeQid": "Q1935994"
+    }
+  ]
+}

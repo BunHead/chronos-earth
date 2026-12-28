@@ -4,7 +4,7 @@ import { ERAS, parseYear, type Era } from '../lib/timeScale';
 import { loadSearchIndex, loadSearchTop, rowToEvent, type SearchRow } from '../lib/searchIndex';
 import type { VideoPin } from '../lib/videos';
 import { loadCountryIndex, relatedNames, spanLabel, type CountryIndex, type CountryRow } from '../lib/countryIndex';
-import { buildFuzzyIndex, didYouMean, fuzzySearch, matchTier } from '../lib/searchRank';
+import { buildFuzzyIndex, didYouMean, fuzzySearch, aliasTier, matchTier } from '../lib/searchRank';
 import { yearLabel } from '../lib/panel';
 
 interface SearchBoxProps {
@@ -14,7 +14,8 @@ interface SearchBoxProps {
   events: TimelineEvent[];
   fauna: Fauna[];
   onPickBattle: (battle: Battle) => void;
-  onPickSite: (site: AncientSite) => void;
+  /** `viaAlias`: found by another name ("Atlantis"), not by its own. */
+  onPickSite: (site: AncientSite, viaAlias?: boolean) => void;
   onPickEra: (era: Era) => void;
   onPickEvent: (event: TimelineEvent) => void;
   onPickFauna: (fauna: Fauna) => void;
@@ -77,6 +78,8 @@ interface Result {
   run: () => void;
   /** Where it is, shown only to tell apart two rows that would read the same. */
   at?: { lat: number; lon: number };
+  /** Matched by another name: the sub says which, on its own line. */
+  alias?: boolean;
   /** A spelling suggestion: picking it fills the box instead of closing it. */
   keepOpen?: boolean;
 }
@@ -135,7 +138,7 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
     if (!searching) return [];
     const all = [
       ...indexRows.map((r) => r.name), ...events.map((e) => e.name), ...battles.map((b) => b.name),
-      ...sites.map((x) => x.name), ...ERAS.map((e) => e.name), ...fauna.map((x) => x.name),
+      ...sites.flatMap((x) => [x.name, ...(x.aliases ?? [])]), ...ERAS.map((e) => e.name), ...fauna.map((x) => x.name),
       ...(countries?.rows.map((c) => c.name) ?? []),
     ];
     const seen = new Set<string>();
@@ -229,6 +232,20 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
       }
     }
 
+    // A site known by another name: "Atlantis" -> the Richat Structure, before
+    // everything that merely has the word in its title.
+    const pushSite = (s: AncientSite, viaAlias = false) => {
+      taken.add(norm(s.name));
+      // Say WHY it matched: "Plato's Atlantis (imagined)", not just a date.
+      const alias = viaAlias && !!s.aliasLabel;
+      const sub = alias ? `${s.aliasLabel} · c. ${yearLabel(s.builtYear)}` : s.builtYearLabel;
+      out.push({ key: `s-${s.id}`, label: s.name, sub, alias, badge: '🏛️ Site', run: () => onPickSite(s, viaAlias) });
+    };
+    const byAlias = (tier: number) =>
+      sites.filter((s) => !taken.has(norm(s.name)) && !fold(s.name).includes(q) && aliasTier(s.aliases, q) === tier)
+        .forEach((s) => pushSite(s, true));
+    byAlias(0);
+
     for (const b of battles) {
       if (fold(b.name).includes(q)) {
         taken.add(norm(b.name));
@@ -236,11 +253,9 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
       }
     }
     for (const s of sites) {
-      if (fold(s.name).includes(q)) {
-        taken.add(norm(s.name));
-        out.push({ key: `s-${s.id}`, label: s.name, sub: s.builtYearLabel, badge: '🏛️ Site', run: () => onPickSite(s) });
-      }
+      if (fold(s.name).includes(q)) pushSite(s);
     }
+    byAlias(1);
     for (const e of ERAS) {
       if (fold(e.name).includes(q)) {
         out.push({ key: `e-${e.name}`, label: e.name, sub: e.kind === 'geological' ? 'Geological era' : 'Historical era', badge: 'Era', run: () => onPickEra(e) });
@@ -312,6 +327,11 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
         at: { lat: src.lat, lon: src.lon },
       });
     }
+
+    // Half-way through a longer alias ("plato"): after the best real names.
+    const aliasAt = out.length;
+    byAlias(2);
+    if (out.length > aliasAt) out.splice(Math.min(3, aliasAt), 0, ...out.splice(aliasAt));
 
     // The curated video layer. Matched on title AND channel, so "a history of
     // peoples" finds everything from that channel, not just one film.
@@ -402,23 +422,24 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
       {open && (
         <ul className="search-results" id="chronos-search-results" role="listbox">
           {results.map((r, i) => (
-            <li key={r.key} role="option" id={`search-row-${i}`} aria-selected={i === active}>
-              <button tabIndex={-1} className={i === active ? 'active' : undefined} onMouseDown={() => pick(r)}>
+            <li key={r.key} className={r.alias ? 'search-alias' : undefined} role="option" id={`search-row-${i}`} aria-selected={i === active}>
+              {/* A plain box: the option is the control, and a button inside it would nest two (WCAG 4.1.2). */}
+              <div className={`search-row${i === active ? ' active' : ''}`} onMouseDown={() => pick(r)}>
                 <span className="search-badge">{r.badge}</span>
                 <span className="search-label">{r.label}</span>
                 <span className="search-sub">{r.sub}</span>
-              </button>
+              </div>
             </li>
           ))}
           {!indexReady && (
             <li className="search-pending" aria-live="polite">Still fetching the whole globe’s index — more results in a moment…</li>
           )}
           <li className="search-web" role="option" id={`search-row-${results.length}`} aria-selected={active === results.length}>
-            <button tabIndex={-1} className={active === results.length ? 'active' : undefined} onMouseDown={doWeb}>
+            <div className={`search-row${active === results.length ? ' active' : ''}`} onMouseDown={doWeb}>
               <span className="search-badge">🌐 Web</span>
               <span className="search-label">Look up “{q2}” online</span>
               <span className="search-sub">Wikidata · added live</span>
-            </button>
+            </div>
           </li>
         </ul>
       )}

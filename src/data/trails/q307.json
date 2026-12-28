@@ -1,0 +1,122 @@
+[
+  {
+    "year": 1564,
+    "lat": 43.7167,
+    "lon": 10.4,
+    "place": "Pisa",
+    "label": "Born on 15 February. His father Vincenzo was a musician who experimented with the pitch of strings.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1574,
+    "lat": 43.78,
+    "lon": 11.25,
+    "place": "Florence",
+    "label": "Joined his family in Florence at the age of ten.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1580,
+    "lat": 43.71,
+    "lon": 10.4,
+    "place": "Pisa",
+    "label": "Enrolled at the university to study medicine. Mathematics soon caught his interest, and he returned to teach it in 1589.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1592,
+    "lat": 45.41,
+    "lon": 11.89,
+    "place": "Padua",
+    "label": "Began teaching mathematics at the university. He stayed for 18 years and studied how objects move.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1609,
+    "lat": 45.44,
+    "lon": 12.33,
+    "place": "Venice",
+    "label": "On 25 August he showed one of his first telescopes to Venetian lawmakers. It made distant things look eight or nine times bigger.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1610,
+    "lat": 45.41,
+    "lon": 11.89,
+    "place": "Padua",
+    "label": "On 7 January he spotted what looked like three small stars near Jupiter. Over the following nights he worked out that they were moons circling the planet. There were four.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1610,
+    "lat": 43.78,
+    "lon": 11.25,
+    "place": "Florence",
+    "label": "Returned to Tuscany as chief mathematician and philosopher to the Medici family, led by Grand Duke Cosimo II.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Sidereus Nuncius",
+    "url": "https://en.wikipedia.org/wiki/Sidereus_Nuncius"
+  },
+  {
+    "year": 1616,
+    "lat": 41.89,
+    "lon": 12.51,
+    "place": "Rome",
+    "label": "Cardinal Bellarmine warned him against holding or defending the idea that Earth moves around the Sun.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo affair",
+    "url": "https://en.wikipedia.org/wiki/Galileo_affair"
+  },
+  {
+    "year": 1632,
+    "lat": 43.78,
+    "lon": 11.25,
+    "place": "Florence",
+    "label": "His Dialogue appeared here. Three speakers debate whether Earth stands still or moves around the Sun.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Dialogue Concerning the Two Chief World Systems",
+    "url": "https://en.wikipedia.org/wiki/Dialogue_Concerning_the_Two_Chief_World_Systems"
+  },
+  {
+    "year": 1633,
+    "lat": 41.89,
+    "lon": 12.51,
+    "place": "Rome",
+    "label": "On 22 June the Inquisition forced him to renounce his support for a moving Earth. His sentence was commuted to house arrest.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo affair",
+    "url": "https://en.wikipedia.org/wiki/Galileo_affair"
+  },
+  {
+    "year": 1633,
+    "lat": 43.32,
+    "lon": 11.33,
+    "place": "Siena",
+    "label": "Stayed with the friendly Archbishop Ascanio Piccolomini under house arrest. He was allowed home to Arcetri in 1634.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "year": 1642,
+    "lat": 43.75,
+    "lon": 11.25,
+    "place": "Arcetri, near Florence",
+    "label": "Died on 8 January, aged 77, still under house arrest. During that time he had written Two New Sciences, a book about motion and the strength of materials.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Galileo Galilei",
+    "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  }
+]

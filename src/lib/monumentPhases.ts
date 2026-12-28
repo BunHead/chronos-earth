@@ -6,6 +6,8 @@
 // through its life. Nottingham Castle is the showcase: Norman castle → royal
 // fortress → pulled down → ducal mansion → the 1831 fire → today's museum.
 
+import { DELUGE_STAGES } from './atlantisDeluge';
+
 export interface MonumentPhase {
   /** The phase begins in this (signed) calendar year. */
   fromYear: number;
@@ -662,17 +664,15 @@ const PHASES: Array<{ match: string; phases: MonumentPhase[] }> = [
     ],
   },
   {
-    // Atlantis, drowned "in a single day and night" — the phase bar steps through
-    // it. (A flagged hypothesis: the real Richat is a dry natural rock dome.)
+    // Atlantis, imagined: the same six stages the globe plays (atlantisDeluge.ts).
+    // The workshop viewer only raises one flat sea over the rings; the lake, the
+    // wave and the mud are on the globe. (The real Richat is a dry rock dome.)
     match: 'eye of the sahara',
-    phases: [
-      { fromYear: -9600, yearLabel: 'her height', label: 'Atlantis', model: 'rings', sea: 0.16,
-        note: 'The ringed city at her height — Poseidon’s temple at the heart, the harbour open to the sea, the mountains and their springs to the north.' },
-      { fromYear: -9599, yearLabel: 'the deluge', label: 'The deluge', model: 'rings', sea: 1.7,
-        note: '“In a single day and night of misfortune…” — the sea climbs, the streets flood, the outer rings vanish beneath the swell.' },
-      { fromYear: -9598, yearLabel: 'lost', label: 'Beneath the waves', model: 'rings', sea: 3.1,
-        note: '“…Atlantis disappeared into the depths of the sea.” Only the temple’s gilded finial still breaks the surface.' },
-    ],
+    phases: DELUGE_STAGES.map((s, i) => ({
+      fromYear: [-9600, -9599.5, -9599.25, -9599, -9598.75, -9598.5][i],
+      yearLabel: s.yearLabel, label: s.title, model: 'rings', note: s.text,
+      sea: [0.16, 0.2, 0.6, 1.7, 2.4, 3.1][i],
+    })),
   },
 ];
 

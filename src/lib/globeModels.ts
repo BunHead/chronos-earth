@@ -37,7 +37,8 @@ import MESO_TEMPLES from '../data/meso-temples.json';
 import { budgetTier } from './renderTier';
 import { isLite, lightModelName, preferSmallModels } from './liteMode';
 import { startMingWall, updateMingWall } from './mingWallLine';
-import { estuaryRibbon } from './atlantisVision';
+import { ATLANTIS_CENTRE, ATLANTIS_LOAD_M, ATLANTIS_REVEAL_M, chuteRibbons, estuaryRibbon, riverRibbons } from './atlantisVision';
+import { cityShader } from './atlantisCityShader';
 import { shareModel } from './shareModel';
 import { createModelLoadWatch, type LoadState, type ModelLoad, type ModelLoadWatch } from './modelLoadWatch';
 
@@ -46,6 +47,8 @@ const GLOBE_HEADING_CAL = 0;
 
 /** Models appear when the camera is nearer than this (metres). */
 const REVEAL_DISTANCE = 80_000;
+/** The parts of "Plato's Atlantis, imagined": shown only with the vision on. */
+const isVision = (p: Pick<Placement, 'model'>) => p.model === 'rings' || p.model === 'atlantis-falls';
 
 interface Placement {
   model: string;
@@ -551,8 +554,13 @@ const PLACEMENTS: Placement[] = [
   // PLATO'S ATLANTIS, IMAGINED — a flagged artistic reconstruction. It never
   // stands by default: the real Richat landform is the view. It shows only
   // while the visitor has the vision switched on in the Richat panel
-  // (setAtlantisVision), whatever the year; 9600 BCE is Plato's date.
-  { model: 'rings', title: 'Atlantis', lat: 21.124, lon: -11.396, builtYear: -9600 },
+  // (setAtlantisVision). While it is on, the timeline plays its destruction
+  // (9600 to 9598 BCE): lib/atlantisDeluge.ts, drawn by atlantisDelugeScene.ts.
+  // Seated on the middle of the inner ridge. The ground there is a 430 m knoll:
+  // sinkM puts the model's footing 40 m below the moats' water, which stands at
+  // the real basin floor (400 m). The falls' foot is 75 m below it.
+  { model: 'rings', title: 'Atlantis', ...ATLANTIS_CENTRE, builtYear: -9600, sinkM: 70 },
+  { model: 'atlantis-falls', title: 'Atlantis', ...ATLANTIS_CENTRE, builtYear: -9600, sinkM: 105 },
 ];
 
 const entities: Array<{ entity: Cesium.Entity; p: Placement }> = [];
@@ -607,7 +615,7 @@ function cameraNear(p: Placement): boolean {
     pos = Cesium.Cartesian3.fromDegrees(p.lon, p.lat);
     positionCache.set(p, pos);
   }
-  return Cesium.Cartesian3.distance(cam.positionWC, pos) < LOAD_DISTANCE;
+  return Cesium.Cartesian3.distance(cam.positionWC, pos) < (isVision(p) ? ATLANTIS_LOAD_M : LOAD_DISTANCE);
 }
 let lastShowSites = true;
 
@@ -746,7 +754,7 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
   };
   try {
     const widthM = fitFor(p.title, p.model).widthM;
-    // A landform-sized model (Atlantis, 2.5 km) carries its own ground; it
+    // A landform-sized model (over 1.5 km) carries its own ground; it
     // keeps its clamp unless given a ring of its own (Giza's baseRingM).
     if (p.baseRingM == null && widthM > 1500) {
       baseGround.set(id, null);
@@ -827,11 +835,11 @@ function seat(entity: Cesium.Entity, p: Placement): void {
   const model = p.model;
   const info = theManifest[fileFor(model)];
   if (!entity.model || !info?.footprint) return;
-  // The imagined Atlantis is built at TRUE scale (1 unit = 10 m), so it takes
+  // The imagined Atlantis is fitted to the Richat's own ridges, so it takes
   // no maker trim: the saved ×21.6 was for the old 2.5 km stylised rings.
   // An alternative model takes only its OWN trims (keyed by its own id), never
   // the ones the maker saved for the default model.
-  const t = p.model === 'rings' ? {} : transforms[transformKey(model, p.lat, p.lon)] ?? {};
+  const t = isVision(p) ? {} : transforms[transformKey(model, p.lat, p.lon)] ?? {};
   const { widthM, facingDeg } = fitFor(p.title, model);
   // A DRAPED Great Wall section hangs at an absolute height in its own frame,
   // built on this very terrain (lib/gwDrape.ts): no trim, no sink, no clamp.
@@ -969,7 +977,7 @@ function addPlacement(p: Placement): void {
       // and eclipse tint. Preserve both the granite colour and direct shading.
       // The four world icons take the same fill: pale marble and a cliff that
       // is in shade by noon went flat grey and near black without it.
-      customShader: p.model === 'opera-house-site' || SKY_FILL.has(p.model) ? new Cesium.CustomShader({
+      customShader: p.model === 'rings' ? cityShader() : p.model === 'opera-house-site' || SKY_FILL.has(p.model) ? new Cesium.CustomShader({
         fragmentShaderText: `
           void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
             material.emissive += 0.32 * material.diffuse;
@@ -977,7 +985,7 @@ function addPlacement(p: Placement): void {
         `,
       }) : undefined,
       heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-      distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, REVEAL_DISTANCE),
+      distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, isVision(p) ? ATLANTIS_REVEAL_M : REVEAL_DISTANCE),
       // Monuments sleep at night: glTF models carry their own light, so
       // when the Weather & Sky dial darkens the real globe they would
       // otherwise glow against black ground ("raised into the heavens" —
@@ -1200,29 +1208,55 @@ let atlantisVision = false;
 export function setAtlantisVision(on: boolean): void {
   if (on === atlantisVision) return;
   atlantisVision = on;
-  for (const { entity, p } of entities) if (p.model === 'rings') gate(entity, p);
-  showEstuary(on);
+  watersDry = false;
+  watersMud = 0;
+  for (const { entity, p } of entities) if (isVision(p)) gate(entity, p);
+  showWaters(on);
   theViewer?.scene.requestRender();
 }
-/** The estuary ribbon (our invention, not Plato's) — built on first use. */
-let estuary: Cesium.Entity[] = [];
-function showEstuary(on: boolean): void {
+/** The deluge's hold on the vision: 0-1 brown in the draped waters, and the
+ * northern rivers and falls dry once the lake that feeds them is empty. */
+let watersMud = 0;
+let watersDry = false;
+export function setAtlantisWaters(mud: number, dry: boolean): void {
+  watersMud = mud;
+  if (dry === watersDry) return;
+  watersDry = dry;
+  for (const { entity, p } of entities) if (p.model === 'atlantis-falls') gate(entity, p);
+  for (const e of northernWaters) e.show = atlantisVision && !dry;
+}
+/** The rivers and the outflow (our invention, not Plato's), built on first use. */
+let northernWaters: Cesium.Entity[] = [];
+let waters: Cesium.Entity[] = [];
+function showWaters(on: boolean): void {
   if (!theViewer) return;
-  if (on && !estuary.length) {
-    const water = Cesium.Color.fromCssColorString('#2b6f8c');
-    const margin = Cesium.Color.fromCssColorString('#7c8a58'); // damp, green banks
-    // Lite gets fewer lengths; either way a few KB, draped on the real terrain.
-    const segs = estuaryRibbon(budgetTier() === 'software' ? 5 : 10);
-    estuary = segs.map((g) => theViewer!.entities.add({
-      polygon: {
-        hierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(g.ring.flat())),
-        material: (g.band === 'water' ? water : margin).withAlpha(g.alpha),
-        classificationType: Cesium.ClassificationType.TERRAIN,
-        zIndex: g.band === 'water' ? 1 : 0,
-      },
-    }));
+  if (on && !waters.length) {
+    const look = {
+      margin: { colour: Cesium.Color.fromCssColorString('#7c8a58'), z: 0 }, // damp, green banks
+      water: { colour: Cesium.Color.fromCssColorString('#2b7f99'), z: 1 },
+      white: { colour: Cesium.Color.fromCssColorString('#eef8fa'), z: 2 },
+    };
+    const lite = budgetTier() === 'software';
+    // Lite gets fewer lengths and no margins on the rivers; either way a few KB
+    // of polygons, draped on the real terrain.
+    const rivers = [...riverRibbons(), ...chuteRibbons()].filter((g) => !lite || g.band !== 'margin');
+    const mud = Cesium.Color.fromCssColorString('#7a5c3a');
+    waters = [...rivers, ...estuaryRibbon(lite ? 6 : 12)].map((g) => {
+      const base = look[g.band].colour.withAlpha(g.alpha), to = mud.withAlpha(g.alpha);
+      return theViewer!.entities.add({
+        polygon: {
+          hierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(g.ring.flat())),
+          // A callback colour changes in place; a new material would rebuild the polygon.
+          material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(
+            (_, result) => Cesium.Color.lerp(base, to, watersMud, (result as Cesium.Color | undefined) ?? new Cesium.Color()), false)),
+          classificationType: Cesium.ClassificationType.TERRAIN,
+          zIndex: look[g.band].z,
+        },
+      });
+    });
+    northernWaters = waters.slice(0, rivers.length);
   }
-  for (const e of estuary) e.show = on;
+  for (const e of waters) e.show = on;
 }
 
 // Cesium ModelVisualizer accepts a completed async load by entity id alone.
@@ -1283,10 +1317,11 @@ function gate(entity: Cesium.Entity, p: Placement): void {
 }
 
 function resolveModel(entity: Cesium.Entity, p: Placement): void {
-  if (p.model === 'rings') {
-    // The vision is a toggle, never the default — and never a timeline event.
-    entity.show = atlantisVision && cameraNear(p);
-    if (!entity.model) return;
+  if (isVision(p)) {
+    // The vision is a toggle, never the default. The timeline only moves its
+    // destruction, and only while it is on (lib/atlantisDeluge.ts).
+    entity.show = atlantisVision && cameraNear(p) && !(watersDry && p.model === 'atlantis-falls');
+    if (!entity.model || p.model !== 'rings') return;
     // Phones / no-GPU machines get the light build (same plan, same footprint).
     const lite = budgetTier() === 'software' && theManifest['rings-lite']?.footprint;
     const uri = `./models/${lite ? 'rings-lite' : 'rings'}.glb`;
