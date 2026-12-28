@@ -19,6 +19,7 @@ test('each world icon describes its model, credits the map and passes axe', asyn
     ['Angkor Wat', 'five towers shaped like lotus buds'],
     ['Taj Mahal', '73 m high'],
     ['Al Khazneh', '25.3 m wide and 39.1 m high'],
+    ['Pont du Gard', '48.8 m high'],
   ]) {
     await page.getByRole('combobox', { name: /Search people/ }).fill(name);
     await page.locator('.search-results li').filter({ hasText: name }).filter({ hasText: /monument/i }).first().click();

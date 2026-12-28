@@ -108,6 +108,14 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               a straight crossing, not the wall's course.
             </li>
             <li>
+              <b>Louvre, Pont du Gard and older Tower Bridge and Tower of London models:</b>{' '}
+              representations. Their plans are{' '}
+              <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              (ODbL), the first two read from the{' '}
+              <a className="credit-link" href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              copy. Published sizes are from Wikipedia; the rest is judged by eye.
+            </li>
+            <li>
               <b>Peveril Castle (Castleton) model:</b> a representation. Its plan is{' '}
               <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
               (ODbL), read from the{' '}
