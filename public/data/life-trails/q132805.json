@@ -1,0 +1,53 @@
+{
+  "stops": [
+    {
+      "year": 1840,
+      "lat": 50.71083,
+      "lon": -2.43972,
+      "place": "Dorchester",
+      "label": "Born in Dorchester.",
+      "evidence": "Fact",
+      "source": "Wikidata · Thomas Hardy (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q132805&oldid=2589158852",
+      "category": "birth",
+      "placeQid": "Q503331"
+    },
+    {
+      "year": 1862,
+      "lat": 51.50722,
+      "lon": -0.1275,
+      "place": "London",
+      "label": "Travelled to London.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Thomas Hardy",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thomas_Hardy&oldid=1389423504",
+      "category": "travel",
+      "placeQid": "Q84"
+    },
+    {
+      "year": 1865,
+      "lat": 51.51194,
+      "lon": -0.11611,
+      "place": "King's College London",
+      "label": "Studied at King's College London.",
+      "evidence": "Fact",
+      "source": "Wikidata · Thomas Hardy (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q132805&oldid=2589158852",
+      "category": "education",
+      "placeQid": "Q245247"
+    },
+    {
+      "year": 1928,
+      "lat": 50.71083,
+      "lon": -2.43972,
+      "place": "Dorchester",
+      "label": "Died in Dorchester.",
+      "evidence": "Fact",
+      "source": "Wikidata · Thomas Hardy (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q132805&oldid=2589158852",
+      "category": "death",
+      "placeQid": "Q503331"
+    }
+  ],
+  "additionalPlaces": []
+}

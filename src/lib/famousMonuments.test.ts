@@ -34,11 +34,12 @@ describe('famous monuments', () => {
   });
 
   it('get a 3D model only where one is accurate', () => {
-    for (const id of ['cur-great-pyramid', 'cur-colosseum', 'cur-parthenon', 'cur-angkor-wat', 'cur-machu-picchu', 'cur-forbidden-city']) {
+    for (const id of ['cur-great-pyramid', 'cur-colosseum', 'cur-parthenon', 'cur-angkor-wat', 'cur-machu-picchu', 'cur-forbidden-city', 'cur-taj-mahal']) {
       expect(monumentModelForName(byId.get(id)!.name), id).not.toBeNull();
     }
+    // 'Petra' is the whole city, 1.3 km from the Treasury (which has its own pin and model).
     // No model in the fleet looks like these — and never the impact crater.
-    for (const id of ['cur-taj-mahal', 'cur-petra', 'cur-rapa-nui', 'cur-ahu-tongariki']) {
+    for (const id of ['cur-petra', 'cur-rapa-nui', 'cur-ahu-tongariki']) {
       expect(monumentModelForName(byId.get(id)!.name), id).toBeNull();
     }
   });

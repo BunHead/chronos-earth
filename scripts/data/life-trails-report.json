@@ -1,0 +1,2162 @@
+{
+  "thresholdKm": 160.9344,
+  "counts": {
+    "selected": 50,
+    "created": 35,
+    "within": 11,
+    "insufficient": 4,
+    "skipped": 0,
+    "error": 0
+  },
+  "people": [
+    {
+      "id": "q36359",
+      "name": "Hammurabi",
+      "wikidataId": "Q36359",
+      "status": "within",
+      "maxDistanceKm": 0,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": -1810,
+      "death": -1750,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q36359&oldid=2587055995",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Hammurabi&oldid=1390303562"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Babylonia",
+          "year": -1810,
+          "url": "https://www.wikidata.org/w/index.php?title=Q36359&oldid=2587055995"
+        },
+        {
+          "place": "Babylonia",
+          "year": -1750,
+          "url": "https://www.wikidata.org/w/index.php?title=Q36359&oldid=2587055995"
+        }
+      ]
+    },
+    {
+      "id": "q913",
+      "name": "Socrates",
+      "wikidataId": "Q913",
+      "status": "within",
+      "maxDistanceKm": 4,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": -470,
+      "death": -399,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q913&oldid=2588529001",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Socrates&oldid=1392848048"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Alopeke",
+          "year": -470,
+          "url": "https://www.wikidata.org/w/index.php?title=Q913&oldid=2588529001"
+        },
+        {
+          "place": "Classical Athens",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q913&oldid=2588529001"
+        },
+        {
+          "place": "Athens",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q913&oldid=2588529001"
+        },
+        {
+          "place": "Athens",
+          "year": -399,
+          "url": "https://www.wikidata.org/w/index.php?title=Q913&oldid=2588529001"
+        }
+      ]
+    },
+    {
+      "id": "q868",
+      "name": "Aristotle",
+      "wikidataId": "Q868",
+      "status": "created",
+      "maxDistanceKm": 290,
+      "birth": -384,
+      "death": -322,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q868&oldid=2588500498",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Aristotle&oldid=1392632791"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Athens",
+          "year": -348,
+          "excerpt": "Aristotle remained in Athens for nearly twenty years before leaving in 348/47 BC after Plato's death.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Aristotle&oldid=1392632791"
+        },
+        {
+          "place": "Pella",
+          "year": null,
+          "excerpt": "Alexander's education under the guardianship of Aristotle likely lasted for only a few years, as at around the age of sixteen he returned to Pella and was appointed regent of Macedon by his father Philip.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Aristotle&oldid=1392632791"
+        }
+      ],
+      "stopCount": 5,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 1
+    },
+    {
+      "id": "q8739",
+      "name": "Archimedes",
+      "wikidataId": "Q8739",
+      "status": "within",
+      "maxDistanceKm": 2,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": -287,
+      "death": -212,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8739&oldid=2588529457",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Archimedes&oldid=1392898732"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Syracuse",
+          "year": -287,
+          "url": "https://www.wikidata.org/w/index.php?title=Q8739&oldid=2588529457"
+        },
+        {
+          "place": "Syracuse",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q8739&oldid=2588529457"
+        },
+        {
+          "place": "Syracuse",
+          "year": -212,
+          "url": "https://www.wikidata.org/w/index.php?title=Q8739&oldid=2588529457"
+        }
+      ]
+    },
+    {
+      "id": "q9372",
+      "name": "Sima Qian",
+      "wikidataId": "Q9372",
+      "status": "created",
+      "uncertainOnly": true,
+      "maxDistanceKm": 762,
+      "birth": -145,
+      "death": -86,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q9372&oldid=2588685631",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Sima_Qian&oldid=1391721083"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Miluo River",
+          "year": null,
+          "excerpt": "He started his journey from the imperial capital, Chang'an (modern Xi'an), then went south across the Yangtze to Changsha Kingdom (modern Hunan), where he visited the Miluo River site where the Warring States–era poet Qu Yuan was traditionally said to have drowned himself.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sima_Qian&oldid=1391721083"
+        }
+      ],
+      "stopCount": 2,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 1
+    },
+    {
+      "id": "q8589",
+      "name": "Ashoka",
+      "wikidataId": "Q8589",
+      "status": "created",
+      "maxDistanceKm": 777,
+      "birth": -304,
+      "death": -232,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8589&oldid=2582086041",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Ashoka&oldid=1392107651"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Vidisha",
+          "year": null,
+          "excerpt": "According to the Sri Lankan tradition, Ashoka visited Vidisha, where he fell in love with a beautiful woman on his way to Ujjain.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Ashoka&oldid=1392107651"
+        },
+        {
+          "place": "Lumbini",
+          "year": null,
+          "excerpt": "Ashoka's Rummindei pillar inscription states that he visited Lumbini during his 21st regnal year.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Ashoka&oldid=1392107651"
+        }
+      ],
+      "stopCount": 2,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 2
+    },
+    {
+      "id": "q8018",
+      "name": "Augustine of Hippo",
+      "wikidataId": "Q8018",
+      "status": "created",
+      "maxDistanceKm": 1026,
+      "birth": 354,
+      "death": 430,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8018&oldid=2586954773",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Augustine_of_Hippo&oldid=1393223791"
+      },
+      "omitted": [
+        {
+          "place": "consecration",
+          "property": "P793",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Carthage",
+          "year": null,
+          "excerpt": "At the age of 17, through the generosity of his fellow citizen Romanianus, Augustine went to Carthage to continue his education in rhetoric, though it was above the financial means of his family.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Augustine_of_Hippo&oldid=1393223791"
+        },
+        {
+          "place": "Milan",
+          "year": null,
+          "excerpt": "Augustine arrived in Milan and visited Ambrose, having heard of his reputation as an orator.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Augustine_of_Hippo&oldid=1393223791"
+        }
+      ],
+      "stopCount": 2,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 2
+    },
+    {
+      "id": "q42063",
+      "name": "Xuanzang",
+      "wikidataId": "Q42063",
+      "status": "created",
+      "maxDistanceKm": 3881,
+      "birth": 602,
+      "death": 664,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q42063&oldid=2583071862",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Chang'an",
+          "year": null,
+          "excerpt": "At length, he came to Chang'an, then under the peaceful rule of Emperor Taizong of Tang, where Xuanzang developed the desire to visit India.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+        },
+        {
+          "place": "India",
+          "year": null,
+          "excerpt": "To Xuanzang, he entered India as he crossed the Black range and entered the country of Lampa.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+        },
+        {
+          "place": "Pushkalavati",
+          "year": null,
+          "excerpt": "Heading north towards Kashmir, he arrived in the city of Pushkalavati, with many holy Buddhist sites.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+        },
+        {
+          "place": "Rajgir",
+          "year": null,
+          "excerpt": "After crossing the Maha river, visiting many stupas, monasteries, Rishi Vyasa's hill, Vipula hill, Pippala Cave, Bamboo temple and other monuments, Xuanzang arrived in Rajagriha (present-day Rajgir) and Nalanda University.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+        },
+        {
+          "place": "Nalanda mahavihara",
+          "year": null,
+          "excerpt": "He stayed and studied at Nalanda.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+        },
+        {
+          "place": "Kamarupa",
+          "year": null,
+          "excerpt": "He visited Kamarupa (present-day Assam and northeastern India), Samatata, Tamralipti, Kalinga and other regions, which Xuanzang calls as \"domain of east India\".",
+          "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+        },
+        {
+          "place": "Multan",
+          "year": null,
+          "excerpt": "He continued travelling to Nasik, Ajanta, Malwa; from there he went to Mulasthana and Pravata before returning to Nalanda again.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+        },
+        {
+          "place": "People's Republic of China",
+          "year": null,
+          "excerpt": "Xuanzang returned to China with three copies of the Mahaprajnaparamita Sutra.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Xuanzang&oldid=1387769903"
+        }
+      ],
+      "stopCount": 2,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 8
+    },
+    {
+      "id": "q8011",
+      "name": "Avicenna",
+      "wikidataId": "Q8011",
+      "status": "created",
+      "maxDistanceKm": 1513,
+      "birth": 980,
+      "death": 1037,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8011&oldid=2577383756",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Avicenna&oldid=1393237167"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Ray",
+          "year": 1014,
+          "excerpt": "In c. 1014, Avicenna went to the city of Ray, where he entered into the service of the Buyid amir Majd al-Dawla () and his mother Sayyida Shirin, the de facto ruler of the realm.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Avicenna&oldid=1393237167"
+        },
+        {
+          "place": "Köneürgenç",
+          "year": null,
+          "excerpt": "Avicenna later moved to Gurganj, the capital of Khwarazm, which he reports that he did due to \"necessity\".",
+          "url": "https://en.wikipedia.org/w/index.php?title=Avicenna&oldid=1393237167"
+        }
+      ],
+      "stopCount": 3,
+      "wikipediaStops": 1,
+      "additionalPlaceCount": 5
+    },
+    {
+      "id": "q37594",
+      "name": "William the Conqueror",
+      "wikidataId": "Q37594",
+      "status": "created",
+      "maxDistanceKm": 641,
+      "birth": 1028,
+      "death": 1087,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q37594&oldid=2588563816",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+      },
+      "omitted": [
+        {
+          "place": "Norman conquest of England",
+          "property": "P607",
+          "reason": "Broad conflict does not identify a specific personal visit."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Normandy",
+          "year": 1047,
+          "excerpt": "In early 1047 Henry and William returned to Normandy and were victorious at the Battle of Val-ès-Dunes near Caen, although few details of the fighting are recorded.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "England",
+          "year": 1051,
+          "excerpt": "The Anglo-Saxon Chronicle, in the \"D\" version, states that William visited England in the later part of 1051, perhaps to secure confirmation of the succession, or perhaps to secure aid for his troubles in Normandy.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "Hastings",
+          "year": null,
+          "excerpt": "William then moved to Hastings, a few miles to the east, where he built a castle as a base of operations.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "Southwark",
+          "year": null,
+          "excerpt": "William then marched to Southwark, across the Thames from London, which he reached in late November.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "England",
+          "year": 1067,
+          "excerpt": "William returned to England in December 1067 and marched on Exeter, which he besieged.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "Exeter",
+          "year": 1067,
+          "excerpt": "William returned to England in December 1067 and marched on Exeter, which he besieged.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "York",
+          "year": null,
+          "excerpt": "Although William returned to York and built another castle, Edgar remained free, and in the autumn he joined up with King Sweyn.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "River Tees",
+          "year": null,
+          "excerpt": "He marched to the River Tees, ravaging the countryside as he went.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "England",
+          "year": 1073,
+          "excerpt": "William returned to England to release his army from service in 1073 but quickly returned to Normandy, where he spent all of 1074.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        },
+        {
+          "place": "England",
+          "year": 1075,
+          "excerpt": "William returned to England later in 1075 to deal with the Danish threat, leaving his wife Matilda in charge of Normandy.",
+          "url": "https://en.wikipedia.org/w/index.php?title=William_the_Conqueror&oldid=1393402736"
+        }
+      ],
+      "stopCount": 7,
+      "wikipediaStops": 4,
+      "additionalPlaceCount": 4
+    },
+    {
+      "id": "q70991",
+      "name": "Hildegard of Bingen",
+      "wikidataId": "Q70991",
+      "status": "within",
+      "maxDistanceKm": 28,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": 1098,
+      "death": 1179,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q70991&oldid=2589352697",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Hildegard_of_Bingen&oldid=1391717646"
+      },
+      "omitted": [
+        {
+          "place": "vision",
+          "property": "P793",
+          "reason": "No coordinates found."
+        }
+      ],
+      "recordedPlaces": [
+        {
+          "place": "Bermersheim vor der Höhe",
+          "year": 1098,
+          "url": "https://www.wikidata.org/w/index.php?title=Q70991&oldid=2589352697"
+        },
+        {
+          "place": "Disibodenberg",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q70991&oldid=2589352697"
+        },
+        {
+          "place": "Kloster Rupertsberg",
+          "year": 1179,
+          "url": "https://www.wikidata.org/w/index.php?title=Q70991&oldid=2589352697"
+        }
+      ]
+    },
+    {
+      "id": "q43347",
+      "name": "Rumi",
+      "wikidataId": "Q43347",
+      "status": "created",
+      "maxDistanceKm": 3173,
+      "birth": 1207,
+      "death": 1273,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q43347&oldid=2588716211",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Rumi&oldid=1392966648"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Samarkand",
+          "year": 1212,
+          "excerpt": "He lived and worked there until 1212, when Rumi was aged around five and the family moved to Samarkand.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Rumi&oldid=1392966648"
+        },
+        {
+          "place": "Damascus",
+          "year": null,
+          "excerpt": "During this period, Rumi also travelled to Damascus and is said to have spent four years there.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Rumi&oldid=1392966648"
+        }
+      ],
+      "stopCount": 3,
+      "wikipediaStops": 1,
+      "additionalPlaceCount": 1
+    },
+    {
+      "id": "q9294",
+      "name": "Ibn Khaldun",
+      "wikidataId": "Q9294",
+      "status": "created",
+      "maxDistanceKm": 2088,
+      "birth": 1332,
+      "death": 1406,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q9294&oldid=2588685422",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Ibn_Khaldun&oldid=1390960995"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Egypt",
+          "year": null,
+          "excerpt": "Fischel divides his life into the period he lived in the Maghreb (birth to fifty years) and the period he lived in Egypt.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Ibn_Khaldun&oldid=1390960995"
+        },
+        {
+          "place": "Cairo",
+          "year": 1380,
+          "excerpt": "The same entry notes that he later arrived in Cairo in Shaʿbān 782 AH/1380 CE.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Ibn_Khaldun&oldid=1390960995"
+        }
+      ],
+      "stopCount": 2,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 1
+    },
+    {
+      "id": "q1067",
+      "name": "Dante Alighieri",
+      "wikidataId": "Q1067",
+      "status": "created",
+      "maxDistanceKm": 1286,
+      "birth": 1265,
+      "death": 1321,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=1392716713"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Oxford",
+          "year": null,
+          "excerpt": "Some speculative sources claim he visited Paris between 1308 and 1310, and other sources even less trustworthy say he went to Oxford; these claims, first made in Giovanni Boccaccio's book on Dante several decades after his death, seem inspired by readers who were impressed with the poet's wide learning and erudition.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=1392716713"
+        }
+      ],
+      "stopCount": 6,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 8
+    },
+    {
+      "id": "q37682",
+      "name": "Sejong the Great",
+      "wikidataId": "Q37682",
+      "status": "within",
+      "maxDistanceKm": 1,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": 1397,
+      "death": 1450,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q37682&oldid=2585209458",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Sejong_the_Great&oldid=1386303076"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Tongin-dong",
+          "year": 1397,
+          "url": "https://www.wikidata.org/w/index.php?title=Q37682&oldid=2585209458"
+        },
+        {
+          "place": "Geunjeongjeon",
+          "year": 1418,
+          "url": "https://www.wikidata.org/w/index.php?title=Q37682&oldid=2585209458"
+        }
+      ]
+    },
+    {
+      "id": "q5592",
+      "name": "Michelangelo",
+      "wikidataId": "Q5592",
+      "status": "created",
+      "maxDistanceKm": 202,
+      "birth": 1475,
+      "death": 1564,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q5592&oldid=2587475497",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Michelangelo&oldid=1389956828"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Platonic Academy",
+          "year": 1490,
+          "excerpt": "From 1490 to 1492, Michelangelo attended the Platonic Academy, a Humanist academy founded by the Medicis.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Michelangelo&oldid=1389956828"
+        }
+      ],
+      "stopCount": 16,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 0
+    },
+    {
+      "id": "q213758",
+      "name": "Pachacuti",
+      "wikidataId": "Q213758",
+      "status": "within",
+      "maxDistanceKm": 0,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": 1391,
+      "death": 1471,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q213758&oldid=2583562630",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Pachacuti&oldid=1391450730"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Cusco",
+          "year": 1391,
+          "url": "https://www.wikidata.org/w/index.php?title=Q213758&oldid=2583562630"
+        },
+        {
+          "place": "Cusco",
+          "year": 1471,
+          "url": "https://www.wikidata.org/w/index.php?title=Q213758&oldid=2583562630"
+        }
+      ]
+    },
+    {
+      "id": "q8597",
+      "name": "Akbar",
+      "wikidataId": "Q8597",
+      "status": "created",
+      "maxDistanceKm": 822,
+      "birth": 1542,
+      "death": 1605,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8597&oldid=2588335607",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Ahmedabad",
+          "year": null,
+          "excerpt": "Akbar crossed Rajputana and reached Ahmedabad in 11 days—a journey that normally took six weeks.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958"
+        },
+        {
+          "place": "India",
+          "year": null,
+          "excerpt": "Akbar left Kabul in the hands of his sister, Bakht-un-Nissa Begum, and returned to India.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958"
+        },
+        {
+          "place": "Lahore",
+          "year": null,
+          "excerpt": "While Akbar was in Lahore dealing with the Uzbeks, he sought to subjugate the Indus valley to secure the frontier provinces.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958"
+        },
+        {
+          "place": "Punjab",
+          "year": null,
+          "excerpt": "When Akbar was in Punjab, 200 miles away from the Ganges, water was sealed in large jars and transported to him.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Akbar&oldid=1389165958"
+        }
+      ],
+      "stopCount": 2,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 4
+    },
+    {
+      "id": "q5676",
+      "name": "Matsuo Bashō",
+      "wikidataId": "Q5676",
+      "status": "created",
+      "maxDistanceKm": 347,
+      "birth": 1644,
+      "death": 1694,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q5676&oldid=2588333836",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940"
+      },
+      "omitted": [
+        {
+          "place": "Sengin",
+          "property": "P108",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Edo",
+          "year": 1685,
+          "excerpt": "Bashō returned to Edo in the summer of 1685, taking time along the way to write more hokku and comment on his own life:",
+          "url": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940"
+        },
+        {
+          "place": "Tsuru",
+          "year": null,
+          "excerpt": "He then traveled to Yamura, to stay with a friend.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940"
+        },
+        {
+          "place": "Ueno",
+          "year": null,
+          "excerpt": "In the autumn of 1687 he journeyed to the countryside for moon watching, and made a longer trip in 1688 when he returned to Ueno to celebrate the Lunar New Year.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940"
+        },
+        {
+          "place": "Ōgaki-shi",
+          "year": null,
+          "excerpt": "By the time Bashō reached Ōgaki, Gifu Prefecture, he had completed the log of his journey.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Matsuo_Bash%C5%8D&oldid=1393032940"
+        }
+      ],
+      "stopCount": 3,
+      "wikipediaStops": 1,
+      "additionalPlaceCount": 5
+    },
+    {
+      "id": "q41264",
+      "name": "Johannes Vermeer",
+      "wikidataId": "Q41264",
+      "status": "within",
+      "maxDistanceKm": 53,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": 1632,
+      "death": 1675,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q41264&oldid=2588712596",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Johannes_Vermeer&oldid=1392406071"
+      },
+      "omitted": [
+        {
+          "place": "funeral",
+          "property": "P793",
+          "reason": "No coordinates found."
+        }
+      ],
+      "recordedPlaces": [
+        {
+          "place": "Delft",
+          "year": 1632,
+          "url": "https://www.wikidata.org/w/index.php?title=Q41264&oldid=2588712596"
+        },
+        {
+          "place": "Delft",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q41264&oldid=2588712596"
+        },
+        {
+          "place": "Delft",
+          "year": 1653,
+          "url": "https://www.wikidata.org/w/index.php?title=Q41264&oldid=2588712596"
+        },
+        {
+          "place": "Amsterdam",
+          "year": null,
+          "url": "https://en.wikipedia.org/w/index.php?title=Johannes_Vermeer&oldid=1392406071"
+        },
+        {
+          "place": "Delft",
+          "year": 1675,
+          "url": "https://www.wikidata.org/w/index.php?title=Q41264&oldid=2588712596"
+        }
+      ]
+    },
+    {
+      "id": "q9312",
+      "name": "Immanuel Kant",
+      "wikidataId": "Q9312",
+      "status": "within",
+      "maxDistanceKm": 1,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": 1724,
+      "death": 1804,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q9312&oldid=2588685461",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Immanuel_Kant&oldid=1393013603"
+      },
+      "omitted": [
+        {
+          "place": "Königsberg",
+          "property": "P551",
+          "reason": "Recorded date is outside the recorded lifetime."
+        }
+      ],
+      "recordedPlaces": [
+        {
+          "place": "Königsberg",
+          "year": 1724,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9312&oldid=2588685461"
+        },
+        {
+          "place": "University of Königsberg",
+          "year": 1740,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9312&oldid=2588685461"
+        },
+        {
+          "place": "Collegium Fridericianum",
+          "year": 1732,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9312&oldid=2588685461"
+        },
+        {
+          "place": "University of Königsberg",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9312&oldid=2588685461"
+        },
+        {
+          "place": "Königsberg",
+          "year": 1804,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9312&oldid=2588685461"
+        }
+      ]
+    },
+    {
+      "id": "q254",
+      "name": "Wolfgang Amadeus Mozart",
+      "wikidataId": "Q254",
+      "status": "created",
+      "maxDistanceKm": 799,
+      "birth": 1756,
+      "death": 1791,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q254&oldid=2589021155",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+      },
+      "omitted": [
+        {
+          "place": "Count Hieronymus von Colloredo",
+          "property": "P108",
+          "reason": "No coordinates found."
+        },
+        {
+          "place": "Joseph II, Holy Roman Emperor",
+          "property": "P108",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Salzburg",
+          "year": 1779,
+          "excerpt": "Mozart finally returned to Salzburg on 15 January 1779 and took up his new appointment, but his discontent with Salzburg remained undiminished.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+        },
+        {
+          "place": "Vienna",
+          "year": 1781,
+          "excerpt": "While he was visiting Vienna in 1781, Mozart's quarrels with his Salzburg employers came to a head and he was dismissed.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+        },
+        {
+          "place": "Vienna",
+          "year": 1767,
+          "excerpt": "The family again went to Vienna in late 1767, where both Wolfgang and Nannerl caught smallpox during an outbreak, though they quickly recovered.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+        },
+        {
+          "place": "Italy",
+          "year": null,
+          "excerpt": "After one year in Salzburg, Leopold and Wolfgang set off for Italy, leaving Anna Maria and Nannerl at home.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+        },
+        {
+          "place": "Paris",
+          "year": 1778,
+          "excerpt": "There were prospects of employment in Mannheim, but they came to nothing, and Mozart left for Paris on 14 March 1778 to continue his search.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+        },
+        {
+          "place": "Augsburg",
+          "year": 1777,
+          "excerpt": "In 1777, when Mozart was visiting Augsburg on his long job-hunting tour, he was deeply impressed by Johann Andreas Stein's pianos and shared his admiration in detailed letter to his father.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+        },
+        {
+          "place": "Vienna",
+          "year": 1783,
+          "excerpt": "To this end, in 1783 when he was living in Vienna, Mozart purchased a fortepiano by Anton Walter, a leading builder, which he played frequently in concerts at various venues in the city.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Wolfgang_Amadeus_Mozart&oldid=1393134574"
+        }
+      ],
+      "stopCount": 6,
+      "wikipediaStops": 4,
+      "additionalPlaceCount": 2
+    },
+    {
+      "id": "q8605",
+      "name": "Simón Bolívar",
+      "wikidataId": "Q8605",
+      "status": "created",
+      "maxDistanceKm": 7618,
+      "birth": 1783,
+      "death": 1830,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8605&oldid=2588684625",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+      },
+      "omitted": [
+        {
+          "place": "Spanish American wars of independence",
+          "property": "P607",
+          "reason": "Broad conflict does not identify a specific personal visit."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Spain",
+          "year": 1803,
+          "excerpt": "Bolívar arrived in Spain in December 1803, then traveled to Madrid to console his father-in-law.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Venezuela",
+          "year": 1807,
+          "excerpt": "In 1807, Bolívar returned to Venezuela and promoted Venezuelan independence to other wealthy creoles.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Santoña",
+          "year": 1799,
+          "excerpt": "He arrived in Santoña, on the northern coast of Spain, in May 1799.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Madrid",
+          "year": null,
+          "excerpt": "A little over a week later, he arrived in Madrid and joined Esteban, who found Bolívar to be \"very ignorant\".",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Bilbao",
+          "year": 1801,
+          "excerpt": "After Uztáriz left Madrid for a government assignment in Teruel in 1801, Bolívar himself left for Bilbao and remained there when the del Toros returned to the capital in August 1801.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Paris",
+          "year": 1802,
+          "excerpt": "Early in 1802, Bolívar traveled to Paris while he awaited permission to return to Madrid, which was granted in April.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Paris",
+          "year": 1806,
+          "excerpt": "By April 1806, Bolívar had returned to Paris and desired passage to Venezuela, where revolutionary Francisco de Miranda had just attempted an invasion with American volunteers.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Charleston",
+          "year": 1807,
+          "excerpt": "Bolívar arrived in Charleston, South Carolina, in January 1807, and from there traveled to Washington, D.C., Philadelphia, New York City, and Boston.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Philadelphia",
+          "year": null,
+          "excerpt": "Bolívar then returned to Philadelphia and sailed for Venezuela, where he arrived in June 1807.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Venezuela",
+          "year": 1810,
+          "excerpt": "On 22 September 1810, Bolívar left for Venezuela while López and Bello remained in London as diplomats, and arrived in La Guaira on 5 December.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "England",
+          "year": null,
+          "excerpt": "While Bolívar was in England, the Supreme Junta passed liberal economic reforms and began to hold elections for representatives to a congress to be held in Caracas.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Puerto Cabello",
+          "year": 1812,
+          "excerpt": "Bolívar arrived at Puerto Cabello on 4 May 1812.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Barcelona",
+          "year": 1814,
+          "excerpt": "He arrived in Barcelona on 2 August, but following another defeat at the Battle of Aragua de Barcelona on 17 August 1814, he moved to Cumaná.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Cumaná",
+          "year": 1814,
+          "excerpt": "He arrived in Barcelona on 2 August, but following another defeat at the Battle of Aragua de Barcelona on 17 August 1814, he moved to Cumaná.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Kingston",
+          "year": 1815,
+          "excerpt": "Bolívar arrived in Kingston, Jamaica, on 14 May 1815 and, as in his earlier exile on Curaçao, ruminated on the fall of the Venezuelan and New Granadan republics.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Haiti",
+          "year": null,
+          "excerpt": "Bolívar returned to Haiti by early September, where Pétion again agreed to assist him.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Casanare Province",
+          "year": 1819,
+          "excerpt": "Bolívar entered Casanare Province with his army on 4 June 1819, then met up with Santander at Tame, Arauca, on 11 June.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Bogotá",
+          "year": 1826,
+          "excerpt": "Bolívar arrived in Bogotá on 14 November 1826.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Guayaquil",
+          "year": 1826,
+          "excerpt": "Bolívar arrived in Guayaquil on 13 September 1826 and heard complaints against Santander's governance from the people of Guayaquil and Quito, who declared him their dictator.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Lima",
+          "year": null,
+          "excerpt": "When Bolívar arrived in Lima, Peru's capital, on 1 September, Peru was split between two rival presidents, José de la Riva Agüero and José Bernardo de Tagle, and the Royalists under the Viceroy of Peru, José de la Serna.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Potosí",
+          "year": null,
+          "excerpt": "Bolívar arrived in Potosí on 5 October and met with two Argentine agents, Carlos María de Alvear and José Miguel Díaz Vélez, who tried without success to convince him to intervene in the Cisplatine War against the Empire of Brazil.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        },
+        {
+          "place": "Bogotá",
+          "year": 1830,
+          "excerpt": "On 15 January 1830, Bolívar arrived in Bogotá and on 20 January the Admirable Congress convened in the city.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sim%C3%B3n_Bol%C3%ADvar&oldid=1393395583"
+        }
+      ],
+      "stopCount": 18,
+      "wikipediaStops": 16,
+      "additionalPlaceCount": 8
+    },
+    {
+      "id": "q214910",
+      "name": "Kamehameha I",
+      "wikidataId": "Q214910",
+      "status": "created",
+      "maxDistanceKm": 260,
+      "birth": 1800,
+      "death": 1819,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q214910&oldid=2580895307",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Kamehameha_I&oldid=1386783389"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Oahu",
+          "year": null,
+          "excerpt": "He moved on to the island of Oʻahu, landing his troops at Waiʻalae and Waikīkī.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Kamehameha_I&oldid=1386783389"
+        },
+        {
+          "place": "Hawaii",
+          "year": null,
+          "excerpt": "He returned to Hawaii to pacify the rebellion of Nāmakehā (brother of Kaʻiana) in Hilo and ruled from Hawaii for the next six years as he consolidated his conquests and prepared for a second invasion of Kauaʻi.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Kamehameha_I&oldid=1386783389"
+        }
+      ],
+      "stopCount": 2,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 2
+    },
+    {
+      "id": "q4441",
+      "name": "Emily Dickinson",
+      "wikidataId": "Q4441",
+      "status": "within",
+      "maxDistanceKm": 28,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": 1830,
+      "death": 1886,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q4441&oldid=2584475017",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Emily_Dickinson&oldid=1391913359"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Amherst",
+          "year": 1830,
+          "url": "https://www.wikidata.org/w/index.php?title=Q4441&oldid=2584475017"
+        },
+        {
+          "place": "Amherst",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q4441&oldid=2584475017"
+        },
+        {
+          "place": "South Hadley",
+          "year": 1847,
+          "url": "https://www.wikidata.org/w/index.php?title=Q4441&oldid=2584475017"
+        },
+        {
+          "place": "Mount Holyoke College",
+          "year": 1847,
+          "url": "https://www.wikidata.org/w/index.php?title=Q4441&oldid=2584475017"
+        },
+        {
+          "place": "Amherst Academy",
+          "year": 1840,
+          "url": "https://www.wikidata.org/w/index.php?title=Q4441&oldid=2584475017"
+        },
+        {
+          "place": "Wilbraham & Monson Academy",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q4441&oldid=2584475017"
+        },
+        {
+          "place": "Amherst",
+          "year": 1886,
+          "url": "https://www.wikidata.org/w/index.php?title=Q4441&oldid=2584475017"
+        }
+      ]
+    },
+    {
+      "id": "q37970",
+      "name": "Gregor Mendel",
+      "wikidataId": "Q37970",
+      "status": "created",
+      "maxDistanceKm": 1286,
+      "birth": 1822,
+      "death": 1884,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q37970&oldid=2584493953",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Gregor_Mendel&oldid=1390259380"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "University of Vienna",
+          "year": 1851,
+          "excerpt": "In 1851, he was sent to the University of Vienna to study under the sponsorship of Abbot Cyril František Napp so that he could get a more formal education.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Gregor_Mendel&oldid=1390259380"
+        },
+        {
+          "place": "1862 International Exhibition",
+          "year": 1862,
+          "excerpt": "In the summer of 1862, he joined an organised group tour to Paris and London, where he visited the International Exhibition and major scientific sites, a trip that may have influenced the final stage of his hybridisation research.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Gregor_Mendel&oldid=1390259380"
+        }
+      ],
+      "stopCount": 4,
+      "wikipediaStops": 2,
+      "additionalPlaceCount": 2
+    },
+    {
+      "id": "q6512",
+      "name": "Søren Kierkegaard",
+      "wikidataId": "Q6512",
+      "status": "created",
+      "maxDistanceKm": 355,
+      "birth": 1813,
+      "death": 1855,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q6512&oldid=2587115099",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=S%C3%B8ren_Kierkegaard&oldid=1392383885"
+      },
+      "wikipediaEvidence": [],
+      "stopCount": 2,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 2
+    },
+    {
+      "id": "q215562",
+      "name": "Frederick Douglass",
+      "wikidataId": "Q215562",
+      "status": "created",
+      "maxDistanceKm": 527,
+      "birth": 1818,
+      "death": 1895,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q215562&oldid=2580710736",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Frederick_Douglass&oldid=1393351255"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Havre de Grace",
+          "year": null,
+          "excerpt": "Douglass reached Havre de Grace, Maryland, in Harford County, in the northeast corner of the state, along the southwest shore of the Susquehanna River, which flowed into the Chesapeake Bay.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Frederick_Douglass&oldid=1393351255"
+        },
+        {
+          "place": "New Bedford",
+          "year": null,
+          "excerpt": "Frederick Douglass and Anna Murray Douglass settled in New Bedford, Massachusetts (an abolitionist center, full of former enslaved people), in 1838, moving to Lynn, Massachusetts, in 1841.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Frederick_Douglass&oldid=1393351255"
+        },
+        {
+          "place": "United States",
+          "year": 1847,
+          "excerpt": "Many supporters tried to encourage Douglass to remain in England but, with his wife still in Massachusetts and three million of his black brethren in bondage in the United States, he returned to America in the spring of 1847, soon after the death of Daniel O'Connell.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Frederick_Douglass&oldid=1393351255"
+        }
+      ],
+      "stopCount": 3,
+      "wikipediaStops": 1,
+      "additionalPlaceCount": 3
+    },
+    {
+      "id": "q5582",
+      "name": "Vincent van Gogh",
+      "wikidataId": "Q5582",
+      "status": "created",
+      "maxDistanceKm": 892,
+      "birth": 1853,
+      "death": 1890,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q5582&oldid=2588680693",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Vincent_van_Gogh&oldid=1392981341"
+      },
+      "omitted": [
+        {
+          "place": "Goupil & Cie",
+          "property": "P108",
+          "reason": "No coordinates found."
+        },
+        {
+          "place": "self-injury",
+          "property": "P793",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "England",
+          "year": 1876,
+          "excerpt": "In April 1876, he returned to England to take unpaid work as a supply teacher in a small boarding school in Ramsgate.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Vincent_van_Gogh&oldid=1392981341"
+        },
+        {
+          "place": "Drenthe",
+          "year": 1883,
+          "excerpt": "In September 1883, Van Gogh moved to Drenthe in the northern Netherlands.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Vincent_van_Gogh&oldid=1392981341"
+        },
+        {
+          "place": "Asnières-sur-Seine",
+          "year": null,
+          "excerpt": "At the end of 1886 Theo found living with Vincent to be \"almost unbearable.\" By early 1887, they were again at peace, and Vincent had moved to Asnières, a northwestern suburb of Paris, where he got to know Signac.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Vincent_van_Gogh&oldid=1392981341"
+        },
+        {
+          "place": "Les Saintes-Maries-de-la-Mer",
+          "year": null,
+          "excerpt": "When he visited Saintes-Maries-de-la-Mer in June, he gave lessons to a Zouave second lieutenant – Paul-Eugène Milliet – and painted boats on the sea and the village.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Vincent_van_Gogh&oldid=1392981341"
+        }
+      ],
+      "stopCount": 25,
+      "wikipediaStops": 2,
+      "additionalPlaceCount": 4
+    },
+    {
+      "id": "q7241",
+      "name": "Rabindranath Tagore",
+      "wikidataId": "Q7241",
+      "status": "created",
+      "maxDistanceKm": 7963,
+      "birth": 1861,
+      "death": 1941,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q7241&oldid=2589182652",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Rabindranath_Tagore&oldid=1393537841"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Bengal",
+          "year": 1880,
+          "excerpt": "In 1880, he returned to Bengal degree-less, resolving to reconcile European novelty with Brahmo traditions, taking the best from each.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Rabindranath_Tagore&oldid=1393537841"
+        },
+        {
+          "place": "Santiniketan",
+          "year": 1901,
+          "excerpt": "In 1901 Tagore moved to Santiniketan to found an ashram with a marble-floored prayer hall—The Mandir—an experimental school, groves of trees, gardens, a library.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Rabindranath_Tagore&oldid=1393537841"
+        },
+        {
+          "place": "Mexico",
+          "year": null,
+          "excerpt": "He travelled to Mexico.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Rabindranath_Tagore&oldid=1393537841"
+        },
+        {
+          "place": "Naples",
+          "year": 1926,
+          "excerpt": "In May 1926 Tagore reached Naples; the next day he met Mussolini in Rome.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Rabindranath_Tagore&oldid=1393537841"
+        },
+        {
+          "place": "Hungary",
+          "year": 1926,
+          "excerpt": "On 1 November 1926 Tagore arrived in Hungary and spent some time on the shore of Lake Balaton in the city of Balatonfüred, recovering from heart problems at a sanitarium.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Rabindranath_Tagore&oldid=1393537841"
+        }
+      ],
+      "stopCount": 6,
+      "wikipediaStops": 4,
+      "additionalPlaceCount": 3
+    },
+    {
+      "id": "q1001",
+      "name": "Mahatma Gandhi",
+      "wikidataId": "Q1001",
+      "status": "created",
+      "maxDistanceKm": 6752,
+      "birth": 1869,
+      "death": 1948,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Mahatma_Gandhi&oldid=1391562654"
+      },
+      "omitted": [
+        {
+          "place": "Salt March",
+          "property": "P607",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Samaldas Arts College",
+          "year": 1888,
+          "excerpt": "In January 1888, he enrolled at Samaldas College in Bhavnagar State, then the sole degree-granting institution of higher education in the region.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Mahatma_Gandhi&oldid=1391562654"
+        },
+        {
+          "place": "India",
+          "year": 1915,
+          "excerpt": "In 1915, aged 45, he returned to India and soon set about organising peasants, farmers, and urban labourers to protest against discrimination and excessive land tax.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Mahatma_Gandhi&oldid=1391562654"
+        },
+        {
+          "place": "India",
+          "year": 1902,
+          "excerpt": "During this time Gandhi briefly returned to India in 1902 to mobilise support for the welfare of Indians in South Africa.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Mahatma_Gandhi&oldid=1391562654"
+        }
+      ],
+      "stopCount": 11,
+      "wikipediaStops": 2,
+      "additionalPlaceCount": 0
+    },
+    {
+      "id": "q8573",
+      "name": "Sun Yat-sen",
+      "wikidataId": "Q8573",
+      "status": "created",
+      "maxDistanceKm": 11129,
+      "birth": 1866,
+      "death": 1925,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8573&oldid=2588335570",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655"
+      },
+      "omitted": [
+        {
+          "place": "Boji Medical College",
+          "property": "P69",
+          "reason": "No coordinates found."
+        },
+        {
+          "place": "Xinhai Revolution",
+          "property": "P607",
+          "reason": "Broad conflict does not identify a specific personal visit."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Honolulu",
+          "year": null,
+          "excerpt": "After finishing primary education and meeting childhood friend Lu Haodong, he moved to Honolulu in the Kingdom of Hawaii, where he lived a comfortable life of modest wealth supported by his elder brother Sun Mei.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655"
+        },
+        {
+          "place": "Tianjin",
+          "year": null,
+          "excerpt": "He traveled to Tianjin to personally present the petition to Li but was not granted an audience.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655"
+        },
+        {
+          "place": "Yokohama",
+          "year": 1897,
+          "excerpt": "He arrived in Yokohama on 16 August 1897 and met with the Japanese philosopher Tōten Miyazaki.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655"
+        },
+        {
+          "place": "People's Republic of China",
+          "year": null,
+          "excerpt": "On 12 October, when Sun learned of the successful rebellion against the Qing emperor from press reports, he returned to China from the United States and was accompanied by his closest foreign advisor, the American \"General\" Homer Lea, an adventurer whom Sun had met in London when they attempted to arrange British financing for the future Chinese republic.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen&oldid=1393500655"
+        }
+      ],
+      "stopCount": 8,
+      "wikipediaStops": 1,
+      "additionalPlaceCount": 6
+    },
+    {
+      "id": "q905",
+      "name": "Franz Kafka",
+      "wikidataId": "Q905",
+      "status": "created",
+      "maxDistanceKm": 641,
+      "birth": 1883,
+      "death": 1924,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q905&oldid=2588758740",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Franz_Kafka&oldid=1392899174"
+      },
+      "omitted": [
+        {
+          "place": "philosophy faculty of the German university of Prague",
+          "property": "P69",
+          "reason": "No coordinates found."
+        },
+        {
+          "place": "Faculty of Law, German University in Prague",
+          "property": "P69",
+          "reason": "No coordinates found."
+        },
+        {
+          "place": "Assicurazioni Generali",
+          "property": "P108",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Berlin",
+          "year": null,
+          "excerpt": "Kafka finished none of his full-length novels and burned around 90 percent of his work, much of it during the period he lived in Berlin with Diamant, who helped him burn the drafts.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Franz_Kafka&oldid=1392899174"
+        }
+      ],
+      "stopCount": 3,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 3
+    },
+    {
+      "id": "q7251",
+      "name": "Alan Turing",
+      "wikidataId": "Q7251",
+      "status": "created",
+      "maxDistanceKm": 5634,
+      "birth": 1912,
+      "death": 1954,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q7251&oldid=2588334337",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Alan_Turing&oldid=1392111860"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Cambridge",
+          "year": 1939,
+          "excerpt": "When Turing returned to Cambridge, he attended lectures given in 1939 by Ludwig Wittgenstein about the foundations of mathematics.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Alan_Turing&oldid=1392111860"
+        },
+        {
+          "place": "United States",
+          "year": 1942,
+          "excerpt": "Turing travelled to the United States in November 1942 and worked with US Navy cryptanalysts on the naval Enigma and bombe construction in Washington.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Alan_Turing&oldid=1392111860"
+        },
+        {
+          "place": "Bletchley Park",
+          "year": 1943,
+          "excerpt": "He returned to Bletchley Park in March 1943.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Alan_Turing&oldid=1392111860"
+        },
+        {
+          "place": "Cambridge",
+          "year": 1947,
+          "excerpt": "In late 1947 he returned to Cambridge for a sabbatical year during which he produced a seminal work on Intelligent Machinery that was not published in his lifetime.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Alan_Turing&oldid=1392111860"
+        },
+        {
+          "place": "Norway",
+          "year": 1952,
+          "excerpt": "Turing was denied US entry in 1952 and visited Norway that summer.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Alan_Turing&oldid=1392111860"
+        }
+      ],
+      "stopCount": 16,
+      "wikipediaStops": 5,
+      "additionalPlaceCount": 0
+    },
+    {
+      "id": "q8023",
+      "name": "Nelson Mandela",
+      "wikidataId": "Q8023",
+      "status": "created",
+      "maxDistanceKm": 13435,
+      "birth": 1918,
+      "death": 2013,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8023&oldid=2588941953",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724"
+      },
+      "omitted": [
+        {
+          "place": "World Economic Forum Annual Meeting 1992",
+          "property": "P1344",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Johannesburg",
+          "year": 1943,
+          "excerpt": "After passing his BA exams in early 1943, Mandela returned to Johannesburg to follow a political path as a lawyer rather than become a privy councillor in Thembuland.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724"
+        },
+        {
+          "place": "Healdtown Comprehensive School",
+          "year": 1937,
+          "excerpt": "He completed his Junior Certificate in two years, and in 1937 he moved to Healdtown, the Methodist college in Fort Beaufort attended by most Thembu royalty, including Justice.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724"
+        },
+        {
+          "place": "Tanganyika",
+          "year": null,
+          "excerpt": "Leaving South Africa in secret via Bechuanaland, on his way Mandela visited Tanganyika and met with President Julius Nyerere.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724"
+        },
+        {
+          "place": "Egypt",
+          "year": null,
+          "excerpt": "After the symposium, he visited Egypt, Tunisia, Morocco, Mali, Guinea, Sierra Leone, Liberia and Senegal, receiving funds from Tunisian president Habib Bourguiba, Liberian president William Tubman and Guinean president Ahmed Sékou Touré.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724"
+        },
+        {
+          "place": "Japan",
+          "year": null,
+          "excerpt": "He met the Indian, Indonesian, Malaysian, and Australian leaders and visited Japan, but not the Soviet Union, a longtime ANC supporter.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Mandela&oldid=1393155724"
+        }
+      ],
+      "stopCount": 7,
+      "wikipediaStops": 2,
+      "additionalPlaceCount": 7
+    },
+    {
+      "id": "q892",
+      "name": "J. R. R. Tolkien",
+      "wikidataId": "Q892",
+      "status": "created",
+      "maxDistanceKm": 9599,
+      "birth": 1892,
+      "death": 1973,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=J._R._R._Tolkien&oldid=1393536296"
+      },
+      "omitted": [
+        {
+          "place": "Oxford English Dictionary",
+          "property": "P108",
+          "reason": "No coordinates found."
+        },
+        {
+          "place": "World War I",
+          "property": "P607",
+          "reason": "Broad conflict does not identify a specific personal visit."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Merton College",
+          "year": 1945,
+          "excerpt": "In 1945 Tolkien moved to Merton College, Oxford, becoming the Merton Professor of English Language and Literature, in which post he remained until his retirement in 1959.",
+          "url": "https://en.wikipedia.org/w/index.php?title=J._R._R._Tolkien&oldid=1393536296"
+        },
+        {
+          "place": "England",
+          "year": null,
+          "excerpt": "When he was three, he went to England with his mother and brother on what was intended to be a lengthy family visit, but his father died in South Africa of rheumatic fever before he could join them.",
+          "url": "https://en.wikipedia.org/w/index.php?title=J._R._R._Tolkien&oldid=1393536296"
+        }
+      ],
+      "stopCount": 8,
+      "wikipediaStops": 1,
+      "additionalPlaceCount": 4
+    },
+    {
+      "id": "q7071",
+      "name": "Li Bai",
+      "wikidataId": "Q7071",
+      "status": "created",
+      "maxDistanceKm": 3980,
+      "birth": 701,
+      "death": 762,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q7071&oldid=2588334188",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Li_Bai&oldid=1393117356"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Shanxi",
+          "year": 735,
+          "excerpt": "In 735, Li Bai was in Shanxi, where he intervened in a court martial against Guo Ziyi, who, after becoming one of the top Tang generals, repaid the favour during the An Shi disturbances.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Li_Bai&oldid=1393117356"
+        }
+      ],
+      "stopCount": 3,
+      "wikipediaStops": 1,
+      "additionalPlaceCount": 1
+    },
+    {
+      "id": "q81731",
+      "name": "Murasaki Shikibu",
+      "wikidataId": "Q81731",
+      "status": "within",
+      "maxDistanceKm": 1,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": 970,
+      "death": 1100,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q81731&oldid=2588351566",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Murasaki_Shikibu&oldid=1382608098"
+      },
+      "omitted": [
+        {
+          "place": "Fujiwara no Shōshi",
+          "property": "P108",
+          "reason": "No coordinates found."
+        }
+      ],
+      "recordedPlaces": [
+        {
+          "place": "Heian-kyō",
+          "year": 970,
+          "url": "https://www.wikidata.org/w/index.php?title=Q81731&oldid=2588351566"
+        },
+        {
+          "place": "Kyoto",
+          "year": 998,
+          "url": "https://en.wikipedia.org/w/index.php?title=Murasaki_Shikibu&oldid=1382608098"
+        },
+        {
+          "place": "Heian-kyō",
+          "year": 1100,
+          "url": "https://www.wikidata.org/w/index.php?title=Q81731&oldid=2588351566"
+        }
+      ]
+    },
+    {
+      "id": "q17892",
+      "name": "Sappho",
+      "wikidataId": "Q17892",
+      "status": "created",
+      "maxDistanceKm": 990,
+      "birth": -650,
+      "death": -570,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q17892&oldid=2587015150",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Sappho&oldid=1391336802"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Sicily",
+          "year": null,
+          "excerpt": "Sappho was exiled to Sicily around 600BC, and may have continued to work until around 570BC.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Sappho&oldid=1391336802"
+        }
+      ],
+      "stopCount": 5,
+      "wikipediaStops": 0,
+      "additionalPlaceCount": 1
+    },
+    {
+      "id": "q270632",
+      "name": "Katherine Mansfield",
+      "wikidataId": "Q270632",
+      "status": "created",
+      "maxDistanceKm": 19007,
+      "birth": 1888,
+      "death": 1923,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q270632&oldid=2585317486",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "Wellington",
+          "year": 1898,
+          "excerpt": "The family returned to Wellington in 1898.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355"
+        },
+        {
+          "place": "London",
+          "year": 1903,
+          "excerpt": "She moved to London in 1903, where she attended Queen's College with her sisters.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355"
+        },
+        {
+          "place": "New Zealand",
+          "year": null,
+          "excerpt": "After finishing her schooling in England she returned to New Zealand, and only then began in earnest to write short stories.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355"
+        },
+        {
+          "place": "London",
+          "year": 1910,
+          "excerpt": "She returned to London in January 1910.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355"
+        },
+        {
+          "place": "Paris",
+          "year": 1922,
+          "excerpt": "In February 1922, she went to Paris to have a controversial X-ray treatment from the Russian physician Ivan Manoukhin.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355"
+        },
+        {
+          "place": "Switzerland",
+          "year": 1922,
+          "excerpt": "From 4 June to 16 August 1922, Mansfield and Murry returned to Switzerland, living in a hotel in Randogne.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355"
+        }
+      ],
+      "stopCount": 5,
+      "wikipediaStops": 3,
+      "additionalPlaceCount": 1
+    },
+    {
+      "id": "q8581",
+      "name": "Saladin",
+      "wikidataId": "Q8581",
+      "status": "created",
+      "maxDistanceKm": 1274,
+      "birth": 1138,
+      "death": 1193,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q8581&oldid=2588335588",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Saladin&oldid=1389823878"
+      },
+      "omitted": [
+        {
+          "place": "Crusader invasions of Egypt",
+          "property": "P607",
+          "reason": "Broad conflict does not identify a specific personal visit."
+        },
+        {
+          "place": "Conquest of Jerusalem",
+          "property": "P607",
+          "reason": "Broad conflict does not identify a specific personal visit."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Mosul",
+          "year": 1139,
+          "excerpt": "In 1139, Ayyub and his family moved to Mosul, where Imad al-Din Zengi acknowledged his debt and appointed Ayyub commander of his fortress in Baalbek.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Saladin&oldid=1389823878"
+        },
+        {
+          "place": "Homs",
+          "year": 1175,
+          "excerpt": "Soon after, Saladin entered Homs and captured its citadel in March 1175, after stubborn resistance from its defenders.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Saladin&oldid=1389823878"
+        },
+        {
+          "place": "Tell Sultan",
+          "year": null,
+          "excerpt": "He reached the Sultan's Mound, roughly from Aleppo, where his forces encountered Saif al-Din's army.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Saladin&oldid=1389823878"
+        },
+        {
+          "place": "Egypt",
+          "year": null,
+          "excerpt": "He left Turan Shah in command of Syria and left for Egypt with only his personal followers, reaching Cairo on 22 September.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Saladin&oldid=1389823878"
+        },
+        {
+          "place": "Cairo",
+          "year": 1181,
+          "excerpt": "Leaving Farrukh-Shah in charge of Syria, Saladin returned to Cairo at the beginning of 1181.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Saladin&oldid=1389823878"
+        },
+        {
+          "place": "Ashkelon",
+          "year": null,
+          "excerpt": "Saladin found the situation ripe and marched to Ascalon, which he referred to as the \"Bride of Syria\".",
+          "url": "https://en.wikipedia.org/w/index.php?title=Saladin&oldid=1389823878"
+        },
+        {
+          "place": "Well of Harod",
+          "year": null,
+          "excerpt": "Saladin sent out 500 skirmishers to harass their forces, and he himself marched to Ain Jalut.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Saladin&oldid=1389823878"
+        }
+      ],
+      "stopCount": 18,
+      "wikipediaStops": 3,
+      "additionalPlaceCount": 4
+    },
+    {
+      "id": "q132805",
+      "name": "Thomas Hardy",
+      "wikidataId": "Q132805",
+      "status": "created",
+      "maxDistanceKm": 185,
+      "birth": 1840,
+      "death": 1928,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q132805&oldid=2589158852",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Thomas_Hardy&oldid=1389423504"
+      },
+      "wikipediaEvidence": [
+        {
+          "place": "London",
+          "year": 1862,
+          "excerpt": "In 1862 he moved to London, where he joined Arthur Blomfield's practice as assistant architect and worked with Blomfield on Christ Church, East Sheen (where the tower collapsed in 1863), and All Saints' parish church in Windsor, Berkshire, in 1862–64.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Thomas_Hardy&oldid=1389423504"
+        }
+      ],
+      "stopCount": 4,
+      "wikipediaStops": 1,
+      "additionalPlaceCount": 0
+    },
+    {
+      "id": "q80871",
+      "name": "Gabriela Mistral",
+      "wikidataId": "Q80871",
+      "status": "created",
+      "maxDistanceKm": 7883,
+      "birth": 1889,
+      "death": 1957,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q80871&oldid=2585348139",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025"
+      },
+      "omitted": [
+        {
+          "place": "Escuela Normal № 1 de Santiago",
+          "property": "P69",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Temuco",
+          "year": 1920,
+          "excerpt": "She subsequently moved to Temuco in 1920 and then to Santiago in 1921, defeating a candidate associated with the Radical Party to become the director of Santiago's Liceo #6, the country's newest and most prestigious girls' school.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025"
+        },
+        {
+          "place": "Washington, D.C.",
+          "year": null,
+          "excerpt": "After spending nearly two years in Mexico, Mistral traveled to Washington D.C., where she addressed the Pan American Union, and then continued her journey to New York and Europe.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025"
+        },
+        {
+          "place": "Chile",
+          "year": 1925,
+          "excerpt": "She returned to Chile in early 1925, formally retiring from the country's education system and receiving a pension.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025"
+        },
+        {
+          "place": "France",
+          "year": 1926,
+          "excerpt": "In early 1926, she relocated to France, effectively becoming an exile for the rest of her life.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025"
+        },
+        {
+          "place": "Roslyn",
+          "year": null,
+          "excerpt": "She resided in the town of Roslyn, New York, and then transferred to Hempstead, New York, where she died from pancreatic cancer on 10 January 1957 at the age of 67.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025"
+        }
+      ],
+      "stopCount": 5,
+      "wikipediaStops": 3,
+      "additionalPlaceCount": 3
+    },
+    {
+      "id": "q11903",
+      "name": "Hypatia",
+      "wikidataId": "Q11903",
+      "status": "within",
+      "maxDistanceKm": 0,
+      "reason": "No recorded specific place is more than 100 miles from the birthplace; this does not prove the person never travelled further.",
+      "birth": 360,
+      "death": 415,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q11903&oldid=2576710568",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Hypatia&oldid=1391345139"
+      },
+      "omitted": [
+        {
+          "place": "martyrdom",
+          "property": "P793",
+          "reason": "No coordinates found."
+        }
+      ],
+      "recordedPlaces": [
+        {
+          "place": "Alexandria",
+          "year": 360,
+          "url": "https://www.wikidata.org/w/index.php?title=Q11903&oldid=2576710568"
+        },
+        {
+          "place": "Alexandria",
+          "year": 415,
+          "url": "https://www.wikidata.org/w/index.php?title=Q11903&oldid=2576710568"
+        }
+      ]
+    },
+    {
+      "id": "q155845",
+      "name": "Chinua Achebe",
+      "wikidataId": "Q155845",
+      "status": "created",
+      "maxDistanceKm": 8789,
+      "birth": 1930,
+      "death": 2013,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691"
+      },
+      "omitted": [
+        {
+          "place": "Citadel Press",
+          "property": "P108",
+          "reason": "No coordinates found."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "United States",
+          "year": 1990,
+          "excerpt": "He lived in the United States for several years in the 1970s, and returned to the US in 1990 after a car crash left him partially paralyzed.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691"
+        },
+        {
+          "place": "Lagos",
+          "year": null,
+          "excerpt": "He left the institution in 1954 and moved to Lagos to work for the Nigerian Broadcasting Service (NBS), a radio network started in 1933 by the colonial government.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691"
+        },
+        {
+          "place": "Kenya",
+          "year": null,
+          "excerpt": "He first travelled to Kenya, where he was required to complete an immigration form by checking a box indicating his ethnicity: European, Asiatic, Arab, or Other.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691"
+        },
+        {
+          "place": "United States",
+          "year": 1972,
+          "excerpt": "The University of Massachusetts Amherst offered Achebe a professorship in September 1972, and the family moved to the United States.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691"
+        },
+        {
+          "place": "Nigeria",
+          "year": null,
+          "excerpt": "The judging panel included American critic Elaine Showalter, who said he \"illuminated the path for writers around the world seeking new words and forms for new realities and societies\"; and South African writer Nadine Gordimer, who said Achebe's \"early work made him the father of modern African literature as an integral part of world literature.\" The award helped correct what \"many perceived as a great injustice to African literature, that the founding father of African literature had not won so",
+          "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691"
+        }
+      ],
+      "stopCount": 7,
+      "wikipediaStops": 2,
+      "additionalPlaceCount": 6
+    },
+    {
+      "id": "q41178",
+      "name": "Haile Selassie",
+      "wikidataId": "Q41178",
+      "status": "created",
+      "maxDistanceKm": 12712,
+      "birth": 1892,
+      "death": 1975,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q41178&oldid=2588712461",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004"
+      },
+      "omitted": [
+        {
+          "place": "World War II",
+          "property": "P607",
+          "reason": "Broad conflict does not identify a specific personal visit."
+        },
+        {
+          "place": "Second Italo-Ethiopian War",
+          "property": "P607",
+          "reason": "Broad conflict does not identify a specific personal visit."
+        }
+      ],
+      "wikipediaEvidence": [
+        {
+          "place": "Anglo-Egyptian Sudan",
+          "year": null,
+          "excerpt": "When the Italian occupation of East Africa began, he traveled to Anglo-Egyptian Sudan to coordinate the Ethiopian struggle against Fascist Italy; he returned home after the East African campaign of World War II.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004"
+        },
+        {
+          "place": "Jerusalem",
+          "year": null,
+          "excerpt": "During this trip, Selassie visited Jerusalem and the Church of the Holy Sepulchre.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004"
+        },
+        {
+          "place": "Montreal",
+          "year": 1967,
+          "excerpt": "In 1967, he visited Montréal, Canada, to open the Ethiopian Pavilion at the Expo '67 World's Fair where he received great acclaim among other world leaders there for the occasion.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004"
+        },
+        {
+          "place": "Italy",
+          "year": 1970,
+          "excerpt": "In 1970, Selassie visited Italy as a guest of President Giuseppe Saragat, and in Milan he met Giordano Dell'Amore, President of the Italian Savings Banks Association.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004"
+        },
+        {
+          "place": "People's Republic of China",
+          "year": 1971,
+          "excerpt": "He visited China in October 1971, and was the first foreign head of state to meet Mao Zedong following the death of Mao's designated successor Lin Biao in a plane crash in Mongolia.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004"
+        },
+        {
+          "place": "Jamaica",
+          "year": 1966,
+          "excerpt": "Selassie visited Jamaica on 21 April 1966, and approximately one hundred thousand Rastafari went to Palisadoes Airport in Kingston to greet him.",
+          "url": "https://en.wikipedia.org/w/index.php?title=Haile_Selassie&oldid=1392984004"
+        }
+      ],
+      "stopCount": 6,
+      "wikipediaStops": 4,
+      "additionalPlaceCount": 2
+    }
+  ],
+  "insufficient": [
+    {
+      "id": "q9038",
+      "name": "Al-Khwarizmi",
+      "wikidataId": "Q9038",
+      "status": "insufficient",
+      "reason": "Birthplace is recorded only as a broad area.",
+      "maxDistanceKm": 1635,
+      "birth": 780,
+      "death": 850,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q9038&oldid=2588685142",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Al-Khwarizmi&oldid=1392863028"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Khwarazm",
+          "year": 780,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9038&oldid=2588685142"
+        },
+        {
+          "place": "Baghdad",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9038&oldid=2588685142"
+        },
+        {
+          "place": "House of Wisdom",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9038&oldid=2588685142"
+        },
+        {
+          "place": "Baghdad",
+          "year": 850,
+          "url": "https://www.wikidata.org/w/index.php?title=Q9038&oldid=2588685142"
+        }
+      ]
+    },
+    {
+      "id": "q36322",
+      "name": "Jane Austen",
+      "wikidataId": "Q36322",
+      "status": "insufficient",
+      "reason": "Only broad areas suggest travel beyond 100 miles.",
+      "maxDistanceKm": 81,
+      "birth": 1775,
+      "death": 1817,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q36322&oldid=2588707906",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Jane_Austen&oldid=1392505934"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Steventon",
+          "year": 1775,
+          "url": "https://www.wikidata.org/w/index.php?title=Q36322&oldid=2588707906"
+        },
+        {
+          "place": "Reading Abbey Girls' School",
+          "year": 1785,
+          "url": "https://www.wikidata.org/w/index.php?title=Q36322&oldid=2588707906"
+        },
+        {
+          "place": "Bournemouth University",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q36322&oldid=2588707906"
+        },
+        {
+          "place": "England",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q36322&oldid=2588707906"
+        },
+        {
+          "place": "Bath",
+          "year": null,
+          "url": "https://www.wikidata.org/w/index.php?title=Q36322&oldid=2588707906"
+        },
+        {
+          "place": "Southampton",
+          "year": 1806,
+          "url": "https://en.wikipedia.org/w/index.php?title=Jane_Austen&oldid=1392505934"
+        },
+        {
+          "place": "France",
+          "year": null,
+          "url": "https://en.wikipedia.org/w/index.php?title=Jane_Austen&oldid=1392505934"
+        },
+        {
+          "place": "Winchester",
+          "year": 1817,
+          "url": "https://www.wikidata.org/w/index.php?title=Q36322&oldid=2588707906"
+        }
+      ]
+    },
+    {
+      "id": "cur-person-shakazulu",
+      "name": "Shaka",
+      "wikidataId": "Q27695",
+      "status": "insufficient",
+      "reason": "Birthplace is recorded only as a broad area.",
+      "maxDistanceKm": 106,
+      "birth": 1787,
+      "death": 1828,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q27695&oldid=2565529223",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Shaka&oldid=1390044781"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Mthethwa Paramountcy",
+          "year": 1787,
+          "url": "https://www.wikidata.org/w/index.php?title=Q27695&oldid=2565529223"
+        },
+        {
+          "place": "KwaDukuza",
+          "year": 1828,
+          "url": "https://www.wikidata.org/w/index.php?title=Q27695&oldid=2565529223"
+        }
+      ]
+    },
+    {
+      "id": "q131171",
+      "name": "Imhotep",
+      "wikidataId": "Q131171",
+      "status": "insufficient",
+      "reason": "No other specific location could be mapped.",
+      "birth": -2800,
+      "death": -2700,
+      "sources": {
+        "wikidata": "https://www.wikidata.org/w/index.php?title=Q131171&oldid=2578982748",
+        "wikipedia": "https://en.wikipedia.org/w/index.php?title=Imhotep&oldid=1391799938"
+      },
+      "recordedPlaces": [
+        {
+          "place": "Memphis",
+          "year": -2800,
+          "url": "https://www.wikidata.org/w/index.php?title=Q131171&oldid=2578982748"
+        },
+        {
+          "place": "Ancient Egypt",
+          "year": -2700,
+          "url": "https://www.wikidata.org/w/index.php?title=Q131171&oldid=2578982748"
+        }
+      ]
+    }
+  ]
+}

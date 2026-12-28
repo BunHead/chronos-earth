@@ -1,0 +1,224 @@
+[
+  {
+    "year": 1879,
+    "lat": 48.3986,
+    "lon": 9.9911,
+    "place": "Ulm",
+    "label": "Born on 14 March, the son of Hermann and Pauline Einstein.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1880,
+    "lat": 48.1375,
+    "lon": 11.575,
+    "place": "Munich",
+    "label": "Moved here as a baby. His father and uncle set up a company making electrical equipment.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1895,
+    "lat": 45.185,
+    "lon": 9.1542,
+    "place": "Pavia",
+    "label": "Left school in Munich and joined his family in Italy. He set out at the end of December 1894, so the year is close but not certain.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "approximate": true
+  },
+  {
+    "year": 1895,
+    "lat": 47.4,
+    "lon": 8.05,
+    "place": "Aarau",
+    "label": "Finished school here after failing part of the entrance exam for the Zurich polytechnic. He had done very well in physics and mathematics.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1896,
+    "lat": 47.3764,
+    "lon": 8.5477,
+    "place": "Zurich",
+    "label": "Began training as a mathematics and physics teacher at the federal polytechnic, now ETH Zurich.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1902,
+    "lat": 46.9481,
+    "lon": 7.4475,
+    "place": "Bern",
+    "label": "Found work at the Swiss Patent Office. He met friends regularly to discuss science and philosophy.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1905,
+    "lat": 46.9477,
+    "lon": 7.45,
+    "place": "Einsteinhaus, Bern",
+    "label": "Wrote four papers in this flat that changed physics. They covered light, atoms, special relativity, and mass and energy.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Einsteinhaus",
+    "url": "https://en.wikipedia.org/wiki/Einsteinhaus"
+  },
+  {
+    "year": 1909,
+    "lat": 47.3744,
+    "lon": 8.5411,
+    "place": "Zurich",
+    "label": "Became an associate professor at the University of Zurich.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1911,
+    "lat": 50.0875,
+    "lon": 14.4214,
+    "place": "Prague",
+    "label": "Became a full professor at the German university in April and wrote eleven research papers here.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1912,
+    "lat": 47.3764,
+    "lon": 8.5477,
+    "place": "Zurich",
+    "label": "Returned to his old polytechnic as a professor. He worked on gravity with his friend Marcel Grossmann.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1914,
+    "lat": 52.458,
+    "lon": 13.288,
+    "place": "Dahlem, Berlin",
+    "label": "Moved here on 1 April to join the Prussian Academy of Sciences. He finished his general theory of relativity in Berlin in 1915.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1921,
+    "lat": 40.7128,
+    "lon": -74.006,
+    "place": "New York City",
+    "label": "Arrived on 2 April for his first visit to the United States and was welcomed by the mayor.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1922,
+    "lat": 35.6897,
+    "lon": 139.6922,
+    "place": "Tokyo",
+    "label": "Lectured in Japan on a six-month tour of Asia. Because of the tour, he missed the Nobel Prize ceremony in Stockholm.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1923,
+    "lat": 31.7784,
+    "lon": 35.2066,
+    "place": "Jerusalem",
+    "label": "Spent twelve days in British-ruled Palestine at the end of his tour. The source does not date this visit exactly. The marker shows Jerusalem.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "approximate": true
+  },
+  {
+    "year": 1923,
+    "lat": 40.4169,
+    "lon": -3.7033,
+    "place": "Madrid",
+    "label": "King Alfonso XIII gave him a diploma from the Spanish Academy of Sciences during a two-week visit to Spain. The marker shows the capital.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1925,
+    "lat": -34.6039,
+    "lon": -58.3814,
+    "place": "Buenos Aires",
+    "label": "Visited Argentina for a month. The University of Buenos Aires helped to pay for the tour.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1931,
+    "lat": 34.1378,
+    "lon": -118.1253,
+    "place": "Caltech, Pasadena",
+    "label": "Worked at the California Institute of Technology as a visiting researcher.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1933,
+    "lat": 51.2725,
+    "lon": 3.0337,
+    "place": "De Haan, Belgium",
+    "label": "Rented a house by the sea for a few months. He had given up his German citizenship because of Nazi rule.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1933,
+    "lat": 51.5009,
+    "lon": -0.1774,
+    "place": "Royal Albert Hall, London",
+    "label": "Spoke about academic freedom to a packed hall on 3 October, a few days before he sailed for America.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1933,
+    "lat": 40.3317,
+    "lon": -74.6678,
+    "place": "Institute for Advanced Study, Princeton",
+    "label": "Took up a post here as a refugee scientist. He kept it until he died. The marker shows the institute’s present site.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "year": 1939,
+    "lat": 41.0106,
+    "lon": -72.485,
+    "place": "Cutchogue, Long Island",
+    "label": "While staying here in summer, he agreed to warn President Roosevelt that Germany might build an atomic bomb. He signed the letter on 2 August.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Einstein–Szilard letter",
+    "url": "https://en.wikipedia.org/wiki/Einstein–Szilard_letter"
+  },
+  {
+    "year": 1955,
+    "lat": 40.3582,
+    "lon": -74.6667,
+    "place": "Princeton Hospital",
+    "label": "Died on 18 April, aged 76. He had carried on working until near the end.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Albert Einstein",
+    "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+  }
+]

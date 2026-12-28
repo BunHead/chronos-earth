@@ -136,6 +136,21 @@ export const STAGE_TABLE: Record<string, DatedStage[]> = {
     { from: 956, suffix: '-b60' },   // 956: the top 20 m and the statue fall; a small domed oratory later
     { from: 1303, suffix: '-ruin' }, // 1303: the earthquake; a broken shell until Qaitbay's fort (1477-80)
   ],
+  // Three world icons (lib/iconDims.ts). The building stages picture the work;
+  // no record says how far it had got in a given year.
+  parthenon: [
+    { from: -447, suffix: '-b40' },  // work begins
+    { from: -438, suffix: '' },      // dedicated (the sculpture went on to 432 BCE)
+    { from: 1687, suffix: '-ruin' }, // the explosion; drawn as it stands today
+  ],
+  angkor: [
+    { from: 1113, suffix: '-b40' },  // Suryavarman II's reign begins
+    { from: 1150, suffix: '' },      // about the time of his death
+  ],
+  'taj-mahal': [
+    { from: 1632, suffix: '-b40' },  // work begins
+    { from: 1648, suffix: '' },      // the tomb itself complete (the whole site, 1653)
+  ],
   // The Mausoleum at Halicarnassus (components/mausoleum.ts), a representation.
   // Dates hedged: Wikipedia (built 353-351 BCE; earthquakes from the 12th
   // century; in ruins when the Knights came in 1402; broken up 1494-1522).

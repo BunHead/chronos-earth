@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { DELUGE_STAGES, yearForStage } from './atlantisDeluge';
 import { phasesFor, phaseIndexAt } from './monumentPhases';
 
 describe('monument phases', () => {
@@ -75,12 +76,11 @@ describe('monument phases', () => {
     expect(p[phaseIndexAt(p, -2530)].label).toBe('The Sphinx is carved');
   });
 
-  it('Atlantis drowns in three phases with a steadily rising sea', () => {
+  it('Atlantis drowns in the six stages the globe plays', () => {
     const p = phasesFor('Richat Structure (Eye of the Sahara)')!;
-    expect(p.length).toBe(3);
-    expect(p[0].sea!).toBeLessThan(p[1].sea!);
-    expect(p[1].sea!).toBeLessThan(p[2].sea!);
-    expect(p[2].label).toBe('Beneath the waves');
+    expect(p.map((x) => x.label)).toEqual(DELUGE_STAGES.map((x) => x.title));
+    for (let i = 1; i < p.length; i++) expect(p[i].sea!).toBeGreaterThan(p[i - 1].sea!);
+    for (let i = 0; i < p.length; i++) expect(phaseIndexAt(p, yearForStage(i))).toBe(i);
     // Ordinary monuments don't carry a sea level.
     expect(phasesFor('Nottingham Castle')![0].sea).toBeUndefined();
   });

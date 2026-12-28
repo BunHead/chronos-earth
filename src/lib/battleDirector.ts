@@ -56,6 +56,12 @@ export interface DirectedScene {
   cameras: DirectorCamera[];
 }
 
+/** A stage's local mean time ("13:30") as hours (13.5), for the Sky dial. */
+export function stageHour(stage: Pick<DirectorStage, 'time'>): number {
+  const [hour, minute] = stage.time.split(':').map(Number);
+  return hour + minute / 60;
+}
+
 export interface DirectedBattle {
   battleId: string;
   viewId: string;

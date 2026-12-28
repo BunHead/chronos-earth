@@ -1,0 +1,77 @@
+{
+  "stops": [
+    {
+      "year": 1888,
+      "lat": -41.28889,
+      "lon": 174.77722,
+      "place": "Wellington",
+      "label": "Born in Wellington.",
+      "evidence": "Fact",
+      "source": "Wikidata · Katherine Mansfield (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q270632&oldid=2585317486",
+      "category": "birth",
+      "placeQid": "Q23661"
+    },
+    {
+      "year": 1903,
+      "lat": 51.50722,
+      "lon": -0.1275,
+      "place": "London",
+      "label": "Travelled to London.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Katherine Mansfield",
+      "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355",
+      "category": "travel",
+      "placeQid": "Q84"
+    },
+    {
+      "year": 1922,
+      "lat": 48.85667,
+      "lon": 2.35222,
+      "place": "Paris",
+      "label": "Travelled to Paris.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Katherine Mansfield",
+      "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355",
+      "category": "travel",
+      "placeQid": "Q90"
+    },
+    {
+      "year": 1922,
+      "lat": 46.79856,
+      "lon": 8.23197,
+      "place": "Switzerland",
+      "label": "Returned to Switzerland (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Katherine Mansfield",
+      "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355",
+      "category": "travel",
+      "placeQid": "Q39"
+    },
+    {
+      "year": 1923,
+      "lat": 48.40889,
+      "lon": 2.725,
+      "place": "Avon",
+      "label": "Died in Avon.",
+      "evidence": "Fact",
+      "source": "Wikidata · Katherine Mansfield (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q270632&oldid=2585317486",
+      "category": "death",
+      "placeQid": "Q791277"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "New Zealand",
+      "lat": -41.2,
+      "lon": 174,
+      "label": "Returned to New Zealand (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Katherine Mansfield",
+      "url": "https://en.wikipedia.org/w/index.php?title=Katherine_Mansfield&oldid=1389893355",
+      "category": "travel",
+      "placeQid": "Q664"
+    }
+  ]
+}

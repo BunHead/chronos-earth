@@ -36,7 +36,11 @@ const FLEET = [
   // The true-metre Colosseum (components/colosseum.ts): this is what the
   // Colosseum pin uses. 'amphitheatre' stays for other amphitheatres.
   ['colosseum', 'Colosseum'],
-  ['greek-temple', 'Parthenon'],
+  ['greek-temple', 'Greek temple'],
+  // Four world icons in true metres (lib/iconDims.ts); 'angkor' is below.
+  ['parthenon', 'Parthenon'],
+  ['taj-mahal', 'Taj Mahal'],
+  ['khazneh', 'Al-Khazneh'],
   ['stonehenge', 'Stonehenge'],
   // Stonehenge as a whole site over time, true metres (stonehengeSite.ts).
   ['stonehenge-site', 'Stonehenge'],
@@ -105,7 +109,7 @@ const FLEET = [
   ['tower-of-london', 'Tower of London'],
   ['shard', 'The Shard'],
   ['gherkin', '30 St Mary Axe (The Gherkin)'],
-  ['opera-house', 'Sydney Opera House'],
+  ['opera-house-site', 'Sydney Opera House'],
   ['machu-picchu', 'Machu Picchu'],
   ['terracotta-army', 'Terracotta Army'],
   ['edinburgh-castle', 'Edinburgh Castle'],
@@ -150,7 +154,7 @@ const RUINS = [
   // curated placement uses it. Its -ruin and -b30/-b60/-b90 files retired
   // Dec 2026 with the remake, 28 pieces back to the fleet budget.)
   ['colosseum', 'Colosseum'],
-  ['greek-temple', 'Parthenon'],
+  ['parthenon', 'Parthenon'],
   ['stonehenge', 'Stonehenge'],
   ['stonehenge-site', 'Stonehenge'],
   ['machu-picchu', 'Machu Picchu'],
@@ -208,6 +212,10 @@ const BUILD_STAGES = [
   // · b65 Wren's footings 1675 · b75 choir 1697 · '' dome 1710, today
   ['st-pauls-site', "St Paul's Cathedral", [10, 25, 40, 50, 60, 65, 75]],
   ['colosseum', 'Colosseum', [30, 60, 90]],
+  // World icons: one stage each of the work going up (dates in STAGE_TABLE).
+  ['parthenon', 'Parthenon', [40]],
+  ['angkor', 'Angkor Wat', [40]],
+  ['taj-mahal', 'Taj Mahal', [40]],
   // (The impact's five frames — b15/b30/b50/b72 + base — are built
   // procedurally by scripts/build-impact-crater.mjs, 16 Oct 2026.)
   // Eridu's temple levels — only those with a plan distinct enough to build:
@@ -335,6 +343,8 @@ const ALL_JOBS = [
   ...RUINS.map(([model, title]) => [model, title, `${model}-ruin`, '&ruin=1']),
   // Plato's Atlantis, imagined: a light build for phones / no-GPU machines.
   ['rings', 'Atlantis', 'rings-lite', '&lite=1'],
+  // …and the waterfalls of its northern rivers, stood on the same spot.
+  ['atlantis-falls', 'Atlantis', 'atlantis-falls', ''],
   ...BUILD_STAGES.flatMap(([model, title, stages]) =>
     stages.map((s) => [model, title, `${model}-b${s}`, `&frac=${s / 100}`]),
   ),
@@ -381,7 +391,7 @@ try {
     // Cesium decodes Draco natively (its bundled decoder, no CDN), but one
     // worker job PER PIECE, so a model left in hundreds of pieces took tens of
     // seconds to appear on the globe (lib/optimizeGlb). 16-bit positions, so
-    // even Atlantis (23 km of plain, a 9 m column) keeps its detail.
+    // even Atlantis (24 km of plain, a 20 m column) keeps its detail.
     // Fall back to the raw glb if compression ever throws, so a model is never lost.
     let out = raw;
     try {

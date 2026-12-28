@@ -23,6 +23,7 @@ import BUCKINGHAM_PLAN from '../data/buckingham-plan.json';
 import { periodGround, periodTrees, PERIOD_GROUND_UNTIL } from './buckinghamGround';
 import * as Cesium from 'cesium';
 import { isRemadeArchetype } from './archetypeNote';
+import { ANGKOR, KHAZNEH, KHAZNEH_CLIP, KHAZNEH_COURT, PARTHENON, TAJ } from './iconDims';
 import { embedMetres, finishesWithin, footingHeight, GROUND_WAIT_MS } from './archetypeGround';
 import { fitFor, curatedCovers } from './monumentFit';
 import { eclipseLightFactor } from './eclipseDim';
@@ -35,7 +36,8 @@ import MESO_TEMPLES from '../data/meso-temples.json';
 import { budgetTier } from './renderTier';
 import { isLite, lightModelName, preferSmallModels } from './liteMode';
 import { startMingWall, updateMingWall } from './mingWallLine';
-import { estuaryRibbon } from './atlantisVision';
+import { ATLANTIS_CENTRE, ATLANTIS_LOAD_M, ATLANTIS_REVEAL_M, chuteRibbons, estuaryRibbon, riverRibbons } from './atlantisVision';
+import { cityShader } from './atlantisCityShader';
 import { shareModel } from './shareModel';
 import { createModelLoadWatch, type LoadState, type ModelLoad, type ModelLoadWatch } from './modelLoadWatch';
 
@@ -44,6 +46,8 @@ const GLOBE_HEADING_CAL = 0;
 
 /** Models appear when the camera is nearer than this (metres). */
 const REVEAL_DISTANCE = 80_000;
+/** The parts of "Plato's Atlantis, imagined": shown only with the vision on. */
+const isVision = (p: Pick<Placement, 'model'>) => p.model === 'rings' || p.model === 'atlantis-falls';
 
 interface Placement {
   model: string;
@@ -119,6 +123,12 @@ interface Placement {
    * 140 m terrain hill stood there under the half-built course (the Captain's
    * Giza redo, 15 Oct 2026). Square, north-aligned, centred on lat/lon. */
   clipM?: [number, number];
+  /** The cut's outline as a [lat, lon] ring, where a square will not do (the
+   * Khazneh: only the court before its front, not the cliff it is cut into). */
+  clipRing?: Array<[number, number]>;
+  /** Read the ground at this one [lat, lon] instead of a ring round the model:
+   * for a front at the foot of a cliff, where a ring is mostly cliff. */
+  groundAt?: [number, number];
   /** Keep the clipM cut at every date, not only until builtYear (the great
    * pyramids: the surface model's hill pokes through their stripped ruins). */
   clipAlways?: boolean;
@@ -284,7 +294,12 @@ const PLACEMENTS: Placement[] = [
   // The Colosseum pin uses the true-metre 'colosseum' model only (issue #172).
   // Other amphitheatres keep the stylised 'amphitheatre' archetype.
   { model: 'colosseum', title: 'Colosseum', lat: 41.8902, lon: 12.4922, builtYear: 80, ruinYear: 1349, buildYears: 10 },
-  { model: 'greek-temple', title: 'Parthenon', lat: 37.9715, lon: 23.7267, builtYear: -438, ruinYear: 1687 },
+  // The Parthenon in true metres on its OpenStreetMap line (components/parthenon.ts).
+  // Its bearing and size are the map's; the satellite photo puts the same temple
+  // about 10 m east and 9 m north of the map's outline (read off the globe, 23
+  // Dec 2026), so it stands there, over the photo's own ruin and not beside it.
+  { model: 'parthenon', title: 'Parthenon', lat: PARTHENON.lat + 0.00008, lon: PARTHENON.lon + 0.000114, builtYear: -438, ruinYear: 1687,
+    baseRingM: 45 }, // on the Acropolis: a wider ring falls off its cliffs
   // ruinYear 400 CE is an ESTIMATE, not a recorded date: the stones fell and
   // were taken over millennia, unrecorded until the falls of 1797 and 1900.
   // The last sourced use is late-4th-century Roman coins and pottery — still
@@ -332,7 +347,7 @@ const PLACEMENTS: Placement[] = [
     cover: { rgb: [96, 106, 76], at: [], poly: [TOWER_OF_LONDON_COVER], until: 1240 } },
   { model: 'shard', title: 'The Shard', lat: 51.5045, lon: -0.0865, builtYear: 2012 },
   { model: 'gherkin', title: '30 St Mary Axe (The Gherkin)', lat: 51.5145, lon: -0.0803, builtYear: 2003 },
-  { model: 'opera-house', title: 'Sydney Opera House', lat: -33.8568, lon: 151.2153, builtYear: 1973 },
+  { model: 'opera-house-site', title: 'Sydney Opera House', lat: -33.8568, lon: 151.2153, builtYear: 1973 },
   // Built for Pachacuti c.1450; abandoned by c.1572, as the Inca state fell to
   // the Spanish — the thatch went, the stone stayed: the ruin we know.
   // It carries its OWN ridge (DEM, terraced), so it is sunk into the real
@@ -494,7 +509,16 @@ const PLACEMENTS: Placement[] = [
   // Built under Suryavarman II between about 1113 and 1150. Deliberately NO
   // ruinYear: unlike most of Angkor it was never abandoned to the forest — it
   // stayed in use as a Buddhist temple and is on Cambodia's flag today.
-  { model: 'angkor', title: 'Angkor Wat', lat: 13.4125, lon: 103.8667, builtYear: 1150, buildYears: 37 },
+  // The surface model holds the temple itself (+13 m), so the hill is cut away
+  // at every date and floored in the lawn's green.
+  { model: 'angkor', title: 'Angkor Wat', lat: ANGKOR.lat, lon: ANGKOR.lon, builtYear: 1150,
+    clipM: [222, 196], clipAlways: true, cover: { rgb: [96, 104, 66], at: [], until: 1113 } },
+  // The Taj Mahal with its mosque and guest house (components/tajMahal.ts).
+  { model: 'taj-mahal', title: 'Taj Mahal', lat: TAJ.lat, lon: TAJ.lon, builtYear: 1648, baseRingM: 75 },
+  // Petra's Treasury (components/khazneh.ts). Its year is not known: early 1st
+  // century CE, so it stands from the end of Aretas IV's reign (40 CE).
+  { model: 'khazneh', title: 'Al-Khazneh', lat: KHAZNEH.lat, lon: KHAZNEH.lon, builtYear: 40,
+    groundAt: KHAZNEH_COURT, clipRing: KHAZNEH_CLIP, clipAlways: true, cover: { rgb: [186, 142, 112], at: [], until: 40 } },
   // The Great Wall at Badaling, in true metres on its own ridge
   // (lib/landmarkMesh.ts). builtYear is the Ming brick wall (1505); its
   // earlier rammed-earth and early Ming walls, its Qing decay and its 1957
@@ -527,8 +551,13 @@ const PLACEMENTS: Placement[] = [
   // PLATO'S ATLANTIS, IMAGINED — a flagged artistic reconstruction. It never
   // stands by default: the real Richat landform is the view. It shows only
   // while the visitor has the vision switched on in the Richat panel
-  // (setAtlantisVision), whatever the year; 9600 BCE is Plato's date.
-  { model: 'rings', title: 'Atlantis', lat: 21.124, lon: -11.396, builtYear: -9600 },
+  // (setAtlantisVision). While it is on, the timeline plays its destruction
+  // (9600 to 9598 BCE): lib/atlantisDeluge.ts, drawn by atlantisDelugeScene.ts.
+  // Seated on the middle of the inner ridge. The ground there is a 430 m knoll:
+  // sinkM puts the model's footing 40 m below the moats' water, which stands at
+  // the real basin floor (400 m). The falls' foot is 75 m below it.
+  { model: 'rings', title: 'Atlantis', ...ATLANTIS_CENTRE, builtYear: -9600, sinkM: 70 },
+  { model: 'atlantis-falls', title: 'Atlantis', ...ATLANTIS_CENTRE, builtYear: -9600, sinkM: 105 },
 ];
 
 const entities: Array<{ entity: Cesium.Entity; p: Placement }> = [];
@@ -583,7 +612,7 @@ function cameraNear(p: Placement): boolean {
     pos = Cesium.Cartesian3.fromDegrees(p.lon, p.lat);
     positionCache.set(p, pos);
   }
-  return Cesium.Cartesian3.distance(cam.positionWC, pos) < LOAD_DISTANCE;
+  return Cesium.Cartesian3.distance(cam.positionWC, pos) < (isVision(p) ? ATLANTIS_LOAD_M : LOAD_DISTANCE);
 }
 let lastShowSites = true;
 
@@ -628,7 +657,7 @@ const floorColour = (p: Placement, unbuilt: boolean): Cesium.Color => Cesium.Col
 function gateClip(entity: Cesium.Entity, p: Placement): void {
   const viewer = theViewer;
   const coll = viewer?.scene.globe.clippingPolygons;
-  if (!viewer || viewer.isDestroyed() || !p.clipM || !coll) return;
+  if (!viewer || viewer.isDestroyed() || !(p.clipM || p.clipRing) || !coll) return;
   const id = entity.id;
   const modern = !(viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider);
   // The great pyramids are cut at EVERY date: the surface model's hill pokes
@@ -655,7 +684,8 @@ function gateClip(entity: Cesium.Entity, p: Placement): void {
       if (c.on) coll.remove(c.poly);
       viewer.entities.remove(c.floor);
     }
-    const [ew, ns] = p.clipM;
+    const [ew, ns] = p.clipM ?? [0, 0];
+    const ring = p.clipRing && Cesium.Cartesian3.fromDegreesArray(p.clipRing.flatMap(([la, lo]) => [lo, la]));
     const dLat = 1 / 111_320;
     const dLon = 1 / (111_320 * Math.cos((p.lat * Math.PI) / 180));
     const square = (ew2: number, ns2: number) => Cesium.Cartesian3.fromDegreesArray([
@@ -663,11 +693,11 @@ function gateClip(entity: Cesium.Entity, p: Placement): void {
       p.lon + ew2 * dLon, p.lat + ns2 * dLat, p.lon - ew2 * dLon, p.lat + ns2 * dLat,
     ]);
     c = {
-      poly: new Cesium.ClippingPolygon({ positions: square(ew / 2, ns / 2) }),
+      poly: new Cesium.ClippingPolygon({ positions: ring ?? square(ew / 2, ns / 2) }),
       floor: viewer.entities.add({
         show: false,
         polygon: {
-          hierarchy: new Cesium.PolygonHierarchy(square(ew / 2 + 3, ns / 2 + 3)),
+          hierarchy: new Cesium.PolygonHierarchy(ring ?? square(ew / 2 + 3, ns / 2 + 3)),
           height: h,
           material: floorColour(p, unbuilt),
         },
@@ -721,7 +751,7 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
   };
   try {
     const widthM = fitFor(p.title, p.model).widthM;
-    // A landform-sized model (Atlantis, 2.5 km) carries its own ground; it
+    // A landform-sized model (over 1.5 km) carries its own ground; it
     // keeps its clamp unless given a ring of its own (Giza's baseRingM).
     if (p.baseRingM == null && widthM > 1500) {
       baseGround.set(id, null);
@@ -731,7 +761,8 @@ async function findBase(entity: Cesium.Entity, p: Placement): Promise<void> {
     const dLat = 1 / 111_320;
     const dLon = 1 / (111_320 * Math.cos((p.lat * Math.PI) / 180));
     const cartos = [Cesium.Cartographic.fromDegrees(p.lon, p.lat)];
-    for (let i = 0; i < 12; i++) {
+    if (p.groundAt) cartos.push(Cesium.Cartographic.fromDegrees(p.groundAt[1], p.groundAt[0]));
+    else for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
       cartos.push(Cesium.Cartographic.fromDegrees(p.lon + Math.cos(a) * R * dLon, p.lat + Math.sin(a) * R * dLat));
     }
@@ -801,11 +832,11 @@ function seat(entity: Cesium.Entity, p: Placement): void {
   const model = p.model;
   const info = theManifest[fileFor(model)];
   if (!entity.model || !info?.footprint) return;
-  // The imagined Atlantis is built at TRUE scale (1 unit = 10 m), so it takes
+  // The imagined Atlantis is fitted to the Richat's own ridges, so it takes
   // no maker trim: the saved ×21.6 was for the old 2.5 km stylised rings.
   // An alternative model takes only its OWN trims (keyed by its own id), never
   // the ones the maker saved for the default model.
-  const t = p.model === 'rings' ? {} : transforms[transformKey(model, p.lat, p.lon)] ?? {};
+  const t = isVision(p) ? {} : transforms[transformKey(model, p.lat, p.lon)] ?? {};
   const { widthM, facingDeg } = fitFor(p.title, model);
   // A DRAPED Great Wall section hangs at an absolute height in its own frame,
   // built on this very terrain (lib/gwDrape.ts): no trim, no sink, no clamp.
@@ -899,6 +930,9 @@ const covers = new Map<string, Cesium.Entity[]>();
 /** A cover ring's own [from, until) years, where it has one. */
 const coverWindow = new Map<Cesium.Entity, [number | undefined, number | undefined]>();
 
+/** Models given the soft sky fill (see customShader below). */
+const SKY_FILL = new Set(['parthenon', 'angkor', 'taj-mahal', 'khazneh']);
+
 function addPlacement(p: Placement): void {
   const viewer = theViewer;
   const info = theManifest[p.model];
@@ -938,7 +972,9 @@ function addPlacement(p: Placement): void {
       // The tiled shells face away from Cesium's sun for much of the day.
       // Approximate diffuse sky fill in linear space, before the local night
       // and eclipse tint. Preserve both the granite colour and direct shading.
-      customShader: p.model === 'opera-house' ? new Cesium.CustomShader({
+      // The four world icons take the same fill: pale marble and a cliff that
+      // is in shade by noon went flat grey and near black without it.
+      customShader: p.model === 'rings' ? cityShader() : p.model === 'opera-house-site' || SKY_FILL.has(p.model) ? new Cesium.CustomShader({
         fragmentShaderText: `
           void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
             material.emissive += 0.32 * material.diffuse;
@@ -946,7 +982,7 @@ function addPlacement(p: Placement): void {
         `,
       }) : undefined,
       heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
-      distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, REVEAL_DISTANCE),
+      distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, isVision(p) ? ATLANTIS_REVEAL_M : REVEAL_DISTANCE),
       // Monuments sleep at night: glTF models carry their own light, so
       // when the Weather & Sky dial darkens the real globe they would
       // otherwise glow against black ground ("raised into the heavens" —
@@ -1169,27 +1205,55 @@ let atlantisVision = false;
 export function setAtlantisVision(on: boolean): void {
   if (on === atlantisVision) return;
   atlantisVision = on;
-  for (const { entity, p } of entities) if (p.model === 'rings') gate(entity, p);
-  showEstuary(on);
+  watersDry = false;
+  watersMud = 0;
+  for (const { entity, p } of entities) if (isVision(p)) gate(entity, p);
+  showWaters(on);
   theViewer?.scene.requestRender();
 }
-/** The estuary ribbon (our invention, not Plato's) — built on first use. */
-let estuary: Cesium.Entity[] = [];
-function showEstuary(on: boolean): void {
+/** The deluge's hold on the vision: 0-1 brown in the draped waters, and the
+ * northern rivers and falls dry once the lake that feeds them is empty. */
+let watersMud = 0;
+let watersDry = false;
+export function setAtlantisWaters(mud: number, dry: boolean): void {
+  watersMud = mud;
+  if (dry === watersDry) return;
+  watersDry = dry;
+  for (const { entity, p } of entities) if (p.model === 'atlantis-falls') gate(entity, p);
+  for (const e of northernWaters) e.show = atlantisVision && !dry;
+}
+/** The rivers and the outflow (our invention, not Plato's), built on first use. */
+let northernWaters: Cesium.Entity[] = [];
+let waters: Cesium.Entity[] = [];
+function showWaters(on: boolean): void {
   if (!theViewer) return;
-  if (on && !estuary.length) {
-    const sea = Cesium.Color.fromCssColorString('#2f6f9c');
-    // Lite gets fewer quads; either way a few KB, draped on the real terrain.
-    const segs = estuaryRibbon(budgetTier() === 'software' ? 5 : 10);
-    estuary = segs.map((g) => theViewer!.entities.add({
-      polygon: {
-        hierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(g.ring.flat())),
-        material: sea.withAlpha(g.alpha),
-        classificationType: Cesium.ClassificationType.TERRAIN,
-      },
-    }));
+  if (on && !waters.length) {
+    const look = {
+      margin: { colour: Cesium.Color.fromCssColorString('#7c8a58'), z: 0 }, // damp, green banks
+      water: { colour: Cesium.Color.fromCssColorString('#2b7f99'), z: 1 },
+      white: { colour: Cesium.Color.fromCssColorString('#eef8fa'), z: 2 },
+    };
+    const lite = budgetTier() === 'software';
+    // Lite gets fewer lengths and no margins on the rivers; either way a few KB
+    // of polygons, draped on the real terrain.
+    const rivers = [...riverRibbons(), ...chuteRibbons()].filter((g) => !lite || g.band !== 'margin');
+    const mud = Cesium.Color.fromCssColorString('#7a5c3a');
+    waters = [...rivers, ...estuaryRibbon(lite ? 6 : 12)].map((g) => {
+      const base = look[g.band].colour.withAlpha(g.alpha), to = mud.withAlpha(g.alpha);
+      return theViewer!.entities.add({
+        polygon: {
+          hierarchy: new Cesium.PolygonHierarchy(Cesium.Cartesian3.fromDegreesArray(g.ring.flat())),
+          // A callback colour changes in place; a new material would rebuild the polygon.
+          material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(
+            (_, result) => Cesium.Color.lerp(base, to, watersMud, (result as Cesium.Color | undefined) ?? new Cesium.Color()), false)),
+          classificationType: Cesium.ClassificationType.TERRAIN,
+          zIndex: look[g.band].z,
+        },
+      });
+    });
+    northernWaters = waters.slice(0, rivers.length);
   }
-  for (const e of estuary) e.show = on;
+  for (const e of waters) e.show = on;
 }
 
 // Cesium ModelVisualizer accepts a completed async load by entity id alone.
@@ -1250,10 +1314,11 @@ function gate(entity: Cesium.Entity, p: Placement): void {
 }
 
 function resolveModel(entity: Cesium.Entity, p: Placement): void {
-  if (p.model === 'rings') {
-    // The vision is a toggle, never the default — and never a timeline event.
-    entity.show = atlantisVision && cameraNear(p);
-    if (!entity.model) return;
+  if (isVision(p)) {
+    // The vision is a toggle, never the default. The timeline only moves its
+    // destruction, and only while it is on (lib/atlantisDeluge.ts).
+    entity.show = atlantisVision && cameraNear(p) && !(watersDry && p.model === 'atlantis-falls');
+    if (!entity.model || p.model !== 'rings') return;
     // Phones / no-GPU machines get the light build (same plan, same footprint).
     const lite = budgetTier() === 'software' && theManifest['rings-lite']?.footprint;
     const uri = `./models/${lite ? 'rings-lite' : 'rings'}.glb`;

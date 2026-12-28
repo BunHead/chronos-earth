@@ -1,0 +1,166 @@
+{
+  "stops": [
+    {
+      "year": 1265,
+      "lat": 43.77139,
+      "lon": 11.25417,
+      "place": "Florence",
+      "label": "Born in Florence.",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "birth",
+      "placeQid": "Q2044"
+    },
+    {
+      "year": 1286,
+      "lat": 44.49389,
+      "lon": 11.34278,
+      "place": "Bologna",
+      "label": "Lived in Bologna.",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q1891"
+    },
+    {
+      "year": 1289,
+      "lat": 43.73761,
+      "lon": 11.75262,
+      "place": "Battle of Campaldino",
+      "label": "Recorded as taking part in Battle of Campaldino.",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P607)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "battle",
+      "placeQid": "Q2888241"
+    },
+    {
+      "year": 1309,
+      "lat": 48.85667,
+      "lon": 2.35222,
+      "place": "Paris",
+      "label": "Lived in Paris.",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q90"
+    },
+    {
+      "year": 1313,
+      "lat": 45.43861,
+      "lon": 10.99278,
+      "place": "Verona",
+      "label": "Lived in Verona.",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q2028"
+    },
+    {
+      "year": 1321,
+      "lat": 44.41611,
+      "lon": 12.20167,
+      "place": "Ravenna",
+      "label": "Died in Ravenna.",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "death",
+      "placeQid": "Q13364"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Rome",
+      "lat": 41.89306,
+      "lon": 12.48278,
+      "label": "Lived in Rome (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q220"
+    },
+    {
+      "place": "Arezzo",
+      "lat": 43.46306,
+      "lon": 11.87806,
+      "label": "Lived in Arezzo (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q13378"
+    },
+    {
+      "place": "Forlì",
+      "lat": 44.22278,
+      "lon": 12.04139,
+      "label": "Lived in Forlì (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q13367"
+    },
+    {
+      "place": "Treviso",
+      "lat": 45.66583,
+      "lon": 12.24556,
+      "label": "Lived in Treviso (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q5475"
+    },
+    {
+      "place": "Lucca",
+      "lat": 43.85,
+      "lon": 10.51667,
+      "label": "Lived in Lucca (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q13373"
+    },
+    {
+      "place": "Milan",
+      "lat": 45.46694,
+      "lon": 9.19,
+      "label": "Lived in Milan (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q490"
+    },
+    {
+      "place": "Genoa",
+      "lat": 44.40722,
+      "lon": 8.93389,
+      "label": "Lived in Genoa (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Dante Alighieri (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1067&oldid=2589143917",
+      "category": "home",
+      "placeQid": "Q1449"
+    },
+    {
+      "place": "Oxford",
+      "lat": 51.75194,
+      "lon": -1.25778,
+      "label": "Travelled to Oxford (this visit or location is uncertain; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Dante Alighieri",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dante_Alighieri&oldid=1392716713",
+      "category": "travel",
+      "placeQid": "Q34217"
+    }
+  ]
+}

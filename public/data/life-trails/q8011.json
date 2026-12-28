@@ -1,0 +1,99 @@
+{
+  "stops": [
+    {
+      "year": 980,
+      "lat": 39.99444,
+      "lon": 64.37917,
+      "place": "Afshona",
+      "label": "Born in Afshona (date is approximate).",
+      "evidence": "Fact",
+      "source": "Wikidata · Avicenna (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8011&oldid=2577383756",
+      "approximate": true,
+      "category": "birth",
+      "placeQid": "Q4072887"
+    },
+    {
+      "year": 1014,
+      "lat": 35.5975,
+      "lon": 51.43444,
+      "place": "Ray",
+      "label": "Travelled to Ray.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Avicenna",
+      "url": "https://en.wikipedia.org/w/index.php?title=Avicenna&oldid=1393237167",
+      "approximate": true,
+      "category": "travel",
+      "placeQid": "Q636188"
+    },
+    {
+      "year": 1037,
+      "lat": 34.8,
+      "lon": 48.51667,
+      "place": "Hamadan",
+      "label": "Died in Hamadan.",
+      "evidence": "Fact",
+      "source": "Wikidata · Avicenna (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8011&oldid=2577383756",
+      "category": "death",
+      "placeQid": "Q28587"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Bukhara",
+      "lat": 39.77472,
+      "lon": 64.42861,
+      "label": "Lived in Bukhara (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Avicenna (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8011&oldid=2577383756",
+      "category": "home",
+      "placeQid": "Q5764"
+    },
+    {
+      "place": "Urgench",
+      "lat": 41.5345,
+      "lon": 60.6249,
+      "label": "Lived in Urgench (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Avicenna (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8011&oldid=2577383756",
+      "category": "home",
+      "placeQid": "Q472925"
+    },
+    {
+      "place": "Gorgan",
+      "lat": 36.84667,
+      "lon": 54.43,
+      "label": "Lived in Gorgan (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Avicenna (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8011&oldid=2577383756",
+      "category": "home",
+      "placeQid": "Q188155"
+    },
+    {
+      "place": "Isfahan",
+      "lat": 32.6525,
+      "lon": 51.67472,
+      "label": "Lived in Isfahan (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Avicenna (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8011&oldid=2577383756",
+      "category": "home",
+      "placeQid": "Q42053"
+    },
+    {
+      "place": "Köneürgenç",
+      "lat": 42.32613,
+      "lon": 59.15307,
+      "label": "Travelled to Köneürgenç (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Avicenna",
+      "url": "https://en.wikipedia.org/w/index.php?title=Avicenna&oldid=1393237167",
+      "category": "travel",
+      "placeQid": "Q48472"
+    }
+  ]
+}

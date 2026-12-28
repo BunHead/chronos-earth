@@ -1,0 +1,52 @@
+{
+  "stops": [
+    {
+      "year": 1813,
+      "lat": 55.67611,
+      "lon": 12.56889,
+      "place": "Copenhagen",
+      "label": "Born in Copenhagen.",
+      "evidence": "Fact",
+      "source": "Wikidata · Søren Kierkegaard (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q6512&oldid=2587115099",
+      "category": "birth",
+      "placeQid": "Q1748"
+    },
+    {
+      "year": 1855,
+      "lat": 55.67611,
+      "lon": 12.56889,
+      "place": "Copenhagen",
+      "label": "Died in Copenhagen.",
+      "evidence": "Fact",
+      "source": "Wikidata · Søren Kierkegaard (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q6512&oldid=2587115099",
+      "category": "death",
+      "placeQid": "Q1748"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Berlin",
+      "lat": 52.51667,
+      "lon": 13.38333,
+      "label": "Lived in Berlin (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Søren Kierkegaard (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q6512&oldid=2587115099",
+      "category": "home",
+      "placeQid": "Q64"
+    },
+    {
+      "place": "Østre Borgerdyd school",
+      "lat": 55.69298,
+      "lon": 12.58418,
+      "label": "Studied at Østre Borgerdyd school (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Søren Kierkegaard (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q6512&oldid=2587115099",
+      "category": "education",
+      "placeQid": "Q4582201"
+    }
+  ]
+}

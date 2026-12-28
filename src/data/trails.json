@@ -44,6 +44,56 @@
     "start": 970,
     "vehicle": "longship"
   },
+  "cur-genghis": {
+    "name": "Genghis Khan",
+    "start": 1162,
+    "vehicle": "horse"
+  },
+  "cur-person-mansamusa": {
+    "name": "Mansa Musa",
+    "start": 1280,
+    "vehicle": "camel"
+  },
+  "q9036": {
+    "name": "Nikola Tesla",
+    "start": 1856,
+    "vehicle": "tesla-coil"
+  },
+  "q926": {
+    "name": "Roald Amundsen",
+    "start": 1872,
+    "vehicle": "dogsled"
+  },
+  "q957543": {
+    "name": "Ernest Shackleton",
+    "start": 1874,
+    "vehicle": "steamship"
+  },
+  "cur-ada-lovelace": {
+    "name": "Ada Lovelace",
+    "start": 1815,
+    "vehicle": "carriage"
+  },
+  "q238960": {
+    "name": "Sacagawea",
+    "start": 1788,
+    "vehicle": "canoe"
+  },
+  "q5588": {
+    "name": "Frida Kahlo",
+    "start": 1907,
+    "vehicle": "steamship"
+  },
+  "q7327": {
+    "name": "Yuri Gagarin",
+    "start": 1934,
+    "vehicle": "rocket"
+  },
+  "q7207": {
+    "name": "Elizabeth I",
+    "start": 1533,
+    "vehicle": "carriage"
+  },
   "q7322": {
     "name": "Christopher Columbus",
     "start": 1451,
@@ -73,5 +123,80 @@
     "name": "Ibn Battuta",
     "start": 1304,
     "vehicle": "dhow"
+  },
+  "q1618": {
+    "name": "Charles Lindbergh",
+    "start": 1902,
+    "vehicle": "spirit-of-st-louis"
+  },
+  "q1615": {
+    "name": "Neil Armstrong",
+    "start": 1930,
+    "vehicle": "lunar-module"
+  },
+  "q102527": {
+    "name": "Robert Falcon Scott",
+    "start": 1868,
+    "vehicle": "sledge"
+  },
+  "q230299": {
+    "name": "Nellie Bly",
+    "start": 1864,
+    "vehicle": "gripsack"
+  },
+  "q7226": {
+    "name": "Joan of Arc",
+    "start": 1412,
+    "vehicle": "banner"
+  },
+  "q1048": {
+    "name": "Julius Caesar",
+    "start": -100,
+    "vehicle": "eagle-standard"
+  },
+  "q517": {
+    "name": "Napoleon Bonaparte",
+    "start": 1769,
+    "vehicle": "bicorne"
+  },
+  "q8027": {
+    "name": "Martin Luther King Jr.",
+    "start": 1929,
+    "vehicle": "montgomery-bus"
+  },
+  "cur-florence-nightingale": {
+    "name": "Florence Nightingale",
+    "start": 1820,
+    "vehicle": "turkish-lamp"
+  },
+  "q307": {
+    "name": "Galileo Galilei",
+    "start": 1564,
+    "vehicle": "telescope"
+  },
+  "q692": {
+    "name": "William Shakespeare",
+    "start": 1564,
+    "vehicle": "playhouse"
+  },
+  "q937": {
+    "name": "Albert Einstein",
+    "start": 1879,
+    "vehicle": "sailing-dinghy"
+  },
+  "q4604": {
+    "name": "Confucius",
+    "start": -551,
+    "vehicle": "ox-cart"
+  },
+  "q935": {
+    "name": "Isaac Newton",
+    "start": 1643,
+    "vehicle": "apple"
+  },
+  "q535": {
+    "name": "Victor Hugo",
+    "start": 1802,
+    "vehicle": "quill"
   }
 }

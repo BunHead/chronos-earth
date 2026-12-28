@@ -152,6 +152,15 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               search results. No aerial photo is used in the model.
             </li>
             <li>
+              <b>Sydney Opera House model:</b> a representation, not a survey. Its podium outline and the
+              plan of its shells are{' '}
+              <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              (ODbL), read from the{' '}
+              <a className="credit-link" href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              copy. The 75.2 m sphere its shells are cut from and its greatest height are from Wikipedia.
+              No aerial photo is used in the model.
+            </li>
+            <li>
               <b>The White House (Washington, D.C.) model:</b> a representation. Its plan is{' '}
               <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
               (ODbL), read from the{' '}
@@ -162,6 +171,16 @@ export default function About({ onClose, onReplayWelcome, onOpenManifest }: Abou
               courtesy of the U.S. Geological Survey (public domain). Its history is from Wikipedia and the reports it cites. The new East Wing,
               under construction as of 11 December 2026, is a massing of its reported frame, not
               the finished design. No aerial photo is used in the model.
+            </li>
+            <li>
+              <b>Parthenon, Angkor Wat, Taj Mahal and Al-Khazneh (Petra) models:</b> representations.
+              Where each stands and the way it faces are{' '}
+              <a className="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>{' '}
+              (ODbL), read from the{' '}
+              <a className="credit-link" href="https://overturemaps.org/" target="_blank" rel="noopener noreferrer">Overture Maps</a>{' '}
+              copy. Their sizes and history are from Wikipedia and the sources it cites; details no
+              source gave are judged by eye. No aerial photo is used in the models; on the globe the
+              Parthenon is moved about 13 m to stand over the temple in the satellite photo.
             </li>
             <li>
               <b>Globe imagery:</b> Natural Earth II, bundled with{' '}

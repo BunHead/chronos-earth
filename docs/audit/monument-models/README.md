@@ -150,7 +150,7 @@ score as text, then the 3/4, side and plan views. The same scores are in the tab
 | --- | --- | --- |
 | Ten `great-wall-*` sections | 0.5–2.5 km long and draped on Cesium terrain at run time (`lib/gwDrape.ts`); a whole-extent view shows only a thin line | Builder, survey sources (Overture / OSM, SRTM) and `greatWallSections.test.ts`. Needs an on-globe check with terrain, looking along the ridge. |
 | `royal-mile`, `canongate`, `chatsworth`, `buckingham-site` | Long street or park extents, so buildings render small | Rendered (Chatsworth with a closer framing); detail judged from close renders and the builders |
-| `rings` (Atlantis) | A 2.5 km landscape model, shown only when the visitor opts in | Rendered at full extent; judged as a labelled artistic reconstruction |
+| `rings` (Atlantis) | A 24 km landscape model, shown only when the visitor opts in | Rendered at full extent; judged as a labelled artistic reconstruction |
 | `ravne-tunnels`, `bimini-beachrock`, `yonaguni-rock` | Below ground or under the sea; the viewer makes the ground see-through | Rendered without ground; judged as the honest natural or claimed form |
 | Every model's geo placement | Needs real satellite ground and the `facingDeg` fit | Out of scope here; part of each remake's review gates |
 
@@ -297,7 +297,7 @@ reviewed is quoted in the notes. Machine-readable copy: [`inventory.csv`](invent
 | `neuschwanstein` | Neuschwanstein Castle | 1869-1886 (ridge from 1100) | Bavaria, Germany | `src/components/neuschwanstein.ts` | New | curated | 4 | 4 | 4 | 4 | 4 | **4** | Ridge landform and Palas through time. |
 | `liberty` | Statue of Liberty and Fort Wood | 1886 | New York, USA | `src/components/Monument3D.tsx:3580` | Hybrid | curated | 4 | 4 | 4 | 3 | 3 | **4** | Rebuilt December 2026 with Fort Wood and camera presets; still an inline builder without dimension tests. |
 | `white-house` | The White House | 1792 - 2026 | Washington, D.C., USA | `src/components/whiteHouse.ts` | New | curated | 4 | 4 | 4 | 4 | 5 | **4** | Burned 1814 stage and the new East Wing as a stated massing. |
-| `opera-house` | Sydney Opera House | 1959-1973 | Sydney, Australia | `src/components/Monument3D.tsx:5785` | Old | curated | 3 | 3 | 3 | 3 | 2 | **3** | Shells read, but they are too rounded and too low against the real spherical-geometry sails. |
+| `opera-house` | Sydney Opera House | 1959-1973 | Sydney, Australia | `src/components/Monument3D.tsx:5785` | Old | curated | 3 | 3 | 3 | 3 | 2 | **3** | Shells read, but they are too rounded and too low against the real spherical-geometry sails. **Remade Dec 2026 as `opera-house-site`** (`src/components/operaHouse.ts`). |
 | `castle` | Medieval castle (archetype) | medieval | Generic (Workshop: Bodiam) | `src/components/Monument3D.tsx:1792` | Old | archetype 231 | 1 | 2 | 1 | 3 | 1 | **2** | One 17 m square keep-and-curtain castle for 231 rows, including city walls, Bronze Age palaces and Iron Age hill forts. Owner: "doesn't look like the real castle at all". |
 | `mansion` | Palladian mansion (archetype) | 18th century | Generic (Workshop: Wollaton) | `src/components/Monument3D.tsx:1973` | Old | archetype 0 | 2 | 2 | 2 | 2 | 1 | **2** | Brown block with portico; no data row routes to it today. |
 | `lighthouse` | Lighthouse (archetype) | 19th century | Generic (Workshop: Eddystone) | `src/components/Monument3D.tsx:2952` | Old | archetype 4 | 2 | 1 | 2 | 2 | 1 | **2** | Plain tapered tower and lantern for Cordouan (a Renaissance tower), Guia and Derbent alike. |

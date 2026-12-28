@@ -1,0 +1,52 @@
+{
+  "stops": [
+    {
+      "year": 354,
+      "lat": 36.28639,
+      "lon": 7.95111,
+      "place": "Thagaste",
+      "label": "Born in Thagaste.",
+      "evidence": "Fact",
+      "source": "Wikidata · Augustine of Hippo (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8018&oldid=2586954773",
+      "category": "birth",
+      "placeQid": "Q1324444"
+    },
+    {
+      "year": 430,
+      "lat": 36.8825,
+      "lon": 7.75,
+      "place": "Hippo Regius",
+      "label": "Died in Hippo Regius.",
+      "evidence": "Fact",
+      "source": "Wikidata · Augustine of Hippo (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q8018&oldid=2586954773",
+      "category": "death",
+      "placeQid": "Q858024"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Carthage",
+      "lat": 36.85256,
+      "lon": 10.32346,
+      "label": "Travelled to Carthage (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Augustine of Hippo",
+      "url": "https://en.wikipedia.org/w/index.php?title=Augustine_of_Hippo&oldid=1393223791",
+      "category": "travel",
+      "placeQid": "Q6343"
+    },
+    {
+      "place": "Milan",
+      "lat": 45.46694,
+      "lon": 9.19,
+      "label": "Travelled to Milan (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Augustine of Hippo",
+      "url": "https://en.wikipedia.org/w/index.php?title=Augustine_of_Hippo&oldid=1393223791",
+      "category": "travel",
+      "placeQid": "Q490"
+    }
+  ]
+}

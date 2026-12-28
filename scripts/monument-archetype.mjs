@@ -175,9 +175,11 @@ export const VALID_MODELS = [
   // Bavaria.
   'neuschwanstein',
   // Sydney.
-  'opera-house',
+  'opera-house-site',
   // The Andes.
   'machu-picchu',
+  // World icons in true metres (Dec 2026).
+  'parthenon', 'angkor', 'taj-mahal', 'khazneh',
   // China.
   'terracotta-army',
   // New York.
@@ -236,6 +238,10 @@ const KEYWORD_RULES = [
   // Before the Mesoamerican row, which used to swallow Angkor and turn a Khmer
   // temple-mountain into a Maya platform — which is why it was suppressed.
   { rule: '"angkor" keyword', model: 'angkor', re: /angkor/ },
+  // Named icons with their own model: exact names only (see panel.ts).
+  { rule: 'the Parthenon by name', model: 'parthenon', re: /^\s*((the )?parthenon|acropolis of athens)\s*$/ },
+  { rule: 'the Taj Mahal by name', model: 'taj-mahal', re: /^\s*(the )?taj mahal\s*$/ },
+  { rule: 'Al-Khazneh by name', model: 'khazneh', re: /^\s*al[- ]?khazneh/ },
   // Mesopotamian temple-mountains, before the Mesoamerican row below claims
   // them: a ziggurat is buttressed mud brick with a triple stair, not a Maya
   // platform. Eridu, Ur, Uruk, Nippur, Lagash all resolve here.
@@ -308,7 +314,7 @@ const KEYWORD_RULES = [
   { rule: 'Huangya Pass keyword', model: 'great-wall-huangyaguan', re: /huangya (pass|guan)|\bhuangyaguan\b/ },
   { rule: 'Great Wall of China / Badaling keyword (not Gorgan or Hadrian\'s)', model: 'great-wall', re: /^(the )?great wall of china\b|\bbadaling\b/ },
   { rule: 'Forbidden City keyword (its Meridian Gate and Hall of Supreme Harmony)', model: 'forbidden-city', re: /^(the )?forbidden city$|hall of supreme harmony/ },
-  { rule: 'Sydney Opera House keyword (Sydney-specific — not a generic opera house)', model: 'opera-house', re: /sydney opera/ },
+  { rule: 'Sydney Opera House keyword (Sydney-specific — not a generic opera house)', model: 'opera-house-site', re: /sydney opera/ },
   { rule: 'Statue of Liberty keyword', model: 'liberty', re: /statue of liberty/ },
   { rule: 'Eiffel Tower exact-name keyword', model: 'eiffel', re: /^(the )?(eiffel tower|tour eiffel)$/ },
   { rule: 'Arc de Triomphe keyword (not the Carrousel arch)', model: 'arc-triomphe', re: /arc de triomphe(?! du carrousel)/ },

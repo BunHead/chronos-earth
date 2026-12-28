@@ -1,0 +1,156 @@
+{
+  "stops": [
+    {
+      "year": 1930,
+      "lat": 6.15,
+      "lon": 6.86667,
+      "place": "Ogidi",
+      "label": "Born in Ogidi.",
+      "evidence": "Fact",
+      "source": "Wikidata · Chinua Achebe (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+      "category": "birth",
+      "placeQid": "Q7080027"
+    },
+    {
+      "year": 1948,
+      "lat": 7.4433,
+      "lon": 3.9003,
+      "place": "University of Ibadan",
+      "label": "Studied at University of Ibadan.",
+      "evidence": "Fact",
+      "source": "Wikidata · Chinua Achebe (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+      "category": "education",
+      "placeQid": "Q1169487"
+    },
+    {
+      "year": 1972,
+      "lat": 39.82818,
+      "lon": -98.5795,
+      "place": "United States",
+      "label": "Travelled to United States (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Chinua Achebe",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691",
+      "category": "travel",
+      "placeQid": "Q30"
+    },
+    {
+      "year": 1976,
+      "lat": 6.8673,
+      "lon": 7.40851,
+      "place": "University of Nigeria",
+      "label": "Place of work: University of Nigeria (employer location; personal presence there is not separately confirmed).",
+      "evidence": "Theory",
+      "source": "Wikidata · Chinua Achebe (P108)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+      "category": "work",
+      "placeQid": "Q927304"
+    },
+    {
+      "year": 1990,
+      "lat": 39.82818,
+      "lon": -98.5795,
+      "place": "United States",
+      "label": "Lived in United States (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Chinua Achebe",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691",
+      "category": "home",
+      "placeQid": "Q30"
+    },
+    {
+      "year": 2009,
+      "lat": 41.82611,
+      "lon": -71.40306,
+      "place": "Brown University",
+      "label": "Place of work: Brown University (employer location; personal presence there is not separately confirmed).",
+      "evidence": "Theory",
+      "source": "Wikidata · Chinua Achebe (P108)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+      "category": "work",
+      "placeQid": "Q49114"
+    },
+    {
+      "year": 2013,
+      "lat": 42.36028,
+      "lon": -71.05778,
+      "place": "Boston",
+      "label": "Died in Boston.",
+      "evidence": "Fact",
+      "source": "Wikidata · Chinua Achebe (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+      "category": "death",
+      "placeQid": "Q100"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "University of London",
+      "lat": 51.52111,
+      "lon": -0.12889,
+      "label": "Studied at University of London (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Chinua Achebe (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+      "category": "education",
+      "placeQid": "Q170027"
+    },
+    {
+      "place": "Government College Umuahia",
+      "lat": 5.49937,
+      "lon": 7.53817,
+      "label": "Studied at Government College Umuahia (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · Chinua Achebe (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+      "category": "education",
+      "placeQid": "Q5588726"
+    },
+    {
+      "place": "Bard College",
+      "lat": 42.02028,
+      "lon": -73.91,
+      "label": "Place of work: Bard College (employer location; personal presence there is not separately confirmed; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikidata · Chinua Achebe (P108)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q155845&oldid=2583110976",
+      "category": "work",
+      "placeQid": "Q49109"
+    },
+    {
+      "place": "Lagos",
+      "lat": 6.45611,
+      "lon": 3.39361,
+      "label": "Travelled to Lagos (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Chinua Achebe",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691",
+      "category": "travel",
+      "placeQid": "Q8673"
+    },
+    {
+      "place": "Kenya",
+      "lat": 0.1,
+      "lon": 38,
+      "label": "Travelled to Kenya (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Chinua Achebe",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691",
+      "category": "travel",
+      "placeQid": "Q114"
+    },
+    {
+      "place": "Nigeria",
+      "lat": 9,
+      "lon": 8,
+      "label": "Returned to Nigeria (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Chinua Achebe",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chinua_Achebe&oldid=1390695691",
+      "category": "travel",
+      "placeQid": "Q1033"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "stops": [
+    {
+      "year": 1889,
+      "lat": -30.01667,
+      "lon": -70.7,
+      "place": "Vicuña",
+      "label": "Born in Vicuña.",
+      "evidence": "Fact",
+      "source": "Wikidata · Gabriela Mistral (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q80871&oldid=2585348139",
+      "category": "birth",
+      "placeQid": "Q201007"
+    },
+    {
+      "year": 1920,
+      "lat": -38.7399,
+      "lon": -72.5901,
+      "place": "Temuco",
+      "label": "Travelled to Temuco.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Gabriela Mistral",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025",
+      "category": "travel",
+      "placeQid": "Q82128"
+    },
+    {
+      "year": 1925,
+      "lat": -33,
+      "lon": -71,
+      "place": "Chile",
+      "label": "Returned to Chile (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Gabriela Mistral",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025",
+      "category": "travel",
+      "placeQid": "Q298"
+    },
+    {
+      "year": 1926,
+      "lat": 47,
+      "lon": 2,
+      "place": "France",
+      "label": "Travelled to France (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Gabriela Mistral",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025",
+      "category": "travel",
+      "placeQid": "Q142"
+    },
+    {
+      "year": 1957,
+      "lat": 40.70472,
+      "lon": -73.61722,
+      "place": "Hempstead",
+      "label": "Died in Hempstead (Wikidata records more than one possible place).",
+      "evidence": "Theory",
+      "source": "Wikidata · Gabriela Mistral (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q80871&oldid=2585348139",
+      "category": "death",
+      "placeQid": "Q1583289"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Columbia University",
+      "lat": 40.8075,
+      "lon": -73.96194,
+      "label": "Place of work: Columbia University (employer location; personal presence there is not separately confirmed; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikidata · Gabriela Mistral (P108)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q80871&oldid=2585348139",
+      "category": "work",
+      "placeQid": "Q49088"
+    },
+    {
+      "place": "Washington, D.C.",
+      "lat": 38.895,
+      "lon": -77.03667,
+      "label": "Travelled to Washington, D.C. (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Gabriela Mistral",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025",
+      "category": "travel",
+      "placeQid": "Q61"
+    },
+    {
+      "place": "Roslyn",
+      "lat": 40.7997,
+      "lon": -73.65,
+      "label": "Lived in Roslyn (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikipedia · Gabriela Mistral",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gabriela_Mistral&oldid=1393545025",
+      "category": "home",
+      "placeQid": "Q2039075"
+    }
+  ]
+}

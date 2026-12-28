@@ -430,8 +430,9 @@ export const PLACES = [
  *
  * 3D models are untouched here — panel.ts picks them by name, and only where
  * one is honest: the Great Pyramid, Colosseum, Parthenon, Angkor Wat and
- * Machu Picchu have one (and the Forbidden City since 26 Oct 2026); the Taj
- * Mahal, Petra and the moai do not, and must not (famousMonuments.test.ts pins both lists).
+ * Machu Picchu have one (the Forbidden City since 26 Oct 2026, the Taj Mahal
+ * since 23 Dec 2026); Petra (the city: its Treasury is its own pin, 'Al
+ * Khazneh') and the moai do not, and must not (famousMonuments.test.ts pins both lists).
  */
 export const MONUMENT_FIXES = [
   { id: 'cur-great-pyramid', wikidataId: 'Q37200', lat: 29.97915, lon: 31.13422 },
