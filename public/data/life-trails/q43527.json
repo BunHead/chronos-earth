@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1831,"lat":45.57556,"lon":-100.46722,"place":"Grand River","label":"Born in Grand River (date is approximate).","evidence":"Fact","source":"Wikidata · Sitting Bull (P19)","url":"https://www.wikidata.org/w/index.php?title=Q43527&oldid=2589879209","approximate":true,"category":"birth","placeQid":"Q1542869"},
+{"year":1876,"lat":45.565,"lon":-107.42889,"place":"Battle of the Little Bighorn","label":"Recorded as taking part in Battle of the Little Bighorn.","evidence":"Fact","source":"Wikipedia · Sitting Bull","url":"https://en.wikipedia.org/w/index.php?title=Sitting_Bull&oldid=1386991100","category":"battle","placeQid":"Q205422"},
+{"year":1890,"lat":46,"lon":-104,"place":"Dakota Territory","label":"Died in Dakota Territory.","evidence":"Fact","source":"Wikidata · Sitting Bull (P20)","url":"https://www.wikidata.org/w/index.php?title=Q43527&oldid=2589879209","category":"death","placeQid":"Q1117425"}
+],"additionalPlaces":[
+{"place":"Standing Rock Indian Reservation","lat":45.75,"lon":-101.2,"label":"Returned to Standing Rock Indian Reservation (date unknown).","evidence":"Fact","source":"Wikipedia · Sitting Bull","url":"https://en.wikipedia.org/w/index.php?title=Sitting_Bull&oldid=1386991100","category":"travel","placeQid":"Q3028848"}
+]}

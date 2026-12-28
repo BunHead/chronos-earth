@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1770,"lat":47.62639,"lon":4.05056,"place":"Annoux","label":"Born in Annoux.","evidence":"Fact","source":"Wikidata · Louis-Nicolas Davout (P19)","url":"https://www.wikidata.org/w/index.php?title=Q158778&oldid=2585972534","category":"birth","placeQid":"Q1154721"},
+{"year":1806,"lat":50.95,"lon":11.575,"place":"Battle of Jena–Auerstedt","label":"Recorded as taking part in Battle of Jena–Auerstedt.","evidence":"Fact","source":"Wikipedia · Louis-Nicolas Davout","url":"https://en.wikipedia.org/w/index.php?title=Louis-Nicolas_Davout&oldid=1393348080","category":"battle","placeQid":"Q154426"},
+{"year":1810,"lat":49.41417,"lon":2.82222,"place":"Compiègne","label":"Travelled to Compiègne.","evidence":"Fact","source":"Wikipedia · Louis-Nicolas Davout","url":"https://en.wikipedia.org/w/index.php?title=Louis-Nicolas_Davout&oldid=1393348080","category":"travel","placeQid":"Q180871"},
+{"year":1810,"lat":53.55,"lon":10,"place":"Hamburg","label":"Travelled to Hamburg.","evidence":"Fact","source":"Wikipedia · Louis-Nicolas Davout","url":"https://en.wikipedia.org/w/index.php?title=Louis-Nicolas_Davout&oldid=1393348080","category":"travel","placeQid":"Q1055"},
+{"year":1823,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Louis-Nicolas Davout (P20)","url":"https://www.wikidata.org/w/index.php?title=Q158778&oldid=2585972534","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

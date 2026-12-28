@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1877,"lat":48.71444,"lon":8.7375,"place":"Calw","label":"Born in Calw.","evidence":"Fact","source":"Wikidata · Hermann Hesse (P19)","url":"https://www.wikidata.org/w/index.php?title=Q25973&oldid=2588700306","category":"birth","placeQid":"Q487921"},
+{"year":1881,"lat":47.55806,"lon":7.58778,"place":"Basel","label":"Travelled to Basel (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Hermann Hesse","url":"https://en.wikipedia.org/w/index.php?title=Hermann_Hesse&oldid=1393494264","category":"travel","placeQid":"Q78"},
+{"year":1891,"lat":49.0013,"lon":8.81275,"place":"Evangelical Seminaries of Maulbronn and Blaubeuren","label":"Travelled to Evangelical Seminaries of Maulbronn and Blaubeuren.","evidence":"Fact","source":"Wikipedia · Hermann Hesse","url":"https://en.wikipedia.org/w/index.php?title=Hermann_Hesse&oldid=1393494264","category":"travel","placeQid":"Q1381118"},
+{"year":1912,"lat":46.94798,"lon":7.44743,"place":"Bern","label":"Travelled to Bern (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Hermann Hesse","url":"https://en.wikipedia.org/w/index.php?title=Hermann_Hesse&oldid=1393494264","category":"travel","placeQid":"Q70"},
+{"year":1962,"lat":45.96667,"lon":8.91667,"place":"Montagnola","label":"Died in Montagnola.","evidence":"Fact","source":"Wikidata · Hermann Hesse (P20)","url":"https://www.wikidata.org/w/index.php?title=Q25973&oldid=2588700306","category":"death","placeQid":"Q694086"}
+],"additionalPlaces":[
+{"place":"Johannes-Kepler-Gymnasium","lat":48.8073,"lon":9.21816,"label":"Studied at Johannes-Kepler-Gymnasium (date unknown).","evidence":"Fact","source":"Wikidata · Hermann Hesse (P69)","url":"https://www.wikidata.org/w/index.php?title=Q25973&oldid=2588700306","category":"education","placeQid":"Q1697093"}
+]}

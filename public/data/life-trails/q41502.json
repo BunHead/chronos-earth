@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1846,"lat":51.75,"lon":22.1333,"place":"Wola Okrzejska","label":"Born in Wola Okrzejska.","evidence":"Fact","source":"Wikidata · Henryk Sienkiewicz (P19)","url":"https://www.wikidata.org/w/index.php?title=Q41502&oldid=2587785218","category":"birth","placeQid":"Q2750458"},
+{"year":1876,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Travelled to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Henryk Sienkiewicz","url":"https://en.wikipedia.org/w/index.php?title=Henryk_Sienkiewicz&oldid=1386702715","category":"travel","placeQid":"Q30"},
+{"year":1886,"lat":41.01224,"lon":28.97602,"place":"Constantinople","label":"Visited Constantinople.","evidence":"Fact","source":"Wikipedia · Henryk Sienkiewicz","url":"https://en.wikipedia.org/w/index.php?title=Henryk_Sienkiewicz&oldid=1386702715","category":"travel","placeQid":"Q16869"},
+{"year":1916,"lat":46.46667,"lon":6.85,"place":"Vevey","label":"Died in Vevey.","evidence":"Fact","source":"Wikidata · Henryk Sienkiewicz (P20)","url":"https://www.wikidata.org/w/index.php?title=Q41502&oldid=2587785218","category":"death","placeQid":"Q68160"}
+],"additionalPlaces":[
+{"place":"University of Warsaw","lat":52.24028,"lon":21.01917,"label":"Studied at University of Warsaw (date unknown).","evidence":"Fact","source":"Wikidata · Henryk Sienkiewicz (P69)","url":"https://www.wikidata.org/w/index.php?title=Q41502&oldid=2587785218","category":"education","placeQid":"Q144488"},
+{"place":"Anaheim","lat":33.83611,"lon":-117.88972,"label":"Lived in Anaheim (date unknown).","evidence":"Fact","source":"Wikipedia · Henryk Sienkiewicz","url":"https://en.wikipedia.org/w/index.php?title=Henryk_Sienkiewicz&oldid=1386702715","category":"home","placeQid":"Q49247"},
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Lived in London (date unknown).","evidence":"Fact","source":"Wikipedia · Henryk Sienkiewicz","url":"https://en.wikipedia.org/w/index.php?title=Henryk_Sienkiewicz&oldid=1386702715","category":"home","placeQid":"Q84"}
+]}

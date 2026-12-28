@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1940,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Born in Saint Petersburg.","evidence":"Fact","source":"Wikidata · Joseph Brodsky (P19)","url":"https://www.wikidata.org/w/index.php?title=Q862&oldid=2590122830","category":"birth","placeQid":"Q656"},
+{"year":1981,"lat":42.25833,"lon":-72.575,"place":"South Hadley","label":"Lived in South Hadley.","evidence":"Fact","source":"Wikidata · Joseph Brodsky (P551)","url":"https://www.wikidata.org/w/index.php?title=Q862&oldid=2590122830","category":"home","placeQid":"Q2423149"},
+{"year":1996,"lat":40.65083,"lon":-73.94972,"place":"Brooklyn","label":"Died in Brooklyn.","evidence":"Fact","source":"Wikidata · Joseph Brodsky (P20)","url":"https://www.wikidata.org/w/index.php?title=Q862&oldid=2590122830","category":"death","placeQid":"Q18419"}
+],"additionalPlaces":[
+{"place":"Clare Hall","lat":52.20404,"lon":0.1042,"label":"Studied at Clare Hall (date unknown).","evidence":"Fact","source":"Wikidata · Joseph Brodsky (P69)","url":"https://www.wikidata.org/w/index.php?title=Q862&oldid=2590122830","category":"education","placeQid":"Q762068"},
+{"place":"Annenschule","lat":59.94465,"lon":30.35127,"label":"Studied at Annenschule (date unknown).","evidence":"Fact","source":"Wikidata · Joseph Brodsky (P69)","url":"https://www.wikidata.org/w/index.php?title=Q862&oldid=2590122830","category":"education","placeQid":"Q4479389"},
+{"place":"University of Michigan","lat":42.27694,"lon":-83.73806,"label":"Place of work: University of Michigan (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Joseph Brodsky (P108)","url":"https://www.wikidata.org/w/index.php?title=Q862&oldid=2590122830","category":"work","placeQid":"Q230492"}
+]}

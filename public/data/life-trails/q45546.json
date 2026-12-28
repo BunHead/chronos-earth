@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1770,"lat":54.6613,"lon":-3.362,"place":"Cockermouth","label":"Born in Cockermouth.","evidence":"Fact","source":"Wikidata · William Wordsworth (P19)","url":"https://www.wikidata.org/w/index.php?title=Q45546&oldid=2588719174","category":"birth","placeQid":"Q241684"},
+{"year":1791,"lat":48.86528,"lon":2.32722,"place":"French First Republic","label":"Visited French First Republic (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · William Wordsworth","url":"https://en.wikipedia.org/w/index.php?title=William_Wordsworth&oldid=1390433157","category":"travel","placeQid":"Q58296"},
+{"year":1799,"lat":54.4543,"lon":-3.0164,"place":"Dove Cottage","label":"Lived in Dove Cottage.","evidence":"Fact","source":"Wikidata · William Wordsworth (P551)","url":"https://www.wikidata.org/w/index.php?title=Q45546&oldid=2588719174","category":"home","placeQid":"Q2485831"},
+{"year":1850,"lat":54.4487,"lon":-2.9824,"place":"Rydal Mount","label":"Died in Rydal Mount.","evidence":"Fact","source":"Wikidata · William Wordsworth (P20)","url":"https://www.wikidata.org/w/index.php?title=Q45546&oldid=2588719174","category":"death","placeQid":"Q782981"}
+],"additionalPlaces":[
+{"place":"St John's College","lat":52.20806,"lon":0.11667,"label":"Studied at St John's College (date unknown).","evidence":"Fact","source":"Wikidata · William Wordsworth (P69)","url":"https://www.wikidata.org/w/index.php?title=Q45546&oldid=2588719174","category":"education","placeQid":"Q691283"},
+{"place":"Hawkshead Grammar School","lat":54.3737,"lon":-2.9985,"label":"Studied at Hawkshead Grammar School (date unknown).","evidence":"Fact","source":"Wikidata · William Wordsworth (P69)","url":"https://www.wikidata.org/w/index.php?title=Q45546&oldid=2588719174","category":"education","placeQid":"Q5685270"},
+{"place":"Goslar","lat":51.906,"lon":10.42916,"label":"Place of work: Goslar (date unknown).","evidence":"Fact","source":"Wikidata · William Wordsworth (P937)","url":"https://www.wikidata.org/w/index.php?title=Q45546&oldid=2588719174","category":"work","placeQid":"Q3896"}
+]}

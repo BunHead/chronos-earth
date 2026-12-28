@@ -1,0 +1,4 @@
+{"stops":[
+{"year":1809,"lat":34.01,"lon":-81.73,"place":"Saluda County","label":"Born in Saluda County.","evidence":"Fact","source":"Wikidata · William B. Travis (P19)","url":"https://www.wikidata.org/w/index.php?title=Q711818&oldid=2555940164","category":"birth","placeQid":"Q513775"},
+{"year":1836,"lat":29.42556,"lon":-98.48611,"place":"Battle of the Alamo","label":"Died in Battle of the Alamo.","evidence":"Fact","source":"Wikidata · William B. Travis (P20)","url":"https://www.wikidata.org/w/index.php?title=Q711818&oldid=2555940164","category":"death","placeQid":"Q235344"}
+],"additionalPlaces":[]}

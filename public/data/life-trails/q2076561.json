@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1827,"lat":52.97075,"lon":-7.37614,"place":"Tenakill House","label":"Born in Tenakill House.","evidence":"Fact","source":"Wikidata · Peter Lalor (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2076561&oldid=2581750271","category":"birth","placeQid":"Q136402282"},
+{"year":1889,"lat":-37.823,"lon":144.998,"place":"Richmond","label":"Died in Richmond.","evidence":"Fact","source":"Wikidata · Peter Lalor (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2076561&oldid=2581750271","category":"death","placeQid":"Q1012076"}
+],"additionalPlaces":[
+{"place":"St. Patrick's, Carlow College","lat":52.8376,"lon":-6.927,"label":"Studied at St. Patrick's, Carlow College (date unknown).","evidence":"Fact","source":"Wikidata · Peter Lalor (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2076561&oldid=2581750271","category":"education","placeQid":"Q7590902"}
+]}

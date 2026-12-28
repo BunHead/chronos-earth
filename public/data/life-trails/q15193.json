@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1777,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Born in Saint Petersburg.","evidence":"Fact","source":"Wikidata · Alexander I of Russia (P19)","url":"https://www.wikidata.org/w/index.php?title=Q15193&oldid=2587354754","category":"birth","placeQid":"Q656"},
+{"year":1801,"lat":66.41667,"lon":94.25,"place":"Russia","label":"Place of work: Russia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Alexander I of Russia (P937)","url":"https://www.wikidata.org/w/index.php?title=Q15193&oldid=2587354754","category":"work","placeQid":"Q159"},
+{"year":1814,"lat":52.36667,"lon":4.88333,"place":"Amsterdam","label":"Place of work: Amsterdam.","evidence":"Fact","source":"Wikidata · Alexander I of Russia (P937)","url":"https://www.wikidata.org/w/index.php?title=Q15193&oldid=2587354754","category":"work","placeQid":"Q727"},
+{"year":1825,"lat":47.23333,"lon":38.9,"place":"Taganrog","label":"Died in Taganrog.","evidence":"Fact","source":"Wikidata · Alexander I of Russia (P20)","url":"https://www.wikidata.org/w/index.php?title=Q15193&oldid=2587354754","category":"death","placeQid":"Q170513"}
+],"additionalPlaces":[]}

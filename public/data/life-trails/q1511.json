@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1813,"lat":51.34063,"lon":12.37473,"place":"Leipzig","label":"Born in Leipzig.","evidence":"Fact","source":"Wikidata · Richard Wagner (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1511&oldid=2590047879","category":"birth","placeQid":"Q2079"},
+{"year":1821,"lat":51.0471,"lon":13.8013,"place":"Kreuzschule","label":"Travelled to Kreuzschule.","evidence":"Fact","source":"Wikipedia · Richard Wagner","url":"https://en.wikipedia.org/w/index.php?title=Richard_Wagner&oldid=1393662514","category":"travel","placeQid":"Q1526368"},
+{"year":1827,"lat":51.34063,"lon":12.37473,"place":"Leipzig","label":"Returned to Leipzig (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Richard Wagner","url":"https://en.wikipedia.org/w/index.php?title=Richard_Wagner&oldid=1393662514","category":"travel","placeQid":"Q2079"},
+{"year":1837,"lat":56.9475,"lon":24.10694,"place":"Riga","label":"Travelled to Riga.","evidence":"Fact","source":"Wikipedia · Richard Wagner","url":"https://en.wikipedia.org/w/index.php?title=Richard_Wagner&oldid=1393662514","category":"travel","placeQid":"Q1773"},
+{"year":1842,"lat":51.04933,"lon":13.73814,"place":"Dresden","label":"Travelled to Dresden.","evidence":"Fact","source":"Wikipedia · Richard Wagner","url":"https://en.wikipedia.org/w/index.php?title=Richard_Wagner&oldid=1393662514","category":"travel","placeQid":"Q1731"},
+{"year":1883,"lat":45.43972,"lon":12.33194,"place":"Venice","label":"Died in Venice.","evidence":"Fact","source":"Wikidata · Richard Wagner (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1511&oldid=2590047879","category":"death","placeQid":"Q641"}
+],"additionalPlaces":[
+{"place":"University of Music and Performing Arts Vienna","lat":48.20181,"lon":16.38483,"label":"Place of work: University of Music and Performing Arts Vienna (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Richard Wagner (P108)","url":"https://www.wikidata.org/w/index.php?title=Q1511&oldid=2590047879","category":"work","placeQid":"Q686522"}
+]}

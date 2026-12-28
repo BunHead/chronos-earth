@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1829,"lat":44.81444,"lon":-72.92639,"place":"Fairfield","label":"Born in Fairfield.","evidence":"Fact","source":"Wikidata · Chester A. Arthur (P19)","url":"https://www.wikidata.org/w/index.php?title=Q35498&oldid=2588779028","category":"birth","placeQid":"Q1393235"},
+{"year":1844,"lat":42.80417,"lon":-73.92917,"place":"Schenectady","label":"Settled in Schenectady (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Chester A. Arthur","url":"https://en.wikipedia.org/w/index.php?title=Chester_A._Arthur&oldid=1393207483","category":"home","placeQid":"Q331380"},
+{"year":1845,"lat":42.81722,"lon":-73.93,"place":"Union College","label":"Studied at Union College.","evidence":"Fact","source":"Wikipedia · Chester A. Arthur","url":"https://en.wikipedia.org/w/index.php?title=Chester_A._Arthur&oldid=1393207483","category":"education","placeQid":"Q1567748"},
+{"year":1886,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Died in New York City.","evidence":"Fact","source":"Wikidata · Chester A. Arthur (P20)","url":"https://www.wikidata.org/w/index.php?title=Q35498&oldid=2588779028","category":"death","placeQid":"Q60","additionalSources":[{"source":"Wikipedia · Chester A. Arthur","url":"https://en.wikipedia.org/w/index.php?title=Chester_A._Arthur&oldid=1393207483"}]}
+],"additionalPlaces":[
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Chester A. Arthur (P937)","url":"https://www.wikidata.org/w/index.php?title=Q35498&oldid=2588779028","category":"work","placeQid":"Q61"}
+]}

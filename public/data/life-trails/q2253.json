@@ -1,0 +1,5 @@
+{"stops":[
+{"year":-235,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Born in Rome (location from Wikipedia; date is approximate).","evidence":"Fact","source":"Wikipedia · Scipio Africanus","url":"https://en.wikipedia.org/w/index.php?title=Scipio_Africanus&oldid=1388193977","approximate":true,"category":"birth","placeQid":"Q220"},
+{"year":-202,"lat":36.29889,"lon":9.44917,"place":"Battle of Zama","label":"Recorded as taking part in Battle of Zama.","evidence":"Fact","source":"Wikipedia · Scipio Africanus","url":"https://en.wikipedia.org/w/index.php?title=Scipio_Africanus&oldid=1388193977","category":"battle","placeQid":"Q200056"},
+{"year":-183,"lat":40.92109,"lon":14.03013,"place":"Liternum","label":"Died in Liternum.","evidence":"Fact","source":"Wikidata · Scipio Africanus (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2253&oldid=2589891507","category":"death","placeQid":"Q898417"}
+],"additionalPlaces":[]}

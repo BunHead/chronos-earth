@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1483,"lat":43.72524,"lon":12.6372,"place":"Urbino","label":"Born in Urbino.","evidence":"Fact","source":"Wikidata · Raphael (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5597&oldid=2589886598","category":"birth","placeQid":"Q2759"},
+{"year":1501,"lat":43.11192,"lon":12.38855,"place":"Perugia","label":"Place of work: Perugia (recorded as circa).","evidence":"Theory","source":"Wikidata · Raphael (P937)","url":"https://www.wikidata.org/w/index.php?title=Q5597&oldid=2589886598","category":"work","placeQid":"Q3437"},
+{"year":1503,"lat":43.31833,"lon":11.33139,"place":"Siena","label":"Place of work: Siena (recorded as circa).","evidence":"Theory","source":"Wikidata · Raphael (P937)","url":"https://www.wikidata.org/w/index.php?title=Q5597&oldid=2589886598","category":"work","placeQid":"Q2751"},
+{"year":1504,"lat":43.77139,"lon":11.25417,"place":"Florence","label":"Place of work: Florence (recorded as circa).","evidence":"Theory","source":"Wikidata · Raphael (P937)","url":"https://www.wikidata.org/w/index.php?title=Q5597&oldid=2589886598","category":"work","placeQid":"Q2044"},
+{"year":1508,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Place of work: Rome.","evidence":"Fact","source":"Wikidata · Raphael (P937)","url":"https://www.wikidata.org/w/index.php?title=Q5597&oldid=2589886598","category":"work","placeQid":"Q220"},
+{"year":1517,"lat":41.90261,"lon":12.46061,"place":"Palazzo Caprini","label":"Lived in Palazzo Caprini.","evidence":"Fact","source":"Wikipedia · Raphael","url":"https://en.wikipedia.org/w/index.php?title=Raphael&oldid=1393131490","category":"home","placeQid":"Q2047517"},
+{"year":1520,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Died in Rome.","evidence":"Fact","source":"Wikidata · Raphael (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5597&oldid=2589886598","category":"death","placeQid":"Q220"}
+],"additionalPlaces":[]}

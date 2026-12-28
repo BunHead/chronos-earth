@@ -6,6 +6,8 @@ import type { VideoPin } from '../lib/videos';
 import { loadCountryIndex, relatedNames, spanLabel, type CountryIndex, type CountryRow } from '../lib/countryIndex';
 import { buildFuzzyIndex, didYouMean, fuzzySearch, aliasTier, matchTier } from '../lib/searchRank';
 import { startYearLabel, yearLabel } from '../lib/panel';
+import { loadTrailIndex, useTrailIndex } from './generatedTrails';
+import curatedTrails from '../data/trails.json';
 
 interface SearchBoxProps {
   sites: AncientSite[];
@@ -31,6 +33,8 @@ interface SearchBoxProps {
   onPickVideo?: (video: VideoPin) => void;
   /** Countries from the border snapshots — "Barbados" used to find nothing. */
   onPickCountry?: (country: CountryRow, frames: number[]) => void;
+  /** Open a Life Trail directly, including people absent from the main index. */
+  onPickTrail?: (id: string) => void;
 }
 
 const EVENT_BADGE: Record<string, string> = {
@@ -93,7 +97,7 @@ const coord = ({ lat, lon }: { lat: number; lon: number }) =>
  * A single search field that finds battles, ancient sites and eras by name and
  * jumps the app to them.
  */
-export default function SearchBox({ sites, battles, events, fauna, onPickBattle, onPickSite, onPickEra, onPickEvent, onPickFauna, onPickYear, onWebSearch, videos = [], onPickVideo, onPickCountry, baseUrl = '/' }: SearchBoxProps) {
+export default function SearchBox({ sites, battles, events, fauna, onPickBattle, onPickSite, onPickEra, onPickEvent, onPickFauna, onPickYear, onWebSearch, videos = [], onPickVideo, onPickCountry, onPickTrail, baseUrl = '/' }: SearchBoxProps) {
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
   // The row picked with the arrow keys (-1 = none; Enter then takes the first).
@@ -114,6 +118,11 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
   // enough that "Holland" found only two counts of Holland and no country.
   const [indexReady, setIndexReady] = useState(false);
   const [countries, setCountries] = useState<CountryIndex | null>(null);
+  const trailList = useTrailIndex();
+  const searchableTrails = useMemo(() => onPickTrail ? [
+    ...Object.entries(curatedTrails).map(([id, t]) => ({ id, name: t.name, start: t.start })),
+    ...trailList.people,
+  ].map(t => ({ ...t, folded: fold(t.name) })) : [], [trailList.people, onPickTrail]);
   // Ranking runs over the whole index on each key. Deferred, so typing stays
   // smooth on phones: the box updates at once and the list catches up when
   // the phone is free.
@@ -162,6 +171,7 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
     void loadSearchTop(baseUrl).then((rows) => { if (!full && rows.length) setIndexRows(rows); });
     void loadSearchIndex(baseUrl).then((rows) => { full = true; setIndexRows(rows); setIndexReady(true); });
     void loadCountryIndex(baseUrl).then(setCountries);
+    if (onPickTrail) void loadTrailIndex().catch(() => {});
   };
   // Someone who arrives by keyboard (tab into the box, or the / shortcut) and
   // types immediately would otherwise race the fetch; asking again on the
@@ -354,6 +364,37 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
         out.push({ key: `f-${f.id}`, label: f.name, sub: `${f.fromMa}–${f.toMa} Mya`, badge: '🦕 Creature', run: () => onPickFauna(f) });
       }
     }
+    // Life Trails are loaded only when searching. Keep existing results, and
+    // make sure people who are absent from the main index can still be found.
+    if (onPickTrail) {
+      const words = q.split(/\s+/).filter(Boolean);
+      const hits = searchableTrails.flatMap(t => {
+        const tier = matchTier(t.folded, q);
+        if (tier >= 0) return [{ t, tier }];
+        return words.length > 1 && words.every(w => t.folded.includes(w)) ? [{ t, tier: 4 }] : [];
+      }).sort((a, b) => a.tier - b.tier || a.t.name.length - b.t.name.length).slice(0, 3);
+      const added: Result[] = [];
+      for (const { t } of hits) {
+        const existing = out.slice(0, 9).findIndex(r =>
+          r.key === 'ev-' + t.id || r.key === 'ix-' + t.id ||
+          (r.badge === EVENT_BADGE.person && norm(r.label) === norm(t.name)));
+        if (existing >= 0) {
+          out[existing] = { ...out[existing], run: () => onPickTrail(t.id) };
+        } else {
+          added.push({
+            key: 'trail-' + t.id, label: t.name, sub: yearLabel(t.start),
+            badge: EVENT_BADGE.person, run: () => onPickTrail(t.id),
+          });
+        }
+      }
+      if (added.length) {
+        const exact = added.filter(r => fold(r.label) === q);
+        const rest = added.filter(r => fold(r.label) !== q);
+        out.unshift(...exact);
+        out.splice(Math.min(out.length, exact.length ? exact.length : 1), 0, ...rest);
+      }
+    }
+
     // Two different places can share a name and a year — Pleiades has two
     // Delphinions of 550 BCE. Rows that would read identically say where.
     // Little or nothing found? Offer the closest real name ("Machu Picu").
@@ -365,7 +406,7 @@ export default function SearchBox({ sites, battles, events, fauna, onPickBattle,
     const seen = new Map<string, number>();
     for (const r of shown) seen.set(r.label + '|' + r.sub, (seen.get(r.label + '|' + r.sub) ?? 0) + 1);
     return shown.map((r) => (r.at && (seen.get(r.label + '|' + r.sub) ?? 0) > 1 ? { ...r, sub: `${r.sub} · ${coord(r.at)}` } : r));
-  }, [searchQuery, battles, sites, events, fauna, indexRows, foldedIndex, fuzzyIndex, fuzzyEvents, fuzzyBattles, knownNames, countries, videos, onPickBattle, onPickSite, onPickEra, onPickEvent, onPickFauna, onPickYear, onPickVideo, onPickCountry]);
+  }, [searchQuery, battles, sites, events, fauna, indexRows, foldedIndex, fuzzyIndex, fuzzyEvents, fuzzyBattles, knownNames, countries, videos, onPickBattle, onPickSite, onPickEra, onPickEvent, onPickFauna, onPickYear, onPickVideo, onPickCountry, onPickTrail, searchableTrails]);
 
   const pick = (r: Result) => {
     r.run();

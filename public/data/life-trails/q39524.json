@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1918,"lat":31.2356,"lon":29.9572,"place":"Bakos","label":"Born in Bakos.","evidence":"Fact","source":"Wikidata · Gamal Abdel Nasser (P19)","url":"https://www.wikidata.org/w/index.php?title=Q39524&oldid=2584478047","category":"birth","placeQid":"Q4519066"},
+{"year":1928,"lat":31.1975,"lon":29.8925,"place":"Alexandria","label":"Travelled to Alexandria.","evidence":"Fact","source":"Wikipedia · Gamal Abdel Nasser","url":"https://en.wikipedia.org/w/index.php?title=Gamal_Abdel_Nasser&oldid=1393640022","category":"travel","placeQid":"Q87"},
+{"year":1942,"lat":27,"lon":29,"place":"Egypt","label":"Returned to Egypt (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Gamal Abdel Nasser","url":"https://en.wikipedia.org/w/index.php?title=Gamal_Abdel_Nasser&oldid=1393640022","category":"travel","placeQid":"Q79"},
+{"year":1970,"lat":30.04444,"lon":31.23583,"place":"Cairo","label":"Died in Cairo.","evidence":"Fact","source":"Wikidata · Gamal Abdel Nasser (P20)","url":"https://www.wikidata.org/w/index.php?title=Q39524&oldid=2584478047","category":"death","placeQid":"Q85"}
+],"additionalPlaces":[
+{"place":"Cairo University","lat":30.0276,"lon":31.21014,"label":"Studied at Cairo University (date unknown).","evidence":"Fact","source":"Wikidata · Gamal Abdel Nasser (P69)","url":"https://www.wikidata.org/w/index.php?title=Q39524&oldid=2584478047","category":"education","placeQid":"Q194445"},
+{"place":"Egyptian Military College","lat":29.96667,"lon":31.60269,"label":"Studied at Egyptian Military College (date unknown).","evidence":"Fact","source":"Wikidata · Gamal Abdel Nasser (P69)","url":"https://www.wikidata.org/w/index.php?title=Q39524&oldid=2584478047","category":"education","placeQid":"Q3603942"},
+{"place":"Moscow","lat":55.75056,"lon":37.6175,"label":"Travelled to Moscow (date unknown).","evidence":"Fact","source":"Wikipedia · Gamal Abdel Nasser","url":"https://en.wikipedia.org/w/index.php?title=Gamal_Abdel_Nasser&oldid=1393640022","category":"travel","placeQid":"Q649"}
+]}

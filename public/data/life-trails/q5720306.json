@@ -1,0 +1,4 @@
+{"stops":[
+{"year":1784,"lat":53,"lon":-7.46667,"place":"Mountrath","label":"Born in Mountrath.","evidence":"Fact","source":"Wikidata · Henry Despard (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5720306&oldid=2547607837","category":"birth","placeQid":"Q2083030"},
+{"year":1859,"lat":50.7214,"lon":-3.50543,"place":"Heavitree","label":"Died in Heavitree.","evidence":"Fact","source":"Wikidata · Henry Despard (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5720306&oldid=2547607837","category":"death","placeQid":"Q5694972"}
+],"additionalPlaces":[]}

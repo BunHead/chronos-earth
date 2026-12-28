@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1934,"lat":40.65083,"lon":-73.94972,"place":"Brooklyn","label":"Born in Brooklyn.","evidence":"Fact","source":"Wikidata · Carl Sagan (P19)","url":"https://www.wikidata.org/w/index.php?title=Q410&oldid=2588666360","category":"birth","placeQid":"Q18419"},
+{"year":1948,"lat":40.6108,"lon":-74.2931,"place":"Rahway High School","label":"Studied at Rahway High School (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Carl Sagan","url":"https://en.wikipedia.org/w/index.php?title=Carl_Sagan&oldid=1392370973","category":"education","placeQid":"Q7283638"},
+{"year":1955,"lat":41.78972,"lon":-87.59972,"place":"University of Chicago","label":"Studied at University of Chicago (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Carl Sagan (P69)","url":"https://www.wikidata.org/w/index.php?title=Q410&oldid=2588666360","category":"education","placeQid":"Q131252"},
+{"year":1996,"lat":47.605,"lon":-122.33,"place":"Seattle","label":"Died in Seattle.","evidence":"Fact","source":"Wikidata · Carl Sagan (P20)","url":"https://www.wikidata.org/w/index.php?title=Q410&oldid=2588666360","category":"death","placeQid":"Q5083"}
+],"additionalPlaces":[
+{"place":"Cornell University","lat":42.44917,"lon":-76.48389,"label":"Place of work: Cornell University (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Carl Sagan (P108)","url":"https://www.wikidata.org/w/index.php?title=Q410&oldid=2588666360","category":"work","placeQid":"Q49115"},
+{"place":"Palo Alto","lat":37.44444,"lon":-122.16,"label":"Place of work: Palo Alto (date unknown).","evidence":"Fact","source":"Wikidata · Carl Sagan (P937)","url":"https://www.wikidata.org/w/index.php?title=Q410&oldid=2588666360","category":"work","placeQid":"Q47265"}
+]}

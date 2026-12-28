@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1547,"lat":49.01667,"lon":12.08333,"place":"Regensburg","label":"Born in Regensburg.","evidence":"Fact","source":"Wikidata · John of Austria (P19)","url":"https://www.wikidata.org/w/index.php?title=Q157107&oldid=2575153203","category":"birth","placeQid":"Q2978"},
+{"year":1569,"lat":37.175,"lon":-3.6,"place":"Granada","label":"Travelled to Granada.","evidence":"Fact","source":"Wikipedia · John of Austria","url":"https://en.wikipedia.org/w/index.php?title=John_of_Austria&oldid=1379557899","category":"travel","placeQid":"Q8810"},
+{"year":1571,"lat":38.2,"lon":21.3,"place":"Battle of Lepanto","label":"Recorded as taking part in Battle of Lepanto.","evidence":"Fact","source":"Wikidata · John of Austria (P607)","url":"https://www.wikidata.org/w/index.php?title=Q157107&oldid=2575153203","category":"battle","placeQid":"Q165425"},
+{"year":1577,"lat":50.84667,"lon":4.3525,"place":"Brussels-Capital Region","label":"Travelled to Brussels-Capital Region (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · John of Austria","url":"https://en.wikipedia.org/w/index.php?title=John_of_Austria&oldid=1379557899","category":"travel","placeQid":"Q240"},
+{"year":1578,"lat":50.46667,"lon":4.86667,"place":"Namur","label":"Died in Namur.","evidence":"Fact","source":"Wikidata · John of Austria (P20)","url":"https://www.wikidata.org/w/index.php?title=Q157107&oldid=2575153203","category":"death","placeQid":"Q134121"}
+],"additionalPlaces":[
+{"place":"University of Alcalá","lat":40.4829,"lon":-3.36321,"label":"Studied at University of Alcalá (date unknown).","evidence":"Fact","source":"Wikidata · John of Austria (P69)","url":"https://www.wikidata.org/w/index.php?title=Q157107&oldid=2575153203","category":"education","placeQid":"Q495225"},
+{"place":"Barcelona","lat":41.3825,"lon":2.17694,"label":"Travelled to Barcelona (date unknown).","evidence":"Fact","source":"Wikipedia · John of Austria","url":"https://en.wikipedia.org/w/index.php?title=John_of_Austria&oldid=1379557899","category":"travel","placeQid":"Q1492"}
+]}

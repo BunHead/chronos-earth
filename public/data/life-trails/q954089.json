@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1536,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Born in London.","evidence":"Fact","source":"Wikidata · Charles Howard, 1st Earl of Nottingham (P19)","url":"https://www.wikidata.org/w/index.php?title=Q954089&oldid=2567366505","category":"birth","placeQid":"Q84"},
+{"year":1552,"lat":47,"lon":2,"place":"France","label":"Travelled to France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Charles Howard, 1st Earl of Nottingham","url":"https://en.wikipedia.org/w/index.php?title=Charles_Howard%2C_1st_Earl_of_Nottingham&oldid=1385661243","category":"travel","placeQid":"Q142"},
+{"year":1624,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Charles Howard, 1st Earl of Nottingham (P20)","url":"https://www.wikidata.org/w/index.php?title=Q954089&oldid=2567366505","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"Trinity Hall","lat":52.20583,"lon":0.11611,"label":"Studied at Trinity Hall (date unknown).","evidence":"Fact","source":"Wikidata · Charles Howard, 1st Earl of Nottingham (P69)","url":"https://www.wikidata.org/w/index.php?title=Q954089&oldid=2567366505","category":"education","placeQid":"Q1244704"},
+{"place":"Spanish Armada","lat":50.16667,"lon":-4.26167,"label":"Recorded as taking part in Spanish Armada (date unknown).","evidence":"Fact","source":"Wikipedia · Charles Howard, 1st Earl of Nottingham","url":"https://en.wikipedia.org/w/index.php?title=Charles_Howard%2C_1st_Earl_of_Nottingham&oldid=1385661243","category":"battle","placeQid":"Q179684"}
+]}

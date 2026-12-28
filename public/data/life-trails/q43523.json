@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1862,"lat":50.80352,"lon":16.25655,"place":"Szczawno-Zdrój","label":"Born in Szczawno-Zdrój.","evidence":"Fact","source":"Wikidata · Gerhart Hauptmann (P19)","url":"https://www.wikidata.org/w/index.php?title=Q43523&oldid=2588645160","category":"birth","placeQid":"Q1001231"},
+{"year":1891,"lat":50.82567,"lon":15.52274,"place":"Szklarska Poręba","label":"Travelled to Szklarska Poręba.","evidence":"Fact","source":"Wikipedia · Gerhart Hauptmann","url":"https://en.wikipedia.org/w/index.php?title=Gerhart_Hauptmann&oldid=1393271696","category":"travel","placeQid":"Q186495"},
+{"year":1946,"lat":50.81694,"lon":15.60944,"place":"Jagniątków","label":"Died in Jagniątków.","evidence":"Fact","source":"Wikidata · Gerhart Hauptmann (P20)","url":"https://www.wikidata.org/w/index.php?title=Q43523&oldid=2588645160","category":"death","placeQid":"Q1018750"}
+],"additionalPlaces":[
+{"place":"University of Jena","lat":50.92833,"lon":11.58222,"label":"Studied at University of Jena (date unknown).","evidence":"Fact","source":"Wikidata · Gerhart Hauptmann (P69)","url":"https://www.wikidata.org/w/index.php?title=Q43523&oldid=2588645160","category":"education","placeQid":"Q154561"}
+]}

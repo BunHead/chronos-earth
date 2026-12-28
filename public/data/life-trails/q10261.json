@@ -1,0 +1,8 @@
+{"stops":[
+{"year":-582,"lat":37.69083,"lon":26.93833,"place":"Samos","label":"Born in Samos (sources differ on the date).","evidence":"Fact","source":"Wikidata · Pythagoras (P19)","url":"https://www.wikidata.org/w/index.php?title=Q10261&oldid=2588337362","approximate":true,"category":"birth","placeQid":"Q13580795"},
+{"year":-530,"lat":39.08333,"lon":17.11667,"place":"Crotone","label":"Travelled to Crotone (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Pythagoras","url":"https://en.wikipedia.org/w/index.php?title=Pythagoras&oldid=1388686906","approximate":true,"category":"travel","placeQid":"Q6681"},
+{"year":-525,"lat":32.5425,"lon":44.42111,"place":"Babylon","label":"Detained in Babylon (recorded as circa).","evidence":"Theory","source":"Wikidata · Pythagoras (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q10261&oldid=2588337362","category":"detention","placeQid":"Q5684"},
+{"year":-490,"lat":40.41608,"lon":16.81676,"place":"Metapontum","label":"Died in Metapontum (sources differ on the date; the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Pythagoras (P20)","url":"https://www.wikidata.org/w/index.php?title=Q10261&oldid=2588337362","approximate":true,"category":"death","placeQid":"Q1058770"}
+],"additionalPlaces":[
+{"place":"Crete","lat":35.30972,"lon":24.89333,"label":"Visited Crete (date unknown).","evidence":"Fact","source":"Wikipedia · Pythagoras","url":"https://en.wikipedia.org/w/index.php?title=Pythagoras&oldid=1388686906","category":"travel","placeQid":"Q34374"}
+]}

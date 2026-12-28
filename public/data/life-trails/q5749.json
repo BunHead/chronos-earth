@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1809,"lat":47.24222,"lon":6.02139,"place":"Besançon","label":"Born in Besançon.","evidence":"Fact","source":"Wikidata · Pierre-Joseph Proudhon (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5749&oldid=2585496791","category":"birth","placeQid":"Q37776"},
+{"year":1838,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Travelled to Paris.","evidence":"Fact","source":"Wikipedia · Pierre-Joseph Proudhon","url":"https://en.wikipedia.org/w/index.php?title=Pierre-Joseph_Proudhon&oldid=1393436700","category":"travel","placeQid":"Q90"},
+{"year":1865,"lat":48.85711,"lon":2.28414,"place":"Passy","label":"Died in Passy.","evidence":"Fact","source":"Wikidata · Pierre-Joseph Proudhon (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5749&oldid=2585496791","category":"death","placeQid":"Q1241308"}
+],"additionalPlaces":[]}

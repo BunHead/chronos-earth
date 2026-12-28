@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1743,"lat":38.0131,"lon":-78.3956,"place":"Shadwell","label":"Born in Shadwell.","evidence":"Fact","source":"Wikidata · Thomas Jefferson (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11812&oldid=2587330155","category":"birth","placeQid":"Q4179352"},
+{"year":1761,"lat":37.27083,"lon":-76.70833,"place":"College of William & Mary","label":"Travelled to College of William & Mary.","evidence":"Fact","source":"Wikipedia · Thomas Jefferson","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Jefferson&oldid=1393658616","category":"travel","placeQid":"Q875637"},
+{"year":1786,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Thomas Jefferson","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Jefferson&oldid=1393658616","category":"travel","placeQid":"Q84"},
+{"year":1789,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Travelled to Paris.","evidence":"Fact","source":"Wikipedia · Thomas Jefferson","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Jefferson&oldid=1393658616","category":"travel","placeQid":"Q90"},
+{"year":1826,"lat":38.01031,"lon":-78.45233,"place":"Monticello","label":"Died in Monticello.","evidence":"Fact","source":"Wikidata · Thomas Jefferson (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11812&oldid=2587330155","category":"death","placeQid":"Q199618"}
+],"additionalPlaces":[
+{"place":"Hôtel de Langeac","lat":48.8717,"lon":2.3032,"label":"Lived in Hôtel de Langeac (date unknown).","evidence":"Fact","source":"Wikidata · Thomas Jefferson (P551)","url":"https://www.wikidata.org/w/index.php?title=Q11812&oldid=2587330155","category":"home","placeQid":"Q3145874"},
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Thomas Jefferson (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11812&oldid=2587330155","category":"work","placeQid":"Q61"},
+{"place":"Poplar Forest","lat":37.34817,"lon":-79.26455,"label":"Fled to Poplar Forest (date unknown).","evidence":"Fact","source":"Wikipedia · Thomas Jefferson","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Jefferson&oldid=1393658616","category":"travel","placeQid":"Q3306253"}
+]}

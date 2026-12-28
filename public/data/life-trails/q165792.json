@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1729,"lat":53.34972,"lon":-6.26028,"place":"Dublin","label":"Born in Dublin.","evidence":"Fact","source":"Wikidata · Edmund Burke (P19)","url":"https://www.wikidata.org/w/index.php?title=Q165792&oldid=2588771906","category":"birth","placeQid":"Q1761"},
+{"year":1750,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Edmund Burke","url":"https://en.wikipedia.org/w/index.php?title=Edmund_Burke&oldid=1393668227","category":"travel","placeQid":"Q84"},
+{"year":1797,"lat":51.60087,"lon":-0.63468,"place":"Beaconsfield","label":"Died in Beaconsfield.","evidence":"Fact","source":"Wikidata · Edmund Burke (P20)","url":"https://www.wikidata.org/w/index.php?title=Q165792&oldid=2588771906","category":"death","placeQid":"Q812906"}
+],"additionalPlaces":[
+{"place":"University of Glasgow","lat":55.87222,"lon":-4.28806,"label":"Place of work: University of Glasgow (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Edmund Burke (P108)","url":"https://www.wikidata.org/w/index.php?title=Q165792&oldid=2588771906","category":"work","placeQid":"Q192775"}
+]}

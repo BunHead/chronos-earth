@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1150,"lat":46.43472,"lon":0.12278,"place":"Lusignan","label":"Born in Lusignan (location from Wikipedia; date is approximate).","evidence":"Fact","source":"Wikipedia · Guy of Lusignan","url":"https://en.wikipedia.org/w/index.php?title=Guy_of_Lusignan&oldid=1386633886","approximate":true,"category":"birth","placeQid":"Q628226"},
+{"year":1187,"lat":32.79831,"lon":35.45956,"place":"Battle of Hattin","label":"Recorded as taking part in Battle of Hattin.","evidence":"Fact","source":"Wikipedia · Guy of Lusignan","url":"https://en.wikipedia.org/w/index.php?title=Guy_of_Lusignan&oldid=1386633886","category":"battle","placeQid":"Q233568"},
+{"year":1194,"lat":35.1725,"lon":33.365,"place":"Nicosia","label":"Died in Nicosia.","evidence":"Fact","source":"Wikidata · Guy of Lusignan (P20)","url":"https://www.wikidata.org/w/index.php?title=Q294192&oldid=2575506575","category":"death","placeQid":"Q3856"}
+],"additionalPlaces":[]}

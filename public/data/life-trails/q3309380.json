@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1813,"lat":-21.53389,"lon":-64.73417,"place":"Tarija","label":"Born in Tarija.","evidence":"Fact","source":"Wikidata · Narciso Campero (P19)","url":"https://www.wikidata.org/w/index.php?title=Q3309380&oldid=2563045061","category":"birth","placeQid":"Q35004"},
+{"year":1896,"lat":-19.0475,"lon":-65.26,"place":"Sucre","label":"Died in Sucre.","evidence":"Fact","source":"Wikidata · Narciso Campero (P20)","url":"https://www.wikidata.org/w/index.php?title=Q3309380&oldid=2563045061","category":"death","placeQid":"Q2907","additionalSources":[{"source":"Wikipedia · Narciso Campero","url":"https://en.wikipedia.org/w/index.php?title=Narciso_Campero&oldid=1373169612"}]}
+],"additionalPlaces":[
+{"place":"École Spéciale Militaire de Saint-Cyr","lat":47.9453,"lon":-2.1522,"label":"Studied at École Spéciale Militaire de Saint-Cyr (date unknown).","evidence":"Fact","source":"Wikidata · Narciso Campero (P69)","url":"https://www.wikidata.org/w/index.php?title=Q3309380&oldid=2563045061","category":"education","placeQid":"Q1132066"}
+]}

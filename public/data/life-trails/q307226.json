@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1919,"lat":28.3,"lon":30.71667,"place":"Astal","label":"Born in Astal (marker uses the location of Samalut).","evidence":"Fact","source":"Wikidata · Abdel Hakim Amer (P19)","url":"https://www.wikidata.org/w/index.php?title=Q307226&oldid=2583316943","category":"birth","placeQid":"Q12179655"},
+{"year":1938,"lat":29.96403,"lon":31.60269,"place":"Egyptian Military Academy","label":"Studied at Egyptian Military Academy.","evidence":"Fact","source":"Wikipedia · Abdel Hakim Amer","url":"https://en.wikipedia.org/w/index.php?title=Abdel_Hakim_Amer&oldid=1387127422","category":"education","placeQid":"Q115785718"},
+{"year":1967,"lat":30.04444,"lon":31.23583,"place":"Cairo","label":"Died in Cairo.","evidence":"Fact","source":"Wikidata · Abdel Hakim Amer (P20)","url":"https://www.wikidata.org/w/index.php?title=Q307226&oldid=2583316943","category":"death","placeQid":"Q85"}
+],"additionalPlaces":[]}

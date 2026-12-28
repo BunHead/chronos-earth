@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1925,"lat":43.85639,"lon":18.41306,"place":"Sarajevo","label":"Born in Sarajevo.","evidence":"Fact","source":"Wikidata · David Elazar (P19)","url":"https://www.wikidata.org/w/index.php?title=Q467177&oldid=2586462812","category":"birth","placeQid":"Q11194"},
+{"year":1940,"lat":31.75444,"lon":35.23667,"place":"Mandatory Palestine","label":"Travelled to Mandatory Palestine (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · David Elazar","url":"https://en.wikipedia.org/w/index.php?title=David_Elazar&oldid=1382452252","category":"travel","placeQid":"Q193714"},
+{"year":1976,"lat":31.77668,"lon":35.23416,"place":"Jerusalem","label":"Died in Jerusalem.","evidence":"Fact","source":"Wikidata · David Elazar (P20)","url":"https://www.wikidata.org/w/index.php?title=Q467177&oldid=2586462812","category":"death","placeQid":"Q1218"}
+],"additionalPlaces":[]}

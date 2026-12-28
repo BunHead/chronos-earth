@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1927,"lat":10.59111,"lon":-74.185,"place":"Aracataca","label":"Born in Aracataca.","evidence":"Fact","source":"Wikidata · Gabriel García Márquez (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5878&oldid=2588751123","category":"birth","placeQid":"Q624492"},
+{"year":1947,"lat":4.60971,"lon":-74.08175,"place":"Bogotá","label":"Lived in Bogotá.","evidence":"Fact","source":"Wikipedia · Gabriel García Márquez","url":"https://en.wikipedia.org/w/index.php?title=Gabriel_Garc%C3%ADa_M%C3%A1rquez&oldid=1393607073","category":"home","placeQid":"Q2841"},
+{"year":2014,"lat":19.35377,"lon":-99.13589,"place":"Mexico City","label":"Died in Mexico City.","evidence":"Fact","source":"Wikidata · Gabriel García Márquez (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5878&oldid=2588751123","category":"death","placeQid":"Q1489"}
+],"additionalPlaces":[
+{"place":"National University of Colombia","lat":4.63556,"lon":-74.08278,"label":"Studied at National University of Colombia (date unknown).","evidence":"Fact","source":"Wikidata · Gabriel García Márquez (P69)","url":"https://www.wikidata.org/w/index.php?title=Q5878&oldid=2588751123","category":"education","placeQid":"Q1150419"}
+]}

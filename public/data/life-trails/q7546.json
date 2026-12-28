@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1918,"lat":59.84976,"lon":17.63895,"place":"Uppsala","label":"Born in Uppsala.","evidence":"Fact","source":"Wikidata · Ingmar Bergman (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7546&oldid=2588683028","category":"birth","placeQid":"Q25286"},
+{"year":1934,"lat":51,"lon":10,"place":"Germany","label":"Travelled to Germany (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Ingmar Bergman","url":"https://en.wikipedia.org/w/index.php?title=Ingmar_Bergman&oldid=1389892627","category":"travel","placeQid":"Q183"},
+{"year":1937,"lat":59.36306,"lon":18.06056,"place":"Stockholm University","label":"Studied at Stockholm University.","evidence":"Fact","source":"Wikidata · Ingmar Bergman (P69)","url":"https://www.wikidata.org/w/index.php?title=Q7546&oldid=2588683028","category":"education","placeQid":"Q221645"},
+{"year":1984,"lat":48.1375,"lon":11.575,"place":"Munich","label":"Lived in Munich (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Ingmar Bergman","url":"https://en.wikipedia.org/w/index.php?title=Ingmar_Bergman&oldid=1389892627","category":"home","placeQid":"Q1726"},
+{"year":2007,"lat":57.91581,"lon":19.13347,"place":"Fårö parish","label":"Died in Fårö parish.","evidence":"Fact","source":"Wikidata · Ingmar Bergman (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7546&oldid=2588683028","category":"death","placeQid":"Q10501028"}
+],"additionalPlaces":[
+{"place":"Palmgrenska samskolan","lat":59.33883,"lon":18.07922,"label":"Studied at Palmgrenska samskolan (date unknown).","evidence":"Fact","source":"Wikidata · Ingmar Bergman (P69)","url":"https://www.wikidata.org/w/index.php?title=Q7546&oldid=2588683028","category":"education","placeQid":"Q10615472"},
+{"place":"Sweden","lat":61,"lon":15,"label":"Place of work: Sweden (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Ingmar Bergman (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7546&oldid=2588683028","category":"work","placeQid":"Q34"}
+]}

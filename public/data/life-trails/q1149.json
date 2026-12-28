@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1917,"lat":25.45,"lon":81.85,"place":"Prayagraj","label":"Born in Prayagraj.","evidence":"Fact","source":"Wikidata · Indira Gandhi (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1149&oldid=2589041332","category":"birth","placeQid":"Q162442"},
+{"year":1937,"lat":51.75917,"lon":-1.2625,"place":"Somerville College","label":"Studied at Somerville College.","evidence":"Fact","source":"Wikidata · Indira Gandhi (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1149&oldid=2589041332","category":"education","placeQid":"Q774489"},
+{"year":1984,"lat":28.61389,"lon":77.20889,"place":"New Delhi","label":"Died in New Delhi.","evidence":"Fact","source":"Wikidata · Indira Gandhi (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1149&oldid=2589041332","category":"death","placeQid":"Q987"}
+],"additionalPlaces":[
+{"place":"Raebareli","lat":26.23384,"lon":81.2336,"label":"Lived in Raebareli (date unknown).","evidence":"Fact","source":"Wikidata · Indira Gandhi (P551)","url":"https://www.wikidata.org/w/index.php?title=Q1149&oldid=2589041332","category":"home","placeQid":"Q1000485"},
+{"place":"Visva-Bharati University","lat":23.68081,"lon":87.68012,"label":"Studied at Visva-Bharati University (date unknown).","evidence":"Fact","source":"Wikidata · Indira Gandhi (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1149&oldid=2589041332","category":"education","placeQid":"Q1575044"},
+{"place":"Badminton School","lat":51.48557,"lon":-2.6177,"label":"Studied at Badminton School (date unknown).","evidence":"Fact","source":"Wikidata · Indira Gandhi (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1149&oldid=2589041332","category":"education","placeQid":"Q15195942"},
+{"place":"All India Institute of Medical Sciences, New Delhi","lat":28.565,"lon":77.21,"label":"Travelled to All India Institute of Medical Sciences, New Delhi (date unknown).","evidence":"Fact","source":"Wikipedia · Indira Gandhi","url":"https://en.wikipedia.org/w/index.php?title=Indira_Gandhi&oldid=1393503493","category":"travel","placeQid":"Q15177600"}
+]}

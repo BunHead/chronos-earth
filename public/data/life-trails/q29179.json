@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1892,"lat":43.48444,"lon":-8.23278,"place":"Ferrol","label":"Born in Ferrol.","evidence":"Fact","source":"Wikidata · Francisco Franco (P19)","url":"https://www.wikidata.org/w/index.php?title=Q29179&oldid=2587238496","category":"birth","placeQid":"Q485329"},
+{"year":1910,"lat":39.85933,"lon":-4.01414,"place":"Toledo Infantry Academy","label":"Studied at Toledo Infantry Academy (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Francisco Franco (P69)","url":"https://www.wikidata.org/w/index.php?title=Q29179&oldid=2587238496","category":"education","placeQid":"Q1134168"},
+{"year":1939,"lat":40.52129,"lon":-3.77506,"place":"Royal Palace of El Pardo","label":"Lived in Royal Palace of El Pardo.","evidence":"Fact","source":"Wikidata · Francisco Franco (P551)","url":"https://www.wikidata.org/w/index.php?title=Q29179&oldid=2587238496","category":"home","placeQid":"Q1368571"},
+{"year":1975,"lat":40.41694,"lon":-3.70333,"place":"Madrid","label":"Died in Madrid.","evidence":"Fact","source":"Wikidata · Francisco Franco (P20)","url":"https://www.wikidata.org/w/index.php?title=Q29179&oldid=2587238496","category":"death","placeQid":"Q2807"}
+],"additionalPlaces":[
+{"place":"Pazo de Meirás","lat":43.3575,"lon":-8.29611,"label":"Lived in Pazo de Meirás (date unknown).","evidence":"Fact","source":"Wikidata · Francisco Franco (P551)","url":"https://www.wikidata.org/w/index.php?title=Q29179&oldid=2587238496","category":"home","placeQid":"Q2511354"},
+{"place":"Canary Islands","lat":28,"lon":-15.75,"label":"Travelled to Canary Islands (date unknown).","evidence":"Fact","source":"Wikipedia · Francisco Franco","url":"https://en.wikipedia.org/w/index.php?title=Francisco_Franco&oldid=1393428112","category":"travel","placeQid":"Q5813"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1883,"lat":34.2512,"lon":36.01231,"place":"Bsharri","label":"Born in Bsharri.","evidence":"Fact","source":"Wikidata · Kahlil Gibran (P19)","url":"https://www.wikidata.org/w/index.php?title=Q47737&oldid=2587336509","category":"birth","placeQid":"Q181167"},
+{"year":1910,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Visited London.","evidence":"Fact","source":"Wikipedia · Kahlil Gibran","url":"https://en.wikipedia.org/w/index.php?title=Kahlil_Gibran&oldid=1393667200","category":"travel","placeQid":"Q84"},
+{"year":1911,"lat":40.7344,"lon":-73.9975,"place":"Tenth Street Studio Building","label":"Lived in Tenth Street Studio Building.","evidence":"Fact","source":"Wikidata · Kahlil Gibran (P551)","url":"https://www.wikidata.org/w/index.php?title=Q47737&oldid=2587336509","category":"home","placeQid":"Q7700884"},
+{"year":1931,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Died in New York City.","evidence":"Fact","source":"Wikidata · Kahlil Gibran (P20)","url":"https://www.wikidata.org/w/index.php?title=Q47737&oldid=2587336509","category":"death","placeQid":"Q60"}
+],"additionalPlaces":[
+{"place":"Académie Julian","lat":48.87111,"lon":2.34167,"label":"Studied at Académie Julian (date unknown).","evidence":"Fact","source":"Wikidata · Kahlil Gibran (P69)","url":"https://www.wikidata.org/w/index.php?title=Q47737&oldid=2587336509","category":"education","placeQid":"Q337480"},
+{"place":"Boston","lat":42.36028,"lon":-71.05778,"label":"Returned to Boston (date unknown).","evidence":"Fact","source":"Wikipedia · Kahlil Gibran","url":"https://en.wikipedia.org/w/index.php?title=Kahlil_Gibran&oldid=1393667200","category":"travel","placeQid":"Q100"}
+]}

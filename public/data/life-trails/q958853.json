@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1770,"lat":51.5186,"lon":-2.36225,"place":"Dodington","label":"Born in Dodington.","evidence":"Fact","source":"Wikidata · Edward Codrington (P19)","url":"https://www.wikidata.org/w/index.php?title=Q958853&oldid=2567459187","category":"birth","placeQid":"Q2540948"},
+{"year":1827,"lat":36.93583,"lon":21.68778,"place":"Battle of Navarino","label":"Recorded as taking part in Battle of Navarino.","evidence":"Fact","source":"Wikipedia · Edward Codrington","url":"https://en.wikipedia.org/w/index.php?title=Edward_Codrington&oldid=1381186154","category":"battle","placeQid":"Q238440"},
+{"year":1851,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Edward Codrington (P20)","url":"https://www.wikidata.org/w/index.php?title=Q958853&oldid=2567459187","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"Harrow School","lat":51.5725,"lon":-0.335,"label":"Studied at Harrow School (date unknown).","evidence":"Fact","source":"Wikidata · Edward Codrington (P69)","url":"https://www.wikidata.org/w/index.php?title=Q958853&oldid=2567459187","category":"education","placeQid":"Q1247373"}
+]}

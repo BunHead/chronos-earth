@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1731,"lat":53.02316,"lon":-0.87269,"place":"Elston Hall","label":"Born in Elston Hall.","evidence":"Fact","source":"Wikidata · Erasmus Darwin (P19)","url":"https://www.wikidata.org/w/index.php?title=Q234050&oldid=2581755398","category":"birth","placeQid":"Q26473164"},
+{"year":1750,"lat":52.20806,"lon":0.11667,"place":"St John's College","label":"Studied at St John's College.","evidence":"Fact","source":"Wikidata · Erasmus Darwin (P69)","url":"https://www.wikidata.org/w/index.php?title=Q234050&oldid=2581755398","category":"education","placeQid":"Q691283"},
+{"year":1782,"lat":52.92167,"lon":-1.47667,"place":"Derby","label":"Travelled to Derby.","evidence":"Fact","source":"Wikipedia · Erasmus Darwin","url":"https://en.wikipedia.org/w/index.php?title=Erasmus_Darwin&oldid=1391578982","category":"travel","placeQid":"Q43475"},
+{"year":1802,"lat":52.96877,"lon":-1.43348,"place":"Breadsall Priory","label":"Died in Breadsall Priory.","evidence":"Fact","source":"Wikidata · Erasmus Darwin (P20)","url":"https://www.wikidata.org/w/index.php?title=Q234050&oldid=2581755398","category":"death","placeQid":"Q4959213"}
+],"additionalPlaces":[
+{"place":"University of Edinburgh","lat":55.94739,"lon":-3.18719,"label":"Studied at University of Edinburgh (date unknown).","evidence":"Fact","source":"Wikidata · Erasmus Darwin (P69)","url":"https://www.wikidata.org/w/index.php?title=Q234050&oldid=2581755398","category":"education","placeQid":"Q160302"}
+]}

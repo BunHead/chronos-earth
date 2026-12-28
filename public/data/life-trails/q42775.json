@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1932,"lat":33.86139,"lon":-92.29417,"place":"Kingsland","label":"Born in Kingsland.","evidence":"Fact","source":"Wikidata · Johnny Cash (P19)","url":"https://www.wikidata.org/w/index.php?title=Q42775&oldid=2588714987","category":"birth","placeQid":"Q79417"},
+{"year":1935,"lat":35.59739,"lon":-90.24499,"place":"Farm No. 266—Johnny Cash Boyhood Home","label":"Lived in Farm No. 266—Johnny Cash Boyhood Home.","evidence":"Fact","source":"Wikidata · Johnny Cash (P551)","url":"https://www.wikidata.org/w/index.php?title=Q42775&oldid=2588714987","category":"home","placeQid":"Q55611474"},
+{"year":1935,"lat":35.59028,"lon":-90.21444,"place":"Dyess","label":"Settled in Dyess (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Johnny Cash","url":"https://en.wikipedia.org/w/index.php?title=Johnny_Cash&oldid=1392023098","category":"home","placeQid":"Q2660569"},
+{"year":1954,"lat":35.14611,"lon":-90.05194,"place":"Memphis","label":"Travelled to Memphis.","evidence":"Fact","source":"Wikipedia · Johnny Cash","url":"https://en.wikipedia.org/w/index.php?title=Johnny_Cash&oldid=1392023098","category":"travel","placeQid":"Q16563"},
+{"year":1968,"lat":36.31917,"lon":-86.55472,"place":"House of Johnny Cash","label":"Lived in House of Johnny Cash.","evidence":"Fact","source":"Wikidata · Johnny Cash (P551)","url":"https://www.wikidata.org/w/index.php?title=Q42775&oldid=2588714987","category":"home","placeQid":"Q135130755"},
+{"year":2003,"lat":36.16222,"lon":-86.77444,"place":"Nashville","label":"Died in Nashville.","evidence":"Fact","source":"Wikidata · Johnny Cash (P20)","url":"https://www.wikidata.org/w/index.php?title=Q42775&oldid=2588714987","category":"death","placeQid":"Q23197"}
+],"additionalPlaces":[
+{"place":"Folsom","lat":38.67222,"lon":-121.15778,"label":"Place of work: Folsom (date unknown).","evidence":"Fact","source":"Wikidata · Johnny Cash (P937)","url":"https://www.wikidata.org/w/index.php?title=Q42775&oldid=2588714987","category":"work","placeQid":"Q984155"}
+]}

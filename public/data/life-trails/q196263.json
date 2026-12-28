@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1930,"lat":-33.3,"lon":-62.05,"place":"Chañar Ladeado","label":"Born in Chañar Ladeado.","evidence":"Fact","source":"Wikidata · Mario Benjamín Menéndez (P19)","url":"https://www.wikidata.org/w/index.php?title=Q196263&oldid=2525446203","category":"birth","placeQid":"Q2518584"},
+{"year":2015,"lat":-34.83333,"lon":-58.51667,"place":"Ezeiza","label":"Died in Ezeiza.","evidence":"Fact","source":"Wikidata · Mario Benjamín Menéndez (P20)","url":"https://www.wikidata.org/w/index.php?title=Q196263&oldid=2525446203","category":"death","placeQid":"Q1385982"}
+],"additionalPlaces":[
+{"place":"Nation Military College","lat":-34.60083,"lon":-58.60306,"label":"Studied at Nation Military College (date unknown).","evidence":"Fact","source":"Wikidata · Mario Benjamín Menéndez (P69)","url":"https://www.wikidata.org/w/index.php?title=Q196263&oldid=2525446203","category":"education","placeQid":"Q2983873"},
+{"place":"Stanley","lat":-51.69386,"lon":-57.84956,"label":"Travelled to Stanley (date unknown).","evidence":"Fact","source":"Wikipedia · Mario Benjamín Menéndez","url":"https://en.wikipedia.org/w/index.php?title=Mario_Benjam%C3%ADn_Men%C3%A9ndez&oldid=1392512460","category":"travel","placeQid":"Q12245"}
+]}

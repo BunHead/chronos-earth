@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1926,"lat":20.333,"lon":105.883,"place":"Gia Viễn","label":"Born in Gia Viễn.","evidence":"Fact","source":"Wikidata · Nguyễn Hữu An (P19)","url":"https://www.wikidata.org/w/index.php?title=Q3365133&oldid=2579914185","category":"birth","placeQid":"Q5557813"},
+{"year":1965,"lat":13.58333,"lon":107.71667,"place":"Battle of Ia Drang","label":"Recorded as taking part in Battle of Ia Drang.","evidence":"Fact","source":"Wikipedia · Nguyễn Hữu An","url":"https://en.wikipedia.org/w/index.php?title=Nguy%E1%BB%85n_H%E1%BB%AFu_An&oldid=1374437798","category":"battle","placeQid":"Q714749"},
+{"year":1973,"lat":65,"lon":90,"place":"Soviet Union","label":"Travelled to Soviet Union (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Nguyễn Hữu An","url":"https://en.wikipedia.org/w/index.php?title=Nguy%E1%BB%85n_H%E1%BB%AFu_An&oldid=1374437798","category":"travel","placeQid":"Q15180"},
+{"year":1995,"lat":21.0245,"lon":105.84117,"place":"Hanoi","label":"Died in Hanoi.","evidence":"Fact","source":"Wikidata · Nguyễn Hữu An (P20)","url":"https://www.wikidata.org/w/index.php?title=Q3365133&oldid=2579914185","category":"death","placeQid":"Q1858"}
+],"additionalPlaces":[
+{"place":"Vietnam","lat":16,"lon":108,"label":"Place of work: Vietnam (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Nguyễn Hữu An (P937)","url":"https://www.wikidata.org/w/index.php?title=Q3365133&oldid=2579914185","category":"work","placeQid":"Q881"}
+]}

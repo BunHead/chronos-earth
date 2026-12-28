@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1881,"lat":55.64723,"lon":-4.25375,"place":"Lochfield","label":"Born in Lochfield.","evidence":"Fact","source":"Wikidata · Alexander Fleming (P19)","url":"https://www.wikidata.org/w/index.php?title=Q37064&oldid=2589946940","category":"birth","placeQid":"Q56619307"},
+{"year":1901,"lat":51.5176,"lon":-0.17328,"place":"St Mary's Hospital Medical School","label":"Studied at St Mary's Hospital Medical School.","evidence":"Fact","source":"Wikipedia · Alexander Fleming","url":"https://en.wikipedia.org/w/index.php?title=Alexander_Fleming&oldid=1392533003","category":"education","placeQid":"Q16900469"},
+{"year":1918,"lat":51.51722,"lon":-0.17306,"place":"St Mary's Hospital","label":"Returned to St Mary's Hospital.","evidence":"Fact","source":"Wikipedia · Alexander Fleming","url":"https://en.wikipedia.org/w/index.php?title=Alexander_Fleming&oldid=1392533003","category":"travel","placeQid":"Q3495342"},
+{"year":1955,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Alexander Fleming (P20)","url":"https://www.wikidata.org/w/index.php?title=Q37064&oldid=2589946940","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"Imperial College London","lat":51.49831,"lon":-0.17688,"label":"Studied at Imperial College London (date unknown).","evidence":"Fact","source":"Wikidata · Alexander Fleming (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37064&oldid=2589946940","category":"education","placeQid":"Q189022"},
+{"place":"Kilmarnock Academy","lat":55.609,"lon":-4.493,"label":"Studied at Kilmarnock Academy (date unknown).","evidence":"Fact","source":"Wikidata · Alexander Fleming (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37064&oldid=2589946940","category":"education","placeQid":"Q6407977"},
+{"place":"Loudoun","lat":55.63275,"lon":-4.29608,"label":"Travelled to Loudoun (date unknown).","evidence":"Fact","source":"Wikipedia · Alexander Fleming","url":"https://en.wikipedia.org/w/index.php?title=Alexander_Fleming&oldid=1392533003","category":"travel","placeQid":"Q3997438"}
+]}

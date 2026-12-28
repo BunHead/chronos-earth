@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1058,"lat":36.48614,"lon":59.51756,"place":"Tus","label":"Born in Tus (sources differ on the date).","evidence":"Fact","source":"Wikidata · Al-Ghazali (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9546&oldid=2588685932","approximate":true,"category":"birth","placeQid":"Q681427"},
+{"year":1106,"lat":36.21333,"lon":58.79583,"place":"Nishapur","label":"Returned to Nishapur.","evidence":"Fact","source":"Wikipedia · Al-Ghazali","url":"https://en.wikipedia.org/w/index.php?title=Al-Ghazali&oldid=1393225316","category":"travel","placeQid":"Q131350"},
+{"year":1111,"lat":36.48614,"lon":59.51756,"place":"Tus","label":"Died in Tus.","evidence":"Fact","source":"Wikidata · Al-Ghazali (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9546&oldid=2588685932","category":"death","placeQid":"Q681427"}
+],"additionalPlaces":[
+{"place":"Baghdad","lat":33.31528,"lon":44.36611,"label":"Lived in Baghdad (date unknown).","evidence":"Fact","source":"Wikidata · Al-Ghazali (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9546&oldid=2588685932","category":"home","placeQid":"Q1530"},
+{"place":"Damascus","lat":33.51306,"lon":36.29194,"label":"Lived in Damascus (date unknown).","evidence":"Fact","source":"Wikidata · Al-Ghazali (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9546&oldid=2588685932","category":"home","placeQid":"Q3766"},
+{"place":"Jerusalem","lat":31.77668,"lon":35.23416,"label":"Lived in Jerusalem (date unknown).","evidence":"Fact","source":"Wikidata · Al-Ghazali (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9546&oldid=2588685932","category":"home","placeQid":"Q1218"},
+{"place":"Syria","lat":35.21667,"lon":38.58333,"label":"Place of work: Syria (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Al-Ghazali (P937)","url":"https://www.wikidata.org/w/index.php?title=Q9546&oldid=2588685932","category":"work","placeQid":"Q858"}
+]}

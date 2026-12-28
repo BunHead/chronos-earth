@@ -3865,11 +3865,38 @@ a.credit-link:focus-visible {
   line-height: 1.45;
 }
 .life-trail label { font-weight: 700; }
-.life-trail select { display: block; width: 100%; margin: 6px 0 10px; }
+.trail-picker { margin-bottom: 10px; }
+.trail-picker input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0; cursor: text; }
+.life-trail .trail-picker-hint { font-size: .9375rem; }
+.trail-picker ul {
+  list-style: none;
+  margin: 6px 0;
+  padding: 4px;
+  max-height: min(320px, 45vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #0b1a2c;
+  border: 1px solid #a5bfd9;
+  border-radius: 6px;
+}
+.trail-picker li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.trail-picker li:hover { background: #203e60; }
+.trail-picker li[aria-selected=true] { background: #203e60; outline: 3px solid #ffe08a; outline-offset: -3px; }
 .life-trail p { margin: 6px 0; }
 .life-trail b, .life-trail a, .text-history .life-trail a { color: #ffe08a; }
 .trail-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-.life-trail select, .life-trail button {
+.life-trail input, .life-trail button {
   color: white;
   background: #203e60;
   border: 1px solid #a5bfd9;

@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1827,"lat":-25.28,"lon":-57.63444,"place":"Asunción","label":"Born in Asunción (sources differ on the date).","evidence":"Fact","source":"Wikidata · Francisco Solano López (P19)","url":"https://www.wikidata.org/w/index.php?title=Q37677&oldid=2589888049","approximate":true,"category":"birth","placeQid":"Q2933"},
+{"year":1870,"lat":-22.6475,"lon":-55.88111,"place":"Cerro Corá","label":"Died in Cerro Corá.","evidence":"Fact","source":"Wikidata · Francisco Solano López (P20)","url":"https://www.wikidata.org/w/index.php?title=Q37677&oldid=2589888049","category":"death","placeQid":"Q5766727"}
+],"additionalPlaces":[
+{"place":"École Spéciale Militaire de Saint-Cyr","lat":47.9453,"lon":-2.1522,"label":"Studied at École Spéciale Militaire de Saint-Cyr (date unknown).","evidence":"Fact","source":"Wikidata · Francisco Solano López (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37677&oldid=2589888049","category":"education","placeQid":"Q1132066"}
+]}

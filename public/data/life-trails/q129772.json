@@ -1,0 +1,8 @@
+{"stops":[
+{"year":-430,"lat":37.9672,"lon":23.91869,"place":"Erchia","label":"Born in Erchia (date is approximate).","evidence":"Fact","source":"Wikidata · Xenophon (P19)","url":"https://www.wikidata.org/w/index.php?title=Q129772&oldid=2585329847","approximate":true,"category":"birth","placeQid":"Q13502175"},
+{"year":-371,"lat":37.90579,"lon":22.87874,"place":"Ancient Corinth","label":"Travelled to Ancient Corinth (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Xenophon","url":"https://en.wikipedia.org/w/index.php?title=Xenophon&oldid=1387327748","category":"travel","placeQid":"Q1363688"},
+{"year":-354,"lat":37.93861,"lon":22.92722,"place":"Corinth","label":"Died in Corinth (date is approximate).","evidence":"Fact","source":"Wikidata · Xenophon (P20)","url":"https://www.wikidata.org/w/index.php?title=Q129772&oldid=2585329847","approximate":true,"category":"death","placeQid":"Q103011"}
+],"additionalPlaces":[
+{"place":"Ephesus","lat":37.94058,"lon":27.33939,"label":"Travelled to Ephesus (date unknown).","evidence":"Fact","source":"Wikipedia · Xenophon","url":"https://en.wikipedia.org/w/index.php?title=Xenophon&oldid=1387327748","category":"travel","placeQid":"Q47611"},
+{"place":"Athens","lat":37.98417,"lon":23.72806,"label":"Returned to Athens (date unknown).","evidence":"Fact","source":"Wikipedia · Xenophon","url":"https://en.wikipedia.org/w/index.php?title=Xenophon&oldid=1387327748","category":"travel","placeQid":"Q1524"}
+]}

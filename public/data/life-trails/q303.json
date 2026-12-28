@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1935,"lat":34.25761,"lon":-88.70339,"place":"Tupelo","label":"Born in Tupelo.","evidence":"Fact","source":"Wikidata · Elvis Presley (P19)","url":"https://www.wikidata.org/w/index.php?title=Q303&oldid=2589041741","category":"birth","placeQid":"Q667727"},
+{"year":1948,"lat":35.14611,"lon":-90.05194,"place":"Memphis","label":"Travelled to Memphis (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Elvis Presley","url":"https://en.wikipedia.org/w/index.php?title=Elvis_Presley&oldid=1393464450","category":"travel","placeQid":"Q16563"},
+{"year":1953,"lat":35.15639,"lon":-90.03028,"place":"Humes Preparatory Academy Middle School","label":"Studied at Humes Preparatory Academy Middle School (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Elvis Presley (P69)","url":"https://www.wikidata.org/w/index.php?title=Q303&oldid=2589041741","category":"education","placeQid":"Q5940716"},
+{"year":1957,"lat":35.04611,"lon":-90.02583,"place":"Graceland","label":"Lived in Graceland.","evidence":"Fact","source":"Wikidata · Elvis Presley (P551)","url":"https://www.wikidata.org/w/index.php?title=Q303&oldid=2589041741","category":"home","placeQid":"Q545360"},
+{"year":1977,"lat":35.14611,"lon":-90.05194,"place":"Memphis","label":"Died in Memphis.","evidence":"Fact","source":"Wikidata · Elvis Presley (P20)","url":"https://www.wikidata.org/w/index.php?title=Q303&oldid=2589041741","category":"death","placeQid":"Q16563"}
+],"additionalPlaces":[
+{"place":"RCA Studio B","lat":36.1499,"lon":-86.7928,"label":"Travelled to RCA Studio B (date unknown).","evidence":"Fact","source":"Wikipedia · Elvis Presley","url":"https://en.wikipedia.org/w/index.php?title=Elvis_Presley&oldid=1393464450","category":"travel","placeQid":"Q7276060"},
+{"place":"Palm Springs","lat":33.82389,"lon":-116.53028,"label":"Travelled to Palm Springs (date unknown).","evidence":"Fact","source":"Wikipedia · Elvis Presley","url":"https://en.wikipedia.org/w/index.php?title=Elvis_Presley&oldid=1393464450","category":"travel","placeQid":"Q488004"}
+]}

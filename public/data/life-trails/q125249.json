@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1842,"lat":40.71187,"lon":-74.00875,"place":"Astor House","label":"Born in Astor House.","evidence":"Fact","source":"Wikidata · William James (P19)","url":"https://www.wikidata.org/w/index.php?title=Q125249&oldid=2587279544","category":"birth","placeQid":"Q14706163"},
+{"year":1868,"lat":51,"lon":10,"place":"Germany","label":"Travelled to Germany (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · William James","url":"https://en.wikipedia.org/w/index.php?title=William_James&oldid=1392978993","category":"travel","placeQid":"Q183"},
+{"year":1910,"lat":43.8775,"lon":-71.22028,"place":"Chocorua","label":"Died in Chocorua.","evidence":"Fact","source":"Wikidata · William James (P20)","url":"https://www.wikidata.org/w/index.php?title=Q125249&oldid=2587279544","category":"death","placeQid":"Q5103696"}
+],"additionalPlaces":[
+{"place":"Harvard Medical School","lat":42.33694,"lon":-71.10389,"label":"Studied at Harvard Medical School (date unknown).","evidence":"Fact","source":"Wikidata · William James (P69)","url":"https://www.wikidata.org/w/index.php?title=Q125249&oldid=2587279544","category":"education","placeQid":"Q49121"},
+{"place":"Harvard School of Engineering and Applied Sciences","lat":42.37269,"lon":-71.11854,"label":"Studied at Harvard School of Engineering and Applied Sciences (date unknown).","evidence":"Fact","source":"Wikidata · William James (P69)","url":"https://www.wikidata.org/w/index.php?title=Q125249&oldid=2587279544","category":"education","placeQid":"Q5676553"},
+{"place":"Plymouth College","lat":50.38417,"lon":-4.13722,"label":"Studied at Plymouth College (date unknown).","evidence":"Fact","source":"Wikidata · William James (P69)","url":"https://www.wikidata.org/w/index.php?title=Q125249&oldid=2587279544","category":"education","placeQid":"Q2099847"}
+]}

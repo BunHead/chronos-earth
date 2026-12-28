@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1945,"lat":18.2978,"lon":-77.2781,"place":"Nine Mile","label":"Born in Nine Mile.","evidence":"Fact","source":"Wikidata · Bob Marley (P19)","url":"https://www.wikidata.org/w/index.php?title=Q409&oldid=2588666338","category":"birth","placeQid":"Q1799655"},
+{"year":1971,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Bob Marley","url":"https://en.wikipedia.org/w/index.php?title=Bob_Marley&oldid=1393648583","category":"travel","placeQid":"Q84"},
+{"year":1978,"lat":18.18,"lon":-77.4,"place":"Jamaica","label":"Returned to Jamaica (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Bob Marley","url":"https://en.wikipedia.org/w/index.php?title=Bob_Marley&oldid=1393648583","category":"travel","placeQid":"Q766"},
+{"year":1981,"lat":25.7915,"lon":-80.2126,"place":"Jackson Memorial Hospital","label":"Died in Jackson Memorial Hospital.","evidence":"Fact","source":"Wikidata · Bob Marley (P20)","url":"https://www.wikidata.org/w/index.php?title=Q409&oldid=2588666338","category":"death","placeQid":"Q3157429"}
+],"additionalPlaces":[
+{"place":"Stepney Primary and Junior High School","lat":18.2,"lon":-77.467,"label":"Studied at Stepney Primary and Junior High School (marker uses the location of Saint Ann Parish; date unknown).","evidence":"Fact","source":"Wikidata · Bob Marley (P69)","url":"https://www.wikidata.org/w/index.php?title=Q409&oldid=2588666338","category":"education","placeQid":"Q121141396"}
+]}

@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1888,"lat":34.23319,"lon":132.43381,"place":"Takada-mura","label":"Born in Takada-mura.","evidence":"Fact","source":"Wikidata · Gunichi Mikawa (P19)","url":"https://www.wikidata.org/w/index.php?title=Q435915&oldid=2544597445","category":"birth","placeQid":"Q106037244"},
+{"year":1981,"lat":34.69189,"lon":135.70053,"place":"Ikoma","label":"Died in Ikoma.","evidence":"Fact","source":"Wikidata · Gunichi Mikawa (P20)","url":"https://www.wikidata.org/w/index.php?title=Q435915&oldid=2544597445","category":"death","placeQid":"Q328610"}
+],"additionalPlaces":[
+{"place":"Naval War College","lat":35.68944,"lon":139.69167,"label":"Studied at Naval War College (marker uses the location of Tokyo; date unknown).","evidence":"Fact","source":"Wikidata · Gunichi Mikawa (P69)","url":"https://www.wikidata.org/w/index.php?title=Q435915&oldid=2544597445","category":"education","placeQid":"Q1808259"},
+{"place":"Imperial Japanese Naval Academy","lat":34.24486,"lon":132.47392,"label":"Studied at Imperial Japanese Naval Academy (date unknown).","evidence":"Fact","source":"Wikidata · Gunichi Mikawa (P69)","url":"https://www.wikidata.org/w/index.php?title=Q435915&oldid=2544597445","category":"education","placeQid":"Q2238519"}
+]}

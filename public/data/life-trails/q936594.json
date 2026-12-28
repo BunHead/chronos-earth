@@ -1,0 +1,5 @@
+{"stops":[
+{"year":998,"lat":33.54917,"lon":68.42333,"place":"Ghazni","label":"Born in Ghazni.","evidence":"Fact","source":"Wikidata · Mas'ud I (P19)","url":"https://www.wikidata.org/w/index.php?title=Q936594&oldid=2585223828","category":"birth","placeQid":"Q173731"},
+{"year":1040,"lat":37.39193,"lon":61.34535,"place":"Battle of Dandanaqan","label":"Recorded as taking part in Battle of Dandanaqan.","evidence":"Fact","source":"Wikipedia · Masʽud I","url":"https://en.wikipedia.org/w/index.php?title=Mas%CA%BDud_I&oldid=1367421392","category":"battle","placeQid":"Q26493"},
+{"year":1041,"lat":34.23556,"lon":72.16,"place":"Shahbaz Garhi","label":"Died in Shahbaz Garhi (location from Wikipedia).","evidence":"Fact","source":"Wikipedia · Masʽud I","url":"https://en.wikipedia.org/w/index.php?title=Mas%CA%BDud_I&oldid=1367421392","category":"death","placeQid":"Q7461477"}
+],"additionalPlaces":[]}

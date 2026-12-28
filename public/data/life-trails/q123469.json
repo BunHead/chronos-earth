@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1885,"lat":45.73639,"lon":-94.95417,"place":"Sauk Centre","label":"Born in Sauk Centre.","evidence":"Fact","source":"Wikidata · Sinclair Lewis (P19)","url":"https://www.wikidata.org/w/index.php?title=Q123469&oldid=2590085631","category":"birth","placeQid":"Q996590"},
+{"year":1903,"lat":41.31111,"lon":-72.92667,"place":"Yale University","label":"Travelled to Yale University.","evidence":"Fact","source":"Wikipedia · Sinclair Lewis","url":"https://en.wikipedia.org/w/index.php?title=Sinclair_Lewis&oldid=1393527993","category":"travel","placeQid":"Q49112"},
+{"year":1910,"lat":43,"lon":-75,"place":"New York","label":"Travelled to New York (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Sinclair Lewis","url":"https://en.wikipedia.org/w/index.php?title=Sinclair_Lewis&oldid=1393527993","category":"travel","placeQid":"Q1384"},
+{"year":1951,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Died in Rome.","evidence":"Fact","source":"Wikidata · Sinclair Lewis (P20)","url":"https://www.wikidata.org/w/index.php?title=Q123469&oldid=2590085631","category":"death","placeQid":"Q220"}
+],"additionalPlaces":[
+{"place":"Oberlin College","lat":41.29306,"lon":-82.22167,"label":"Studied at Oberlin College (date unknown).","evidence":"Fact","source":"Wikidata · Sinclair Lewis (P69)","url":"https://www.wikidata.org/w/index.php?title=Q123469&oldid=2590085631","category":"education","placeQid":"Q616591"},
+{"place":"Carmel-by-the-Sea","lat":36.55528,"lon":-121.92333,"label":"Travelled to Carmel-by-the-Sea (date unknown).","evidence":"Fact","source":"Wikipedia · Sinclair Lewis","url":"https://en.wikipedia.org/w/index.php?title=Sinclair_Lewis&oldid=1393527993","category":"travel","placeQid":"Q625458"},
+{"place":"Duluth","lat":46.78444,"lon":-92.10528,"label":"Lived in Duluth (date unknown).","evidence":"Fact","source":"Wikipedia · Sinclair Lewis","url":"https://en.wikipedia.org/w/index.php?title=Sinclair_Lewis&oldid=1393527993","category":"home","placeQid":"Q485708"}
+]}

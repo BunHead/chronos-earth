@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1905,"lat":49.43611,"lon":41.76639,"place":"Kruzhilin","label":"Born in Kruzhilin.","evidence":"Fact","source":"Wikidata · Mikhail Sholokhov (P19)","url":"https://www.wikidata.org/w/index.php?title=Q42398&oldid=2586308692","category":"birth","placeQid":"Q4242055"},
+{"year":1922,"lat":55.75056,"lon":37.6175,"place":"Moscow","label":"Travelled to Moscow.","evidence":"Fact","source":"Wikipedia · Mikhail Sholokhov","url":"https://en.wikipedia.org/w/index.php?title=Mikhail_Sholokhov&oldid=1393430046","category":"travel","placeQid":"Q649"},
+{"year":1984,"lat":49.62722,"lon":41.72611,"place":"Vyoshenskaya","label":"Died in Vyoshenskaya.","evidence":"Fact","source":"Wikidata · Mikhail Sholokhov (P20)","url":"https://www.wikidata.org/w/index.php?title=Q42398&oldid=2586308692","category":"death","placeQid":"Q2637584","additionalSources":[{"source":"Wikipedia · Mikhail Sholokhov","url":"https://en.wikipedia.org/w/index.php?title=Mikhail_Sholokhov&oldid=1393430046"}]}
+],"additionalPlaces":[]}

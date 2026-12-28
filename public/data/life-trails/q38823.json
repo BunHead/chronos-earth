@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1900,"lat":33.63889,"lon":50.08,"place":"Khomein","label":"Born in Khomein (sources differ on the date).","evidence":"Fact","source":"Wikidata · Ruhollah Khomeini (P19)","url":"https://www.wikidata.org/w/index.php?title=Q38823&oldid=2587495131","approximate":true,"category":"birth","placeQid":"Q720750"},
+{"year":1964,"lat":39,"lon":36,"place":"Turkey","label":"Travelled to Turkey (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Ruhollah Khomeini","url":"https://en.wikipedia.org/w/index.php?title=Ruhollah_Khomeini&oldid=1393554793","category":"travel","placeQid":"Q43"},
+{"year":1964,"lat":40.19133,"lon":29.08054,"place":"Bursa","label":"Lived in Bursa (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Ruhollah Khomeini","url":"https://en.wikipedia.org/w/index.php?title=Ruhollah_Khomeini&oldid=1393554793","category":"home","placeQid":"Q40738"},
+{"year":1978,"lat":48.81444,"lon":1.90222,"place":"Neauphle-le-Château","label":"Visited Neauphle-le-Château.","evidence":"Fact","source":"Wikipedia · Ruhollah Khomeini","url":"https://en.wikipedia.org/w/index.php?title=Ruhollah_Khomeini&oldid=1393554793","category":"travel","placeQid":"Q816117"},
+{"year":1989,"lat":35.68889,"lon":51.38972,"place":"Tehran","label":"Died in Tehran.","evidence":"Fact","source":"Wikidata · Ruhollah Khomeini (P20)","url":"https://www.wikidata.org/w/index.php?title=Q38823&oldid=2587495131","category":"death","placeQid":"Q3616"}
+],"additionalPlaces":[
+{"place":"Qom Hawza","lat":34.64347,"lon":50.88031,"label":"Studied at Qom Hawza (date unknown).","evidence":"Fact","source":"Wikidata · Ruhollah Khomeini (P69)","url":"https://www.wikidata.org/w/index.php?title=Q38823&oldid=2587495131","category":"education","placeQid":"Q4119319"},
+{"place":"Najaf Seminary","lat":31.99579,"lon":44.31461,"label":"Studied at Najaf Seminary (date unknown).","evidence":"Fact","source":"Wikidata · Ruhollah Khomeini (P69)","url":"https://www.wikidata.org/w/index.php?title=Q38823&oldid=2587495131","category":"education","placeQid":"Q4454725"}
+]}

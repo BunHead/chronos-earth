@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1293,"lat":48.40889,"lon":2.70167,"place":"Fontainebleau","label":"Born in Fontainebleau.","evidence":"Fact","source":"Wikidata · Philip VI of France (P19)","url":"https://www.wikidata.org/w/index.php?title=Q170586&oldid=2580890367","category":"birth","placeQid":"Q182872"},
+{"year":1346,"lat":50.25639,"lon":1.88778,"place":"Battle of Crécy","label":"Recorded as taking part in Battle of Crécy.","evidence":"Fact","source":"Wikidata · Philip VI of France (P607)","url":"https://www.wikidata.org/w/index.php?title=Q170586&oldid=2580890367","category":"battle","placeQid":"Q27759"},
+{"year":1350,"lat":49.26528,"lon":4.02861,"place":"Reims","label":"Died in Reims.","evidence":"Fact","source":"Wikidata · Philip VI of France (P20)","url":"https://www.wikidata.org/w/index.php?title=Q170586&oldid=2580890367","category":"death","placeQid":"Q41876"}
+],"additionalPlaces":[]}

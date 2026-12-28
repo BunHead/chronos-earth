@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1732,"lat":28.66667,"lon":77.21667,"place":"Delhi","label":"Born in Delhi.","evidence":"Fact","source":"Wikidata · Shuja-ud-Daula (P19)","url":"https://www.wikidata.org/w/index.php?title=Q642993&oldid=2574041268","category":"birth","placeQid":"Q1353"},
+{"year":1764,"lat":25.56667,"lon":83.98333,"place":"Battle of Buxar","label":"Recorded as taking part in Battle of Buxar.","evidence":"Fact","source":"Wikidata · Shuja-ud-Daula (P607)","url":"https://www.wikidata.org/w/index.php?title=Q642993&oldid=2574041268","category":"battle","placeQid":"Q2355467"},
+{"year":1775,"lat":26.78333,"lon":82.13333,"place":"Faizabad","label":"Died in Faizabad.","evidence":"Fact","source":"Wikidata · Shuja-ud-Daula (P20)","url":"https://www.wikidata.org/w/index.php?title=Q642993&oldid=2574041268","category":"death","placeQid":"Q842411"}
+],"additionalPlaces":[]}

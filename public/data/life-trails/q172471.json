@@ -1,0 +1,5 @@
+{"stops":[
+{"year":328,"lat":45.28333,"lon":18.8,"place":"Vinkovci","label":"Born in Vinkovci.","evidence":"Fact","source":"Wikidata · Valens (P19)","url":"https://www.wikidata.org/w/index.php?title=Q172471&oldid=2580687209","category":"birth","placeQid":"Q221495"},
+{"year":378,"lat":41.8,"lon":26.6,"place":"Battle of Adrianople","label":"Recorded as taking part in Battle of Adrianople.","evidence":"Fact","source":"Wikipedia · Valens","url":"https://en.wikipedia.org/w/index.php?title=Valens&oldid=1391596006","category":"battle","placeQid":"Q192473"},
+{"year":378,"lat":41.67694,"lon":26.55556,"place":"Orestias","label":"Died in Orestias.","evidence":"Fact","source":"Wikidata · Valens (P20)","url":"https://www.wikidata.org/w/index.php?title=Q172471&oldid=2580687209","category":"death","placeQid":"Q7101665"}
+],"additionalPlaces":[]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1270,"lat":55.8306,"lon":-4.48421,"place":"Elderslie","label":"Born in Elderslie.","evidence":"Fact","source":"Wikidata · William Wallace (P19)","url":"https://www.wikidata.org/w/index.php?title=Q82457&oldid=2587285347","category":"birth","placeQid":"Q950200"},
+{"year":1297,"lat":56.13,"lon":-3.935,"place":"Battle of Stirling Bridge","label":"Recorded as taking part in Battle of Stirling Bridge.","evidence":"Fact","source":"Wikidata · William Wallace (P607)","url":"https://www.wikidata.org/w/index.php?title=Q82457&oldid=2587285347","category":"battle","placeQid":"Q499626"},
+{"year":1298,"lat":55.9875,"lon":-3.76,"place":"Battle of Falkirk","label":"Recorded as taking part in Battle of Falkirk.","evidence":"Fact","source":"Wikidata · William Wallace (P607)","url":"https://www.wikidata.org/w/index.php?title=Q82457&oldid=2587285347","category":"battle","placeQid":"Q589318"},
+{"year":1305,"lat":51.51869,"lon":-0.10342,"place":"Smithfield","label":"Died in Smithfield.","evidence":"Fact","source":"Wikidata · William Wallace (P20)","url":"https://www.wikidata.org/w/index.php?title=Q82457&oldid=2587285347","category":"death","placeQid":"Q3182018"}
+],"additionalPlaces":[
+{"place":"Tower of London","lat":51.5082,"lon":-0.0762,"label":"Detained in Tower of London (date unknown).","evidence":"Fact","source":"Wikidata · William Wallace (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q82457&oldid=2587285347","category":"detention","placeQid":"Q62378"}
+]}

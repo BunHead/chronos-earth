@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1804,"lat":48.86578,"lon":2.36375,"place":"former 6th arrondissement of Paris","label":"Born in former 6th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · George Sand (P19)","url":"https://www.wikidata.org/w/index.php?title=Q3816&oldid=2588333382","category":"birth","placeQid":"Q2845758"},
+{"year":1820,"lat":47,"lon":2,"place":"France","label":"Place of work: France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · George Sand (P937)","url":"https://www.wikidata.org/w/index.php?title=Q3816&oldid=2588333382","category":"work","placeQid":"Q142"},
+{"year":1876,"lat":46.63861,"lon":1.96,"place":"Nohant-Vic","label":"Died in Nohant-Vic.","evidence":"Fact","source":"Wikidata · George Sand (P20)","url":"https://www.wikidata.org/w/index.php?title=Q3816&oldid=2588333382","category":"death","placeQid":"Q656447"}
+],"additionalPlaces":[]}

@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1225,"lat":41.54783,"lon":13.6704,"place":"castle of the counts of Aquino","label":"Born in castle of the counts of Aquino.","evidence":"Fact","source":"Wikidata · Thomas Aquinas (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9438&oldid=2588685798","category":"birth","placeQid":"Q106766784"},
+{"year":1239,"lat":40.8472,"lon":14.2569,"place":"University of Naples Federico II","label":"Studied at University of Naples Federico II.","evidence":"Fact","source":"Wikidata · Thomas Aquinas (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9438&oldid=2588685798","category":"education","placeQid":"Q691851"},
+{"year":1245,"lat":48.84861,"lon":2.34333,"place":"University of Paris","label":"Studied at University of Paris.","evidence":"Fact","source":"Wikidata · Thomas Aquinas (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9438&oldid=2588685798","category":"education","placeQid":"Q2845896"},
+{"year":1252,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Returned to Paris.","evidence":"Fact","source":"Wikipedia · Thomas Aquinas","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Aquinas&oldid=1393236244","category":"travel","placeQid":"Q90"},
+{"year":1260,"lat":40.83583,"lon":14.24861,"place":"Naples","label":"Returned to Naples.","evidence":"Fact","source":"Wikipedia · Thomas Aquinas","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Aquinas&oldid=1393236244","category":"travel","placeQid":"Q2634"},
+{"year":1274,"lat":41.43808,"lon":13.19566,"place":"Fossanova Abbey","label":"Died in Fossanova Abbey.","evidence":"Fact","source":"Wikidata · Thomas Aquinas (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9438&oldid=2588685798","category":"death","placeQid":"Q1775258"}
+],"additionalPlaces":[
+{"place":"Aquino","lat":41.47643,"lon":13.71206,"label":"Lived in Aquino (date unknown).","evidence":"Fact","source":"Wikidata · Thomas Aquinas (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9438&oldid=2588685798","category":"home","placeQid":"Q116415"},
+{"place":"Cologne","lat":50.94222,"lon":6.95778,"label":"Place of work: Cologne (date unknown).","evidence":"Fact","source":"Wikipedia · Thomas Aquinas","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Aquinas&oldid=1393236244","category":"work","placeQid":"Q365"}
+]}

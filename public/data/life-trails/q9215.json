@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1856,"lat":49.64093,"lon":18.14502,"place":"Příbor","label":"Born in Příbor.","evidence":"Fact","source":"Wikidata · Sigmund Freud (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9215&oldid=2588685341","category":"birth","placeQid":"Q654019"},
+{"year":1885,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Travelled to Paris.","evidence":"Fact","source":"Wikipedia · Sigmund Freud","url":"https://en.wikipedia.org/w/index.php?title=Sigmund_Freud&oldid=1392326554","category":"travel","placeQid":"Q90"},
+{"year":1939,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Sigmund Freud (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9215&oldid=2588685341","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"Vienna","lat":48.20833,"lon":16.3725,"label":"Lived in Vienna (date unknown).","evidence":"Fact","source":"Wikidata · Sigmund Freud (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9215&oldid=2588685341","category":"home","placeQid":"Q1741"}
+]}

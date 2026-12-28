@@ -1,0 +1,5 @@
+{"stops":[
+{"year":-80,"lat":45.71266,"lon":3.1255,"place":"Gergovie","label":"Born in Gergovie (date is approximate).","evidence":"Fact","source":"Wikidata · Vercingetorix (P19)","url":"https://www.wikidata.org/w/index.php?title=Q178953&oldid=2588784530","approximate":true,"category":"birth","placeQid":"Q3189964"},
+{"year":-52,"lat":47.53722,"lon":4.50028,"place":"Battle of Alesia","label":"Recorded as taking part in Battle of Alesia.","evidence":"Fact","source":"Wikipedia · Vercingetorix","url":"https://en.wikipedia.org/w/index.php?title=Vercingetorix&oldid=1392874015","category":"battle","placeQid":"Q131386"},
+{"year":-46,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Died in Rome.","evidence":"Fact","source":"Wikidata · Vercingetorix (P20)","url":"https://www.wikidata.org/w/index.php?title=Q178953&oldid=2588784530","category":"death","placeQid":"Q220","additionalSources":[{"source":"Wikipedia · Vercingetorix","url":"https://en.wikipedia.org/w/index.php?title=Vercingetorix&oldid=1392874015"}]}
+],"additionalPlaces":[]}

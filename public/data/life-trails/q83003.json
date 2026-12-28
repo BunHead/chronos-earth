@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1891,"lat":39.76667,"lon":8.81667,"place":"Ales","label":"Born in Ales.","evidence":"Fact","source":"Wikidata · Antonio Gramsci (P19)","url":"https://www.wikidata.org/w/index.php?title=Q83003&oldid=2588565157","category":"birth","placeQid":"Q382548"},
+{"year":1922,"lat":66.41667,"lon":94.25,"place":"Russia","label":"Travelled to Russia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Antonio Gramsci","url":"https://en.wikipedia.org/w/index.php?title=Antonio_Gramsci&oldid=1393593087","category":"travel","placeQid":"Q159"},
+{"year":1937,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Died in Rome.","evidence":"Fact","source":"Wikidata · Antonio Gramsci (P20)","url":"https://www.wikidata.org/w/index.php?title=Q83003&oldid=2588565157","category":"death","placeQid":"Q220"}
+],"additionalPlaces":[
+{"place":"University of Turin","lat":45.06944,"lon":7.68889,"label":"Studied at University of Turin (date unknown).","evidence":"Fact","source":"Wikidata · Antonio Gramsci (P69)","url":"https://www.wikidata.org/w/index.php?title=Q83003&oldid=2588565157","category":"education","placeQid":"Q499911"},
+{"place":"Lc G.M.Dettori-Cagliari","lat":39.21667,"lon":9.11667,"label":"Studied at Lc G.M.Dettori-Cagliari (marker uses the location of Cagliari; date unknown).","evidence":"Fact","source":"Wikidata · Antonio Gramsci (P69)","url":"https://www.wikidata.org/w/index.php?title=Q83003&oldid=2588565157","category":"education","placeQid":"Q30899012"},
+{"place":"Turi","lat":40.91667,"lon":17.01667,"label":"Detained in Turi (date unknown).","evidence":"Fact","source":"Wikidata · Antonio Gramsci (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q83003&oldid=2588565157","category":"detention","placeQid":"Q51855"}
+]}

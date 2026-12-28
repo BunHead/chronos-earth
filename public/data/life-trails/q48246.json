@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1834,"lat":52.40093,"lon":13.05914,"place":"Potsdam","label":"Born in Potsdam.","evidence":"Fact","source":"Wikidata · Ernst Haeckel (P19)","url":"https://www.wikidata.org/w/index.php?title=Q48246&oldid=2586969470","category":"birth","placeQid":"Q1711"},
+{"year":1866,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · Ernst Haeckel","url":"https://en.wikipedia.org/w/index.php?title=Ernst_Haeckel&oldid=1389914880","category":"travel","placeQid":"Q84"},
+{"year":1919,"lat":50.92722,"lon":11.58639,"place":"Jena","label":"Died in Jena.","evidence":"Fact","source":"Wikidata · Ernst Haeckel (P20)","url":"https://www.wikidata.org/w/index.php?title=Q48246&oldid=2586969470","category":"death","placeQid":"Q3150"}
+],"additionalPlaces":[
+{"place":"Frederick William University Berlin","lat":52.51806,"lon":13.39333,"label":"Studied at Frederick William University Berlin (date unknown).","evidence":"Fact","source":"Wikidata · Ernst Haeckel (P69)","url":"https://www.wikidata.org/w/index.php?title=Q48246&oldid=2586969470","category":"education","placeQid":"Q20266330"}
+]}

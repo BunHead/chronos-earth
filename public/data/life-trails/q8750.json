@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1791,"lat":51.49278,"lon":-0.10111,"place":"Newington Butts","label":"Born in Newington Butts.","evidence":"Fact","source":"Wikidata · Michael Faraday (P19)","url":"https://www.wikidata.org/w/index.php?title=Q8750&oldid=2587971032","category":"birth","placeQid":"Q15030884"},
+{"year":1813,"lat":51.5098,"lon":-0.1425,"place":"Royal Institution","label":"Place of work: Royal Institution (employer location; personal presence there is not separately confirmed).","evidence":"Theory","source":"Wikidata · Michael Faraday (P108)","url":"https://www.wikidata.org/w/index.php?title=Q8750&oldid=2587971032","category":"work","placeQid":"Q2171086"},
+{"year":1867,"lat":52.1677,"lon":-2.70414,"place":"Hampton Castle","label":"Died in Hampton Castle.","evidence":"Fact","source":"Wikidata · Michael Faraday (P20)","url":"https://www.wikidata.org/w/index.php?title=Q8750&oldid=2587971032","category":"death","placeQid":"Q1443802"}
+],"additionalPlaces":[
+{"place":"England","lat":53,"lon":-1,"label":"Place of work: England (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Michael Faraday (P937)","url":"https://www.wikidata.org/w/index.php?title=Q8750&oldid=2587971032","category":"work","placeQid":"Q21"}
+]}

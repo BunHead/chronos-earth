@@ -1,0 +1,11 @@
+{"stops":[
+{"year":990,"lat":48.7,"lon":70.5,"place":"Eurasian Steppe","label":"Born in Eurasian Steppe (sources differ on the date).","evidence":"Fact","source":"Wikidata · Tughril I (P19)","url":"https://www.wikidata.org/w/index.php?title=Q144565&oldid=2583570390","approximate":true,"category":"birth","placeQid":"Q77120"},
+{"year":1040,"lat":37.39193,"lon":61.34535,"place":"Battle of Dandanaqan","label":"Recorded as taking part in Battle of Dandanaqan.","evidence":"Fact","source":"Wikipedia · Tughril I","url":"https://en.wikipedia.org/w/index.php?title=Tughril_I&oldid=1384075200","category":"battle","placeQid":"Q26493"},
+{"year":1052,"lat":32.6525,"lon":51.67472,"place":"Isfahan","label":"Travelled to Isfahan.","evidence":"Fact","source":"Wikipedia · Tughril I","url":"https://en.wikipedia.org/w/index.php?title=Tughril_I&oldid=1384075200","category":"travel","placeQid":"Q42053"},
+{"year":1055,"lat":33.31528,"lon":44.36611,"place":"Baghdad","label":"Travelled to Baghdad.","evidence":"Fact","source":"Wikipedia · Tughril I","url":"https://en.wikipedia.org/w/index.php?title=Tughril_I&oldid=1384075200","category":"travel","placeQid":"Q1530"},
+{"year":1063,"lat":35.5975,"lon":51.43444,"place":"Ray","label":"Died in Ray.","evidence":"Fact","source":"Wikidata · Tughril I (P20)","url":"https://www.wikidata.org/w/index.php?title=Q144565&oldid=2583570390","category":"death","placeQid":"Q636188"}
+],"additionalPlaces":[
+{"place":"Nishapur","lat":36.21333,"lon":58.79583,"label":"Settled in Nishapur (date unknown).","evidence":"Fact","source":"Wikipedia · Tughril I","url":"https://en.wikipedia.org/w/index.php?title=Tughril_I&oldid=1384075200","category":"home","placeQid":"Q131350"},
+{"place":"Tikrit","lat":34.6,"lon":43.68333,"label":"Travelled to Tikrit (date unknown).","evidence":"Fact","source":"Wikipedia · Tughril I","url":"https://en.wikipedia.org/w/index.php?title=Tughril_I&oldid=1384075200","category":"travel","placeQid":"Q165444"},
+{"place":"Hamadan","lat":34.8,"lon":48.51667,"label":"Travelled to Hamadan (date unknown).","evidence":"Fact","source":"Wikipedia · Tughril I","url":"https://en.wikipedia.org/w/index.php?title=Tughril_I&oldid=1384075200","category":"travel","placeQid":"Q28587"}
+]}

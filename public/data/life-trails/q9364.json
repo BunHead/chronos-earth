@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1905,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Jean-Paul Sartre (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9364&oldid=2589178473","category":"birth","placeQid":"Q90"},
+{"year":1931,"lat":49.49417,"lon":0.10806,"place":"Le Havre","label":"Lived in Le Havre.","evidence":"Fact","source":"Wikidata · Jean-Paul Sartre (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9364&oldid=2589178473","category":"home","placeQid":"Q42810"},
+{"year":1936,"lat":49.56444,"lon":3.62056,"place":"Laon","label":"Lived in Laon.","evidence":"Fact","source":"Wikidata · Jean-Paul Sartre (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9364&oldid=2589178473","category":"home","placeQid":"Q167141"},
+{"year":1980,"lat":48.83302,"lon":2.32689,"place":"14th arrondissement of Paris","label":"Died in 14th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · Jean-Paul Sartre (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9364&oldid=2589178473","category":"death","placeQid":"Q187153"}
+],"additionalPlaces":[
+{"place":"Meudon","lat":48.8075,"lon":2.24028,"label":"Lived in Meudon (date unknown).","evidence":"Fact","source":"Wikidata · Jean-Paul Sartre (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9364&oldid=2589178473","category":"home","placeQid":"Q234735"},
+{"place":"La Rochelle","lat":46.15944,"lon":-1.15139,"label":"Lived in La Rochelle (date unknown).","evidence":"Fact","source":"Wikidata · Jean-Paul Sartre (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9364&oldid=2589178473","category":"home","placeQid":"Q82185"},
+{"place":"Cours Hattemer","lat":48.8784,"lon":2.32546,"label":"Studied at Cours Hattemer (date unknown).","evidence":"Fact","source":"Wikidata · Jean-Paul Sartre (P69)","url":"https://www.wikidata.org/w/index.php?title=Q9364&oldid=2589178473","category":"education","placeQid":"Q3128334"}
+]}

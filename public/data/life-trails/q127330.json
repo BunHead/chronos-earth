@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1940,"lat":39.28639,"lon":-76.615,"place":"Baltimore","label":"Born in Baltimore.","evidence":"Fact","source":"Wikidata · Frank Zappa (P19)","url":"https://www.wikidata.org/w/index.php?title=Q127330&oldid=2588749689","category":"birth","placeQid":"Q5092"},
+{"year":1959,"lat":34.147,"lon":-117.57,"place":"Chaffey College","label":"Studied at Chaffey College.","evidence":"Fact","source":"Wikipedia · Frank Zappa","url":"https://en.wikipedia.org/w/index.php?title=Frank_Zappa&oldid=1392794362","category":"education","placeQid":"Q5066795"},
+{"year":1990,"lat":50.08333,"lon":14.41667,"place":"Czechoslovakia","label":"Visited Czechoslovakia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Frank Zappa","url":"https://en.wikipedia.org/w/index.php?title=Frank_Zappa&oldid=1392794362","category":"travel","placeQid":"Q33946"},
+{"year":1993,"lat":34.11722,"lon":-118.37528,"place":"Laurel Canyon","label":"Died in Laurel Canyon.","evidence":"Fact","source":"Wikidata · Frank Zappa (P20)","url":"https://www.wikidata.org/w/index.php?title=Q127330&oldid=2588749689","category":"death","placeQid":"Q462539"}
+],"additionalPlaces":[
+{"place":"Antelope Valley High School","lat":34.7006,"lon":-118.129,"label":"Studied at Antelope Valley High School (date unknown).","evidence":"Fact","source":"Wikidata · Frank Zappa (P69)","url":"https://www.wikidata.org/w/index.php?title=Q127330&oldid=2588749689","category":"education","placeQid":"Q4771200"},
+{"place":"Grossmont High School","lat":32.7802,"lon":-116.985,"label":"Studied at Grossmont High School (date unknown).","evidence":"Fact","source":"Wikidata · Frank Zappa (P69)","url":"https://www.wikidata.org/w/index.php?title=Q127330&oldid=2588749689","category":"education","placeQid":"Q5610599"},
+{"place":"Mission Bay High School","lat":32.8,"lon":-117.223,"label":"Studied at Mission Bay High School (date unknown).","evidence":"Fact","source":"Wikidata · Frank Zappa (P69)","url":"https://www.wikidata.org/w/index.php?title=Q127330&oldid=2588749689","category":"education","placeQid":"Q6878526"}
+]}

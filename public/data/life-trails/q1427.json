@@ -1,0 +1,11 @@
+{"stops":[
+{"year":76,"lat":37.44119,"lon":-6.0445,"place":"Italica","label":"Born in Italica.","evidence":"Fact","source":"Wikidata · Hadrian (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1427&oldid=2588670086","category":"birth","placeQid":"Q658893"},
+{"year":124,"lat":38.5,"lon":23,"place":"Greece","label":"Travelled to Greece (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Hadrian","url":"https://en.wikipedia.org/w/index.php?title=Hadrian&oldid=1393367010","category":"travel","placeQid":"Q41"},
+{"year":128,"lat":42.5,"lon":12.5,"place":"Italy","label":"Returned to Italy (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Hadrian","url":"https://en.wikipedia.org/w/index.php?title=Hadrian&oldid=1393367010","category":"travel","placeQid":"Q38"},
+{"year":130,"lat":27,"lon":29,"place":"Egypt","label":"Travelled to Egypt (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Hadrian","url":"https://en.wikipedia.org/w/index.php?title=Hadrian&oldid=1393367010","category":"travel","placeQid":"Q79"},
+{"year":138,"lat":40.81667,"lon":14.06972,"place":"Baia","label":"Died in Baia.","evidence":"Fact","source":"Wikidata · Hadrian (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1427&oldid=2588670086","category":"death","placeQid":"Q290097"}
+],"additionalPlaces":[
+{"place":"Cyrene","lat":32.81667,"lon":21.85,"label":"Visited Cyrene (date unknown).","evidence":"Fact","source":"Wikipedia · Hadrian","url":"https://en.wikipedia.org/w/index.php?title=Hadrian&oldid=1393367010","category":"travel","placeQid":"Q44112"},
+{"place":"Bithynium","lat":40.73948,"lon":31.61156,"label":"Visited Bithynium (date unknown).","evidence":"Fact","source":"Wikipedia · Hadrian","url":"https://en.wikipedia.org/w/index.php?title=Hadrian&oldid=1393367010","category":"travel","placeQid":"Q65088749"},
+{"place":"Jerusalem","lat":31.77668,"lon":35.23416,"label":"Visited Jerusalem (date unknown).","evidence":"Fact","source":"Wikipedia · Hadrian","url":"https://en.wikipedia.org/w/index.php?title=Hadrian&oldid=1393367010","category":"travel","placeQid":"Q1218"}
+]}

@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1901,"lat":29.97611,"lon":-90.07833,"place":"New Orleans","label":"Born in New Orleans.","evidence":"Fact","source":"Wikidata · Louis Armstrong (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1779&oldid=2588671539","category":"birth","placeQid":"Q34404"},
+{"year":1922,"lat":41.88194,"lon":-87.62778,"place":"Chicago","label":"Travelled to Chicago.","evidence":"Fact","source":"Wikipedia · Louis Armstrong","url":"https://en.wikipedia.org/w/index.php?title=Louis_Armstrong&oldid=1393443951","category":"travel","placeQid":"Q1297"},
+{"year":1930,"lat":34.05223,"lon":-118.24368,"place":"Los Angeles","label":"Travelled to Los Angeles.","evidence":"Fact","source":"Wikipedia · Louis Armstrong","url":"https://en.wikipedia.org/w/index.php?title=Louis_Armstrong&oldid=1393443951","category":"travel","placeQid":"Q65"},
+{"year":1931,"lat":41.88194,"lon":-87.62778,"place":"Chicago","label":"Returned to Chicago.","evidence":"Fact","source":"Wikipedia · Louis Armstrong","url":"https://en.wikipedia.org/w/index.php?title=Louis_Armstrong&oldid=1393443951","category":"travel","placeQid":"Q1297"},
+{"year":1960,"lat":7.9465,"lon":-1.0232,"place":"Ghana","label":"Returned to Ghana (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Louis Armstrong","url":"https://en.wikipedia.org/w/index.php?title=Louis_Armstrong&oldid=1393443951","category":"travel","placeQid":"Q117"},
+{"year":1971,"lat":40.73497,"lon":-73.86497,"place":"Corona","label":"Died in Corona.","evidence":"Fact","source":"Wikidata · Louis Armstrong (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1779&oldid=2588671539","category":"death","placeQid":"Q5172108"}
+],"additionalPlaces":[
+{"place":"New York City","lat":40.71278,"lon":-74.00611,"label":"Travelled to New York City (date unknown).","evidence":"Fact","source":"Wikipedia · Louis Armstrong","url":"https://en.wikipedia.org/w/index.php?title=Louis_Armstrong&oldid=1393443951","category":"travel","placeQid":"Q60"}
+]}

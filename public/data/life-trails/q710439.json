@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1883,"lat":51.4034,"lon":-0.3375,"place":"Hampton Court Palace","label":"Born in Hampton Court Palace.","evidence":"Fact","source":"Wikidata · Bertram Home Ramsay (P19)","url":"https://www.wikidata.org/w/index.php?title=Q710439&oldid=2560748464","category":"birth","placeQid":"Q205666"},
+{"year":1940,"lat":51.0575,"lon":2.3575,"place":"Dunkirk evacuation","label":"Recorded as taking part in Dunkirk evacuation.","evidence":"Fact","source":"Wikidata · Bertram Home Ramsay (P607)","url":"https://www.wikidata.org/w/index.php?title=Q710439&oldid=2560748464","category":"battle","placeQid":"Q911972"},
+{"year":1945,"lat":48.74694,"lon":2.11417,"place":"Toussus-le-Noble","label":"Died in Toussus-le-Noble.","evidence":"Fact","source":"Wikidata · Bertram Home Ramsay (P20)","url":"https://www.wikidata.org/w/index.php?title=Q710439&oldid=2560748464","category":"death","placeQid":"Q1119799"}
+],"additionalPlaces":[
+{"place":"Royal College of Defence Studies","lat":51.49917,"lon":-0.15139,"label":"Studied at Royal College of Defence Studies (date unknown).","evidence":"Fact","source":"Wikidata · Bertram Home Ramsay (P69)","url":"https://www.wikidata.org/w/index.php?title=Q710439&oldid=2560748464","category":"education","placeQid":"Q2170999"},
+{"place":"Colchester Royal Grammar School","lat":51.887,"lon":0.887,"label":"Studied at Colchester Royal Grammar School (date unknown).","evidence":"Fact","source":"Wikidata · Bertram Home Ramsay (P69)","url":"https://www.wikidata.org/w/index.php?title=Q710439&oldid=2560748464","category":"education","placeQid":"Q5142105"}
+]}

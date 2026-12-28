@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1453,"lat":38.92564,"lon":-9.00994,"place":"Alhandra","label":"Born in Alhandra (sources differ on the date).","evidence":"Fact","source":"Wikidata · Afonso de Albuquerque (P19)","url":"https://www.wikidata.org/w/index.php?title=Q204397&oldid=2583654620","approximate":true,"category":"birth","placeQid":"Q1803660"},
+{"year":1508,"lat":11.86889,"lon":75.35556,"place":"Kannur","label":"Travelled to Kannur.","evidence":"Fact","source":"Wikipedia · Afonso de Albuquerque","url":"https://en.wikipedia.org/w/index.php?title=Afonso_de_Albuquerque&oldid=1393551594","category":"travel","placeQid":"Q4789666"},
+{"year":1513,"lat":22.8,"lon":83,"place":"India","label":"Returned to India (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Afonso de Albuquerque","url":"https://en.wikipedia.org/w/index.php?title=Afonso_de_Albuquerque&oldid=1393551594","category":"travel","placeQid":"Q668"},
+{"year":1515,"lat":15.50238,"lon":73.91175,"place":"Old Goa","label":"Died in Old Goa.","evidence":"Fact","source":"Wikidata · Afonso de Albuquerque (P20)","url":"https://www.wikidata.org/w/index.php?title=Q204397&oldid=2583654620","category":"death","placeQid":"Q553907"}
+],"additionalPlaces":[
+{"place":"Portuguese India","lat":2.18889,"lon":102.38444,"label":"Place of work: Portuguese India (date unknown).","evidence":"Fact","source":"Wikidata · Afonso de Albuquerque (P937)","url":"https://www.wikidata.org/w/index.php?title=Q204397&oldid=2583654620","category":"work","placeQid":"Q323904"}
+]}

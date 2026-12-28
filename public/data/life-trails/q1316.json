@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1937,"lat":34.6,"lon":43.68333,"place":"Tikrit","label":"Born in Tikrit.","evidence":"Fact","source":"Wikidata · Saddam Hussein (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1316&oldid=2588331724","category":"birth","placeQid":"Q165444"},
+{"year":1960,"lat":30.0276,"lon":31.21014,"place":"Cairo University","label":"Studied at Cairo University.","evidence":"Fact","source":"Wikidata · Saddam Hussein (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1316&oldid=2588331724","category":"education","placeQid":"Q194445"},
+{"year":1963,"lat":33,"lon":43,"place":"Iraq","label":"Lived in Iraq (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Saddam Hussein","url":"https://en.wikipedia.org/w/index.php?title=Saddam_Hussein&oldid=1392908675","category":"home","placeQid":"Q796"},
+{"year":2006,"lat":33.382,"lon":44.353,"place":"Camp Justice","label":"Died in Camp Justice.","evidence":"Fact","source":"Wikidata · Saddam Hussein (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1316&oldid=2588331724","category":"death","placeQid":"Q5027295"}
+],"additionalPlaces":[
+{"place":"As-Salam Palace","lat":33.30085,"lon":44.36133,"label":"Lived in As-Salam Palace (date unknown).","evidence":"Fact","source":"Wikidata · Saddam Hussein (P551)","url":"https://www.wikidata.org/w/index.php?title=Q1316&oldid=2588331724","category":"home","placeQid":"Q3564922"},
+{"place":"Camp Cropper","lat":33.24486,"lon":44.21904,"label":"Detained in Camp Cropper (date unknown).","evidence":"Fact","source":"Wikidata · Saddam Hussein (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q1316&oldid=2588331724","category":"detention","placeQid":"Q1029785"}
+]}

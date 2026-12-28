@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1911,"lat":50.412,"lon":-5.0757,"place":"Newquay","label":"Born in Newquay.","evidence":"Fact","source":"Wikidata · William Golding (P19)","url":"https://www.wikidata.org/w/index.php?title=Q44183&oldid=2588717389","category":"birth","placeQid":"Q943517"},
+{"year":1930,"lat":51.75319,"lon":-1.25472,"place":"Brasenose College","label":"Travelled to Brasenose College.","evidence":"Fact","source":"Wikipedia · William Golding","url":"https://en.wikipedia.org/w/index.php?title=William_Golding&oldid=1390785510","category":"travel","placeQid":"Q899030"},
+{"year":1971,"lat":46.79856,"lon":8.23197,"place":"Switzerland","label":"Travelled to Switzerland (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · William Golding","url":"https://en.wikipedia.org/w/index.php?title=William_Golding&oldid=1390785510","category":"travel","placeQid":"Q39"},
+{"year":1993,"lat":50.208,"lon":-5.119,"place":"Perranarworthal","label":"Died in Perranarworthal.","evidence":"Fact","source":"Wikidata · William Golding (P20)","url":"https://www.wikidata.org/w/index.php?title=Q44183&oldid=2588717389","category":"death","placeQid":"Q3997407"}
+],"additionalPlaces":[
+{"place":"Marlborough Royal Free Grammar School","lat":51.41,"lon":-1.72,"label":"Studied at Marlborough Royal Free Grammar School (date unknown).","evidence":"Fact","source":"Wikidata · William Golding (P69)","url":"https://www.wikidata.org/w/index.php?title=Q44183&oldid=2588717389","category":"education","placeQid":"Q15248403"},
+{"place":"Salisbury","lat":51.074,"lon":-1.7936,"label":"Place of work: Salisbury (date unknown).","evidence":"Fact","source":"Wikidata · William Golding (P937)","url":"https://www.wikidata.org/w/index.php?title=Q44183&oldid=2588717389","category":"work","placeQid":"Q160642"}
+]}

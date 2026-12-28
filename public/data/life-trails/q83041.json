@@ -1,0 +1,5 @@
+{"stops":[
+{"year":-500,"lat":38.35817,"lon":26.76758,"place":"Klazomenai","label":"Born in Klazomenai (date is approximate).","evidence":"Fact","source":"Wikidata · Anaxagoras (P19)","url":"https://www.wikidata.org/w/index.php?title=Q83041&oldid=2581072261","approximate":true,"category":"birth","placeQid":"Q536598"},
+{"year":-456,"lat":37.98417,"lon":23.72806,"place":"Athens","label":"Travelled to Athens (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Anaxagoras","url":"https://en.wikipedia.org/w/index.php?title=Anaxagoras&oldid=1381274994","approximate":true,"category":"travel","placeQid":"Q1524"},
+{"year":-428,"lat":40.34389,"lon":26.68361,"place":"Lampsacus","label":"Died in Lampsacus (date is approximate).","evidence":"Fact","source":"Wikidata · Anaxagoras (P20)","url":"https://www.wikidata.org/w/index.php?title=Q83041&oldid=2581072261","approximate":true,"category":"death","placeQid":"Q1229422"}
+],"additionalPlaces":[]}

@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1562,"lat":37.29694,"lon":-1.87972,"place":"Cuevas del Almanzora","label":"Born in Cuevas del Almanzora (sources differ on the date).","evidence":"Fact","source":"Wikidata · Judar Pasha (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2474917&oldid=2550477643","approximate":true,"category":"birth","placeQid":"Q1048762"},
+{"year":1591,"lat":16.77333,"lon":-2.99944,"place":"Timbuktu","label":"Travelled to Timbuktu.","evidence":"Fact","source":"Wikipedia · Judar Pasha","url":"https://en.wikipedia.org/w/index.php?title=Judar_Pasha&oldid=1390281036","category":"travel","placeQid":"Q9427"},
+{"year":1599,"lat":32,"lon":-6,"place":"Morocco","label":"Returned to Morocco (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Judar Pasha","url":"https://en.wikipedia.org/w/index.php?title=Judar_Pasha&oldid=1390281036","category":"travel","placeQid":"Q1028"},
+{"year":1606,"lat":31.62947,"lon":-7.98108,"place":"Marrakech","label":"Died in Marrakech.","evidence":"Fact","source":"Wikidata · Judar Pasha (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2474917&oldid=2550477643","category":"death","placeQid":"Q101625"}
+],"additionalPlaces":[]}

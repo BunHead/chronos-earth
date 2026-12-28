@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1540,"lat":50.55003,"lon":-4.14424,"place":"Tavistock","label":"Born in Tavistock (sources differ on the date).","evidence":"Fact","source":"Wikidata · Francis Drake (P19)","url":"https://www.wikidata.org/w/index.php?title=Q36517&oldid=2588708100","approximate":true,"category":"birth","placeQid":"Q668262"},
+{"year":1573,"lat":50.37139,"lon":-4.14222,"place":"Plymouth","label":"Returned to Plymouth (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Francis Drake","url":"https://en.wikipedia.org/w/index.php?title=Francis_Drake&oldid=1392134388","category":"travel","placeQid":"Q43382"},
+{"year":1589,"lat":50.4811,"lon":-4.13361,"place":"Buckland Abbey","label":"Lived in Buckland Abbey.","evidence":"Fact","source":"Wikidata · Francis Drake (P551)","url":"https://www.wikidata.org/w/index.php?title=Q36517&oldid=2588708100","category":"home","placeQid":"Q999713"},
+{"year":1596,"lat":9.55444,"lon":-79.655,"place":"Portobelo","label":"Died in Portobelo.","evidence":"Fact","source":"Wikidata · Francis Drake (P20)","url":"https://www.wikidata.org/w/index.php?title=Q36517&oldid=2588708100","category":"death","placeQid":"Q797147"}
+],"additionalPlaces":[
+{"place":"Mocha Island","lat":-38.365,"lon":-73.915,"label":"Visited Mocha Island (date unknown).","evidence":"Fact","source":"Wikipedia · Francis Drake","url":"https://en.wikipedia.org/w/index.php?title=Francis_Drake&oldid=1392134388","category":"travel","placeQid":"Q1635008"}
+]}

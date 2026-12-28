@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1777,"lat":37.38861,"lon":-5.995,"place":"Seville","label":"Born in Seville.","evidence":"Fact","source":"Wikidata · Mariano Osorio (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1350251&oldid=2323587566","category":"birth","placeQid":"Q8717"},
+{"year":1816,"lat":-12.06,"lon":-77.0375,"place":"Lima","label":"Returned to Lima.","evidence":"Fact","source":"Wikipedia · Mariano Osorio","url":"https://en.wikipedia.org/w/index.php?title=Mariano_Osorio&oldid=1365078909","category":"travel","placeQid":"Q2868"},
+{"year":1818,"lat":-33.50111,"lon":-70.77194,"place":"Battle of Maipú","label":"Recorded as taking part in Battle of Maipú.","evidence":"Fact","source":"Wikipedia · Mariano Osorio","url":"https://en.wikipedia.org/w/index.php?title=Mariano_Osorio&oldid=1365078909","category":"battle","placeQid":"Q1073849"},
+{"year":1819,"lat":23.13667,"lon":-82.35889,"place":"Havana","label":"Died in Havana.","evidence":"Fact","source":"Wikidata · Mariano Osorio (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1350251&oldid=2323587566","category":"death","placeQid":"Q1563"}
+],"additionalPlaces":[]}

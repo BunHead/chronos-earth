@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1509,"lat":49.58111,"lon":2.99889,"place":"Noyon","label":"Born in Noyon.","evidence":"Fact","source":"Wikidata · John Calvin (P19)","url":"https://www.wikidata.org/w/index.php?title=Q37577&oldid=2588344728","category":"birth","placeQid":"Q49831"},
+{"year":1529,"lat":47.07944,"lon":2.39583,"place":"University of Bourges","label":"Travelled to University of Bourges (marker uses the location of Bourges).","evidence":"Fact","source":"Wikipedia · John Calvin","url":"https://en.wikipedia.org/w/index.php?title=John_Calvin&oldid=1392919975","category":"travel","placeQid":"Q2495994"},
+{"year":1533,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Returned to Paris.","evidence":"Fact","source":"Wikipedia · John Calvin","url":"https://en.wikipedia.org/w/index.php?title=John_Calvin&oldid=1392919975","category":"travel","placeQid":"Q90"},
+{"year":1564,"lat":46.2,"lon":6.15,"place":"Geneva","label":"Died in Geneva.","evidence":"Fact","source":"Wikidata · John Calvin (P20)","url":"https://www.wikidata.org/w/index.php?title=Q37577&oldid=2588344728","category":"death","placeQid":"Q71"}
+],"additionalPlaces":[
+{"place":"University of Orléans","lat":47.84546,"lon":1.93391,"label":"Studied at University of Orléans (date unknown).","evidence":"Fact","source":"Wikidata · John Calvin (P69)","url":"https://www.wikidata.org/w/index.php?title=Q37577&oldid=2588344728","category":"education","placeQid":"Q13334"},
+{"place":"Strasbourg","lat":48.57333,"lon":7.75222,"label":"Place of work: Strasbourg (date unknown).","evidence":"Fact","source":"Wikidata · John Calvin (P937)","url":"https://www.wikidata.org/w/index.php?title=Q37577&oldid=2588344728","category":"work","placeQid":"Q6602"},
+{"place":"Basel","lat":47.55806,"lon":7.58778,"label":"Fled to Basel (date unknown).","evidence":"Fact","source":"Wikipedia · John Calvin","url":"https://en.wikipedia.org/w/index.php?title=John_Calvin&oldid=1392919975","category":"travel","placeQid":"Q78"},
+{"place":"Bern","lat":46.94798,"lon":7.44743,"label":"Travelled to Bern (date unknown).","evidence":"Fact","source":"Wikipedia · John Calvin","url":"https://en.wikipedia.org/w/index.php?title=John_Calvin&oldid=1392919975","category":"travel","placeQid":"Q70"}
+]}

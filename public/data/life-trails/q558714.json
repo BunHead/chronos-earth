@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1702,"lat":27.09111,"lon":77.66111,"place":"Fatehpur Sikri","label":"Born in Fatehpur Sikri.","evidence":"Fact","source":"Wikidata · Muhammad Shah (P19)","url":"https://www.wikidata.org/w/index.php?title=Q558714&oldid=2571630012","category":"birth","placeQid":"Q179046"},
+{"year":1739,"lat":29.725,"lon":77.07,"place":"Battle of Karnal","label":"Recorded as taking part in Battle of Karnal.","evidence":"Fact","source":"Wikipedia · Muhammad Shah","url":"https://en.wikipedia.org/w/index.php?title=Muhammad_Shah&oldid=1393586965","category":"battle","placeQid":"Q2736986"},
+{"year":1748,"lat":28.65583,"lon":77.24028,"place":"Red Fort","label":"Died in Red Fort (sources differ on the date).","evidence":"Fact","source":"Wikidata · Muhammad Shah (P20)","url":"https://www.wikidata.org/w/index.php?title=Q558714&oldid=2571630012","approximate":true,"category":"death","placeQid":"Q45957"}
+],"additionalPlaces":[]}

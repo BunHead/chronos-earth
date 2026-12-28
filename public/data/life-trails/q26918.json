@@ -1,0 +1,6 @@
+{"stops":[
+{"year":582,"lat":23.71667,"lon":44.11667,"place":"Kingdom of Saudi Arabia","label":"Born in Kingdom of Saudi Arabia (Wikidata records more than one possible place).","evidence":"Theory","source":"Wikidata · Khalid ibn al-Walid (P19)","url":"https://www.wikidata.org/w/index.php?title=Q26918&oldid=2581041237","category":"birth","placeQid":"Q96246887"},
+{"year":625,"lat":24.50333,"lon":39.61167,"place":"Battle of Uhud","label":"Recorded as taking part in Battle of Uhud.","evidence":"Fact","source":"Wikipedia · Khalid ibn al-Walid","url":"https://en.wikipedia.org/w/index.php?title=Khalid_ibn_al-Walid&oldid=1388162596","category":"battle","placeQid":"Q488278"},
+{"year":636,"lat":32.81417,"lon":35.95472,"place":"Battle of Yarmouk","label":"Recorded as taking part in Battle of Yarmouk.","evidence":"Fact","source":"Wikipedia · Khalid ibn al-Walid","url":"https://en.wikipedia.org/w/index.php?title=Khalid_ibn_al-Walid&oldid=1388162596","category":"battle","placeQid":"Q194226"},
+{"year":642,"lat":34.73333,"lon":36.71667,"place":"Homs","label":"Died in Homs.","evidence":"Fact","source":"Wikidata · Khalid ibn al-Walid (P20)","url":"https://www.wikidata.org/w/index.php?title=Q26918&oldid=2581041237","category":"death","placeQid":"Q131301"}
+],"additionalPlaces":[]}

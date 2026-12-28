@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1783,"lat":40.72833,"lon":-73.99417,"place":"Manhattan","label":"Born in Manhattan.","evidence":"Fact","source":"Wikidata · Washington Irving (P19)","url":"https://www.wikidata.org/w/index.php?title=Q181667&oldid=2588787710","category":"birth","placeQid":"Q11299"},
+{"year":1815,"lat":53,"lon":-1,"place":"England","label":"Travelled to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Washington Irving","url":"https://en.wikipedia.org/w/index.php?title=Washington_Irving&oldid=1392362690","category":"travel","placeQid":"Q21"},
+{"year":1822,"lat":51,"lon":10,"place":"Germany","label":"Travelled to Germany (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Washington Irving","url":"https://en.wikipedia.org/w/index.php?title=Washington_Irving&oldid=1392362690","category":"travel","placeQid":"Q183"},
+{"year":1859,"lat":41.04756,"lon":-73.86989,"place":"Sunnyside","label":"Died in Sunnyside.","evidence":"Fact","source":"Wikidata · Washington Irving (P20)","url":"https://www.wikidata.org/w/index.php?title=Q181667&oldid=2588787710","category":"death","placeQid":"Q847862"}
+],"additionalPlaces":[
+{"place":"Paris","lat":48.85667,"lon":2.35222,"label":"Returned to Paris (date unknown).","evidence":"Fact","source":"Wikipedia · Washington Irving","url":"https://en.wikipedia.org/w/index.php?title=Washington_Irving&oldid=1392362690","category":"travel","placeQid":"Q90"},
+{"place":"Madrid","lat":40.41694,"lon":-3.70333,"label":"Travelled to Madrid (date unknown).","evidence":"Fact","source":"Wikipedia · Washington Irving","url":"https://en.wikipedia.org/w/index.php?title=Washington_Irving&oldid=1392362690","category":"travel","placeQid":"Q2807"}
+]}

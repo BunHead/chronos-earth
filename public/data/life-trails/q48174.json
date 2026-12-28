@@ -1,0 +1,7 @@
+{"stops":[
+{"year":-63,"lat":41.65,"lon":13.6167,"place":"Arpinum","label":"Born in Arpinum (location from Wikipedia; date is approximate).","evidence":"Theory","source":"Wikipedia · Marcus Vipsanius Agrippa","url":"https://en.wikipedia.org/w/index.php?title=Marcus_Vipsanius_Agrippa&oldid=1389746815","approximate":true,"category":"birth","placeQid":"Q3914222"},
+{"year":-31,"lat":38.925,"lon":20.725,"place":"Battle of Actium","label":"Recorded as taking part in Battle of Actium.","evidence":"Fact","source":"Wikipedia · Marcus Vipsanius Agrippa","url":"https://en.wikipedia.org/w/index.php?title=Marcus_Vipsanius_Agrippa&oldid=1389746815","category":"battle","placeQid":"Q160387"},
+{"year":-12,"lat":40.75,"lon":14.95,"place":"Campania","label":"Died in Campania (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Marcus Vipsanius Agrippa (P20)","url":"https://www.wikidata.org/w/index.php?title=Q48174&oldid=2586025648","category":"death","placeQid":"Q1438"}
+],"additionalPlaces":[
+{"place":"Rome","lat":41.89306,"lon":12.48278,"label":"Returned to Rome (date unknown).","evidence":"Fact","source":"Wikipedia · Marcus Vipsanius Agrippa","url":"https://en.wikipedia.org/w/index.php?title=Marcus_Vipsanius_Agrippa&oldid=1389746815","category":"travel","placeQid":"Q220"}
+]}

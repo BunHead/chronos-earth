@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1432,"lat":41.67304,"lon":26.57361,"place":"Edirne","label":"Born in Edirne.","evidence":"Fact","source":"Wikidata · Mehmed II (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34503&oldid=2586177377","category":"birth","placeQid":"Q43387"},
+{"year":1453,"lat":41.03,"lon":28.935,"place":"Fall of Constantinople","label":"Recorded as taking part in Fall of Constantinople.","evidence":"Fact","source":"Wikipedia · Mehmed II","url":"https://en.wikipedia.org/w/index.php?title=Mehmed_II&oldid=1393394538","category":"battle","placeQid":"Q160077"},
+{"year":1481,"lat":40.80278,"lon":29.43056,"place":"Gebze","label":"Died in Gebze.","evidence":"Fact","source":"Wikidata · Mehmed II (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34503&oldid=2586177377","category":"death","placeQid":"Q206116"}
+],"additionalPlaces":[]}

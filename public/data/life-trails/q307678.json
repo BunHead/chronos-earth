@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1846,"lat":10.48056,"lon":23.30917,"place":"Um Dafuq","label":"Born in Um Dafuq (location from Wikipedia).","evidence":"Fact","source":"Wikipedia · Abdallahi ibn Muhammad","url":"https://en.wikipedia.org/w/index.php?title=Abdallahi_ibn_Muhammad&oldid=1391555296","category":"birth","placeQid":"Q119608381"},
+{"year":1898,"lat":15.75194,"lon":32.52013,"place":"Battle of Omdurman","label":"Recorded as taking part in Battle of Omdurman.","evidence":"Fact","source":"Wikipedia · Abdallahi ibn Muhammad","url":"https://en.wikipedia.org/w/index.php?title=Abdallahi_ibn_Muhammad&oldid=1391555296","category":"battle","placeQid":"Q1137302"},
+{"year":1899,"lat":13,"lon":29.5,"place":"Kordofan","label":"Died in Kordofan (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Abdallahi ibn Muhammad (P20)","url":"https://www.wikidata.org/w/index.php?title=Q307678&oldid=2583394945","category":"death","placeQid":"Q867052"}
+],"additionalPlaces":[]}

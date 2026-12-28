@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1493,"lat":47.30194,"lon":8.69056,"place":"Egg","label":"Born in Egg.","evidence":"Fact","source":"Wikidata · Paracelsus (P19)","url":"https://www.wikidata.org/w/index.php?title=Q83428&oldid=2588739524","category":"birth","placeQid":"Q64877"},
+{"year":1509,"lat":48.21306,"lon":16.35972,"place":"University of Vienna","label":"Studied at University of Vienna.","evidence":"Fact","source":"Wikidata · Paracelsus (P69)","url":"https://www.wikidata.org/w/index.php?title=Q83428&oldid=2588739524","category":"education","placeQid":"Q165980"},
+{"year":1524,"lat":47.8,"lon":13.045,"place":"Salzburg","label":"Settled in Salzburg (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Paracelsus","url":"https://en.wikipedia.org/w/index.php?title=Paracelsus&oldid=1393497096","category":"home","placeQid":"Q34713"},
+{"year":1527,"lat":47.55806,"lon":7.58778,"place":"Basel","label":"Place of work: Basel.","evidence":"Fact","source":"Wikidata · Paracelsus (P39)","url":"https://www.wikidata.org/w/index.php?title=Q83428&oldid=2588739524","category":"work","placeQid":"Q78"},
+{"year":1529,"lat":49.45389,"lon":11.0775,"place":"Nuremberg","label":"Travelled to Nuremberg (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Paracelsus","url":"https://en.wikipedia.org/w/index.php?title=Paracelsus&oldid=1393497096","category":"travel","placeQid":"Q2090"},
+{"year":1541,"lat":47.8,"lon":13.045,"place":"Salzburg","label":"Died in Salzburg.","evidence":"Fact","source":"Wikidata · Paracelsus (P20)","url":"https://www.wikidata.org/w/index.php?title=Q83428&oldid=2588739524","category":"death","placeQid":"Q34713","additionalSources":[{"source":"Wikipedia · Paracelsus","url":"https://en.wikipedia.org/w/index.php?title=Paracelsus&oldid=1393497096"}]}
+],"additionalPlaces":[
+{"place":"University of Ferrara","lat":44.84217,"lon":11.61631,"label":"Studied at University of Ferrara (date unknown).","evidence":"Fact","source":"Wikidata · Paracelsus (P69)","url":"https://www.wikidata.org/w/index.php?title=Q83428&oldid=2588739524","category":"education","placeQid":"Q955609"}
+]}

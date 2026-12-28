@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1840,"lat":43.83833,"lon":4.35972,"place":"Nîmes","label":"Born in Nîmes.","evidence":"Fact","source":"Wikidata · Alphonse Daudet (P19)","url":"https://www.wikidata.org/w/index.php?title=Q228546&oldid=2589149981","category":"birth","placeQid":"Q42807"},
+{"year":1865,"lat":48.80083,"lon":2.26194,"place":"Clamart","label":"Lived in Clamart.","evidence":"Fact","source":"Wikidata · Alphonse Daudet (P551)","url":"https://www.wikidata.org/w/index.php?title=Q228546&oldid=2589149981","category":"home","placeQid":"Q194160"},
+{"year":1897,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Alphonse Daudet (P20)","url":"https://www.wikidata.org/w/index.php?title=Q228546&oldid=2589149981","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

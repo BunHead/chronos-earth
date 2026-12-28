@@ -1,0 +1,5 @@
+{"stops":[
+{"year":120,"lat":37.57955,"lon":38.48132,"place":"Samosata","label":"Born in Samosata (sources differ on the date).","evidence":"Fact","source":"Wikidata · Lucian of Samosata (P19)","url":"https://www.wikidata.org/w/index.php?title=Q177847&oldid=2588783674","approximate":true,"category":"birth","placeQid":"Q1026347"},
+{"year":160,"lat":38.2,"lon":27.5,"place":"Ionia","label":"Returned to Ionia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Lucian","url":"https://en.wikipedia.org/w/index.php?title=Lucian&oldid=1392065889","approximate":true,"category":"travel","placeQid":"Q620874"},
+{"year":180,"lat":37.98417,"lon":23.72806,"place":"Athens","label":"Died in Athens (sources differ on the date).","evidence":"Fact","source":"Wikidata · Lucian of Samosata (P20)","url":"https://www.wikidata.org/w/index.php?title=Q177847&oldid=2588783674","approximate":true,"category":"death","placeQid":"Q1524"}
+],"additionalPlaces":[]}

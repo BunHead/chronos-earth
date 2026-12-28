@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1874,"lat":41.6686,"lon":-91.3481,"place":"Herbert Hoover National Historic Site","label":"Born in Herbert Hoover National Historic Site.","evidence":"Fact","source":"Wikidata · Herbert Hoover (P19)","url":"https://www.wikidata.org/w/index.php?title=Q35236&oldid=2588707005","category":"birth","placeQid":"Q14688998"},
+{"year":1885,"lat":45.305,"lon":-122.96722,"place":"Newberg","label":"Travelled to Newberg.","evidence":"Fact","source":"Wikipedia · Herbert Hoover","url":"https://en.wikipedia.org/w/index.php?title=Herbert_Hoover&oldid=1393382381","category":"travel","placeQid":"Q932637"},
+{"year":1891,"lat":37.4275,"lon":-122.17028,"place":"Stanford University","label":"Studied at Stanford University.","evidence":"Fact","source":"Wikidata · Herbert Hoover (P69)","url":"https://www.wikidata.org/w/index.php?title=Q35236&oldid=2588707005","category":"education","placeQid":"Q41506"},
+{"year":1904,"lat":-32.0561,"lon":115.74381,"place":"Strelitz Buildings","label":"Place of work: Strelitz Buildings.","evidence":"Fact","source":"Wikidata · Herbert Hoover (P937)","url":"https://www.wikidata.org/w/index.php?title=Q35236&oldid=2588707005","category":"work","placeQid":"Q14935914"},
+{"year":1964,"lat":40.75667,"lon":-73.97389,"place":"Waldorf-Astoria Hotel (New York, N.Y.)","label":"Died in Waldorf-Astoria Hotel (New York, N.Y.).","evidence":"Fact","source":"Wikidata · Herbert Hoover (P20)","url":"https://www.wikidata.org/w/index.php?title=Q35236&oldid=2588707005","category":"death","placeQid":"Q1123997"}
+],"additionalPlaces":[
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Herbert Hoover (P937)","url":"https://www.wikidata.org/w/index.php?title=Q35236&oldid=2588707005","category":"work","placeQid":"Q61"},
+{"place":"Coolgardie","lat":-30.953,"lon":121.164,"label":"Travelled to Coolgardie (date unknown).","evidence":"Fact","source":"Wikipedia · Herbert Hoover","url":"https://en.wikipedia.org/w/index.php?title=Herbert_Hoover&oldid=1393382381","category":"travel","placeQid":"Q1129708"}
+]}

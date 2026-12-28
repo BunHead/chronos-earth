@@ -1,4 +1,5 @@
 import { trailCentre, useLifeTrail } from './components/LifeTrail';
+import { loadTrailIndex, trailIndex } from './components/generatedTrails';
 import { useGlobeView } from './components/ViewControls';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GlobeBoundary, TextHistory, StartupStatus } from './components/StartupFallback';
@@ -1119,13 +1120,34 @@ export default function App() {
     const centre = trailCentre(stops);
     globeRef.current?.flyTo(centre.lon, centre.lat, 10500000);
   });
+  const trailRef = useRef(trail);
+  trailRef.current = trail;
   const showTrail = (!!trail.person || trail.pending) && !panel && !view.hidden && !activeTour && !textMode && !globeFailed;
   useEscape(trail.close, showTrail);
   const selectPanel = (content: PanelContent) => {
-    if (trail.pick(content.event?.id)) return true;
+    const id = content.event?.id;
+    if (trail.pick(id)) return true;
     setPanel(content);
+    if (id && content.event?.category === 'person' && trailIndex().status !== 'ready') {
+      // The first person opened fetches the list of Life Trails. Swap to the
+      // trail if it arrives promptly and nothing else has been opened since.
+      const asked = performance.now();
+      loadTrailIndex().then(list => {
+        if (!list.some(p => p.id === id) || panelRef.current !== content || performance.now() - asked > 4000) return;
+        setPanel(null);
+        trailRef.current.pick(id);
+      }).catch(() => {});
+    }
     return false;
   };
+
+  const handlePickTrail = useCallback((id: string) => {
+    setPanel(null);
+    setFocusEvent(null);
+    setActiveTour(null);
+    setIsPlaying(false);
+    trailRef.current.pick(id);
+  }, []);
 
   // Search picks from the imported world: jump the timeline, fly there, open the panel.
   const handlePickEvent = (e: TimelineEvent) => {
@@ -1588,6 +1610,7 @@ export default function App() {
         videos={videos}
         onPickVideo={handlePickVideo}
         onPickCountry={handlePickCountry}
+        onPickTrail={handlePickTrail}
         baseUrl={import.meta.env.BASE_URL}
       />
 

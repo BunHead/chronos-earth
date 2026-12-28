@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1936,"lat":45.48778,"lon":9.18889,"place":"Isola","label":"Born in Isola.","evidence":"Fact","source":"Wikidata · Silvio Berlusconi (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11860&oldid=2587040036","category":"birth","placeQid":"Q3802662"},
+{"year":1961,"lat":45.46006,"lon":9.19466,"place":"University of Milan","label":"Studied at University of Milan (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Silvio Berlusconi (P69)","url":"https://www.wikidata.org/w/index.php?title=Q11860&oldid=2587040036","category":"education","placeQid":"Q46210"},
+{"year":1974,"lat":45.6264,"lon":9.31722,"place":"Villa San Martino","label":"Lived in Villa San Martino.","evidence":"Fact","source":"Wikidata · Silvio Berlusconi (P551)","url":"https://www.wikidata.org/w/index.php?title=Q11860&oldid=2587040036","category":"home","placeQid":"Q3558744"},
+{"year":2013,"lat":41.89667,"lon":12.48056,"place":"Palazzo Grazioli","label":"Lived in Palazzo Grazioli.","evidence":"Fact","source":"Wikidata · Silvio Berlusconi (P551)","url":"https://www.wikidata.org/w/index.php?title=Q11860&oldid=2587040036","category":"home","placeQid":"Q3360875"},
+{"year":2015,"lat":45,"lon":34,"place":"Crimea","label":"Visited Crimea (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Silvio Berlusconi","url":"https://en.wikipedia.org/w/index.php?title=Silvio_Berlusconi&oldid=1393473823","category":"travel","placeQid":"Q7835"},
+{"year":2023,"lat":45.46694,"lon":9.19,"place":"Milan","label":"Died in Milan.","evidence":"Fact","source":"Wikidata · Silvio Berlusconi (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11860&oldid=2587040036","category":"death","placeQid":"Q490"}
+],"additionalPlaces":[
+{"place":"Strasbourg","lat":48.57333,"lon":7.75222,"label":"Place of work: Strasbourg (date unknown).","evidence":"Fact","source":"Wikidata · Silvio Berlusconi (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11860&oldid=2587040036","category":"work","placeQid":"Q6602"},
+{"place":"Brussels","lat":50.84667,"lon":4.35167,"label":"Place of work: Brussels (date unknown).","evidence":"Fact","source":"Wikidata · Silvio Berlusconi (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11860&oldid=2587040036","category":"work","placeQid":"Q239"}
+]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1844,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Sarah Bernhardt (P19)","url":"https://www.wikidata.org/w/index.php?title=Q4605&oldid=2588679848","category":"birth","placeQid":"Q90"},
+{"year":1913,"lat":47,"lon":2,"place":"France","label":"Returned to France (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Sarah Bernhardt","url":"https://en.wikipedia.org/w/index.php?title=Sarah_Bernhardt&oldid=1388113107","category":"travel","placeQid":"Q142"},
+{"year":1916,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Returned to Paris.","evidence":"Fact","source":"Wikipedia · Sarah Bernhardt","url":"https://en.wikipedia.org/w/index.php?title=Sarah_Bernhardt&oldid=1388113107","category":"travel","placeQid":"Q90"},
+{"year":1923,"lat":48.88224,"lon":2.30784,"place":"17th arrondissement of Paris","label":"Died in 17th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · Sarah Bernhardt (P20)","url":"https://www.wikidata.org/w/index.php?title=Q4605&oldid=2588679848","category":"death","placeQid":"Q197297"}
+],"additionalPlaces":[
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Travelled to London (date unknown).","evidence":"Fact","source":"Wikipedia · Sarah Bernhardt","url":"https://en.wikipedia.org/w/index.php?title=Sarah_Bernhardt&oldid=1388113107","category":"travel","placeQid":"Q84"},
+{"place":"Ravenna","lat":44.41611,"lon":12.20167,"label":"Travelled to Ravenna (date unknown).","evidence":"Fact","source":"Wikipedia · Sarah Bernhardt","url":"https://en.wikipedia.org/w/index.php?title=Sarah_Bernhardt&oldid=1388113107","category":"travel","placeQid":"Q13364"}
+]}

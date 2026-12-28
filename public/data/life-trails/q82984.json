@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1863,"lat":48.85917,"lon":2.31278,"place":"7th arrondissement of Paris","label":"Born in 7th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · Pierre de Coubertin (P19)","url":"https://www.wikidata.org/w/index.php?title=Q82984&oldid=2590085194","category":"birth","placeQid":"Q259463"},
+{"year":1883,"lat":53,"lon":-1,"place":"England","label":"Visited England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Pierre de Coubertin","url":"https://en.wikipedia.org/w/index.php?title=Pierre_de_Coubertin&oldid=1392892592","category":"travel","placeQid":"Q21"},
+{"year":1937,"lat":46.2,"lon":6.15,"place":"Geneva","label":"Died in Geneva.","evidence":"Fact","source":"Wikidata · Pierre de Coubertin (P20)","url":"https://www.wikidata.org/w/index.php?title=Q82984&oldid=2590085194","category":"death","placeQid":"Q71"}
+],"additionalPlaces":[
+{"place":"École Libre des Sciences Politiques","lat":48.85667,"lon":2.35222,"label":"Studied at École Libre des Sciences Politiques (marker uses the location of Paris; date unknown).","evidence":"Fact","source":"Wikidata · Pierre de Coubertin (P69)","url":"https://www.wikidata.org/w/index.php?title=Q82984&oldid=2590085194","category":"education","placeQid":"Q273553"}
+]}

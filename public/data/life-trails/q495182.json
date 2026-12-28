@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1907,"lat":27.66093,"lon":113.49459,"place":"Liling","label":"Born in Liling.","evidence":"Fact","source":"Wikidata · Song Shilun (P19)","url":"https://www.wikidata.org/w/index.php?title=Q495182&oldid=2516509122","category":"birth","placeQid":"Q604609"},
+{"year":1950,"lat":40.37,"lon":127.26,"place":"Battle of Changjin Reservoir","label":"Recorded as taking part in Battle of Changjin Reservoir.","evidence":"Fact","source":"Wikidata · Song Shilun (P607)","url":"https://www.wikidata.org/w/index.php?title=Q495182&oldid=2516509122","category":"battle","placeQid":"Q277337"},
+{"year":1991,"lat":31.2325,"lon":121.46917,"place":"Shanghai","label":"Died in Shanghai.","evidence":"Fact","source":"Wikidata · Song Shilun (P20)","url":"https://www.wikidata.org/w/index.php?title=Q495182&oldid=2516509122","category":"death","placeQid":"Q8686"}
+],"additionalPlaces":[
+{"place":"Whampoa Military Academy","lat":23.08958,"lon":113.42028,"label":"Studied at Whampoa Military Academy (date unknown).","evidence":"Fact","source":"Wikidata · Song Shilun (P69)","url":"https://www.wikidata.org/w/index.php?title=Q495182&oldid=2516509122","category":"education","placeQid":"Q26239"},
+{"place":"Hong Kong","lat":22.27833,"lon":114.15861,"label":"Travelled to Hong Kong (date unknown).","evidence":"Fact","source":"Wikipedia · Song Shilun","url":"https://en.wikipedia.org/w/index.php?title=Song_Shilun&oldid=1389757179","category":"travel","placeQid":"Q8646"}
+]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1847,"lat":41.29306,"lon":-82.60111,"place":"Milan","label":"Born in Milan.","evidence":"Fact","source":"Wikidata · Thomas Edison (P19)","url":"https://www.wikidata.org/w/index.php?title=Q8743&oldid=2589935200","category":"birth","placeQid":"Q1645063"},
+{"year":1869,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Travelled to New York City.","evidence":"Fact","source":"Wikipedia · Thomas Edison","url":"https://en.wikipedia.org/w/index.php?title=Thomas_Edison&oldid=1393379889","category":"travel","placeQid":"Q60"},
+{"year":1875,"lat":40.72927,"lon":-73.99058,"place":"Cooper Union","label":"Studied at Cooper Union.","evidence":"Fact","source":"Wikidata · Thomas Edison (P69)","url":"https://www.wikidata.org/w/index.php?title=Q8743&oldid=2589935200","category":"education","placeQid":"Q130981"},
+{"year":1931,"lat":40.79861,"lon":-74.23917,"place":"West Orange","label":"Died in West Orange.","evidence":"Fact","source":"Wikidata · Thomas Edison (P20)","url":"https://www.wikidata.org/w/index.php?title=Q8743&oldid=2589935200","category":"death","placeQid":"Q932601"}
+],"additionalPlaces":[
+{"place":"Thomas Edison Winter Estate","lat":26.63361,"lon":-81.88056,"label":"Lived in Thomas Edison Winter Estate (date unknown).","evidence":"Fact","source":"Wikidata · Thomas Edison (P551)","url":"https://www.wikidata.org/w/index.php?title=Q8743&oldid=2589935200","category":"home","placeQid":"Q49283540"}
+]}

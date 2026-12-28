@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1362,"lat":54.68722,"lon":25.28,"place":"Vilnius","label":"Born in Vilnius (sources differ on the date).","evidence":"Fact","source":"Wikidata · Władysław II Jagiełło (P19)","url":"https://www.wikidata.org/w/index.php?title=Q54049&oldid=2581460994","approximate":true,"category":"birth","placeQid":"Q216"},
+{"year":1386,"lat":50.05464,"lon":19.93542,"place":"Wawel Cathedral","label":"Recorded event: marriage.","evidence":"Fact","source":"Wikidata · Władysław II Jagiełło (P793)","url":"https://www.wikidata.org/w/index.php?title=Q54049&oldid=2581460994","category":"event","placeQid":"Q638519"},
+{"year":1410,"lat":53.48611,"lon":20.12472,"place":"Battle of Grunwald","label":"Recorded as taking part in Battle of Grunwald.","evidence":"Fact","source":"Wikipedia · Władysław II Jagiełło","url":"https://en.wikipedia.org/w/index.php?title=W%C5%82adys%C5%82aw_II_Jagie%C5%82%C5%82o&oldid=1385450347","category":"battle","placeQid":"Q33570"},
+{"year":1434,"lat":49.78661,"lon":23.64384,"place":"Jagiellonian Gord","label":"Died in Jagiellonian Gord.","evidence":"Fact","source":"Wikidata · Władysław II Jagiełło (P20)","url":"https://www.wikidata.org/w/index.php?title=Q54049&oldid=2581460994","category":"death","placeQid":"Q122296804"}
+],"additionalPlaces":[]}

@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1865,"lat":40.70778,"lon":-82.71667,"place":"Blooming Grove","label":"Born in Blooming Grove.","evidence":"Fact","source":"Wikidata · Warren G. Harding (P19)","url":"https://www.wikidata.org/w/index.php?title=Q35286&oldid=2588776166","category":"birth","placeQid":"Q4928289"},
+{"year":1882,"lat":40.6695,"lon":-82.84239,"place":"Ohio Central College","label":"Studied at Ohio Central College (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Warren G. Harding (P69)","url":"https://www.wikidata.org/w/index.php?title=Q35286&oldid=2588776166","category":"education","placeQid":"Q7080762"},
+{"year":1893,"lat":41.88194,"lon":-87.62778,"place":"Chicago","label":"Travelled to Chicago.","evidence":"Fact","source":"Wikipedia · Warren G. Harding","url":"https://en.wikipedia.org/w/index.php?title=Warren_G._Harding&oldid=1393382774","category":"travel","placeQid":"Q1297"},
+{"year":1923,"lat":37.78814,"lon":-122.40172,"place":"Palace Hotel","label":"Died in Palace Hotel.","evidence":"Fact","source":"Wikidata · Warren G. Harding (P20)","url":"https://www.wikidata.org/w/index.php?title=Q35286&oldid=2588776166","category":"death","placeQid":"Q2046752"}
+],"additionalPlaces":[
+{"place":"Harding Home","lat":40.58649,"lon":-83.12182,"label":"Lived in Harding Home (date unknown).","evidence":"Fact","source":"Wikidata · Warren G. Harding (P551)","url":"https://www.wikidata.org/w/index.php?title=Q35286&oldid=2588776166","category":"home","placeQid":"Q5656096"},
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Warren G. Harding (P937)","url":"https://www.wikidata.org/w/index.php?title=Q35286&oldid=2588776166","category":"work","placeQid":"Q61"},
+{"place":"Yellowstone National Park","lat":44.6,"lon":-110.5,"label":"Visited Yellowstone National Park (date unknown).","evidence":"Fact","source":"Wikipedia · Warren G. Harding","url":"https://en.wikipedia.org/w/index.php?title=Warren_G._Harding&oldid=1393382774","category":"travel","placeQid":"Q351"}
+]}

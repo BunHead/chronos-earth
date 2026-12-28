@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1762,"lat":16.45611,"lon":107.57639,"place":"Huế","label":"Born in Huế.","evidence":"Fact","source":"Wikidata · Gia Long (P19)","url":"https://www.wikidata.org/w/index.php?title=Q210417&oldid=2581852012","category":"birth","placeQid":"Q36167"},
+{"year":1783,"lat":10.77556,"lon":106.70194,"place":"Ho Chi Minh City","label":"Returned to Ho Chi Minh City.","evidence":"Fact","source":"Wikipedia · Gia Long","url":"https://en.wikipedia.org/w/index.php?title=Gia_Long&oldid=1384868897","category":"travel","placeQid":"Q1854"},
+{"year":1785,"lat":10.33889,"lon":106.325,"place":"Battle of Rạch Gầm-Xoài Mút","label":"Recorded as taking part in Battle of Rạch Gầm-Xoài Mút.","evidence":"Fact","source":"Wikipedia · Gia Long","url":"https://en.wikipedia.org/w/index.php?title=Gia_Long&oldid=1384868897","category":"battle","placeQid":"Q1047091"},
+{"year":1820,"lat":16.45611,"lon":107.57639,"place":"Huế","label":"Died in Huế.","evidence":"Fact","source":"Wikidata · Gia Long (P20)","url":"https://www.wikidata.org/w/index.php?title=Q210417&oldid=2581852012","category":"death","placeQid":"Q36167"}
+],"additionalPlaces":[
+{"place":"Hà Tiên","lat":10.41139,"lon":104.50306,"label":"Fled to Hà Tiên (date unknown).","evidence":"Fact","source":"Wikipedia · Gia Long","url":"https://en.wikipedia.org/w/index.php?title=Gia_Long&oldid=1384868897","category":"travel","placeQid":"Q10840758"},
+{"place":"Phú Quốc","lat":10.22889,"lon":103.95722,"label":"Fled to Phú Quốc (date unknown).","evidence":"Fact","source":"Wikipedia · Gia Long","url":"https://en.wikipedia.org/w/index.php?title=Gia_Long&oldid=1384868897","category":"travel","placeQid":"Q146695"}
+]}

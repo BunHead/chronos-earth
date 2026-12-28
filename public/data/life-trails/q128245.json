@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1919,"lat":35.68889,"lon":51.38972,"place":"Tehran","label":"Born in Tehran.","evidence":"Fact","source":"Wikidata · Mohammad Reza I of Iran (P19)","url":"https://www.wikidata.org/w/index.php?title=Q128245&oldid=2588750170","category":"birth","placeQid":"Q3616"},
+{"year":1965,"lat":55.75056,"lon":37.6175,"place":"Moscow","label":"Visited Moscow.","evidence":"Fact","source":"Wikipedia · Mohammad Reza Pahlavi","url":"https://en.wikipedia.org/w/index.php?title=Mohammad_Reza_Pahlavi&oldid=1393603347","category":"travel","placeQid":"Q649"},
+{"year":1979,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Travelled to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Mohammad Reza Pahlavi","url":"https://en.wikipedia.org/w/index.php?title=Mohammad_Reza_Pahlavi&oldid=1393603347","category":"travel","placeQid":"Q30"},
+{"year":1980,"lat":30.04444,"lon":31.23583,"place":"Cairo","label":"Died in Cairo.","evidence":"Fact","source":"Wikidata · Mohammad Reza I of Iran (P20)","url":"https://www.wikidata.org/w/index.php?title=Q128245&oldid=2588750170","category":"death","placeQid":"Q85"}
+],"additionalPlaces":[
+{"place":"Institut Le Rosey","lat":46.45861,"lon":6.3275,"label":"Studied at Institut Le Rosey (date unknown).","evidence":"Fact","source":"Wikidata · Mohammad Reza I of Iran (P69)","url":"https://www.wikidata.org/w/index.php?title=Q128245&oldid=2588750170","category":"education","placeQid":"Q627122"},
+{"place":"Marrakech","lat":31.62947,"lon":-7.98108,"label":"Travelled to Marrakech (date unknown).","evidence":"Fact","source":"Wikipedia · Mohammad Reza Pahlavi","url":"https://en.wikipedia.org/w/index.php?title=Mohammad_Reza_Pahlavi&oldid=1393603347","category":"travel","placeQid":"Q101625"}
+]}

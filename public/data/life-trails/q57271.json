@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1891,"lat":51.89583,"lon":11.04667,"place":"Halberstadt","label":"Born in Halberstadt.","evidence":"Fact","source":"Wikidata · Helmuth Weidling (P19)","url":"https://www.wikidata.org/w/index.php?title=Q57271&oldid=2580076660","category":"birth","placeQid":"Q7072"},
+{"year":1945,"lat":52.51861,"lon":13.37611,"place":"Battle of Berlin","label":"Recorded as taking part in Battle of Berlin.","evidence":"Fact","source":"Wikipedia · Helmuth Weidling","url":"https://en.wikipedia.org/w/index.php?title=Helmuth_Weidling&oldid=1375231429","category":"battle","placeQid":"Q154182"},
+{"year":1955,"lat":56.12861,"lon":40.40583,"place":"Vladimir","label":"Died in Vladimir.","evidence":"Fact","source":"Wikidata · Helmuth Weidling (P20)","url":"https://www.wikidata.org/w/index.php?title=Q57271&oldid=2580076660","category":"death","placeQid":"Q2684"}
+],"additionalPlaces":[
+{"place":"Vladimir Central Prison","lat":56.14104,"lon":40.43428,"label":"Detained in Vladimir Central Prison (date unknown).","evidence":"Fact","source":"Wikidata · Helmuth Weidling (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q57271&oldid=2580076660","category":"detention","placeQid":"Q240549"}
+]}

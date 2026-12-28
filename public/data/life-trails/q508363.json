@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1725,"lat":47.79278,"lon":1.06556,"place":"Vendôme","label":"Born in Vendôme.","evidence":"Fact","source":"Wikidata · Jean-Baptiste Donatien de Vimeur, comte de Rochambeau (P19)","url":"https://www.wikidata.org/w/index.php?title=Q508363&oldid=2577367169","category":"birth","placeQid":"Q214575"},
+{"year":1781,"lat":37.23083,"lon":-76.5025,"place":"Siege of Yorktown","label":"Recorded as taking part in Siege of Yorktown.","evidence":"Fact","source":"Wikipedia · Jean-Baptiste Donatien de Vimeur, comte de Rochambeau","url":"https://en.wikipedia.org/w/index.php?title=Jean-Baptiste_Donatien_de_Vimeur%2C_comte_de_Rochambeau&oldid=1387228260","category":"battle","placeQid":"Q459447"},
+{"year":1807,"lat":47.78889,"lon":0.96472,"place":"Thoré-la-Rochette","label":"Died in Thoré-la-Rochette.","evidence":"Fact","source":"Wikidata · Jean-Baptiste Donatien de Vimeur, comte de Rochambeau (P20)","url":"https://www.wikidata.org/w/index.php?title=Q508363&oldid=2577367169","category":"death","placeQid":"Q750226"}
+],"additionalPlaces":[]}

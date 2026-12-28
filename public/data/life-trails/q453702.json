@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1848,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Born in Saint Petersburg.","evidence":"Fact","source":"Wikidata · Zinovy Rozhestvensky (P19)","url":"https://www.wikidata.org/w/index.php?title=Q453702&oldid=2582254513","category":"birth","placeQid":"Q656"},
+{"year":1905,"lat":34.45,"lon":130.15,"place":"Battle of Tsushima","label":"Recorded as taking part in Battle of Tsushima.","evidence":"Fact","source":"Wikidata · Zinovy Rozhestvensky (P607)","url":"https://www.wikidata.org/w/index.php?title=Q453702&oldid=2582254513","category":"battle","placeQid":"Q208127"},
+{"year":1909,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Died in Saint Petersburg.","evidence":"Fact","source":"Wikidata · Zinovy Rozhestvensky (P20)","url":"https://www.wikidata.org/w/index.php?title=Q453702&oldid=2582254513","category":"death","placeQid":"Q656"}
+],"additionalPlaces":[
+{"place":"Naval Cadet Corps","lat":59.995,"lon":29.756,"label":"Studied at Naval Cadet Corps (date unknown).","evidence":"Fact","source":"Wikidata · Zinovy Rozhestvensky (P69)","url":"https://www.wikidata.org/w/index.php?title=Q453702&oldid=2582254513","category":"education","placeQid":"Q2379681"}
+]}
