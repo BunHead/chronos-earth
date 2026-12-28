@@ -1,0 +1,5 @@
+{"stops":[
+{"year":650,"lat":21.4225,"lon":39.82611,"place":"Mecca","label":"Born in Mecca (date is approximate).","evidence":"Fact","source":"Wikidata · Abd Allah ibn Sa'ad (P19)","url":"https://www.wikidata.org/w/index.php?title=Q423552&oldid=2576911619","approximate":true,"category":"birth","placeQid":"Q5806"},
+{"year":652,"lat":18.22306,"lon":30.74389,"place":"Second battle of Dongola","label":"Recorded as taking part in Second battle of Dongola.","evidence":"Fact","source":"Wikipedia · Abd Allah ibn Sa'd","url":"https://en.wikipedia.org/w/index.php?title=Abd_Allah_ibn_Sa'd&oldid=1388264307","category":"battle","placeQid":"Q7443083"},
+{"year":656,"lat":31.66583,"lon":34.56639,"place":"Ashkelon","label":"Died in Ashkelon.","evidence":"Fact","source":"Wikidata · Abd Allah ibn Sa'ad (P20)","url":"https://www.wikidata.org/w/index.php?title=Q423552&oldid=2576911619","category":"death","placeQid":"Q60956"}
+],"additionalPlaces":[]}

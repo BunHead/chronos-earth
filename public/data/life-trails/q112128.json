@@ -1,0 +1,10 @@
+{"stops":[
+{"year":626,"lat":24.47,"lon":39.61,"place":"Medina","label":"Born in Medina.","evidence":"Fact","source":"Wikidata · Husayn ibn Ali (P19)","url":"https://www.wikidata.org/w/index.php?title=Q112128&oldid=2583076548","category":"birth","placeQid":"Q35484"},
+{"year":656,"lat":30.5,"lon":47.8167,"place":"Battle of the Camel","label":"Recorded as taking part in Battle of the Camel.","evidence":"Fact","source":"Wikidata · Husayn ibn Ali (P607)","url":"https://www.wikidata.org/w/index.php?title=Q112128&oldid=2583076548","category":"battle","placeQid":"Q1133574"},
+{"year":657,"lat":35.95,"lon":39.0167,"place":"Battle of Siffin","label":"Recorded as taking part in Battle of Siffin.","evidence":"Fact","source":"Wikidata · Husayn ibn Ali (P607)","url":"https://www.wikidata.org/w/index.php?title=Q112128&oldid=2583076548","category":"battle","placeQid":"Q735876"},
+{"year":659,"lat":34.52139,"lon":43.78417,"place":"Battle of Nahrawan","label":"Recorded as taking part in Battle of Nahrawan.","evidence":"Fact","source":"Wikidata · Husayn ibn Ali (P607)","url":"https://www.wikidata.org/w/index.php?title=Q112128&oldid=2583076548","category":"battle","placeQid":"Q2484843"},
+{"year":680,"lat":32.61528,"lon":44.03139,"place":"Battle of Karbala","label":"Recorded as taking part in Battle of Karbala.","evidence":"Fact","source":"Wikidata · Husayn ibn Ali (P607)","url":"https://www.wikidata.org/w/index.php?title=Q112128&oldid=2583076548","category":"battle","placeQid":"Q626058"},
+{"year":680,"lat":32.61667,"lon":44.03333,"place":"Karbala","label":"Died in Karbala.","evidence":"Fact","source":"Wikidata · Husayn ibn Ali (P20)","url":"https://www.wikidata.org/w/index.php?title=Q112128&oldid=2583076548","category":"death","placeQid":"Q199909"}
+],"additionalPlaces":[
+{"place":"Mecca","lat":21.4225,"lon":39.82611,"label":"Travelled to Mecca (date unknown).","evidence":"Fact","source":"Wikipedia · Husayn ibn Ali","url":"https://en.wikipedia.org/w/index.php?title=Husayn_ibn_Ali&oldid=1392920123","category":"travel","placeQid":"Q5806"}
+]}

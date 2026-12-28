@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1826,"lat":39.95278,"lon":-75.16361,"place":"Philadelphia","label":"Born in Philadelphia.","evidence":"Fact","source":"Wikidata · George Brinton McClellan (P19)","url":"https://www.wikidata.org/w/index.php?title=Q310192&oldid=2577646044","category":"birth","placeQid":"Q1345"},
+{"year":1862,"lat":39.47333,"lon":-77.74472,"place":"Battle of Antietam","label":"Recorded as taking part in Battle of Antietam.","evidence":"Fact","source":"Wikipedia · George B. McClellan","url":"https://en.wikipedia.org/w/index.php?title=George_B._McClellan&oldid=1392272201","category":"battle","placeQid":"Q719252"},
+{"year":1885,"lat":40.768,"lon":-74.2357,"place":"Orange","label":"Died in Orange.","evidence":"Fact","source":"Wikidata · George Brinton McClellan (P20)","url":"https://www.wikidata.org/w/index.php?title=Q310192&oldid=2577646044","category":"death","placeQid":"Q1087121"}
+],"additionalPlaces":[
+{"place":"United States Military Academy","lat":41.3925,"lon":-73.9575,"label":"Studied at United States Military Academy (date unknown).","evidence":"Fact","source":"Wikidata · George Brinton McClellan (P69)","url":"https://www.wikidata.org/w/index.php?title=Q310192&oldid=2577646044","category":"education","placeQid":"Q9219"}
+]}

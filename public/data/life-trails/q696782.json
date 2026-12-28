@@ -1,0 +1,4 @@
+{"stops":[
+{"year":1746,"lat":49.3,"lon":9.65,"place":"Ingelfingen","label":"Born in Ingelfingen.","evidence":"Fact","source":"Wikidata · Frederick Louis, Prince of Hohenlohe-Ingelfingen (P19)","url":"https://www.wikidata.org/w/index.php?title=Q696782&oldid=2577637752","category":"birth","placeQid":"Q509666"},
+{"year":1818,"lat":50.37389,"lon":18.32417,"place":"Sławięcice","label":"Died in Sławięcice.","evidence":"Fact","source":"Wikidata · Frederick Louis, Prince of Hohenlohe-Ingelfingen (P20)","url":"https://www.wikidata.org/w/index.php?title=Q696782&oldid=2577637752","category":"death","placeQid":"Q2382637"}
+],"additionalPlaces":[]}

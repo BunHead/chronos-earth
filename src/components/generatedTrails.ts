@@ -64,7 +64,7 @@ const subscribe = (listener: () => void) => {
   return () => { listeners.delete(listener); };
 };
 export const trailIndex = () => index;
-export const useTrailIndex = () => useSyncExternalStore(subscribe, trailIndex);
+export const useTrailIndex = () => useSyncExternalStore(subscribe, trailIndex, trailIndex);
 
 export function loadTrailIndex(): Promise<GeneratedPerson[]> {
   if (indexRequest) return indexRequest;

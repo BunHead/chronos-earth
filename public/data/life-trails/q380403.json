@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1826,"lat":-28.88833,"lon":31.44833,"place":"Eshowe","label":"Born in Eshowe (Wikidata records more than one possible place).","evidence":"Theory","source":"Wikidata · Cetshwayo kaMpande (P19)","url":"https://www.wikidata.org/w/index.php?title=Q380403&oldid=2589876564","category":"birth","placeQid":"Q1367652"},
+{"year":1856,"lat":-28.75,"lon":28.89583,"place":"Battle of Ndondakusuka","label":"Recorded as taking part in Battle of Ndondakusuka (marker uses the location of Tugela River).","evidence":"Fact","source":"Wikidata · Cetshwayo kaMpande (P607)","url":"https://www.wikidata.org/w/index.php?title=Q380403&oldid=2589876564","category":"battle","placeQid":"Q9173320"},
+{"year":1879,"lat":-28.31111,"lon":31.42639,"place":"Battle of Ulundi","label":"Recorded as taking part in Battle of Ulundi.","evidence":"Fact","source":"Wikipedia · Cetshwayo","url":"https://en.wikipedia.org/w/index.php?title=Cetshwayo&oldid=1389998650","category":"battle","placeQid":"Q2166177"},
+{"year":1884,"lat":-28.88833,"lon":31.44833,"place":"Eshowe","label":"Died in Eshowe.","evidence":"Fact","source":"Wikidata · Cetshwayo kaMpande (P20)","url":"https://www.wikidata.org/w/index.php?title=Q380403&oldid=2589876564","category":"death","placeQid":"Q1367652"}
+],"additionalPlaces":[]}

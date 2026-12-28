@@ -210,6 +210,20 @@ export function extractWikipedia(text, person, birth, death) {
         }
         if (!title) continue;
         if (/^(file|image|category|wikipedia|help|wikt):/i.test(title)) continue;
+        // A journey interrupted in transit does not establish a visit.
+        if (person.commanderBattles && /\b(?:while|whilst) in transit\b|\bnever (?:reached|arrived|visited)\b/i.test(textPlain)) continue;
+        // An unlinked place often repeats an earlier, more specific link in the
+        // same paragraph: [[Alexandria, Louisiana]] ... arrived at Alexandria.
+        if (unlinked && person.commanderBattles) {
+          const before = paragraph.slice(0, Math.max(0, paragraph.indexOf(sentence)) + m.index);
+          const matches = new Set();
+          for (const link of before.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g)) {
+            const target = link[1].trim();
+            const display = (link[2] ?? target.split(',')[0]).trim();
+            if (norm(display) === norm(title) || norm(target.split(',')[0]) === norm(title)) matches.add(target);
+          }
+          if (matches.size === 1) title = [...matches][0];
+        }
         const prefix = sentence.slice(0, m.index);
         let kind = subjectKind(prefix, [...names]);
         // Parenthetical remarks often describe another person.
@@ -298,7 +312,7 @@ export function extractInfobox(text) {
 
 // Famous people carry hundreds of kilobytes of unrelated claims. Keep only what
 // the generator reads, so thousands of records fit in memory and in the cache.
-const USED_PROPERTIES = ['P19','P20','P21','P31','P39','P69','P108','P131','P276','P551','P569','P570','P580','P582','P585','P607','P625','P793','P937','P1344','P2046','P2632'];
+const USED_PROPERTIES = ['P19','P20','P21','P31','P39','P69','P108','P131','P276','P551','P569','P570','P580','P582','P585','P607','P625','P793','P937','P1344','P2046','P2632','P4791'];
 export function slimEntity(e) {
   if (!e) return null;
   return {
@@ -569,6 +583,27 @@ function pickTime(client, e, p, localYear) {
   };
 }
 
+// When Wikidata gives conflicting dates, prefer the recorded date that agrees
+// with the person's Wikipedia infobox. Only applies to battle commanders.
+function commanderTime(client, person, e, article, prop) {
+  const chosen=pickTime(client,e,prop,prop==='P569'?person.startYear:person.endYear);
+  if(!chosen?.conflict || !person.commanderBattles || !article) return chosen;
+  const field=prop==='P569'?'birth_date':'death_date';
+  const line=article.text.split('\n').find(l=>new RegExp('^\\s*\\|\\s*'+field+'\\s*=').test(l));
+  if(!line) return chosen;
+  const text=line.slice(line.indexOf('=')+1);
+  const candidates=claims(e,prop).map(c=>({c,t:timeOf(c.mainsnak)})).filter(x=>x.t);
+  const matching=candidates.filter(({t})=>{
+    const years=[...text.matchAll(/(?<!\d)(\d{1,4})(?!\d)/g)].map(m=>Number(m[1]));
+    const bce=/\b(?:BC|BCE)\b/i.test(text);
+    return years.includes(Math.abs(t.year)) && (t.year<0)===bce;
+  });
+  const distinct=new Set(matching.map(x=>x.t.year));
+  if(distinct.size!==1) return chosen;
+  const {c,t}=matching[0];
+  return {...t,claim:c,approximate:true,conflict:true};
+}
+
 function wdSource(e, p) {
   return {
     source: 'Wikidata · ' + label(e) + ' (' + p + ')',
@@ -642,8 +677,8 @@ export function buildTrail(person, e, article, wikiCandidates, client) {
   const deaths = claims(e, 'P570');
   if (!deaths.length) return { ...base, status: 'skipped', reason: 'No recorded death; skipped because only people with a confirmed death are included.' };
 
-  const birthTime = pickTime(client, e, 'P569', person.startYear);
-  const deathTime = pickTime(client, e, 'P570', person.endYear);
+  const birthTime = commanderTime(client, person, e, article, 'P569');
+  const deathTime = commanderTime(client, person, e, article, 'P570');
   if (!birthTime || !deathTime) return { ...base, status: 'insufficient', reason: 'Birth or death year is missing from Wikidata.' };
   const birth = birthTime.year, death = deathTime.year;
   // A false report of a death can sit on Wikidata for a while. Wait for the record to settle.
@@ -669,6 +704,13 @@ export function buildTrail(person, e, article, wikiCandidates, client) {
     const cs = claims(e, p, true).filter(c => item(c.mainsnak));
     const options = cs.map(c => ({ c, loc: resolveLocation(client, item(c.mainsnak)) })).filter(x => x.loc);
     options.sort((a,b) => Number(a.loc.broad)-Number(b.loc.broad));
+    if (options.length && person.commanderBattles && options[0].loc.broad && article) {
+      const w = wikiCandidates.find(x => x.category===category && x.loc && !x.loc.broad);
+      if (w) return make(w.loc,category,time,wpSource(article),{
+        uncertain:w.uncertain,
+        notes:['location from Wikipedia',...(time.approximate?['date is approximate']:[])]
+      });
+    }
     if (options.length) {
       const { c, loc } = options[0];
       const u = uncertainty(client,c);
@@ -739,7 +781,7 @@ export function buildTrail(person, e, article, wikiCandidates, client) {
       if(time?.endOnly) notes.push('date is the recorded end of this period');
       if(time && time.precision<9) notes.push('date is approximate');
       const textName = category==='battle' || category==='event' ? label(t) : loc.place;
-      const s=make(loc,category,time,wdSource(e,p),{ uncertain:u.length>0, notes, text:describe(category,textName) });
+      const s=make(loc,category,time,c.commanderSource??wdSource(e,p),{ uncertain:u.length>0, notes, text:describe(category,textName) });
       // Institutional employment can be remote or honorary; retain the association but flag it.
       if(p==='P108') {
         s.evidence='Theory';
@@ -856,7 +898,7 @@ function parseArgs(argv) {
     const a=argv[i];
     if(!a.startsWith('--')) throw new Error('Unexpected argument: '+a);
     const [k,v]=a.slice(2).split('=');
-    if(['offline','refresh','write','all','unprocessed','help'].includes(k)) o[k]=true;
+    if(['offline','refresh','write','all','unprocessed','battles','help'].includes(k)) o[k]=true;
     else {
       const val=v??argv[++i];
       if(val===undefined) throw new Error('Missing value for --'+k);
@@ -879,6 +921,44 @@ export function trailIndexText(generated) {
   return '{"version":1,"fields":["id","name","start","end","wikidataId"],"people":'+rows(people)+'}\n';
 }
 
+// Commanders named in the battle catalogue, including people absent from the
+// imported events. Only individual historical humans survive the later checks.
+async function battleCommanders(client, root, people, core) {
+  const battles=readJSON(path.join(root,'public/data/battles.json'),{battles:[]}).battles;
+  const wikiTitle=b=>{
+    const link=(b.links??[]).find(l=>/^https:\/\/en\.wikipedia\.org\/wiki\//.test(l.url));
+    return link?decodeURIComponent(link.url.split('/wiki/')[1].split('#')[0]).replace(/_/g,' '):null;
+  };
+  const commanders=battles.flatMap(b=>(b.commanders??[]).map(c=>({b,c})));
+  const links=await client.linkTargets([...new Set(commanders.flatMap(({b,c})=>[c.wiki||c.name,wikiTitle(b)]).filter(Boolean))]);
+  const battleIds=new Map();
+  for(const b of battles) {
+    const wd=(b.links??[]).map(l=>/^https:\/\/www\.wikidata\.org\/(?:wiki|entity)\/(Q\d+)$/.exec(l.url)?.[1]).find(Boolean);
+    const id=links.get(wikiTitle(b))??wd;
+    if(id) battleIds.set(b.id,id);
+  }
+  await client.getEntities([...new Set([...commanders.map(({c})=>links.get(c.wiki||c.name)),...battleIds.values()].filter(Boolean))]);
+  const byQid=new Map();
+  for(const p of people) {
+    const q=p.wikidataId??core.qid?.[p.id]??(/^q\d+$/.test(p.id)?p.id.toUpperCase():null);
+    if(q&&!byQid.has(q)) byQid.set(q,p);
+  }
+  const selected=new Map();
+  for(const {b,c} of commanders) {
+    const q=links.get(c.wiki||c.name);
+    const e=q&&client.entities.get(q);
+    if(!e||!items(e,'P31').includes('Q5')) continue;
+    if(!selected.has(e.id)) {
+      const existing=byQid.get(e.id);
+      const title=e.sitelinks?.enwiki?.title??c.wiki??c.name;
+      selected.set(e.id,{...(existing??{id:e.id.toLowerCase(),name:c.name,wikiTitle:title,category:'person'}),wikidataId:e.id,commanderBattles:[]});
+    }
+    const battle=battleIds.get(b.id);
+    if(battle) selected.get(e.id).commanderBattles.push({id:battle,year:b.year,title:wikiTitle(b),name:b.name});
+  }
+  return [...selected.values()].sort((a,b)=>b.commanderBattles.length-a.commanderBattles.length||(b.notability??0)-(a.notability??0));
+}
+
 export async function run(options, root=ROOT) {
   const events=readJSON(path.join(root,'public/data/imported/events.json')).events;
   const core=readJSON(path.join(root,'public/data/core-index.json'),{});
@@ -890,8 +970,15 @@ export async function run(options, root=ROOT) {
   const previous={people:[...(savedReport.people??[]),...(savedReport.insufficient??[])]};
   const people=events.filter(e=>e.category==='person');
   const byId=new Map(people.map(p=>[p.id,p]));
+  const client=createClient({cacheDir:options.cache?path.resolve(options.cache):undefined,offline:!!options.offline,refresh:!!options.refresh});
   let selected;
-  if(options.sample) {
+  if(options.battles) {
+    selected=await battleCommanders(client,root,people,core);
+    if(options.ids) {
+      const wanted=new Set(options.ids.split(',').map(x=>x.trim().toLowerCase()));
+      selected=selected.filter(p=>wanted.has(p.id.toLowerCase())||wanted.has(p.wikidataId.toLowerCase()));
+    }
+  } else if(options.sample) {
     const sample=readJSON(path.resolve(root,options.sample));
     if(!sample) throw new Error('Sample file not found: '+options.sample);
     selected=(sample.people??sample).map(p=>{
@@ -905,7 +992,7 @@ export async function run(options, root=ROOT) {
       return byId.get(id.trim());
     });
   } else if(options.all||options.unprocessed) selected=people;
-  else throw new Error('Choose --sample FILE, --ids ID,ID, --all or --unprocessed. Add --write to save results.');
+  else throw new Error('Choose --sample FILE, --ids ID,ID, --all, --unprocessed or --battles. Add --write to save results.');
 
   const exists=existingMatcher(catalog,generated,events,core);
   if(options.unprocessed) {
@@ -924,7 +1011,6 @@ export async function run(options, root=ROOT) {
   if(!Number.isInteger(offset)||offset<0||!Number.isInteger(limit)||limit<1) throw new Error('Invalid offset or limit.');
   selected=[...new Map(selected.map(p=>[p.id,p])).values()].slice(offset,offset+limit);
 
-  const client=createClient({cacheDir:options.cache?path.resolve(options.cache):undefined,offline:!!options.offline,refresh:!!options.refresh});
   const results=[];
   const coreIds=new Set(core.id??[]);
   const coreByQid=new Map();
@@ -967,6 +1053,27 @@ export async function run(options, root=ROOT) {
         records.push({p,e});
       }
       const articles=await client.articles(records.map(({p,e})=>e?.sitelinks?.enwiki?.title??p.wikiTitle).filter(Boolean));
+      // Add a catalogued battle only when Wikidata or the person's own Wikipedia
+      // article confirms the connection. Existing trails are never regenerated.
+      for(const r of records) {
+        if(!r.e||!r.p.commanderBattles) continue;
+        const article=articles.get(r.e.sitelinks?.enwiki?.title??r.p.wikiTitle);
+        const text=article&&(!article.qid||article.qid===r.e.id)?norm(article.text):'';
+        const known=new Set(items(r.e,'P607'));
+        const added=[];
+        for(const battle of r.p.commanderBattles) {
+          if(known.has(battle.id)) continue;
+          const t=client.entities.get(battle.id);
+          if(!t) continue;
+          const wikidata=items(t,'P4791').includes(r.e.id);
+          const mentioned=[battle.title,battle.name,t.sitelinks?.enwiki?.title,label(t)].filter(Boolean).some(n=>text.includes(norm(n)));
+          if(!wikidata&&!mentioned) continue;
+          known.add(battle.id);
+          added.push({rank:'normal',mainsnak:{datavalue:{value:{id:battle.id}}},
+            commanderSource:wikidata?wdSource(t,'P4791'):wpSource(article)});
+        }
+        if(added.length) r.e={...r.e,claims:{...r.e.claims,P607:[...(r.e.claims.P607??[]),...added]}};
+      }
       const related=[];
       for(const {p,e} of records) {
         if(!e) continue;
@@ -993,7 +1100,7 @@ export async function run(options, root=ROOT) {
         const title=e?.sitelinks?.enwiki?.title??p.wikiTitle;
         r.article=articles.get(title);
         if(r.article?.qid && e && r.article.qid!==e.id && r.article.qid!==p.wikidataId) r.article=null;
-        const b=e&&pickTime(client,e,'P569',p.startYear), d=e&&pickTime(client,e,'P570',p.endYear);
+        const b=e&&commanderTime(client,p,e,r.article,'P569'), d=e&&commanderTime(client,p,e,r.article,'P570');
         const sex=e?items(e,'P21'):[];
         const gender=sex.includes('Q6581072')?'female':sex.includes('Q6581097')?'male':undefined;
         r.wiki=r.article&&b&&d?[...extractInfobox(r.article.text),...extractWikipedia(r.article.text,{...p,gender,label:label(e),aliases:(e.aliases?.en??[]).map(a=>a.value).filter(a=>a.length>3&&a.length<40)},b.year,d.year)]:[];
@@ -1061,7 +1168,9 @@ export async function run(options, root=ROOT) {
     const reportRows=results.map(({stops,additionalPlaces,trail,sources,wikipediaEvidence,recordedPlaces,omitted,...r})=>({
       ...r,...(stops?{stopCount:stops.length,wikipediaStops:stops.filter(s=>s.source.startsWith('Wikipedia')).length,additionalPlaceCount:additionalPlaces.length}:{}),
     }));
-    const merged=options.unprocessed?[...previous.people.filter(p=>!reportRows.some(r=>r.id===p.id)),...reportRows]:reportRows;
+    const reportUpdates=options.battles?reportRows.filter(r=>!(r.status==='skipped'&&r.reason==='An existing trail was preserved.')):reportRows;
+    const reportIds=new Set(reportUpdates.map(r=>r.id));
+    const merged=options.unprocessed||options.battles?[...previous.people.filter(p=>!reportIds.has(p.id)),...reportUpdates]:reportRows;
     const total={selected:merged.length,created:0,within:0,insufficient:0,skipped:0,error:0};
     for(const r of merged)total[r.status]++;
     // Keep insufficient-data cases in their own list for later review.
@@ -1076,7 +1185,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[
   try {
     const options=parseArgs(process.argv.slice(2));
     if(options.help) {
-      console.log('Usage: node scripts/generate-life-trails.mjs --sample scripts/data/life-trails-trial.json [--write]\nOther selections: --ids ID,ID | --all | --unprocessed. Options: --order notability --target TRAILS --min-stops 2 --limit 50 --offset 0 --cache DIR --details FILE --offline --refresh --report FILE.\nWithout --write, this is a dry run.');
+      console.log('Usage: node scripts/generate-life-trails.mjs --sample scripts/data/life-trails-trial.json [--write]\nOther selections: --ids ID,ID | --all | --unprocessed | --battles. Options: --order notability --target TRAILS --min-stops 2 --limit 50 --offset 0 --cache DIR --details FILE --offline --refresh --report FILE.\nWithout --write, this is a dry run.');
     } else {
       const {counts,results}=await run(options);
       for(const r of results) console.log([r.status,r.id,r.name,r.stops?.length??'',r.maxDistanceKm??'',r.reason??''].join('\t'));

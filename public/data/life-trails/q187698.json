@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1889,"lat":36.36583,"lon":140.47125,"place":"Mito","label":"Born in Mito.","evidence":"Fact","source":"Wikidata · Takeo Kurita (P19)","url":"https://www.wikidata.org/w/index.php?title=Q187698&oldid=2531165198","category":"birth","placeQid":"Q204249"},
+{"year":1944,"lat":10.37,"lon":125.355,"place":"Battle of Leyte Gulf","label":"Recorded as taking part in Battle of Leyte Gulf.","evidence":"Fact","source":"Wikipedia · Takeo Kurita","url":"https://en.wikipedia.org/w/index.php?title=Takeo_Kurita&oldid=1390637651","category":"battle","placeQid":"Q308999"},
+{"year":1977,"lat":34.73764,"lon":135.34175,"place":"Nishinomiya","label":"Died in Nishinomiya.","evidence":"Fact","source":"Wikidata · Takeo Kurita (P20)","url":"https://www.wikidata.org/w/index.php?title=Q187698&oldid=2531165198","category":"death","placeQid":"Q243853"}
+],"additionalPlaces":[
+{"place":"Naval War College","lat":35.68944,"lon":139.69167,"label":"Studied at Naval War College (marker uses the location of Tokyo; date unknown).","evidence":"Fact","source":"Wikidata · Takeo Kurita (P69)","url":"https://www.wikidata.org/w/index.php?title=Q187698&oldid=2531165198","category":"education","placeQid":"Q1808259"},
+{"place":"Imperial Japanese Naval Academy","lat":34.24486,"lon":132.47392,"label":"Studied at Imperial Japanese Naval Academy (date unknown).","evidence":"Fact","source":"Wikidata · Takeo Kurita (P69)","url":"https://www.wikidata.org/w/index.php?title=Q187698&oldid=2531165198","category":"education","placeQid":"Q2238519"}
+]}

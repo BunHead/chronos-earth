@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1903,"lat":40.66778,"lon":129.1975,"place":"Kimchaek","label":"Born in Kimchaek.","evidence":"Fact","source":"Wikidata · Kim Chaek (P19)","url":"https://www.wikidata.org/w/index.php?title=Q495480&oldid=2588379306","category":"birth","placeQid":"Q714873"},
+{"year":1950,"lat":35.1,"lon":129.04028,"place":"Battle of Pusan Perimeter","label":"Recorded as taking part in Battle of Pusan Perimeter.","evidence":"Fact","source":"Wikipedia · Kim Chaek","url":"https://en.wikipedia.org/w/index.php?title=Kim_Chaek&oldid=1364452523","category":"battle","placeQid":"Q482979"},
+{"year":1951,"lat":39.01667,"lon":125.7475,"place":"Pyongyang","label":"Died in Pyongyang.","evidence":"Fact","source":"Wikidata · Kim Chaek (P20)","url":"https://www.wikidata.org/w/index.php?title=Q495480&oldid=2588379306","category":"death","placeQid":"Q18808"}
+],"additionalPlaces":[]}

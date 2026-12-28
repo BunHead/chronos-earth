@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1554,"lat":38.70684,"lon":-9.13704,"place":"Ribeira Palace","label":"Born in Ribeira Palace.","evidence":"Fact","source":"Wikidata · Sebastian of Portugal (P19)","url":"https://www.wikidata.org/w/index.php?title=Q272899&oldid=2587021593","category":"birth","placeQid":"Q1939953"},
+{"year":1578,"lat":35.0167,"lon":-5.9,"place":"Battle of Alcácer Quibir","label":"Recorded as taking part in Battle of Alcácer Quibir.","evidence":"Fact","source":"Wikidata · Sebastian of Portugal (P607)","url":"https://www.wikidata.org/w/index.php?title=Q272899&oldid=2587021593","category":"battle","placeQid":"Q1121532"},
+{"year":1578,"lat":34.99908,"lon":-5.89984,"place":"Ksar el-Kebir","label":"Died in Ksar el-Kebir.","evidence":"Fact","source":"Wikidata · Sebastian of Portugal (P20)","url":"https://www.wikidata.org/w/index.php?title=Q272899&oldid=2587021593","category":"death","placeQid":"Q52603"}
+],"additionalPlaces":[]}

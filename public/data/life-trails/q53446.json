@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1196,"lat":50.06139,"lon":19.93722,"place":"Kraków","label":"Born in Kraków (sources differ on the date).","evidence":"Fact","source":"Wikidata · Henry II the Pious (P19)","url":"https://www.wikidata.org/w/index.php?title=Q53446&oldid=2587118905","approximate":true,"category":"birth","placeQid":"Q31487"},
+{"year":1241,"lat":51.14528,"lon":16.22278,"place":"Battle of Legnica","label":"Recorded as taking part in Battle of Legnica.","evidence":"Fact","source":"Wikipedia · Henry II the Pious","url":"https://en.wikipedia.org/w/index.php?title=Henry_II_the_Pious&oldid=1372645799","category":"battle","placeQid":"Q159512"},
+{"year":1241,"lat":51.14419,"lon":16.24208,"place":"Legnickie Pole","label":"Died in Legnickie Pole.","evidence":"Fact","source":"Wikidata · Henry II the Pious (P20)","url":"https://www.wikidata.org/w/index.php?title=Q53446&oldid=2587118905","category":"death","placeQid":"Q355403"}
+],"additionalPlaces":[]}

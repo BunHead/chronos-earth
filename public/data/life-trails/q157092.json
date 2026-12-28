@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1506,"lat":47.46667,"lon":19.05,"place":"Buda","label":"Born in Buda.","evidence":"Fact","source":"Wikidata · Louis II of Hungary (P19)","url":"https://www.wikidata.org/w/index.php?title=Q157092&oldid=2586777727","category":"birth","placeQid":"Q193478"},
+{"year":1508,"lat":47.1917,"lon":18.4107,"place":"Székesfehérvár Basilica","label":"Recorded event: coronation.","evidence":"Fact","source":"Wikidata · Louis II of Hungary (P793)","url":"https://www.wikidata.org/w/index.php?title=Q157092&oldid=2586777727","category":"event","placeQid":"Q746675"},
+{"year":1509,"lat":50.0875,"lon":14.42139,"place":"Prague","label":"Recorded event: coronation.","evidence":"Fact","source":"Wikidata · Louis II of Hungary (P793)","url":"https://www.wikidata.org/w/index.php?title=Q157092&oldid=2586777727","category":"event","placeQid":"Q1085"},
+{"year":1526,"lat":45.94139,"lon":18.64722,"place":"Battle of Mohács","label":"Recorded as taking part in Battle of Mohács.","evidence":"Fact","source":"Wikipedia · Louis II of Hungary","url":"https://en.wikipedia.org/w/index.php?title=Louis_II_of_Hungary&oldid=1390736078","category":"battle","placeQid":"Q178510"},
+{"year":1526,"lat":45.99583,"lon":18.67972,"place":"Mohács","label":"Died in Mohács.","evidence":"Fact","source":"Wikidata · Louis II of Hungary (P20)","url":"https://www.wikidata.org/w/index.php?title=Q157092&oldid=2586777727","category":"death","placeQid":"Q320798"}
+],"additionalPlaces":[]}

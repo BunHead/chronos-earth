@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1917,"lat":21.0394,"lon":105.768,"place":"Từ Liêm","label":"Born in Từ Liêm.","evidence":"Fact","source":"Wikidata · Van Tien Dung (P19)","url":"https://www.wikidata.org/w/index.php?title=Q700516&oldid=2588696068","category":"birth","placeQid":"Q864791"},
+{"year":1954,"lat":21.38694,"lon":103.01556,"place":"Battle of Dien Bien Phu","label":"Recorded as taking part in Battle of Dien Bien Phu.","evidence":"Fact","source":"Wikidata · Van Tien Dung (P607)","url":"https://www.wikidata.org/w/index.php?title=Q700516&oldid=2588696068","category":"battle","placeQid":"Q604897"},
+{"year":1975,"lat":10.77806,"lon":106.69611,"place":"Fall of Saigon","label":"Recorded as taking part in Fall of Saigon.","evidence":"Fact","source":"Wikipedia · Văn Tiến Dũng","url":"https://en.wikipedia.org/w/index.php?title=V%C4%83n_Ti%E1%BA%BFn_D%C5%A9ng&oldid=1389732108","category":"battle","placeQid":"Q482456"},
+{"year":2002,"lat":21.0245,"lon":105.84117,"place":"Hanoi","label":"Died in Hanoi.","evidence":"Fact","source":"Wikidata · Van Tien Dung (P20)","url":"https://www.wikidata.org/w/index.php?title=Q700516&oldid=2588696068","category":"death","placeQid":"Q1858"}
+],"additionalPlaces":[]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1961,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Born in Saint Petersburg.","evidence":"Fact","source":"Wikidata · Yevgeny Prigozhin (P19)","url":"https://www.wikidata.org/w/index.php?title=Q20850503&oldid=2588320575","category":"birth","placeQid":"Q656"},
+{"year":2022,"lat":48.595,"lon":38,"place":"Battle of Bakhmut","label":"Recorded as taking part in Battle of Bakhmut.","evidence":"Fact","source":"Wikipedia · Yevgeny Prigozhin","url":"https://en.wikipedia.org/w/index.php?title=Yevgeny_Prigozhin&oldid=1391050899","category":"battle","placeQid":"Q112114958"},
+{"year":2023,"lat":57.76222,"lon":33.95278,"place":"Kuzhenkino","label":"Died in Kuzhenkino.","evidence":"Fact","source":"Wikidata · Yevgeny Prigozhin (P20)","url":"https://www.wikidata.org/w/index.php?title=Q20850503&oldid=2588320575","category":"death","placeQid":"Q4244708"}
+],"additionalPlaces":[
+{"place":"Saint Petersburg State Chemical-Pharmaceutical University","lat":59.97083,"lon":30.31028,"label":"Studied at Saint Petersburg State Chemical-Pharmaceutical University (date unknown).","evidence":"Fact","source":"Wikidata · Yevgeny Prigozhin (P69)","url":"https://www.wikidata.org/w/index.php?title=Q20850503&oldid=2588320575","category":"education","placeQid":"Q4407665"},
+{"place":"Saint Petersburg college of the Olympics reserve N. 1","lat":59.99889,"lon":30.37778,"label":"Studied at Saint Petersburg college of the Olympics reserve N. 1 (date unknown).","evidence":"Fact","source":"Wikidata · Yevgeny Prigozhin (P69)","url":"https://www.wikidata.org/w/index.php?title=Q20850503&oldid=2588320575","category":"education","placeQid":"Q4407720"}
+]}

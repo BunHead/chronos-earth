@@ -1,0 +1,7 @@
+{"stops":[
+{"year":-642,"lat":31.3259,"lon":45.6374,"place":"Uruk","label":"Born in Uruk (date is approximate).","evidence":"Fact","source":"Wikidata · Nebuchadnezzar II (P19)","url":"https://www.wikidata.org/w/index.php?title=Q12591&oldid=2580733935","approximate":true,"category":"birth","placeQid":"Q168518"},
+{"year":-605,"lat":36.8297,"lon":38.015,"place":"Battle of Carchemish","label":"Recorded as taking part in Battle of Carchemish.","evidence":"Fact","source":"Wikipedia · Nebuchadnezzar II","url":"https://en.wikipedia.org/w/index.php?title=Nebuchadnezzar_II&oldid=1389422443","category":"battle","placeQid":"Q633560"},
+{"year":-562,"lat":32.5425,"lon":44.42111,"place":"Babylon","label":"Died in Babylon (sources differ on the date).","evidence":"Fact","source":"Wikidata · Nebuchadnezzar II (P20)","url":"https://www.wikidata.org/w/index.php?title=Q12591&oldid=2580733935","approximate":true,"category":"death","placeQid":"Q5684"}
+],"additionalPlaces":[
+{"place":"Babylonia","lat":32.5,"lon":44.5,"label":"Place of work: Babylonia (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Nebuchadnezzar II (P937)","url":"https://www.wikidata.org/w/index.php?title=Q12591&oldid=2580733935","category":"work","placeQid":"Q47690"}
+]}

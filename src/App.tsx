@@ -1141,6 +1141,14 @@ export default function App() {
     return false;
   };
 
+  const handlePickTrail = useCallback((id: string) => {
+    setPanel(null);
+    setFocusEvent(null);
+    setActiveTour(null);
+    setIsPlaying(false);
+    trailRef.current.pick(id);
+  }, []);
+
   // Search picks from the imported world: jump the timeline, fly there, open the panel.
   const handlePickEvent = (e: TimelineEvent) => {
     seekEvent(yearToYearsBP(e.startYear));
@@ -1602,6 +1610,7 @@ export default function App() {
         videos={videos}
         onPickVideo={handlePickVideo}
         onPickCountry={handlePickCountry}
+        onPickTrail={handlePickTrail}
         baseUrl={import.meta.env.BASE_URL}
       />
 

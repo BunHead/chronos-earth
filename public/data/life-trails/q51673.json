@@ -1,0 +1,9 @@
+{"stops":[
+{"year":-83,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Born in Rome.","evidence":"Fact","source":"Wikidata · Mark Antony (P19)","url":"https://www.wikidata.org/w/index.php?title=Q51673&oldid=2588726123","category":"birth","placeQid":"Q220"},
+{"year":-48,"lat":39.3,"lon":22.38333,"place":"Battle of Pharsalus","label":"Recorded as taking part in Battle of Pharsalus.","evidence":"Fact","source":"Wikidata · Mark Antony (P607)","url":"https://www.wikidata.org/w/index.php?title=Q51673&oldid=2588726123","category":"battle","placeQid":"Q203681"},
+{"year":-45,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Lived in Rome.","evidence":"Fact","source":"Wikipedia · Mark Antony","url":"https://en.wikipedia.org/w/index.php?title=Mark_Antony&oldid=1393277846","category":"home","placeQid":"Q220"},
+{"year":-42,"lat":41.01306,"lon":24.28639,"place":"Battle of Philippi","label":"Recorded as taking part in Battle of Philippi.","evidence":"Fact","source":"Wikidata · Mark Antony (P607)","url":"https://www.wikidata.org/w/index.php?title=Q51673&oldid=2588726123","category":"battle","placeQid":"Q335330"},
+{"year":-38,"lat":37.98417,"lon":23.72806,"place":"Athens","label":"Returned to Athens.","evidence":"Fact","source":"Wikipedia · Mark Antony","url":"https://en.wikipedia.org/w/index.php?title=Mark_Antony&oldid=1393277846","category":"travel","placeQid":"Q1524"},
+{"year":-31,"lat":38.925,"lon":20.725,"place":"Battle of Actium","label":"Recorded as taking part in Battle of Actium.","evidence":"Fact","source":"Wikidata · Mark Antony (P607)","url":"https://www.wikidata.org/w/index.php?title=Q51673&oldid=2588726123","category":"battle","placeQid":"Q160387"},
+{"year":-30,"lat":31.1975,"lon":29.8925,"place":"Alexandria","label":"Died in Alexandria.","evidence":"Fact","source":"Wikidata · Mark Antony (P20)","url":"https://www.wikidata.org/w/index.php?title=Q51673&oldid=2588726123","category":"death","placeQid":"Q87"}
+],"additionalPlaces":[]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1915,"lat":32.7081,"lon":35.5749,"place":"Degania Alef","label":"Born in Degania Alef.","evidence":"Fact","source":"Wikidata · Moshe Dayan (P19)","url":"https://www.wikidata.org/w/index.php?title=Q188783&oldid=2586530980","category":"birth","placeQid":"Q2371396"},
+{"year":1951,"lat":51.2838,"lon":-2.0447,"place":"Senior Officers' School","label":"Studied at Senior Officers' School.","evidence":"Fact","source":"Wikidata · Moshe Dayan (P69)","url":"https://www.wikidata.org/w/index.php?title=Q188783&oldid=2586530980","category":"education","placeQid":"Q7450692"},
+{"year":1981,"lat":32.08,"lon":34.78,"place":"Tel Aviv","label":"Died in Tel Aviv.","evidence":"Fact","source":"Wikidata · Moshe Dayan (P20)","url":"https://www.wikidata.org/w/index.php?title=Q188783&oldid=2586530980","category":"death","placeQid":"Q33935"}
+],"additionalPlaces":[
+{"place":"Jerusalem","lat":31.77668,"lon":35.23416,"label":"Place of work: Jerusalem (date unknown).","evidence":"Fact","source":"Wikidata · Moshe Dayan (P937)","url":"https://www.wikidata.org/w/index.php?title=Q188783&oldid=2586530980","category":"work","placeQid":"Q1218"},
+{"place":"Sheba Medical Center","lat":32.04715,"lon":34.84511,"label":"Travelled to Sheba Medical Center (date unknown).","evidence":"Fact","source":"Wikipedia · Moshe Dayan","url":"https://en.wikipedia.org/w/index.php?title=Moshe_Dayan&oldid=1393595012","category":"travel","placeQid":"Q2915012"}
+]}

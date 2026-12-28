@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1336,"lat":39.05,"lon":66.83333,"place":"Shahrisabz","label":"Born in Shahrisabz.","evidence":"Fact","source":"Wikidata · Timur (P19)","url":"https://www.wikidata.org/w/index.php?title=Q8462&oldid=2588335448","category":"birth","placeQid":"Q569766"},
+{"year":1402,"lat":40.15,"lon":32.95,"place":"Battle of Ankara","label":"Recorded as taking part in Battle of Ankara.","evidence":"Fact","source":"Wikipedia · Timur","url":"https://en.wikipedia.org/w/index.php?title=Timur&oldid=1393232983","category":"battle","placeQid":"Q209387"},
+{"year":1405,"lat":42.85148,"lon":68.30297,"place":"Otrar","label":"Died in Otrar.","evidence":"Fact","source":"Wikidata · Timur (P20)","url":"https://www.wikidata.org/w/index.php?title=Q8462&oldid=2588335448","category":"death","placeQid":"Q956911"}
+],"additionalPlaces":[]}

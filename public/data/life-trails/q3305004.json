@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1754,"lat":35.88667,"lon":-5.3,"place":"Ceuta","label":"Born in Ceuta.","evidence":"Fact","source":"Wikidata · Melchior Aymerich (P19)","url":"https://www.wikidata.org/w/index.php?title=Q3305004&oldid=2553049153","category":"birth","placeQid":"Q5823"},
+{"year":1822,"lat":-0.21909,"lon":-78.52726,"place":"Battle of Pichincha","label":"Recorded as taking part in Battle of Pichincha.","evidence":"Fact","source":"Wikipedia · Melchor Aymerich","url":"https://en.wikipedia.org/w/index.php?title=Melchor_Aymerich&oldid=1379854751","category":"battle","placeQid":"Q1402751"},
+{"year":1836,"lat":23.13667,"lon":-82.35889,"place":"Havana","label":"Died in Havana.","evidence":"Fact","source":"Wikidata · Melchior Aymerich (P20)","url":"https://www.wikidata.org/w/index.php?title=Q3305004&oldid=2553049153","category":"death","placeQid":"Q1563"}
+],"additionalPlaces":[
+{"place":"Huevos","lat":10.7,"lon":-61.71667,"label":"Recorded as taking part in Huevos (date unknown).","evidence":"Fact","source":"Wikidata · Melchior Aymerich (P607)","url":"https://www.wikidata.org/w/index.php?title=Q3305004&oldid=2553049153","category":"battle","placeQid":"Q3392500"}
+]}

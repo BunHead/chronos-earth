@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1634,"lat":40.87167,"lon":35.46444,"place":"Merzifon","label":"Born in Merzifon.","evidence":"Fact","source":"Wikidata · Kara Mustafa Paşa (P19)","url":"https://www.wikidata.org/w/index.php?title=Q334140&oldid=2585081696","category":"birth","placeQid":"Q958135"},
+{"year":1683,"lat":48.235,"lon":16.335,"place":"Battle of Vienna","label":"Recorded as taking part in Battle of Vienna.","evidence":"Fact","source":"Wikipedia · Kara Mustafa Pasha","url":"https://en.wikipedia.org/w/index.php?title=Kara_Mustafa_Pasha&oldid=1391121191","category":"battle","placeQid":"Q200855"},
+{"year":1683,"lat":44.81778,"lon":20.45694,"place":"Belgrade","label":"Died in Belgrade.","evidence":"Fact","source":"Wikidata · Kara Mustafa Paşa (P20)","url":"https://www.wikidata.org/w/index.php?title=Q334140&oldid=2585081696","category":"death","placeQid":"Q3711"}
+],"additionalPlaces":[
+{"place":"Ottoman Empire","lat":41,"lon":29,"label":"Place of work: Ottoman Empire (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Kara Mustafa Paşa (P937)","url":"https://www.wikidata.org/w/index.php?title=Q334140&oldid=2585081696","category":"work","placeQid":"Q12560"}
+]}

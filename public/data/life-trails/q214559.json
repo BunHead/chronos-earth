@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1487,"lat":38.25,"lon":48.3,"place":"Ardabil","label":"Born in Ardabil.","evidence":"Fact","source":"Wikidata · Ismail I (P19)","url":"https://www.wikidata.org/w/index.php?title=Q214559&oldid=2567618018","category":"birth","placeQid":"Q180103"},
+{"year":1494,"lat":37.20722,"lon":50.00389,"place":"Lahijan","label":"Travelled to Lahijan.","evidence":"Fact","source":"Wikipedia · Ismail I","url":"https://en.wikipedia.org/w/index.php?title=Ismail_I&oldid=1389428113","category":"travel","placeQid":"Q569040"},
+{"year":1501,"lat":38.08878,"lon":46.29094,"place":"Hasht Behesht Palace (Tabriz)","label":"Lived in Hasht Behesht Palace (Tabriz).","evidence":"Fact","source":"Wikidata · Ismail I (P551)","url":"https://www.wikidata.org/w/index.php?title=Q214559&oldid=2567618018","category":"home","placeQid":"Q5959826"},
+{"year":1514,"lat":39.08885,"lon":44.327,"place":"Battle of Chaldiran","label":"Recorded as taking part in Battle of Chaldiran.","evidence":"Fact","source":"Wikipedia · Ismail I","url":"https://en.wikipedia.org/w/index.php?title=Ismail_I&oldid=1389428113","category":"battle","placeQid":"Q745110"},
+{"year":1524,"lat":38.07389,"lon":46.29611,"place":"Tabriz","label":"Died in Tabriz.","evidence":"Fact","source":"Wikidata · Ismail I (P20)","url":"https://www.wikidata.org/w/index.php?title=Q214559&oldid=2567618018","category":"death","placeQid":"Q80053"}
+],"additionalPlaces":[]}

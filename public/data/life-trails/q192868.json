@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1688,"lat":36.62944,"lon":59.16778,"place":"Dastgerd","label":"Born in Dastgerd (sources differ on the date).","evidence":"Fact","source":"Wikidata · Nader Shah (P19)","url":"https://www.wikidata.org/w/index.php?title=Q192868&oldid=2582428279","approximate":true,"category":"birth","placeQid":"Q5226890"},
+{"year":1739,"lat":29.725,"lon":77.07,"place":"Battle of Karnal","label":"Recorded as taking part in Battle of Karnal.","evidence":"Fact","source":"Wikipedia · Nader Shah","url":"https://en.wikipedia.org/w/index.php?title=Nader_Shah&oldid=1393511971","category":"battle","placeQid":"Q2736986"},
+{"year":1747,"lat":37.10611,"lon":58.50944,"place":"Quchan","label":"Died in Quchan.","evidence":"Fact","source":"Wikidata · Nader Shah (P20)","url":"https://www.wikidata.org/w/index.php?title=Q192868&oldid=2582428279","category":"death","placeQid":"Q765793"}
+],"additionalPlaces":[
+{"place":"Afsharid Iran","lat":35.7,"lon":51.41667,"label":"Place of work: Afsharid Iran (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Nader Shah (P937)","url":"https://www.wikidata.org/w/index.php?title=Q192868&oldid=2582428279","category":"work","placeQid":"Q63149558"},
+{"place":"Persian Empire","lat":33,"lon":53,"label":"Place of work: Persian Empire (date unknown).","evidence":"Fact","source":"Wikidata · Nader Shah (P937)","url":"https://www.wikidata.org/w/index.php?title=Q192868&oldid=2582428279","category":"work","placeQid":"Q83311"},
+{"place":"Safavid Iran","lat":33,"lon":50,"label":"Place of work: Safavid Iran (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Nader Shah (P937)","url":"https://www.wikidata.org/w/index.php?title=Q192868&oldid=2582428279","category":"work","placeQid":"Q18234383"},
+{"place":"Isfahan","lat":32.6525,"lon":51.67472,"label":"Travelled to Isfahan (date unknown).","evidence":"Fact","source":"Wikipedia · Nader Shah","url":"https://en.wikipedia.org/w/index.php?title=Nader_Shah&oldid=1393511971","category":"travel","placeQid":"Q42053"}
+]}

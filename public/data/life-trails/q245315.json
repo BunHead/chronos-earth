@@ -1,0 +1,8 @@
+{"stops":[
+{"year":161,"lat":39.48861,"lon":115.99167,"place":"Zhuo Commandery","label":"Born in Zhuo Commandery.","evidence":"Fact","source":"Wikipedia · Liu Bei","url":"https://en.wikipedia.org/w/index.php?title=Liu_Bei&oldid=1385662544","category":"birth","placeQid":"Q11152087"},
+{"year":208,"lat":29.86972,"lon":113.62028,"place":"Battle of Red Cliffs","label":"Recorded as taking part in Battle of Red Cliffs.","evidence":"Fact","source":"Wikipedia · Liu Bei","url":"https://en.wikipedia.org/w/index.php?title=Liu_Bei&oldid=1385662544","category":"battle","placeQid":"Q830059"},
+{"year":223,"lat":31.04349,"lon":109.57054,"place":"Baidicheng","label":"Died in Baidicheng.","evidence":"Fact","source":"Wikidata · Liu Bei (P20)","url":"https://www.wikidata.org/w/index.php?title=Q245315&oldid=2588370594","category":"death","placeQid":"Q803709","additionalSources":[{"source":"Wikipedia · Liu Bei","url":"https://en.wikipedia.org/w/index.php?title=Liu_Bei&oldid=1385662544"}]}
+],"additionalPlaces":[
+{"place":"Gaotang County","lat":36.85444,"lon":116.26806,"label":"Returned to Gaotang County (date unknown).","evidence":"Fact","source":"Wikipedia · Liu Bei","url":"https://en.wikipedia.org/w/index.php?title=Liu_Bei&oldid=1385662544","category":"travel","placeQid":"Q1198262"},
+{"place":"Xuchang","lat":34.02444,"lon":113.82014,"label":"Fled to Xuchang (date unknown).","evidence":"Fact","source":"Wikipedia · Liu Bei","url":"https://en.wikipedia.org/w/index.php?title=Liu_Bei&oldid=1385662544","category":"travel","placeQid":"Q404529"}
+]}

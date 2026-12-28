@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1556,"lat":35.20419,"lon":136.26133,"place":"Kōra-chō","label":"Born in Kōra-chō.","evidence":"Fact","source":"Wikidata · Tōdō Takatora (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1377984&oldid=2589082912","category":"birth","placeQid":"Q1354747"},
+{"year":1597,"lat":34.56833,"lon":126.30778,"place":"Battle of Myeongnyang","label":"Recorded as taking part in Battle of Myeongnyang.","evidence":"Fact","source":"Wikipedia · Tōdō Takatora","url":"https://en.wikipedia.org/w/index.php?title=T%C5%8Dd%C5%8D_Takatora&oldid=1384822559","category":"battle","placeQid":"Q385677"},
+{"year":1630,"lat":35.68389,"lon":139.77444,"place":"Edo","label":"Died in Edo.","evidence":"Fact","source":"Wikidata · Tōdō Takatora (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1377984&oldid=2589082912","category":"death","placeQid":"Q215646"}
+],"additionalPlaces":[]}

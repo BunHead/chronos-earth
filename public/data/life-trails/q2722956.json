@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1540,"lat":25.14917,"lon":73.58111,"place":"Kumbhalgarh","label":"Born in Kumbhalgarh (sources differ on the date).","evidence":"Fact","source":"Wikidata · Pratap Singh (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2722956&oldid=2586266937","approximate":true,"category":"birth","placeQid":"Q1246283"},
+{"year":1576,"lat":24.89217,"lon":73.69781,"place":"Battle of Haldighati","label":"Recorded as taking part in Battle of Haldighati.","evidence":"Fact","source":"Wikidata · Pratap Singh (P607)","url":"https://www.wikidata.org/w/index.php?title=Q2722956&oldid=2586266937","category":"battle","placeQid":"Q3635360"},
+{"year":1597,"lat":24.005,"lon":73.79264,"place":"Chavand","label":"Died in Chavand.","evidence":"Fact","source":"Wikidata · Pratap Singh (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2722956&oldid=2586266937","category":"death","placeQid":"Q5088462"}
+],"additionalPlaces":[
+{"place":"Battle of Dewair","lat":31.5289,"lon":77.40333,"label":"Recorded as taking part in Battle of Dewair (date unknown).","evidence":"Fact","source":"Wikidata · Pratap Singh (P607)","url":"https://www.wikidata.org/w/index.php?title=Q2722956&oldid=2586266937","category":"battle","placeQid":"Q97602657"}
+]}

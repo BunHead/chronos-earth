@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1326,"lat":40.19133,"lon":29.08054,"place":"Bursa","label":"Born in Bursa.","evidence":"Fact","source":"Wikidata · Murad I (P19)","url":"https://www.wikidata.org/w/index.php?title=Q96261&oldid=2586541427","category":"birth","placeQid":"Q40738"},
+{"year":1389,"lat":42.63,"lon":21.12,"place":"Battle of Kosovo","label":"Recorded as taking part in Battle of Kosovo.","evidence":"Fact","source":"Wikipedia · Murad I","url":"https://en.wikipedia.org/w/index.php?title=Murad_I&oldid=1393378986","category":"battle","placeQid":"Q179288"},
+{"year":1389,"lat":42.7175,"lon":21.085,"place":"Kosovo Field","label":"Died in Kosovo Field.","evidence":"Fact","source":"Wikidata · Murad I (P20)","url":"https://www.wikidata.org/w/index.php?title=Q96261&oldid=2586541427","category":"death","placeQid":"Q20988473"}
+],"additionalPlaces":[]}

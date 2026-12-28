@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1786,"lat":43.20573,"lon":-3.36326,"place":"Karrantza Harana / Valle de Carranza","label":"Born in Karrantza Harana / Valle de Carranza.","evidence":"Fact","source":"Wikidata · Miguel de la Torre y Pando (P19)","url":"https://www.wikidata.org/w/index.php?title=Q204946&oldid=2545056298","category":"birth","placeQid":"Q686837"},
+{"year":1821,"lat":10.0045,"lon":-68.1657,"place":"Battle of Carabobo","label":"Recorded as taking part in Battle of Carabobo.","evidence":"Fact","source":"Wikipedia · Miguel de la Torre","url":"https://en.wikipedia.org/w/index.php?title=Miguel_de_la_Torre&oldid=1347666844","category":"battle","placeQid":"Q388210"},
+{"year":1843,"lat":40.41694,"lon":-3.70333,"place":"Madrid","label":"Died in Madrid.","evidence":"Fact","source":"Wikidata · Miguel de la Torre y Pando (P20)","url":"https://www.wikidata.org/w/index.php?title=Q204946&oldid=2545056298","category":"death","placeQid":"Q2807"}
+],"additionalPlaces":[]}

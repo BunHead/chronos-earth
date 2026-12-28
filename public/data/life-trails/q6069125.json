@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1813,"lat":-25.28,"lon":-57.63444,"place":"Asunción","label":"Born in Asunción.","evidence":"Fact","source":"Wikidata · Pedro Ignacio Meza (P19)","url":"https://www.wikidata.org/w/index.php?title=Q6069125&oldid=2551314203","category":"birth","placeQid":"Q2933"},
+{"year":1865,"lat":-27.56222,"lon":-58.83917,"place":"Battle of Riachuelo","label":"Recorded as taking part in Battle of Riachuelo.","evidence":"Fact","source":"Wikipedia · Pedro Ignacio Meza","url":"https://en.wikipedia.org/w/index.php?title=Pedro_Ignacio_Meza&oldid=1380476046","category":"battle","placeQid":"Q2236812"},
+{"year":1865,"lat":-27.06667,"lon":-58.51667,"place":"Humaitá Fortress","label":"Died in Humaitá Fortress.","evidence":"Fact","source":"Wikidata · Pedro Ignacio Meza (P20)","url":"https://www.wikidata.org/w/index.php?title=Q6069125&oldid=2551314203","category":"death","placeQid":"Q5404163"}
+],"additionalPlaces":[]}

@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1442,"lat":49.44306,"lon":1.1025,"place":"Rouen","label":"Born in Rouen.","evidence":"Fact","source":"Wikidata · Edward IV of England (P19)","url":"https://www.wikidata.org/w/index.php?title=Q160341&oldid=2586138930","category":"birth","placeQid":"Q30974"},
+{"year":1455,"lat":51.7487,"lon":0.339,"place":"First Battle of St Albans","label":"Recorded as taking part in First Battle of St Albans.","evidence":"Fact","source":"Wikidata · Edward IV of England (P607)","url":"https://www.wikidata.org/w/index.php?title=Q160341&oldid=2586138930","category":"battle","placeQid":"Q842796"},
+{"year":1461,"lat":52.31861,"lon":-2.86917,"place":"Battle of Mortimer's Cross","label":"Recorded as taking part in Battle of Mortimer's Cross.","evidence":"Fact","source":"Wikidata · Edward IV of England (P607)","url":"https://www.wikidata.org/w/index.php?title=Q160341&oldid=2586138930","category":"battle","placeQid":"Q620585"},
+{"year":1461,"lat":53.83972,"lon":-1.26833,"place":"Battle of Towton","label":"Recorded as taking part in Battle of Towton.","evidence":"Fact","source":"Wikipedia · Edward IV","url":"https://en.wikipedia.org/w/index.php?title=Edward_IV&oldid=1392659283","category":"battle","placeQid":"Q634629"},
+{"year":1461,"lat":51.4994,"lon":-0.12737,"place":"Westminster Abbey","label":"Recorded event: coronation.","evidence":"Fact","source":"Wikidata · Edward IV of England (P793)","url":"https://www.wikidata.org/w/index.php?title=Q160341&oldid=2586138930","category":"event","placeQid":"Q5933"},
+{"year":1483,"lat":51.49944,"lon":-0.12417,"place":"Palace of Westminster","label":"Died in Palace of Westminster.","evidence":"Fact","source":"Wikidata · Edward IV of England (P20)","url":"https://www.wikidata.org/w/index.php?title=Q160341&oldid=2586138930","category":"death","placeQid":"Q62408"}
+],"additionalPlaces":[
+{"place":"Flanders","lat":51,"lon":4.5,"label":"Fled to Flanders (date unknown).","evidence":"Fact","source":"Wikipedia · Edward IV","url":"https://en.wikipedia.org/w/index.php?title=Edward_IV&oldid=1392659283","category":"travel","placeQid":"Q234"}
+]}

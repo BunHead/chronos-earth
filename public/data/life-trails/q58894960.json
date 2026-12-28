@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1920,"lat":42.20417,"lon":-72.61806,"place":"Holyoke","label":"Born in Holyoke.","evidence":"Fact","source":"Wikidata · David E. Lownds (P19)","url":"https://www.wikidata.org/w/index.php?title=Q58894960&oldid=2578356590","category":"birth","placeQid":"Q1637790"},
+{"year":1945,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Returned to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · David E. Lownds","url":"https://en.wikipedia.org/w/index.php?title=David_E._Lownds&oldid=1380194201","category":"travel","placeQid":"Q30"},
+{"year":1968,"lat":16.65389,"lon":106.72417,"place":"Battle of Khe Sanh","label":"Recorded as taking part in Battle of Khe Sanh.","evidence":"Fact","source":"Wikipedia · David E. Lownds","url":"https://en.wikipedia.org/w/index.php?title=David_E._Lownds&oldid=1380194201","category":"battle","placeQid":"Q247253"},
+{"year":2011,"lat":26.15306,"lon":-81.79861,"place":"Naples","label":"Died in Naples.","evidence":"Fact","source":"Wikidata · David E. Lownds (P20)","url":"https://www.wikidata.org/w/index.php?title=Q58894960&oldid=2578356590","category":"death","placeQid":"Q257830"}
+],"additionalPlaces":[]}

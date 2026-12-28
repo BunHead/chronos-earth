@@ -97,3 +97,10 @@ leave the historical harvest able to finish. A free local AI could later review
 the insufficient list, but any extracted stop must still cite its source.
 
 Run `npm test -- LifeTrail` and `npm run test:e2e -- trails`.
+
+### Battle commanders
+
+Use --battles to select individual commanders from public/data/battles.json,
+including people who are not in the imported events. Combine it with
+--ids Q188205,Q43527 to select particular commanders. Catalogued battles are added
+when Wikidata or the person's Wikipedia article confirms the connection.

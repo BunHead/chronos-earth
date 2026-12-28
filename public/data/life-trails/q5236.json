@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1284,"lat":53.13931,"lon":-4.27689,"place":"Caernarfon Castle","label":"Born in Caernarfon Castle.","evidence":"Fact","source":"Wikidata · Edward II of England (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5236&oldid=2585617043","category":"birth","placeQid":"Q275128"},
+{"year":1308,"lat":51.4994,"lon":-0.12737,"place":"Westminster Abbey","label":"Recorded event: coronation.","evidence":"Fact","source":"Wikidata · Edward II of England (P793)","url":"https://www.wikidata.org/w/index.php?title=Q5236&oldid=2585617043","category":"event","placeQid":"Q5933"},
+{"year":1314,"lat":56.09333,"lon":-3.93778,"place":"Battle of Bannockburn","label":"Recorded as taking part in Battle of Bannockburn.","evidence":"Fact","source":"Wikipedia · Edward II","url":"https://en.wikipedia.org/w/index.php?title=Edward_II&oldid=1386236556","category":"battle","placeQid":"Q222520"},
+{"year":1327,"lat":51.68861,"lon":-2.45694,"place":"Berkeley Castle","label":"Died in Berkeley Castle.","evidence":"Fact","source":"Wikidata · Edward II of England (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5236&oldid=2585617043","category":"death","placeQid":"Q4891993"}
+],"additionalPlaces":[]}

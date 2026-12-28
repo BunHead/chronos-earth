@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1859,"lat":48.67139,"lon":31.24472,"place":"Andriyivka","label":"Born in Andriyivka.","evidence":"Fact","source":"Wikidata · Alexander Samsonov (P19)","url":"https://www.wikidata.org/w/index.php?title=Q504378&oldid=2578789148","category":"birth","placeQid":"Q4065614"},
+{"year":1914,"lat":53.75,"lon":20.5,"place":"Battle of Tannenberg","label":"Recorded as taking part in Battle of Tannenberg.","evidence":"Fact","source":"Wikipedia · Alexander Samsonov","url":"https://en.wikipedia.org/w/index.php?title=Alexander_Samsonov&oldid=1390147110","category":"battle","placeQid":"Q153858"},
+{"year":1914,"lat":53.39833,"lon":20.94611,"place":"Wielbark","label":"Died in Wielbark.","evidence":"Fact","source":"Wikidata · Alexander Samsonov (P20)","url":"https://www.wikidata.org/w/index.php?title=Q504378&oldid=2578789148","category":"death","placeQid":"Q999482"}
+],"additionalPlaces":[
+{"place":"Nikolaevskaya Cavalry School","lat":59.91056,"lon":30.29861,"label":"Studied at Nikolaevskaya Cavalry School (date unknown).","evidence":"Fact","source":"Wikidata · Alexander Samsonov (P69)","url":"https://www.wikidata.org/w/index.php?title=Q504378&oldid=2578789148","category":"education","placeQid":"Q3577830"},
+{"place":"General Staff Academy","lat":59.9341,"lon":30.2932,"label":"Studied at General Staff Academy (marker uses the location of English Embankment; date unknown).","evidence":"Fact","source":"Wikipedia · Alexander Samsonov","url":"https://en.wikipedia.org/w/index.php?title=Alexander_Samsonov&oldid=1390147110","category":"education","placeQid":"Q2996600"}
+]}

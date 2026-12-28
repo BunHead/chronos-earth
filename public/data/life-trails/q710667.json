@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1902,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Christian de Castries (P19)","url":"https://www.wikidata.org/w/index.php?title=Q710667&oldid=2571983994","category":"birth","placeQid":"Q90"},
+{"year":1954,"lat":21.38694,"lon":103.01556,"place":"Battle of Dien Bien Phu","label":"Recorded as taking part in Battle of Dien Bien Phu.","evidence":"Fact","source":"Wikidata · Christian de Castries (P607)","url":"https://www.wikidata.org/w/index.php?title=Q710667&oldid=2571983994","category":"battle","placeQid":"Q604897"},
+{"year":1991,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Christian de Castries (P20)","url":"https://www.wikidata.org/w/index.php?title=Q710667&oldid=2571983994","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[
+{"place":"Mainland Southeast Asia","lat":16,"lon":102,"label":"Place of work: Mainland Southeast Asia (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Christian de Castries (P937)","url":"https://www.wikidata.org/w/index.php?title=Q710667&oldid=2571983994","category":"work","placeQid":"Q43467"}
+]}

@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1753,"lat":44.0125,"lon":4.41972,"place":"Uzès","label":"Born in Uzès.","evidence":"Fact","source":"Wikidata · François-Paul Brueys d'Aigalliers (P19)","url":"https://www.wikidata.org/w/index.php?title=Q714627&oldid=2575170858","category":"birth","placeQid":"Q216966"},
+{"year":1798,"lat":31.33333,"lon":30.11667,"place":"Battle of the Nile","label":"Recorded as taking part in Battle of the Nile.","evidence":"Fact","source":"Wikidata · François-Paul Brueys d'Aigalliers (P607)","url":"https://www.wikidata.org/w/index.php?title=Q714627&oldid=2575170858","category":"battle","placeQid":"Q243979"},
+{"year":1798,"lat":31.3,"lon":30.16667,"place":"Abu Qir Bay","label":"Died in Abu Qir Bay.","evidence":"Fact","source":"Wikidata · François-Paul Brueys d'Aigalliers (P20)","url":"https://www.wikidata.org/w/index.php?title=Q714627&oldid=2575170858","category":"death","placeQid":"Q1779743"}
+],"additionalPlaces":[]}

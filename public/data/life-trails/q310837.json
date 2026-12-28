@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1621,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Louis, Grand Condé (P19)","url":"https://www.wikidata.org/w/index.php?title=Q310837&oldid=2587345544","category":"birth","placeQid":"Q90"},
+{"year":1643,"lat":49.91944,"lon":4.52778,"place":"Battle of Rocroi","label":"Recorded as taking part in Battle of Rocroi.","evidence":"Fact","source":"Wikipedia · Louis, Grand Condé","url":"https://en.wikipedia.org/w/index.php?title=Louis%2C_Grand_Cond%C3%A9&oldid=1389945194","category":"battle","placeQid":"Q728480"},
+{"year":1686,"lat":48.40889,"lon":2.70167,"place":"Fontainebleau","label":"Died in Fontainebleau.","evidence":"Fact","source":"Wikidata · Louis, Grand Condé (P20)","url":"https://www.wikidata.org/w/index.php?title=Q310837&oldid=2587345544","category":"death","placeQid":"Q182872"}
+],"additionalPlaces":[
+{"place":"Royal Academy of Arts","lat":51.50917,"lon":-0.13944,"label":"Travelled to Royal Academy of Arts (date unknown).","evidence":"Fact","source":"Wikipedia · Louis, Grand Condé","url":"https://en.wikipedia.org/w/index.php?title=Louis%2C_Grand_Cond%C3%A9&oldid=1389945194","category":"travel","placeQid":"Q270920"}
+]}

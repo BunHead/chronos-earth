@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1829,"lat":28.66889,"lon":-97.39194,"place":"Goliad","label":"Born in Goliad.","evidence":"Fact","source":"Wikidata · Ignacio Zaragoza (P19)","url":"https://www.wikidata.org/w/index.php?title=Q558759&oldid=2558954329","category":"birth","placeQid":"Q982494"},
+{"year":1862,"lat":19.05,"lon":-98.20778,"place":"Battle of Puebla","label":"Recorded as taking part in Battle of Puebla.","evidence":"Fact","source":"Wikidata · Ignacio Zaragoza (P607)","url":"https://www.wikidata.org/w/index.php?title=Q558759&oldid=2558954329","category":"battle","placeQid":"Q1061228"},
+{"year":1862,"lat":19.05139,"lon":-98.21778,"place":"Puebla","label":"Died in Puebla.","evidence":"Fact","source":"Wikidata · Ignacio Zaragoza (P20)","url":"https://www.wikidata.org/w/index.php?title=Q558759&oldid=2558954329","category":"death","placeQid":"Q125293"}
+],"additionalPlaces":[]}

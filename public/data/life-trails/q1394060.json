@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1770,"lat":36.7,"lon":-6.11667,"place":"Jerez de la Frontera","label":"Born in Jerez de la Frontera.","evidence":"Fact","source":"Wikidata · José de La Serna (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1394060&oldid=2538797104","category":"birth","placeQid":"Q12303"},
+{"year":1808,"lat":41.64472,"lon":-0.8775,"place":"Sieges of Zaragoza","label":"Recorded as taking part in Sieges of Zaragoza.","evidence":"Fact","source":"Wikidata · José de La Serna (P607)","url":"https://www.wikidata.org/w/index.php?title=Q1394060&oldid=2538797104","category":"battle","placeQid":"Q54913614"},
+{"year":1812,"lat":48.69278,"lon":6.18361,"place":"Nancy","label":"Travelled to Nancy.","evidence":"Fact","source":"Wikipedia · José de la Serna, 1st Count of the Andes","url":"https://en.wikipedia.org/w/index.php?title=Jos%C3%A9_de_la_Serna%2C_1st_Count_of_the_Andes&oldid=1391682110","category":"travel","placeQid":"Q40898"},
+{"year":1824,"lat":-13.0425,"lon":-74.13167,"place":"Battle of Ayacucho","label":"Recorded as taking part in Battle of Ayacucho.","evidence":"Fact","source":"Wikipedia · José de la Serna, 1st Count of the Andes","url":"https://en.wikipedia.org/w/index.php?title=Jos%C3%A9_de_la_Serna%2C_1st_Count_of_the_Andes&oldid=1391682110","category":"battle","placeQid":"Q934157"},
+{"year":1832,"lat":36.535,"lon":-6.2975,"place":"Cádiz","label":"Died in Cádiz.","evidence":"Fact","source":"Wikidata · José de La Serna (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1394060&oldid=2538797104","category":"death","placeQid":"Q15682"}
+],"additionalPlaces":[
+{"place":"Lima","lat":-12.06,"lon":-77.0375,"label":"Travelled to Lima (date unknown).","evidence":"Fact","source":"Wikipedia · José de la Serna, 1st Count of the Andes","url":"https://en.wikipedia.org/w/index.php?title=Jos%C3%A9_de_la_Serna%2C_1st_Count_of_the_Andes&oldid=1391682110","category":"travel","placeQid":"Q2868"}
+]}

@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1791,"lat":55.58333,"lon":-3.83333,"place":"Lanarkshire","label":"Born in Lanarkshire.","evidence":"Fact","source":"Wikidata · James Stirling (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1360030&oldid=2578232790","category":"birth","placeQid":"Q530296"},
+{"year":1834,"lat":-32.63,"lon":115.87111,"place":"Pinjarra massacre","label":"Recorded as taking part in Pinjarra massacre.","evidence":"Fact","source":"Wikipedia · James Stirling (Royal Navy officer)","url":"https://en.wikipedia.org/w/index.php?title=James_Stirling_(Royal_Navy_officer)&oldid=1388951151","category":"battle","placeQid":"Q1550913"},
+{"year":1865,"lat":51.25,"lon":-0.45,"place":"Surrey","label":"Died in Surrey.","evidence":"Fact","source":"Wikidata · James Stirling (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1360030&oldid=2578232790","category":"death","placeQid":"Q23276"}
+],"additionalPlaces":[]}

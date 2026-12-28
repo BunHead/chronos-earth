@@ -1,0 +1,7 @@
+{"stops":[
+{"year":175,"lat":31.46793,"lon":116.94068,"place":"Shucheng County","label":"Born in Shucheng County.","evidence":"Fact","source":"Wikidata · Zhou Yu (P19)","url":"https://www.wikidata.org/w/index.php?title=Q198048&oldid=2588632953","category":"birth","placeQid":"Q946812"},
+{"year":208,"lat":29.86972,"lon":113.62028,"place":"Battle of Red Cliffs","label":"Recorded as taking part in Battle of Red Cliffs.","evidence":"Fact","source":"Wikidata · Zhou Yu (P607)","url":"https://www.wikidata.org/w/index.php?title=Q198048&oldid=2588632953","category":"battle","placeQid":"Q830059"},
+{"year":210,"lat":29.35975,"lon":113.12303,"place":"Yueyang","label":"Died in Yueyang.","evidence":"Fact","source":"Wikidata · Zhou Yu (P20)","url":"https://www.wikidata.org/w/index.php?title=Q198048&oldid=2588632953","category":"death","placeQid":"Q151958"}
+],"additionalPlaces":[
+{"place":"Wu Commandery","lat":31.26444,"lon":120.62806,"label":"Travelled to Wu Commandery (date unknown).","evidence":"Fact","source":"Wikipedia · Zhou Yu","url":"https://en.wikipedia.org/w/index.php?title=Zhou_Yu&oldid=1386401006","category":"travel","placeQid":"Q10919741"}
+]}

@@ -209,8 +209,7 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
           {active.additionalSources?.map((source, i) => <span key={i}> · <a href={source.url}>{source.source}</a></span>)}
         </small>}
         {style && <>
-          <p><small>Automatically collected from Wikidata and Wikipedia; this is not a complete record of every journey.
-            {stops.some(s => s.evidence === 'Theory') && ' Uncertain stops use hollow triangle markers and dotted lines leading to them.'}</small></p>
+          <p><small>Automatically collected from Wikidata and Wikipedia; this is not a complete record of every journey.</small></p>
           <details className="generated-trail-details">
             <summary>All stops and sources</summary>
             <ol>
