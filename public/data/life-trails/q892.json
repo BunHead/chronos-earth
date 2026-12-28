@@ -1,0 +1,146 @@
+{
+  "stops": [
+    {
+      "year": 1892,
+      "lat": -29.1,
+      "lon": 26.21667,
+      "place": "Bloemfontein",
+      "label": "Born in Bloemfontein.",
+      "evidence": "Fact",
+      "source": "Wikidata · J. R. R. Tolkien (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "birth",
+      "placeQid": "Q37701"
+    },
+    {
+      "year": 1911,
+      "lat": 51.755,
+      "lon": -1.255,
+      "place": "University of Oxford",
+      "label": "Studied at University of Oxford.",
+      "evidence": "Fact",
+      "source": "Wikidata · J. R. R. Tolkien (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "education",
+      "placeQid": "Q34433"
+    },
+    {
+      "year": 1915,
+      "lat": 51.75417,
+      "lon": -1.25611,
+      "place": "Exeter College",
+      "label": "Studied at Exeter College (date is the recorded end of this period).",
+      "evidence": "Fact",
+      "source": "Wikidata · J. R. R. Tolkien (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "education",
+      "placeQid": "Q81173"
+    },
+    {
+      "year": 1916,
+      "lat": 50.01556,
+      "lon": 2.6975,
+      "place": "Battle of the Somme",
+      "label": "Recorded as taking part in Battle of the Somme.",
+      "evidence": "Fact",
+      "source": "Wikidata · J. R. R. Tolkien (P607)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "battle",
+      "placeQid": "Q132568"
+    },
+    {
+      "year": 1920,
+      "lat": 53.80722,
+      "lon": -1.55167,
+      "place": "University of Leeds",
+      "label": "Place of work: University of Leeds (employer location; personal presence there is not separately confirmed).",
+      "evidence": "Theory",
+      "source": "Wikidata · J. R. R. Tolkien (P108)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "work",
+      "placeQid": "Q503424"
+    },
+    {
+      "year": 1925,
+      "lat": 51.755,
+      "lon": -1.255,
+      "place": "University of Oxford",
+      "label": "Place of work: University of Oxford (employer location; personal presence there is not separately confirmed).",
+      "evidence": "Theory",
+      "source": "Wikidata · J. R. R. Tolkien (P108)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "work",
+      "placeQid": "Q34433"
+    },
+    {
+      "year": 1945,
+      "lat": 51.75083,
+      "lon": -1.25194,
+      "place": "Merton College",
+      "label": "Travelled to Merton College.",
+      "evidence": "Fact",
+      "source": "Wikipedia · J. R. R. Tolkien",
+      "url": "https://en.wikipedia.org/w/index.php?title=J._R._R._Tolkien&oldid=1393536296",
+      "category": "travel",
+      "placeQid": "Q82513"
+    },
+    {
+      "year": 1973,
+      "lat": 50.72,
+      "lon": -1.88,
+      "place": "Bournemouth",
+      "label": "Died in Bournemouth.",
+      "evidence": "Fact",
+      "source": "Wikidata · J. R. R. Tolkien (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "death",
+      "placeQid": "Q170478"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Birmingham",
+      "lat": 52.48,
+      "lon": -1.9025,
+      "label": "Lived in Birmingham (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · J. R. R. Tolkien (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "home",
+      "placeQid": "Q2256"
+    },
+    {
+      "place": "King Edward's School",
+      "lat": 52.4507,
+      "lon": -1.9237,
+      "label": "Studied at King Edward's School (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · J. R. R. Tolkien (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "education",
+      "placeQid": "Q3197003"
+    },
+    {
+      "place": "St. Philip's School",
+      "lat": 52.4722,
+      "lon": -1.9298,
+      "label": "Studied at St. Philip's School (date unknown).",
+      "evidence": "Fact",
+      "source": "Wikidata · J. R. R. Tolkien (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q892&oldid=2589042567",
+      "category": "education",
+      "placeQid": "Q7591528"
+    },
+    {
+      "place": "England",
+      "lat": 53,
+      "lon": -1,
+      "label": "Travelled to England (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · J. R. R. Tolkien",
+      "url": "https://en.wikipedia.org/w/index.php?title=J._R._R._Tolkien&oldid=1393536296",
+      "category": "travel",
+      "placeQid": "Q21"
+    }
+  ]
+}

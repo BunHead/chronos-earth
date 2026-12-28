@@ -1,0 +1,137 @@
+{
+  "stops": [
+    {
+      "year": 1869,
+      "lat": 21.6425,
+      "lon": 69.60472,
+      "place": "Porbandar",
+      "label": "Born in Porbandar.",
+      "evidence": "Fact",
+      "source": "Wikidata · Mahatma Gandhi (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "birth",
+      "placeQid": "Q6419912"
+    },
+    {
+      "year": 1877,
+      "lat": 22.29855,
+      "lon": 70.8021,
+      "place": "Mahatma Gandhi Museum",
+      "label": "Studied at Mahatma Gandhi Museum (date is the recorded end of this period).",
+      "evidence": "Fact",
+      "source": "Wikidata · Mahatma Gandhi (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "education",
+      "placeQid": "Q4722851"
+    },
+    {
+      "year": 1888,
+      "lat": 51.50722,
+      "lon": -0.1275,
+      "place": "London",
+      "label": "Lived in London.",
+      "evidence": "Fact",
+      "source": "Wikidata · Mahatma Gandhi (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "home",
+      "placeQid": "Q84"
+    },
+    {
+      "year": 1888,
+      "lat": 51.52472,
+      "lon": -0.13361,
+      "place": "University College London",
+      "label": "Studied at University College London.",
+      "evidence": "Fact",
+      "source": "Wikidata · Mahatma Gandhi (P69)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "education",
+      "placeQid": "Q193196"
+    },
+    {
+      "year": 1888,
+      "lat": 21.75678,
+      "lon": 72.14214,
+      "place": "Samaldas Arts College",
+      "label": "Studied at Samaldas Arts College.",
+      "evidence": "Fact",
+      "source": "Wikipedia · Mahatma Gandhi",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mahatma_Gandhi&oldid=1391562654",
+      "category": "education",
+      "placeQid": "Q100148173"
+    },
+    {
+      "year": 1891,
+      "lat": 22.8,
+      "lon": 83,
+      "place": "India",
+      "label": "Lived in India (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikidata · Mahatma Gandhi (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "home",
+      "placeQid": "Q668"
+    },
+    {
+      "year": 1893,
+      "lat": -29,
+      "lon": 24,
+      "place": "South Africa",
+      "label": "Lived in South Africa (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikidata · Mahatma Gandhi (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "home",
+      "placeQid": "Q258"
+    },
+    {
+      "year": 1902,
+      "lat": 22.8,
+      "lon": 83,
+      "place": "India",
+      "label": "Returned to India (the source names a broad area, so the marker is only representative).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Mahatma Gandhi",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mahatma_Gandhi&oldid=1391562654",
+      "category": "travel",
+      "placeQid": "Q668"
+    },
+    {
+      "year": 1922,
+      "lat": 18.56458,
+      "lon": 73.88965,
+      "place": "Yerawada Central Jail",
+      "label": "Detained in Yerawada Central Jail.",
+      "evidence": "Fact",
+      "source": "Wikidata · Mahatma Gandhi (P2632)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "detention",
+      "placeQid": "Q142534"
+    },
+    {
+      "year": 1942,
+      "lat": 18.5524,
+      "lon": 73.90152,
+      "place": "Aga Khan Palace",
+      "label": "Detained in Aga Khan Palace.",
+      "evidence": "Fact",
+      "source": "Wikidata · Mahatma Gandhi (P2632)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "detention",
+      "placeQid": "Q2344976"
+    },
+    {
+      "year": 1948,
+      "lat": 28.60186,
+      "lon": 77.21436,
+      "place": "Gandhi Smriti",
+      "label": "Died in Gandhi Smriti.",
+      "evidence": "Fact",
+      "source": "Wikidata · Mahatma Gandhi (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q1001&oldid=2589040895",
+      "category": "death",
+      "placeQid": "Q1381516"
+    }
+  ],
+  "additionalPlaces": []
+}

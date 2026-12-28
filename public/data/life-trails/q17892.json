@@ -1,0 +1,79 @@
+{
+  "stops": [
+    {
+      "year": -650,
+      "lat": 39.21,
+      "lon": 26.28,
+      "place": "Lesbos",
+      "label": "Born in Lesbos (sources differ on the date).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sappho (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q17892&oldid=2587015150",
+      "approximate": true,
+      "category": "birth",
+      "placeQid": "Q128087"
+    },
+    {
+      "year": -610,
+      "lat": 37.08333,
+      "lon": 15.28333,
+      "place": "Syracuse",
+      "label": "Lived in Syracuse.",
+      "evidence": "Fact",
+      "source": "Wikidata · Sappho (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q17892&oldid=2587015150",
+      "category": "home",
+      "placeQid": "Q4420718"
+    },
+    {
+      "year": -610,
+      "lat": 39.21,
+      "lon": 26.28,
+      "place": "Lesbos",
+      "label": "Lived in Lesbos (date is the recorded end of this period).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sappho (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q17892&oldid=2587015150",
+      "category": "home",
+      "placeQid": "Q128087"
+    },
+    {
+      "year": -595,
+      "lat": 39.1114,
+      "lon": 26.5621,
+      "place": "Mytilene",
+      "label": "Lived in Mytilene.",
+      "evidence": "Fact",
+      "source": "Wikidata · Sappho (P551)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q17892&oldid=2587015150",
+      "category": "home",
+      "placeQid": "Q42295059"
+    },
+    {
+      "year": -570,
+      "lat": 38.71778,
+      "lon": 20.64389,
+      "place": "Lefkada",
+      "label": "Died in Lefkada (sources differ on the date).",
+      "evidence": "Fact",
+      "source": "Wikidata · Sappho (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q17892&oldid=2587015150",
+      "approximate": true,
+      "category": "death",
+      "placeQid": "Q190138"
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Sicily",
+      "lat": 37.6,
+      "lon": 14.01667,
+      "label": "Exiled to Sicily (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Sappho",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sappho&oldid=1391336802",
+      "category": "travel",
+      "placeQid": "Q1460"
+    }
+  ]
+}

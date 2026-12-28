@@ -22,6 +22,10 @@ export type SiteCategory = 'monument' | 'settlement' | 'precursor-hypothesis';
 export interface AncientSite {
   id: string;
   name: string;
+  /** Other words the search box finds it by (e.g. "Atlantis" for the Richat). */
+  aliases?: string[];
+  /** What the search row calls it when an alias matched, so it is clear why. */
+  aliasLabel?: string;
   category: SiteCategory;
   lat: number;
   lon: number;

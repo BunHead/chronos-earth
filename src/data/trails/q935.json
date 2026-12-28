@@ -1,0 +1,144 @@
+[
+  {
+    "year": 1643,
+    "lat": 52.8092,
+    "lon": -0.6306,
+    "place": "Woolsthorpe Manor",
+    "label": "Born on 4 January by today’s calendar. England’s old calendar made it Christmas Day 1642.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+    "year": 1655,
+    "lat": 52.9156,
+    "lon": -0.6409,
+    "place": "Grantham",
+    "label": "Went to The King’s School from the age of about twelve and lodged with an apothecary, who made and sold medicines.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Early life of Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Early_life_of_Isaac_Newton",
+    "approximate": true
+  },
+  {
+    "year": 1659,
+    "lat": 52.8092,
+    "lon": -0.6306,
+    "place": "Woolsthorpe Manor",
+    "label": "Back home by October. His mother wanted him to be a farmer, but he hated it.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Early life of Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Early_life_of_Isaac_Newton"
+  },
+  {
+    "year": 1661,
+    "lat": 52.207,
+    "lon": 0.1146,
+    "place": "Trinity College, Cambridge",
+    "label": "Began his university studies in June.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+    "year": 1665,
+    "lat": 52.8092,
+    "lon": -0.6306,
+    "place": "Woolsthorpe Manor",
+    "label": "Went home when plague closed the university. Over two years he developed ideas about calculus, light and gravity.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+    "year": 1667,
+    "lat": 52.207,
+    "lon": 0.1146,
+    "place": "Trinity College, Cambridge",
+    "label": "Returned in April and became a fellow in October. He became a professor in 1669 and published his great book on motion and gravity, the Principia, in 1687.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+    "year": 1689,
+    "lat": 51.4995,
+    "lon": -0.1248,
+    "place": "Westminster",
+    "label": "Sat in Parliament as a member for Cambridge University.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+    "year": 1696,
+    "lat": 51.5081,
+    "lon": -0.0761,
+    "place": "Royal Mint, Tower of London",
+    "label": "Moved to London to run the Mint and hunted down people who made fake coins.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+    "year": 1703,
+    "lat": 51.515,
+    "lon": -0.0835,
+    "place": "Royal Society, Gresham College, London",
+    "label": "Became president of the Royal Society, which met here until 1710. He was re-elected every year for the rest of his life.",
+    "evidence": "Fact",
+    "source": "David Brewster, The Life of Sir Isaac Newton (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/53311"
+  },
+  {
+    "year": 1705,
+    "lat": 52.207,
+    "lon": 0.1146,
+    "place": "Trinity College, Cambridge",
+    "label": "Knighted by Queen Anne in April when she visited the college.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+    "year": 1721,
+    "lat": 51.007,
+    "lon": -1.366,
+    "place": "Cranbury Park, Hampshire",
+    "label": "Spent time in old age at the country home of his niece and her husband. The year is a guess, based on when they married.",
+    "evidence": "Theory",
+    "source": "Wikipedia · Cranbury Park",
+    "url": "https://en.wikipedia.org/wiki/Cranbury_Park",
+    "approximate": true
+  },
+  {
+    "year": 1725,
+    "lat": 51.5,
+    "lon": -0.19,
+    "place": "Kensington",
+    "label": "Moved here for the cleaner air after a serious lung illness in January.",
+    "evidence": "Fact",
+    "source": "David Brewster, The Life of Sir Isaac Newton (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/53311"
+  },
+  {
+    "year": 1727,
+    "lat": 51.5145,
+    "lon": -0.1088,
+    "place": "Royal Society, Crane Court, London",
+    "label": "Travelled into the city on 28 February to lead a Royal Society meeting. The journey left him very ill.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Later life of Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Later_life_of_Isaac_Newton"
+  },
+  {
+    "year": 1727,
+    "lat": 51.5,
+    "lon": -0.19,
+    "place": "Kensington",
+    "label": "Died on 31 March by today’s calendar, or 20 March by the old one, aged 84. He was buried in Westminster Abbey.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Later life of Isaac Newton",
+    "url": "https://en.wikipedia.org/wiki/Later_life_of_Isaac_Newton"
+  }
+]

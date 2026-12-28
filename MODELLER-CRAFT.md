@@ -121,7 +121,11 @@ letter — every rule here was paid for with a real failure.
   the two are Draco-packed separately and a shared edge cracks. Keep the
   invisible outer band, since it sets the footprint and so the scale.
 - **From the air, true height reads as flat.** A 5 km city needs heights drawn
-  larger than life to look built; keep the plan to scale, and say so in the panel.
+  larger than life to look built, and say so in the panel.
+- **A landform-sized model draws over the terrain** (the globe does not depth-test
+  models against it), so fit it to the REAL ridges and give it the real basin's
+  water level (`sinkM`); draped polygons (rivers) then meet it at the same height.
+  Allow for the Earth's curve: 11 m at 12 km, 25 m at 18 km.
 
 ## Ruin philosophy (the Captain's law: aged, not blown up)
 

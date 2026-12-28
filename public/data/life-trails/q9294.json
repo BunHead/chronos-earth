@@ -1,0 +1,47 @@
+{
+  "stops": [
+    {
+      "year": 1332,
+      "lat": 36.80083,
+      "lon": 10.18,
+      "place": "Tunis",
+      "label": "Born in Tunis.",
+      "evidence": "Fact",
+      "source": "Wikidata · Ibn Khaldun (P19)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q9294&oldid=2588685422",
+      "category": "birth",
+      "placeQid": "Q3572"
+    },
+    {
+      "year": 1406,
+      "lat": 30.04444,
+      "lon": 31.23583,
+      "place": "Cairo",
+      "label": "Died in Cairo.",
+      "evidence": "Fact",
+      "source": "Wikidata · Ibn Khaldun (P20)",
+      "url": "https://www.wikidata.org/w/index.php?title=Q9294&oldid=2588685422",
+      "category": "death",
+      "placeQid": "Q85",
+      "additionalSources": [
+        {
+          "source": "Wikipedia · Ibn Khaldun",
+          "url": "https://en.wikipedia.org/w/index.php?title=Ibn_Khaldun&oldid=1390960995"
+        }
+      ]
+    }
+  ],
+  "additionalPlaces": [
+    {
+      "place": "Egypt",
+      "lat": 27,
+      "lon": 29,
+      "label": "Lived in Egypt (the source names a broad area, so the marker is only representative; date unknown).",
+      "evidence": "Theory",
+      "source": "Wikipedia · Ibn Khaldun",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ibn_Khaldun&oldid=1390960995",
+      "category": "home",
+      "placeQid": "Q79"
+    }
+  ]
+}

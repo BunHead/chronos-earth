@@ -1,0 +1,175 @@
+[
+  {
+    "year": 1564,
+    "lat": 52.1939,
+    "lon": -1.708,
+    "place": "Stratford-upon-Avon",
+    "label": "Born in this market town and baptised on 26 April. His birthday is traditionally kept on 23 April, but the real date is unknown. The marker shows the house known as his birthplace.",
+    "evidence": "Fact",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  },
+  {
+    "year": 1571,
+    "lat": 52.19,
+    "lon": -1.7075,
+    "place": "King’s New School, Stratford-upon-Avon",
+    "label": "Probably started at the free grammar school. No attendance records survive, so both the school and the year are likely guesses.",
+    "evidence": "Theory",
+    "source": "Sidney Lee, A Life of William Shakespeare (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/23464",
+    "approximate": true
+  },
+  {
+    "year": 1582,
+    "lat": 52.1911,
+    "lon": -2.2206,
+    "place": "Worcester",
+    "label": "The church court here issued a licence on 27 November for him to marry Anne Hathaway. No record shows that he came in person.",
+    "evidence": "Theory",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  },
+  {
+    "year": 1585,
+    "lat": 52.1865,
+    "lon": -1.7074,
+    "place": "Holy Trinity Church, Stratford-upon-Avon",
+    "label": "His twins, Hamnet and Judith, were baptised on 2 February. After this he almost vanishes from the records for seven years.",
+    "evidence": "Fact",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  },
+  {
+    "year": 1592,
+    "lat": 51.513,
+    "lon": -0.092,
+    "place": "London",
+    "label": "A rival playwright, Robert Greene, mocked him in print. It is the first surviving mention of his work in the theatre.",
+    "evidence": "Fact",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  },
+  {
+    "year": 1594,
+    "lat": 51.5246,
+    "lon": -0.08,
+    "place": "The Theatre, Shoreditch",
+    "label": "His company, the Lord Chamberlain’s Men, performed his plays at this London playhouse from about this year.",
+    "evidence": "Fact",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare",
+    "approximate": true
+  },
+  {
+    "year": 1594,
+    "lat": 51.4822,
+    "lon": -0.0067,
+    "place": "Greenwich Palace",
+    "label": "Acted before Queen Elizabeth I at Christmas with Richard Burbage and William Kemp.",
+    "evidence": "Fact",
+    "source": "Sidney Lee, A Life of William Shakespeare (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/23464"
+  },
+  {
+    "year": 1596,
+    "lat": 51.5148,
+    "lon": -0.0818,
+    "place": "St Helen’s, Bishopsgate, London",
+    "label": "Lived in this parish. His son Hamnet was buried on 11 August, aged 11.",
+    "evidence": "Fact",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  },
+  {
+    "year": 1597,
+    "lat": 52.1907,
+    "lon": -1.7076,
+    "place": "New Place, Stratford-upon-Avon",
+    "label": "Bought the second-largest house in his home town.",
+    "evidence": "Fact",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  },
+  {
+    "year": 1599,
+    "lat": 51.5067,
+    "lon": -0.0947,
+    "place": "Globe Theatre, Southwark",
+    "label": "His company opened its own playhouse beside the Thames. Julius Caesar was one of the first plays shown.",
+    "evidence": "Fact",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  },
+  {
+    "year": 1603,
+    "lat": 51.078,
+    "lon": -1.8596,
+    "place": "Wilton House, Wiltshire",
+    "label": "While plague closed the London theatres, his company performed here for King James I on 2 December. The payment record does not say which actors came.",
+    "evidence": "Theory",
+    "source": "Sidney Lee, A Life of William Shakespeare (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/23464"
+  },
+  {
+    "year": 1604,
+    "lat": 51.5174,
+    "lon": -0.0945,
+    "place": "Silver Street, London",
+    "label": "Rented rooms from Christopher Mountjoy, a maker of wigs and headdresses.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Bellott v Mountjoy",
+    "url": "https://en.wikipedia.org/wiki/Bellott_v_Mountjoy"
+  },
+  {
+    "year": 1608,
+    "lat": 51.5128,
+    "lon": -0.1025,
+    "place": "Blackfriars Theatre, London",
+    "label": "Became part-owner of an indoor theatre, where his company could perform in winter.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Blackfriars Theatre",
+    "url": "https://en.wikipedia.org/wiki/Blackfriars_Theatre"
+  },
+  {
+    "year": 1611,
+    "lat": 52.1907,
+    "lon": -1.7076,
+    "place": "New Place, Stratford-upon-Avon",
+    "label": "Probably settled back in Stratford around this time, though he still visited London.",
+    "evidence": "Theory",
+    "source": "Sidney Lee, A Life of William Shakespeare (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/23464",
+    "approximate": true
+  },
+  {
+    "year": 1612,
+    "lat": 51.4995,
+    "lon": -0.1248,
+    "place": "Westminster",
+    "label": "Gave evidence in a court case about his former landlord’s promise of a marriage payment.",
+    "evidence": "Fact",
+    "source": "Wikipedia · Bellott v Mountjoy",
+    "url": "https://en.wikipedia.org/wiki/Bellott_v_Mountjoy"
+  },
+  {
+    "year": 1613,
+    "lat": 51.513,
+    "lon": -0.102,
+    "place": "Blackfriars Gatehouse, London",
+    "label": "Bought a house near the Blackfriars Theatre in March. It was his last known property purchase.",
+    "evidence": "Fact",
+    "source": "Sidney Lee, A Life of William Shakespeare (Project Gutenberg)",
+    "url": "https://www.gutenberg.org/ebooks/23464"
+  },
+  {
+    "year": 1616,
+    "lat": 52.1907,
+    "lon": -1.7076,
+    "place": "New Place, Stratford-upon-Avon",
+    "label": "Died on 23 April, aged 52. He was buried two days later in Holy Trinity Church.",
+    "evidence": "Fact",
+    "source": "Wikipedia · William Shakespeare",
+    "url": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  }
+]

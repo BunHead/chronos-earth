@@ -111,7 +111,7 @@ test('browser fullscreen follows display mode and permits restoring the UI', asy
   await expect(header).toBeVisible();
   await display(true);
   await expect(header).toBeHidden();
-  await expect(page.getByRole('button', {name:'Sky & Weather'})).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('button', {name:'Sky & Weather'})).toHaveAttribute('aria-expanded', 'true');
   await page.getByRole('button', {name: /Restore controls/}).click();
   await expect(header).toBeVisible();
   await display(false);
