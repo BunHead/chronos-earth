@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1798,"lat":-32.25222,"lon":24.54056,"place":"Graaff-Reinet","label":"Born in Graaff-Reinet.","evidence":"Fact","source":"Wikidata · Andries Wilhelmus Jacobus Pretorius (P19)","url":"https://www.wikidata.org/w/index.php?title=Q440155&oldid=2575567111","category":"birth","placeQid":"Q1004667"},
+{"year":1838,"lat":-28.10528,"lon":30.54167,"place":"Battle of Blood River","label":"Recorded as taking part in Battle of Blood River.","evidence":"Fact","source":"Wikipedia · Andries Pretorius","url":"https://en.wikipedia.org/w/index.php?title=Andries_Pretorius&oldid=1370673335","category":"battle","placeQid":"Q1392699"},
+{"year":1853,"lat":-25.85972,"lon":27.53389,"place":"Magaliesberg","label":"Died in Magaliesberg.","evidence":"Fact","source":"Wikidata · Andries Wilhelmus Jacobus Pretorius (P20)","url":"https://www.wikidata.org/w/index.php?title=Q440155&oldid=2575567111","category":"death","placeQid":"Q1818961"}
+],"additionalPlaces":[
+{"place":"Makhanda","lat":-33.3,"lon":26.53333,"label":"Travelled to Makhanda (date unknown).","evidence":"Fact","source":"Wikipedia · Andries Pretorius","url":"https://en.wikipedia.org/w/index.php?title=Andries_Pretorius&oldid=1370673335","category":"travel","placeQid":"Q951161"}
+]}

@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1921,"lat":55.75056,"lon":37.6175,"place":"Moscow","label":"Born in Moscow.","evidence":"Fact","source":"Wikidata · Andrei Sakharov (P19)","url":"https://www.wikidata.org/w/index.php?title=Q997&oldid=2588581111","category":"birth","placeQid":"Q649"},
+{"year":1938,"lat":55.7,"lon":37.52944,"place":"MSU Faculty of Physics","label":"Studied at MSU Faculty of Physics.","evidence":"Fact","source":"Wikidata · Andrei Sakharov (P69)","url":"https://www.wikidata.org/w/index.php?title=Q997&oldid=2588581111","category":"education","placeQid":"Q2367144"},
+{"year":1942,"lat":54.31667,"lon":48.36667,"place":"Ulyanovsk","label":"Travelled to Ulyanovsk.","evidence":"Fact","source":"Wikipedia · Andrei Sakharov","url":"https://en.wikipedia.org/w/index.php?title=Andrei_Sakharov&oldid=1392554531","category":"travel","placeQid":"Q5627"},
+{"year":1947,"lat":55.69778,"lon":37.56528,"place":"Lebedev Physical Institute","label":"Place of work: Lebedev Physical Institute (employer location; personal presence there is not separately confirmed).","evidence":"Theory","source":"Wikidata · Andrei Sakharov (P108)","url":"https://www.wikidata.org/w/index.php?title=Q997&oldid=2588581111","category":"work","placeQid":"Q1810862"},
+{"year":1988,"lat":40.38333,"lon":44.95,"place":"Armenia","label":"Visited Armenia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Andrei Sakharov","url":"https://en.wikipedia.org/w/index.php?title=Andrei_Sakharov&oldid=1392554531","category":"travel","placeQid":"Q399"},
+{"year":1989,"lat":55.75056,"lon":37.6175,"place":"Moscow","label":"Died in Moscow.","evidence":"Fact","source":"Wikidata · Andrei Sakharov (P20)","url":"https://www.wikidata.org/w/index.php?title=Q997&oldid=2588581111","category":"death","placeQid":"Q649"}
+],"additionalPlaces":[
+{"place":"Vilnius","lat":54.68722,"lon":25.28,"label":"Travelled to Vilnius (date unknown).","evidence":"Fact","source":"Wikipedia · Andrei Sakharov","url":"https://en.wikipedia.org/w/index.php?title=Andrei_Sakharov&oldid=1392554531","category":"travel","placeQid":"Q216"}
+]}

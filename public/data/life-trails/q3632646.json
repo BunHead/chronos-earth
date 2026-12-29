@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1730,"lat":18.52111,"lon":73.85528,"place":"Pune","label":"Born in Pune.","evidence":"Fact","source":"Wikidata · Sadashivrao Bhau (P19)","url":"https://www.wikidata.org/w/index.php?title=Q3632646&oldid=2585889839","category":"birth","placeQid":"Q1538"},
+{"year":1761,"lat":29.39,"lon":76.97,"place":"Third Battle of Panipat","label":"Recorded as taking part in Third Battle of Panipat.","evidence":"Fact","source":"Wikipedia · Sadashivrao Bhau","url":"https://en.wikipedia.org/w/index.php?title=Sadashivrao_Bhau&oldid=1391071407","category":"battle","placeQid":"Q1259218"},
+{"year":1761,"lat":29.3875,"lon":76.97,"place":"Panipat","label":"Died in Panipat.","evidence":"Fact","source":"Wikidata · Sadashivrao Bhau (P20)","url":"https://www.wikidata.org/w/index.php?title=Q3632646&oldid=2585889839","category":"death","placeQid":"Q139706"}
+],"additionalPlaces":[]}

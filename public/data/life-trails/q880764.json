@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1823,"lat":-33.4375,"lon":-70.65,"place":"Santiago","label":"Born in Santiago.","evidence":"Fact","source":"Wikidata · Manuel Baquedano (P19)","url":"https://www.wikidata.org/w/index.php?title=Q880764&oldid=2559411820","category":"birth","placeQid":"Q2887"},
+{"year":1880,"lat":-18.00025,"lon":-70.29423,"place":"Battle of Tacna","label":"Recorded as taking part in Battle of Tacna.","evidence":"Fact","source":"Wikipedia · Manuel Baquedano","url":"https://en.wikipedia.org/w/index.php?title=Manuel_Baquedano&oldid=1392554469","category":"battle","placeQid":"Q18014904"},
+{"year":1881,"lat":-33.04611,"lon":-71.61972,"place":"Valparaíso","label":"Travelled to Valparaíso.","evidence":"Fact","source":"Wikipedia · Manuel Baquedano","url":"https://en.wikipedia.org/w/index.php?title=Manuel_Baquedano&oldid=1392554469","category":"travel","placeQid":"Q33986"},
+{"year":1897,"lat":-33.4375,"lon":-70.65,"place":"Santiago","label":"Died in Santiago.","evidence":"Fact","source":"Wikidata · Manuel Baquedano (P20)","url":"https://www.wikidata.org/w/index.php?title=Q880764&oldid=2559411820","category":"death","placeQid":"Q2887"}
+],"additionalPlaces":[]}

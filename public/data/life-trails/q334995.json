@@ -1,0 +1,5 @@
+{"stops":[
+{"year":573,"lat":21.4225,"lon":39.82611,"place":"Mecca","label":"Born in Mecca.","evidence":"Fact","source":"Wikidata · Amr ibn Hisham (P19)","url":"https://www.wikidata.org/w/index.php?title=Q334995&oldid=2567340318","category":"birth","placeQid":"Q5806"},
+{"year":624,"lat":23.73333,"lon":38.76667,"place":"Battle of Badr","label":"Recorded as taking part in Battle of Badr.","evidence":"Fact","source":"Wikidata · Amr ibn Hisham (P607)","url":"https://www.wikidata.org/w/index.php?title=Q334995&oldid=2567340318","category":"battle","placeQid":"Q486124"},
+{"year":624,"lat":23.91696,"lon":38.93313,"place":"Badr, Medina Province","label":"Died in Badr, Medina Province.","evidence":"Fact","source":"Wikidata · Amr ibn Hisham (P20)","url":"https://www.wikidata.org/w/index.php?title=Q334995&oldid=2567340318","category":"death","placeQid":"Q97291232"}
+],"additionalPlaces":[]}

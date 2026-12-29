@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1901,"lat":35.67739,"lon":139.72858,"place":"Akasaka Estate","label":"Born in Akasaka Estate.","evidence":"Fact","source":"Wikidata · Hirohito (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34479&oldid=2588343216","category":"birth","placeQid":"Q11635414"},
+{"year":1923,"lat":24,"lon":121,"place":"Taiwan","label":"Visited Taiwan (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Hirohito","url":"https://en.wikipedia.org/w/index.php?title=Hirohito&oldid=1393184675","category":"travel","placeQid":"Q865"},
+{"year":1947,"lat":34.38525,"lon":132.45531,"place":"Hiroshima","label":"Visited Hiroshima.","evidence":"Fact","source":"Wikipedia · Hirohito","url":"https://en.wikipedia.org/w/index.php?title=Hirohito&oldid=1393184675","category":"travel","placeQid":"Q34664"},
+{"year":1989,"lat":35.68619,"lon":139.74857,"place":"Fukiage Gyoen","label":"Died in Fukiage Gyoen.","evidence":"Fact","source":"Wikidata · Hirohito (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34479&oldid=2588343216","category":"death","placeQid":"Q11288366"}
+],"additionalPlaces":[
+{"place":"Gakushūin","lat":35.71889,"lon":139.71111,"label":"Studied at Gakushūin (date unknown).","evidence":"Fact","source":"Wikidata · Hirohito (P69)","url":"https://www.wikidata.org/w/index.php?title=Q34479&oldid=2588343216","category":"education","placeQid":"Q1061900"},
+{"place":"Edinburgh","lat":55.95333,"lon":-3.18917,"label":"Visited Edinburgh (date unknown).","evidence":"Fact","source":"Wikipedia · Hirohito","url":"https://en.wikipedia.org/w/index.php?title=Hirohito&oldid=1393184675","category":"travel","placeQid":"Q23436"},
+{"place":"Arlington National Cemetery","lat":38.87809,"lon":-77.06877,"label":"Visited Arlington National Cemetery (date unknown).","evidence":"Fact","source":"Wikipedia · Hirohito","url":"https://en.wikipedia.org/w/index.php?title=Hirohito&oldid=1393184675","category":"travel","placeQid":"Q216344"}
+]}

@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1856,"lat":50.50389,"lon":2.45139,"place":"Cauchy-à-la-Tour","label":"Born in Cauchy-à-la-Tour.","evidence":"Fact","source":"Wikidata · Philippe Pétain (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5721&oldid=2586793667","category":"birth","placeQid":"Q368688"},
+{"year":1875,"lat":41.89306,"lon":12.48278,"place":"Dominican Order","label":"Travelled to Dominican Order (marker uses the location of Rome).","evidence":"Fact","source":"Wikipedia · Philippe Pétain","url":"https://en.wikipedia.org/w/index.php?title=Philippe_P%C3%A9tain&oldid=1393416263","category":"travel","placeQid":"Q131479"},
+{"year":1916,"lat":49.20806,"lon":5.42194,"place":"Battle of Verdun","label":"Recorded as taking part in Battle of Verdun.","evidence":"Fact","source":"Wikidata · Philippe Pétain (P607)","url":"https://www.wikidata.org/w/index.php?title=Q5721&oldid=2586793667","category":"battle","placeQid":"Q130847"},
+{"year":1951,"lat":46.72292,"lon":-2.35108,"place":"Port-Joinville","label":"Died in Port-Joinville.","evidence":"Fact","source":"Wikidata · Philippe Pétain (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5721&oldid=2586793667","category":"death","placeQid":"Q1689267"}
+],"additionalPlaces":[
+{"place":"École Spéciale Militaire de Saint-Cyr","lat":47.9453,"lon":-2.1522,"label":"Studied at École Spéciale Militaire de Saint-Cyr (date unknown).","evidence":"Fact","source":"Wikidata · Philippe Pétain (P69)","url":"https://www.wikidata.org/w/index.php?title=Q5721&oldid=2586793667","category":"education","placeQid":"Q1132066"},
+{"place":"Vichy","lat":46.12694,"lon":3.42583,"label":"Place of work: Vichy (date unknown).","evidence":"Fact","source":"Wikidata · Philippe Pétain (P937)","url":"https://www.wikidata.org/w/index.php?title=Q5721&oldid=2586793667","category":"work","placeQid":"Q93351"},
+{"place":"Paris","lat":48.85667,"lon":2.35222,"label":"Travelled to Paris (date unknown).","evidence":"Fact","source":"Wikipedia · Philippe Pétain","url":"https://en.wikipedia.org/w/index.php?title=Philippe_P%C3%A9tain&oldid=1393416263","category":"travel","placeQid":"Q90"}
+]}

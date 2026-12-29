@@ -1,0 +1,8 @@
+{"stops":[
+{"year":-524,"lat":37.98417,"lon":23.72806,"place":"Athens","label":"Born in Athens.","evidence":"Fact","source":"Wikidata · Themistocles (P19)","url":"https://www.wikidata.org/w/index.php?title=Q179552&oldid=2588784979","category":"birth","placeQid":"Q1524"},
+{"year":-498,"lat":39,"lon":34,"place":"Asia Minor","label":"Travelled to Asia Minor (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Themistocles","url":"https://en.wikipedia.org/w/index.php?title=Themistocles&oldid=1383594196","category":"travel","placeQid":"Q12824780"},
+{"year":-480,"lat":37.95139,"lon":23.56667,"place":"Battle of Salamis","label":"Recorded as taking part in Battle of Salamis.","evidence":"Fact","source":"Wikipedia · Themistocles","url":"https://en.wikipedia.org/w/index.php?title=Themistocles&oldid=1383594196","category":"battle","placeQid":"Q178850"},
+{"year":-459,"lat":37.85269,"lon":27.5271,"place":"Magnesia on the Maeander","label":"Died in Magnesia on the Maeander.","evidence":"Fact","source":"Wikidata · Themistocles (P20)","url":"https://www.wikidata.org/w/index.php?title=Q179552&oldid=2588784979","category":"death","placeQid":"Q1432674"}
+],"additionalPlaces":[
+{"place":"Cape Artemisio","lat":39.03806,"lon":23.31778,"label":"Travelled to Cape Artemisio (date unknown).","evidence":"Fact","source":"Wikipedia · Themistocles","url":"https://en.wikipedia.org/w/index.php?title=Themistocles&oldid=1383594196","category":"travel","placeQid":"Q25105448"}
+]}

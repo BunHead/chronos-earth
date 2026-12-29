@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1852,"lat":42.76889,"lon":2.87389,"place":"Rivesaltes","label":"Born in Rivesaltes.","evidence":"Fact","source":"Wikidata · Joseph Joffre (P19)","url":"https://www.wikidata.org/w/index.php?title=Q207958&oldid=2585187739","category":"birth","placeQid":"Q689466"},
+{"year":1870,"lat":48.7125,"lon":2.21,"place":"École polytechnique","label":"Travelled to École polytechnique.","evidence":"Fact","source":"Wikipedia · Joseph Joffre","url":"https://en.wikipedia.org/w/index.php?title=Joseph_Joffre&oldid=1389036134","category":"travel","placeQid":"Q273626"},
+{"year":1914,"lat":49.01667,"lon":3.38333,"place":"First Battle of the Marne","label":"Recorded as taking part in First Battle of the Marne.","evidence":"Fact","source":"Wikidata · Joseph Joffre (P607)","url":"https://www.wikidata.org/w/index.php?title=Q207958&oldid=2585187739","category":"battle","placeQid":"Q190712"},
+{"year":1931,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Joseph Joffre (P20)","url":"https://www.wikidata.org/w/index.php?title=Q207958&oldid=2585187739","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

@@ -1,0 +1,4 @@
+{"stops":[
+{"year":1820,"lat":45.07917,"lon":7.67611,"place":"Turin","label":"Born in Turin.","evidence":"Fact","source":"Wikidata · Victor Emmanuel II of Italy (P19)","url":"https://www.wikidata.org/w/index.php?title=Q168691&oldid=2587230063","category":"birth","placeQid":"Q495"},
+{"year":1878,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Died in Rome.","evidence":"Fact","source":"Wikidata · Victor Emmanuel II of Italy (P20)","url":"https://www.wikidata.org/w/index.php?title=Q168691&oldid=2587230063","category":"death","placeQid":"Q220"}
+],"additionalPlaces":[]}

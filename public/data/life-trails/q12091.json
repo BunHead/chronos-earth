@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1828,"lat":46.2,"lon":6.15,"place":"Geneva","label":"Born in Geneva.","evidence":"Fact","source":"Wikidata · Henry Dunant (P19)","url":"https://www.wikidata.org/w/index.php?title=Q12091&oldid=2588688610","category":"birth","placeQid":"Q71"},
+{"year":1853,"lat":28,"lon":1,"place":"Algeria","label":"Visited Algeria (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Henry Dunant","url":"https://en.wikipedia.org/w/index.php?title=Henry_Dunant&oldid=1382892762","category":"travel","placeQid":"Q262"},
+{"year":1859,"lat":45.37236,"lon":10.56648,"place":"Solferino","label":"Travelled to Solferino.","evidence":"Fact","source":"Wikipedia · Henry Dunant","url":"https://en.wikipedia.org/w/index.php?title=Henry_Dunant&oldid=1382892762","category":"travel","placeQid":"Q42788"},
+{"year":1867,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Lived in Paris.","evidence":"Fact","source":"Wikidata · Henry Dunant (P551)","url":"https://www.wikidata.org/w/index.php?title=Q12091&oldid=2588688610","category":"home","placeQid":"Q90"},
+{"year":1876,"lat":48.7775,"lon":9.18,"place":"Stuttgart","label":"Lived in Stuttgart.","evidence":"Fact","source":"Wikidata · Henry Dunant (P551)","url":"https://www.wikidata.org/w/index.php?title=Q12091&oldid=2588688610","category":"home","placeQid":"Q1022"},
+{"year":1910,"lat":47.44111,"lon":9.53111,"place":"Heiden","label":"Died in Heiden.","evidence":"Fact","source":"Wikidata · Henry Dunant (P20)","url":"https://www.wikidata.org/w/index.php?title=Q12091&oldid=2588688610","category":"death","placeQid":"Q68315"}
+],"additionalPlaces":[
+{"place":"Culoz","lat":45.84861,"lon":5.78167,"label":"Lived in Culoz (date unknown).","evidence":"Fact","source":"Wikidata · Henry Dunant (P551)","url":"https://www.wikidata.org/w/index.php?title=Q12091&oldid=2588688610","category":"home","placeQid":"Q243597"}
+]}

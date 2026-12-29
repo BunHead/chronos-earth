@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1750,"lat":41.7225,"lon":44.7925,"place":"Tbilisi","label":"Born in Tbilisi.","evidence":"Fact","source":"Wikidata · Murad Bey (P19)","url":"https://www.wikidata.org/w/index.php?title=Q715652&oldid=2557348291","category":"birth","placeQid":"Q994"},
+{"year":1798,"lat":30.08333,"lon":31.2,"place":"Battle of the Pyramids","label":"Recorded as taking part in Battle of the Pyramids.","evidence":"Fact","source":"Wikipedia · Murad Bey","url":"https://en.wikipedia.org/w/index.php?title=Murad_Bey&oldid=1381559653","category":"battle","placeQid":"Q332543"},
+{"year":1801,"lat":29.06667,"lon":31.08333,"place":"Beni Suef","label":"Died in Beni Suef.","evidence":"Fact","source":"Wikidata · Murad Bey (P20)","url":"https://www.wikidata.org/w/index.php?title=Q715652&oldid=2557348291","category":"death","placeQid":"Q394080"}
+],"additionalPlaces":[
+{"place":"Cairo","lat":30.04444,"lon":31.23583,"label":"Fled to Cairo (date unknown).","evidence":"Fact","source":"Wikipedia · Murad Bey","url":"https://en.wikipedia.org/w/index.php?title=Murad_Bey&oldid=1381559653","category":"travel","placeQid":"Q85"}
+]}

@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1793,"lat":36.535,"lon":-6.2975,"place":"Cádiz","label":"Born in Cádiz.","evidence":"Fact","source":"Wikidata · José María Barreiro Manjón (P19)","url":"https://www.wikidata.org/w/index.php?title=Q3186437&oldid=2531087921","category":"birth","placeQid":"Q15682"},
+{"year":1819,"lat":5.45,"lon":-73.4292,"place":"Battle of Boyacá","label":"Recorded as taking part in Battle of Boyacá.","evidence":"Fact","source":"Wikipedia · José María Barreiro Manjón","url":"https://en.wikipedia.org/w/index.php?title=Jos%C3%A9_Mar%C3%ADa_Barreiro_Manj%C3%B3n&oldid=1392959096","category":"battle","placeQid":"Q1150410"},
+{"year":1819,"lat":4.60971,"lon":-74.08175,"place":"Bogotá","label":"Died in Bogotá.","evidence":"Fact","source":"Wikidata · José María Barreiro Manjón (P20)","url":"https://www.wikidata.org/w/index.php?title=Q3186437&oldid=2531087921","category":"death","placeQid":"Q2841"}
+],"additionalPlaces":[
+{"place":"Tunja","lat":5.54028,"lon":-73.36139,"label":"Travelled to Tunja (date unknown).","evidence":"Fact","source":"Wikipedia · José María Barreiro Manjón","url":"https://en.wikipedia.org/w/index.php?title=Jos%C3%A9_Mar%C3%ADa_Barreiro_Manj%C3%B3n&oldid=1392959096","category":"travel","placeQid":"Q236744"}
+]}

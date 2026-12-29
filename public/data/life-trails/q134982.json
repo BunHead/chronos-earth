@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1863,"lat":53.47944,"lon":-2.24528,"place":"Manchester","label":"Born in Manchester (sources differ on the date).","evidence":"Fact","source":"Wikidata · David Lloyd George (P19)","url":"https://www.wikidata.org/w/index.php?title=Q134982&oldid=2583925377","approximate":true,"category":"birth","placeQid":"Q18125"},
+{"year":1936,"lat":51,"lon":10,"place":"Germany","label":"Visited Germany (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · David Lloyd George","url":"https://en.wikipedia.org/w/index.php?title=David_Lloyd_George&oldid=1392245794","category":"travel","placeQid":"Q183"},
+{"year":1945,"lat":52.92217,"lon":-4.27133,"place":"Llanystumdwy","label":"Died in Llanystumdwy.","evidence":"Fact","source":"Wikidata · David Lloyd George (P20)","url":"https://www.wikidata.org/w/index.php?title=Q134982&oldid=2583925377","category":"death","placeQid":"Q1866857"}
+],"additionalPlaces":[
+{"place":"University of Edinburgh","lat":55.94739,"lon":-3.18719,"label":"Place of work: University of Edinburgh (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · David Lloyd George (P108)","url":"https://www.wikidata.org/w/index.php?title=Q134982&oldid=2583925377","category":"work","placeQid":"Q160302"},
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Place of work: London (date unknown).","evidence":"Fact","source":"Wikidata · David Lloyd George (P937)","url":"https://www.wikidata.org/w/index.php?title=Q134982&oldid=2583925377","category":"work","placeQid":"Q84"}
+]}

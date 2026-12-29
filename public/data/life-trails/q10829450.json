@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1913,"lat":15.1725,"lon":108.83278,"place":"Tịnh Châu","label":"Born in Tịnh Châu.","evidence":"Fact","source":"Wikidata · Trần Quý Hai (P19)","url":"https://www.wikidata.org/w/index.php?title=Q10829450&oldid=2575835073","category":"birth","placeQid":"Q10831661"},
+{"year":1968,"lat":16.65389,"lon":106.72417,"place":"Battle of Khe Sanh","label":"Recorded as taking part in Battle of Khe Sanh.","evidence":"Fact","source":"Wikipedia · Trần Quý Hai","url":"https://en.wikipedia.org/w/index.php?title=Tr%E1%BA%A7n_Qu%C3%BD_Hai&oldid=1350845590","category":"battle","placeQid":"Q247253"},
+{"year":1985,"lat":16,"lon":108,"place":"Vietnam","label":"Died in Vietnam (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Trần Quý Hai","url":"https://en.wikipedia.org/w/index.php?title=Tr%E1%BA%A7n_Qu%C3%BD_Hai&oldid=1350845590","category":"death","placeQid":"Q881"}
+],"additionalPlaces":[]}

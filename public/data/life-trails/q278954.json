@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1550,"lat":36.77889,"lon":-6.35389,"place":"Sanlúcar de Barrameda","label":"Born in Sanlúcar de Barrameda.","evidence":"Fact","source":"Wikidata · Alonso Pérez de Guzmán, 7th Duke of Medina Sidonia (P19)","url":"https://www.wikidata.org/w/index.php?title=Q278954&oldid=2578861495","category":"birth","placeQid":"Q210887"},
+{"year":1588,"lat":50.98639,"lon":2.1275,"place":"Battle of Gravelines","label":"Recorded as taking part in Battle of Gravelines (marker uses the location of Gravelines).","evidence":"Fact","source":"Wikidata · Alonso Pérez de Guzmán, 7th Duke of Medina Sidonia (P607)","url":"https://www.wikidata.org/w/index.php?title=Q278954&oldid=2578861495","category":"battle","placeQid":"Q2400227"},
+{"year":1619,"lat":36.77889,"lon":-6.35389,"place":"Sanlúcar de Barrameda","label":"Died in Sanlúcar de Barrameda.","evidence":"Fact","source":"Wikidata · Alonso Pérez de Guzmán, 7th Duke of Medina Sidonia (P20)","url":"https://www.wikidata.org/w/index.php?title=Q278954&oldid=2578861495","category":"death","placeQid":"Q210887"}
+],"additionalPlaces":[
+{"place":"Spanish Armada","lat":50.16667,"lon":-4.26167,"label":"Recorded as taking part in Spanish Armada (date unknown).","evidence":"Fact","source":"Wikipedia · Alonso de Guzmán y Sotomayor, 7th Duke of Medina Sidonia","url":"https://en.wikipedia.org/w/index.php?title=Alonso_de_Guzm%C3%A1n_y_Sotomayor%2C_7th_Duke_of_Medina_Sidonia&oldid=1383486228","category":"battle","placeQid":"Q179684"}
+]}

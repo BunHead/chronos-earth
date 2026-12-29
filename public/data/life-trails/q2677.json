@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1859,"lat":52.5172,"lon":13.3969,"place":"Kronprinzenpalais","label":"Born in Kronprinzenpalais (Wikidata records more than one possible place).","evidence":"Theory","source":"Wikidata · Wilhelm II (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2677&oldid=2585335912","category":"birth","placeQid":"Q530930"},
+{"year":1863,"lat":53,"lon":-1,"place":"England","label":"Travelled to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Wilhelm II","url":"https://en.wikipedia.org/w/index.php?title=Wilhelm_II&oldid=1390735659","category":"travel","placeQid":"Q21"},
+{"year":1941,"lat":52.03139,"lon":5.33861,"place":"Huis Doorn","label":"Died in Huis Doorn.","evidence":"Fact","source":"Wikidata · Wilhelm II (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2677&oldid=2585335912","category":"death","placeQid":"Q559460"}
+],"additionalPlaces":[
+{"place":"University of Bonn","lat":50.73389,"lon":7.10222,"label":"Studied at University of Bonn (date unknown).","evidence":"Fact","source":"Wikidata · Wilhelm II (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2677&oldid=2585335912","category":"education","placeQid":"Q152171"},
+{"place":"Friedrichsgymnasium Kassel","lat":51.31,"lon":9.48833,"label":"Studied at Friedrichsgymnasium Kassel (date unknown).","evidence":"Fact","source":"Wikidata · Wilhelm II (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2677&oldid=2585335912","category":"education","placeQid":"Q1464247"},
+{"place":"Netherlands","lat":52.31667,"lon":5.55,"label":"Recorded event: exile (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Wilhelm II (P793)","url":"https://www.wikidata.org/w/index.php?title=Q2677&oldid=2585335912","category":"event","placeQid":"Q55"},
+{"place":"Amerongen Castle","lat":51.99528,"lon":5.45833,"label":"Settled in Amerongen Castle (date unknown).","evidence":"Fact","source":"Wikipedia · Wilhelm II","url":"https://en.wikipedia.org/w/index.php?title=Wilhelm_II&oldid=1390735659","category":"home","placeQid":"Q572269"}
+]}

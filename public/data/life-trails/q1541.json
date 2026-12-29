@@ -1,0 +1,10 @@
+{"stops":[
+{"year":-106,"lat":41.64705,"lon":13.61155,"place":"Arpino","label":"Born in Arpino.","evidence":"Fact","source":"Wikidata · Cicero (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1541&oldid=2578899029","category":"birth","placeQid":"Q116440"},
+{"year":-79,"lat":38.5,"lon":23,"place":"Greece","label":"Travelled to Greece (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Cicero","url":"https://en.wikipedia.org/w/index.php?title=Cicero&oldid=1393588654","category":"travel","placeQid":"Q41"},
+{"year":-58,"lat":40.64028,"lon":22.93556,"place":"Thessaloniki","label":"Travelled to Thessaloniki.","evidence":"Fact","source":"Wikipedia · Cicero","url":"https://en.wikipedia.org/w/index.php?title=Cicero&oldid=1393588654","category":"travel","placeQid":"Q17151"},
+{"year":-57,"lat":42.5,"lon":12.5,"place":"Italy","label":"Returned to Italy (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Cicero","url":"https://en.wikipedia.org/w/index.php?title=Cicero&oldid=1393588654","category":"travel","placeQid":"Q38"},
+{"year":-49,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Travelled to Rome.","evidence":"Fact","source":"Wikipedia · Cicero","url":"https://en.wikipedia.org/w/index.php?title=Cicero&oldid=1393588654","category":"travel","placeQid":"Q220"},
+{"year":-43,"lat":41.25639,"lon":13.60694,"place":"Formia","label":"Died in Formia.","evidence":"Fact","source":"Wikidata · Cicero (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1541&oldid=2578899029","category":"death","placeQid":"Q128086"}
+],"additionalPlaces":[
+{"place":"Rhodes","lat":36.17,"lon":27.92,"label":"Travelled to Rhodes (date unknown).","evidence":"Fact","source":"Wikipedia · Cicero","url":"https://en.wikipedia.org/w/index.php?title=Cicero&oldid=1393588654","category":"travel","placeQid":"Q43048"}
+]}

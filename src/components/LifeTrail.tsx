@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { generatedPeople, generatedPattern, loadGeneratedTrail, type AdditionalPlace, type GeneratedTrailData } from './generatedTrails';
+import { generatedPattern, loadGeneratedTrail, loadTrailIndex, trailIndex, useTrailIndex, type AdditionalPlace, type GeneratedTrailData } from './generatedTrails';
+import TrailPicker from './TrailPicker';
 import { fetchWikiSummary, wikiPageUrl } from '../lib/wikiImage';
 import { formatTime, yearToYearsBP } from '../lib/timeScale';
 import catalog from '../data/trails.json';
@@ -26,7 +27,7 @@ export const people = Object.entries(catalog).map(([id, person]) => ({
   ...person, id, stops: files[`../data/trails/${id}.json`],
 })).sort((a, b) => a.start - b.start);
 
-const pickerPeople = [...people, ...generatedPeople].sort((a, b) => a.start - b.start);
+const curatedPicks = people.map(({ id, name, start, stops }) => ({ id, name, start, end: stops[stops.length - 1].year }));
 
 const yearLabel = (year: number) => formatTime(yearToYearsBP(year));
 
@@ -84,7 +85,9 @@ function Portrait({ name }: { name: string }) {
 
 export function useLifeTrail(year: number, seek: (year: number) => void, playbackBlocked: boolean,
   textMode: boolean, frameRoute: (stops: Stop[]) => void) {
-  const picker = useRef<HTMLSelectElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const list = useTrailIndex();
+  const pickerPeople = useMemo(() => [...curatedPicks, ...list.people].sort((a, b) => a.start - b.start), [list.people]);
   const [id, select] = useState('');
   const [dismissed, dismiss] = useState('');
   const [step, setStep] = useState(-1);
@@ -94,7 +97,7 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
   const request = useRef(0);
   const rounded = Math.round(year);
   const inRange = people.filter(p => rounded >= p.start && rounded <= p.stops[p.stops.length - 1].year);
-  const generatedMeta = generatedPeople.find(p => p.id === id);
+  const generatedMeta = useMemo(() => list.people.find(p => p.id === id), [list.people, id]);
   const generatedPerson = useMemo(() => generatedMeta && loaded?.id === generatedMeta.id
     ? { ...generatedMeta, stops: loaded.data.stops, additionalPlaces: loaded.data.additionalPlaces }
     : undefined, [generatedMeta, loaded]);
@@ -129,7 +132,7 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
       if (!textMode) frameRoute(chosen.stops);
       return;
     }
-    const generated = generatedPeople.find(p => p.id === key);
+    const generated = trailIndex().people.find(p => p.id === key);
     if (generated) {
       loadGeneratedTrail(key).then(data => {
         if (token !== request.current) return;
@@ -166,12 +169,9 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
 
   const controls = <section className="life-trail" aria-label="Life Trails">
     {!textMode && selected && <Portrait key={selected.id} name={selected.name} />}
-    <label>{textMode ? 'Life Trails' : 'Person'}
-      <select ref={picker} value={generatedMeta?.id ?? selected?.id ?? ''} onChange={e => open(e.target.value)}>
-        {textMode && <option value="">Choose a person</option>}
-        {pickerPeople.map(({ id: key, name }) => <option key={key} value={key}>{name}</option>)}
-      </select>
-    </label>
+    <TrailPicker label={textMode ? 'Life Trails: find a person' : 'Find a person'} people={pickerPeople}
+      selected={pickerPeople.find(p => p.id === (generatedMeta?.id ?? selected?.id))} status={list.status}
+      inputRef={picker} onLoad={() => { loadTrailIndex().catch(() => {}); }} onPick={open} />
     {generatedMeta && !selected && <div role="status" aria-atomic="true">
       {loadError === generatedMeta.id ? <>
         <p>Could not load the Life Trail for {generatedMeta.name}.</p>
@@ -216,8 +216,7 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
           {active.additionalSources?.map((source, i) => <span key={i}> · <a href={source.url}>{source.source}</a></span>)}
         </small>}
         {style && <>
-          <p><small>Automatically collected from Wikidata and Wikipedia; this is not a complete record of every journey.
-            {stops.some(s => s.evidence === 'Theory') && ' Uncertain stops use hollow triangle markers and dotted lines leading to them.'}</small></p>
+          <p><small>Automatically collected from Wikidata and Wikipedia; this is not a complete record of every journey.</small></p>
           <details className="generated-trail-details">
             <summary>All stops and sources</summary>
             <ol>
@@ -243,10 +242,9 @@ export function useLifeTrail(year: number, seek: (year: number) => void, playbac
   </section>;
 
   const pick = (key?: string) => {
-    const chosen = pickerPeople.find(p => p.id === key);
-    if (!chosen) return;
-    open(chosen.id);
-    return chosen;
+    if (!key || ![...people, ...trailIndex().people].some(p => p.id === key)) return false;
+    open(key);
+    return true;
   };
   const close = () => {
     request.current++;

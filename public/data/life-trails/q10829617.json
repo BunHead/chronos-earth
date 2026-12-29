@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1917,"lat":18.833,"lon":105.583,"place":"Nghi Lộc","label":"Born in Nghi Lộc.","evidence":"Fact","source":"Wikidata · Trần Văn Quang (P19)","url":"https://www.wikidata.org/w/index.php?title=Q10829617&oldid=2177883245","category":"birth","placeQid":"Q7022320"},
+{"year":1968,"lat":16.4675,"lon":107.58,"place":"Battle of Hue","label":"Recorded as taking part in Battle of Hue.","evidence":"Fact","source":"Wikipedia · Trần Văn Quang","url":"https://en.wikipedia.org/w/index.php?title=Tr%E1%BA%A7n_V%C4%83n_Quang&oldid=1350845601","category":"battle","placeQid":"Q697053"},
+{"year":2013,"lat":21.0245,"lon":105.84117,"place":"Hanoi","label":"Died in Hanoi.","evidence":"Fact","source":"Wikidata · Trần Văn Quang (P20)","url":"https://www.wikidata.org/w/index.php?title=Q10829617&oldid=2177883245","category":"death","placeQid":"Q1858"}
+],"additionalPlaces":[]}

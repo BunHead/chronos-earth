@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1858,"lat":59.73342,"lon":13.20014,"place":"Östra Ämtervik church parish","label":"Born in Östra Ämtervik church parish.","evidence":"Fact","source":"Wikidata · Selma Lagerlöf (P19)","url":"https://www.wikidata.org/w/index.php?title=Q44519&oldid=2589168622","category":"birth","placeQid":"Q10728500"},
+{"year":1875,"lat":59.33533,"lon":14.52876,"place":"Karlskoga Church Rectory","label":"Lived in Karlskoga Church Rectory.","evidence":"Fact","source":"Wikipedia · Selma Lagerlöf","url":"https://en.wikipedia.org/w/index.php?title=Selma_Lagerl%C3%B6f&oldid=1390550477","category":"home","placeQid":"Q106767532"},
+{"year":1882,"lat":59.33475,"lon":18.07605,"place":"Högre lärarinneseminariet","label":"Studied at Högre lärarinneseminariet.","evidence":"Fact","source":"Wikidata · Selma Lagerlöf (P69)","url":"https://www.wikidata.org/w/index.php?title=Q44519&oldid=2589168622","category":"education","placeQid":"Q10532337"},
+{"year":1897,"lat":60.60274,"lon":15.65606,"place":"Falun","label":"Travelled to Falun.","evidence":"Fact","source":"Wikipedia · Selma Lagerlöf","url":"https://en.wikipedia.org/w/index.php?title=Selma_Lagerl%C3%B6f&oldid=1390550477","category":"travel","placeQid":"Q26509"},
+{"year":1940,"lat":59.73342,"lon":13.20014,"place":"Östra Ämtervik church parish","label":"Died in Östra Ämtervik church parish.","evidence":"Fact","source":"Wikidata · Selma Lagerlöf (P20)","url":"https://www.wikidata.org/w/index.php?title=Q44519&oldid=2589168622","category":"death","placeQid":"Q10728500"}
+],"additionalPlaces":[]}

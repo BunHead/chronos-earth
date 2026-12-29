@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1436,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Born in London.","evidence":"Fact","source":"Wikidata · Henry Beaufort, 3rd Duke of Somerset (P19)","url":"https://www.wikidata.org/w/index.php?title=Q714475&oldid=2574116547","category":"birth","placeQid":"Q84"},
+{"year":1461,"lat":53.83972,"lon":-1.26833,"place":"Battle of Towton","label":"Recorded as taking part in Battle of Towton.","evidence":"Fact","source":"Wikipedia · Henry Beaufort, 3rd Duke of Somerset","url":"https://en.wikipedia.org/w/index.php?title=Henry_Beaufort%2C_3rd_Duke_of_Somerset&oldid=1386929458","category":"battle","placeQid":"Q634629"},
+{"year":1464,"lat":54.97,"lon":-2.1,"place":"Battle of Hexham","label":"Died in Battle of Hexham.","evidence":"Fact","source":"Wikidata · Henry Beaufort, 3rd Duke of Somerset (P20)","url":"https://www.wikidata.org/w/index.php?title=Q714475&oldid=2574116547","category":"death","placeQid":"Q1635231"}
+],"additionalPlaces":[]}

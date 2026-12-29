@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1866,"lat":50.6,"lon":6.65,"place":"Mechernich","label":"Born in Mechernich.","evidence":"Fact","source":"Wikidata · Eduard Haber (P19)","url":"https://www.wikidata.org/w/index.php?title=Q98072&oldid=2589229484","category":"birth","placeQid":"Q164458"},
+{"year":1901,"lat":-2.41306,"lon":30.54361,"place":"German East Africa","label":"Place of work: German East Africa (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Eduard Haber","url":"https://en.wikipedia.org/w/index.php?title=Eduard_Haber&oldid=1387143720","category":"work","placeQid":"Q153963"},
+{"year":1947,"lat":48.52,"lon":9.05556,"place":"Tübingen","label":"Died in Tübingen.","evidence":"Fact","source":"Wikidata · Eduard Haber (P20)","url":"https://www.wikidata.org/w/index.php?title=Q98072&oldid=2589229484","category":"death","placeQid":"Q3806"}
+],"additionalPlaces":[
+{"place":"Technische Universität Berlin","lat":52.51194,"lon":13.32639,"label":"Place of work: Technische Universität Berlin (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Eduard Haber (P108)","url":"https://www.wikidata.org/w/index.php?title=Q98072&oldid=2589229484","category":"work","placeQid":"Q51985"},
+{"place":"German New Guinea","lat":-4.2,"lon":152.17,"label":"Place of work: German New Guinea (date unknown).","evidence":"Fact","source":"Wikidata · Eduard Haber (P937)","url":"https://www.wikidata.org/w/index.php?title=Q98072&oldid=2589229484","category":"work","placeQid":"Q165008"}
+]}

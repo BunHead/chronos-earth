@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1236,"lat":33.35,"lon":120.15694,"place":"Yancheng","label":"Born in Yancheng.","evidence":"Fact","source":"Wikidata · Lu Xiufu (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2738615&oldid=2578913716","category":"birth","placeQid":"Q57866"},
+{"year":1279,"lat":22.27,"lon":113.08,"place":"Battle of Yamen","label":"Recorded as taking part in Battle of Yamen.","evidence":"Fact","source":"Wikipedia · Lu Xiufu","url":"https://en.wikipedia.org/w/index.php?title=Lu_Xiufu&oldid=1370748395","category":"battle","placeQid":"Q1078359"},
+{"year":1279,"lat":22.29997,"lon":113.05154,"place":"Yamen","label":"Died in Yamen.","evidence":"Fact","source":"Wikidata · Lu Xiufu (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2738615&oldid=2578913716","category":"death","placeQid":"Q2812460"}
+],"additionalPlaces":[]}

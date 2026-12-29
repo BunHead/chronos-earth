@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1891,"lat":52.40667,"lon":12.15917,"place":"Genthin","label":"Born in Genthin.","evidence":"Fact","source":"Wikidata · Walter Model (P19)","url":"https://www.wikidata.org/w/index.php?title=Q70536&oldid=2587256728","category":"birth","placeQid":"Q284317"},
+{"year":1944,"lat":50.6243,"lon":6.13724,"place":"Battle of the Bulge","label":"Recorded as taking part in Battle of the Bulge.","evidence":"Fact","source":"Wikipedia · Walter Model","url":"https://en.wikipedia.org/w/index.php?title=Walter_Model&oldid=1384553028","category":"battle","placeQid":"Q151018"},
+{"year":1945,"lat":51.3,"lon":6.85,"place":"Ratingen","label":"Died in Ratingen.","evidence":"Fact","source":"Wikidata · Walter Model (P20)","url":"https://www.wikidata.org/w/index.php?title=Q70536&oldid=2587256728","category":"death","placeQid":"Q3791"}
+],"additionalPlaces":[]}

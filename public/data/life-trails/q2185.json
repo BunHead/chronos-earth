@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1911,"lat":45.37139,"lon":2.73139,"place":"Montboudif","label":"Born in Montboudif.","evidence":"Fact","source":"Wikidata · Georges Pompidou (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2185&oldid=2587140814","category":"birth","placeQid":"Q270347"},
+{"year":1971,"lat":21,"lon":-11,"place":"Mauritania","label":"Visited Mauritania (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Georges Pompidou","url":"https://en.wikipedia.org/w/index.php?title=Georges_Pompidou&oldid=1390191534","category":"travel","placeQid":"Q1025"},
+{"year":1974,"lat":48.85556,"lon":2.35556,"place":"4th arrondissement of Paris","label":"Died in 4th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · Georges Pompidou (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2185&oldid=2587140814","category":"death","placeQid":"Q230127"}
+],"additionalPlaces":[
+{"place":"lycée Pierre-de-Fermat","lat":43.6032,"lon":1.43897,"label":"Studied at lycée Pierre-de-Fermat (date unknown).","evidence":"Fact","source":"Wikidata · Georges Pompidou (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2185&oldid=2587140814","category":"education","placeQid":"Q3268893"}
+]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1810,"lat":6.92667,"lon":79.86056,"place":"Colombo","label":"Born in Colombo.","evidence":"Fact","source":"Wikidata · Robert Napier, 1st Baron Napier of Magdala (P19)","url":"https://www.wikidata.org/w/index.php?title=Q336474&oldid=2570949211","category":"birth","placeQid":"Q35381"},
+{"year":1868,"lat":11.34639,"lon":39.18139,"place":"Battle of Magdala","label":"Recorded as taking part in Battle of Magdala.","evidence":"Fact","source":"Wikipedia · Robert Napier, 1st Baron Napier of Magdala","url":"https://en.wikipedia.org/w/index.php?title=Robert_Napier%2C_1st_Baron_Napier_of_Magdala&oldid=1389699776","category":"battle","placeQid":"Q947667"},
+{"year":1868,"lat":15.25,"lon":39.66667,"place":"Zula","label":"Travelled to Zula.","evidence":"Fact","source":"Wikipedia · Robert Napier, 1st Baron Napier of Magdala","url":"https://en.wikipedia.org/w/index.php?title=Robert_Napier%2C_1st_Baron_Napier_of_Magdala&oldid=1389699776","category":"travel","placeQid":"Q1364365"},
+{"year":1890,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Robert Napier, 1st Baron Napier of Magdala (P20)","url":"https://www.wikidata.org/w/index.php?title=Q336474&oldid=2570949211","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"Addiscombe Military Seminary","lat":51.3769,"lon":-0.07947,"label":"Studied at Addiscombe Military Seminary (date unknown).","evidence":"Fact","source":"Wikidata · Robert Napier, 1st Baron Napier of Magdala (P69)","url":"https://www.wikidata.org/w/index.php?title=Q336474&oldid=2570949211","category":"education","placeQid":"Q142575"}
+]}

@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1876,"lat":37.775,"lon":-122.41944,"place":"San Francisco","label":"Born in San Francisco.","evidence":"Fact","source":"Wikidata · Jack London (P19)","url":"https://www.wikidata.org/w/index.php?title=Q45765&oldid=2588719436","category":"birth","placeQid":"Q62"},
+{"year":1886,"lat":37.8008,"lon":-122.264,"place":"Oakland Public Library","label":"Travelled to Oakland Public Library.","evidence":"Fact","source":"Wikipedia · Jack London","url":"https://en.wikipedia.org/w/index.php?title=Jack_London&oldid=1392512472","category":"travel","placeQid":"Q1090829"},
+{"year":1916,"lat":38.36408,"lon":-122.52417,"place":"Glen Ellen","label":"Died in Glen Ellen.","evidence":"Fact","source":"Wikidata · Jack London (P20)","url":"https://www.wikidata.org/w/index.php?title=Q45765&oldid=2588719436","category":"death","placeQid":"Q1530757"}
+],"additionalPlaces":[
+{"place":"University of California, Berkeley","lat":37.87194,"lon":-122.25833,"label":"Studied at University of California, Berkeley (date unknown).","evidence":"Fact","source":"Wikidata · Jack London (P69)","url":"https://www.wikidata.org/w/index.php?title=Q45765&oldid=2588719436","category":"education","placeQid":"Q168756"},
+{"place":"Oakland High School","lat":37.8049,"lon":-122.236,"label":"Studied at Oakland High School (date unknown).","evidence":"Fact","source":"Wikidata · Jack London (P69)","url":"https://www.wikidata.org/w/index.php?title=Q45765&oldid=2588719436","category":"education","placeQid":"Q7074010"},
+{"place":"Sonoma","lat":38.29194,"lon":-122.45778,"label":"Place of work: Sonoma (date unknown).","evidence":"Fact","source":"Wikidata · Jack London (P937)","url":"https://www.wikidata.org/w/index.php?title=Q45765&oldid=2588719436","category":"work","placeQid":"Q11592"},
+{"place":"Klondike Gold Rush","lat":64.03492,"lon":-139.28596,"label":"Travelled to Klondike Gold Rush (date unknown).","evidence":"Fact","source":"Wikipedia · Jack London","url":"https://en.wikipedia.org/w/index.php?title=Jack_London&oldid=1392512472","category":"travel","placeQid":"Q631489"}
+]}

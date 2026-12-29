@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1912,"lat":38.99111,"lon":125.66,"place":"Mangyŏngdae","label":"Born in Mangyŏngdae.","evidence":"Fact","source":"Wikidata · Kim Il-sung (P19)","url":"https://www.wikidata.org/w/index.php?title=Q41117&oldid=2588346040","category":"birth","placeQid":"Q1142667"},
+{"year":1994,"lat":39.01667,"lon":125.7475,"place":"Pyongyang","label":"Died in Pyongyang.","evidence":"Fact","source":"Wikidata · Kim Il-sung (P20)","url":"https://www.wikidata.org/w/index.php?title=Q41117&oldid=2588346040","category":"death","placeQid":"Q18808"}
+],"additionalPlaces":[
+{"place":"Kumsusan Palace of the Sun","lat":39.06327,"lon":125.78905,"label":"Lived in Kumsusan Palace of the Sun (date unknown).","evidence":"Fact","source":"Wikidata · Kim Il-sung (P551)","url":"https://www.wikidata.org/w/index.php?title=Q41117&oldid=2588346040","category":"home","placeQid":"Q606069"},
+{"place":"Jilin Yuwen High School","lat":43.82889,"lon":126.53222,"label":"Studied at Jilin Yuwen High School (date unknown).","evidence":"Fact","source":"Wikidata · Kim Il-sung (P69)","url":"https://www.wikidata.org/w/index.php?title=Q41117&oldid=2588346040","category":"education","placeQid":"Q17038327"}
+]}

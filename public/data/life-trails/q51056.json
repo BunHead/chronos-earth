@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1830,"lat":48.18479,"lon":16.31227,"place":"Schönbrunn Palace","label":"Born in Schönbrunn Palace.","evidence":"Fact","source":"Wikidata · Franz Joseph I of Austria (P19)","url":"https://www.wikidata.org/w/index.php?title=Q51056&oldid=2587104355","category":"birth","placeQid":"Q131330"},
+{"year":1859,"lat":45.36722,"lon":10.56639,"place":"Battle of Solferino","label":"Recorded as taking part in Battle of Solferino.","evidence":"Fact","source":"Wikipedia · Franz Joseph I","url":"https://en.wikipedia.org/w/index.php?title=Franz_Joseph_I&oldid=1393477691","category":"battle","placeQid":"Q324916"},
+{"year":1916,"lat":48.18479,"lon":16.31227,"place":"Schönbrunn Palace","label":"Died in Schönbrunn Palace.","evidence":"Fact","source":"Wikidata · Franz Joseph I of Austria (P20)","url":"https://www.wikidata.org/w/index.php?title=Q51056&oldid=2587104355","category":"death","placeQid":"Q131330"}
+],"additionalPlaces":[
+{"place":"Hofburg Palace","lat":48.20639,"lon":16.36528,"label":"Lived in Hofburg Palace (date unknown).","evidence":"Fact","source":"Wikidata · Franz Joseph I of Austria (P551)","url":"https://www.wikidata.org/w/index.php?title=Q51056&oldid=2587104355","category":"home","placeQid":"Q46242"},
+{"place":"Buda Castle","lat":47.49611,"lon":19.03972,"label":"Lived in Buda Castle (date unknown).","evidence":"Fact","source":"Wikidata · Franz Joseph I of Austria (P551)","url":"https://www.wikidata.org/w/index.php?title=Q51056&oldid=2587104355","category":"home","placeQid":"Q46313"},
+{"place":"Bad Ischl","lat":47.71153,"lon":13.62393,"label":"Place of work: Bad Ischl (date unknown).","evidence":"Fact","source":"Wikidata · Franz Joseph I of Austria (P937)","url":"https://www.wikidata.org/w/index.php?title=Q51056&oldid=2587104355","category":"work","placeQid":"Q250984"},
+{"place":"Olomouc","lat":49.59389,"lon":17.25083,"label":"Place of work: Olomouc (date unknown).","evidence":"Fact","source":"Wikidata · Franz Joseph I of Austria (P937)","url":"https://www.wikidata.org/w/index.php?title=Q51056&oldid=2587104355","category":"work","placeQid":"Q81137"}
+]}

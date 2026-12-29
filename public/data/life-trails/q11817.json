@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1767,"lat":34.92587,"lon":-80.7459,"place":"Waxhaws","label":"Born in Waxhaws.","evidence":"Fact","source":"Wikidata · Andrew Jackson (P19)","url":"https://www.wikidata.org/w/index.php?title=Q11817&oldid=2588688208","category":"birth","placeQid":"Q2552970"},
+{"year":1814,"lat":29.97611,"lon":-90.07833,"place":"New Orleans","label":"Travelled to New Orleans.","evidence":"Fact","source":"Wikipedia · Andrew Jackson","url":"https://en.wikipedia.org/w/index.php?title=Andrew_Jackson&oldid=1393382275","category":"travel","placeQid":"Q34404"},
+{"year":1845,"lat":36.215,"lon":-86.61306,"place":"The Hermitage","label":"Died in The Hermitage.","evidence":"Fact","source":"Wikidata · Andrew Jackson (P20)","url":"https://www.wikidata.org/w/index.php?title=Q11817&oldid=2588688208","category":"death","placeQid":"Q2376587"}
+],"additionalPlaces":[
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Andrew Jackson (P937)","url":"https://www.wikidata.org/w/index.php?title=Q11817&oldid=2588688208","category":"work","placeQid":"Q61"}
+]}

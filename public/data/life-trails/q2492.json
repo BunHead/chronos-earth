@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1876,"lat":50.94222,"lon":6.95778,"place":"Cologne","label":"Born in Cologne.","evidence":"Fact","source":"Wikidata · Konrad Adenauer (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2492&oldid=2587280733","category":"birth","placeQid":"Q365"},
+{"year":1951,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Visited London.","evidence":"Fact","source":"Wikipedia · Konrad Adenauer","url":"https://en.wikipedia.org/w/index.php?title=Konrad_Adenauer&oldid=1392620033","category":"travel","placeQid":"Q84"},
+{"year":1967,"lat":50.6595,"lon":7.21282,"place":"Rhöndorf","label":"Died in Rhöndorf.","evidence":"Fact","source":"Wikidata · Konrad Adenauer (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2492&oldid=2587280733","category":"death","placeQid":"Q2148416"}
+],"additionalPlaces":[
+{"place":"University of Freiburg","lat":47.99417,"lon":7.84694,"label":"Studied at University of Freiburg (date unknown).","evidence":"Fact","source":"Wikidata · Konrad Adenauer (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2492&oldid=2587280733","category":"education","placeQid":"Q153987"},
+{"place":"LMU Munich","lat":48.15083,"lon":11.58028,"label":"Studied at LMU Munich (date unknown).","evidence":"Fact","source":"Wikidata · Konrad Adenauer (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2492&oldid=2587280733","category":"education","placeQid":"Q55044"},
+{"place":"University of Bonn","lat":50.73389,"lon":7.10222,"label":"Studied at University of Bonn (date unknown).","evidence":"Fact","source":"Wikidata · Konrad Adenauer (P69)","url":"https://www.wikidata.org/w/index.php?title=Q2492&oldid=2587280733","category":"education","placeQid":"Q152171"},
+{"place":"Düsseldorf","lat":51.22556,"lon":6.77667,"label":"Place of work: Düsseldorf (date unknown).","evidence":"Fact","source":"Wikidata · Konrad Adenauer (P937)","url":"https://www.wikidata.org/w/index.php?title=Q2492&oldid=2587280733","category":"work","placeQid":"Q1718"},
+{"place":"Paris","lat":48.85667,"lon":2.35222,"label":"Visited Paris (date unknown).","evidence":"Fact","source":"Wikipedia · Konrad Adenauer","url":"https://en.wikipedia.org/w/index.php?title=Konrad_Adenauer&oldid=1392620033","category":"travel","placeQid":"Q90"}
+]}

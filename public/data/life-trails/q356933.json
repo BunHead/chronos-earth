@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1735,"lat":48.57333,"lon":7.75222,"place":"Strasbourg","label":"Born in Strasbourg.","evidence":"Fact","source":"Wikidata · François Christophe de Kellermann (P19)","url":"https://www.wikidata.org/w/index.php?title=Q356933&oldid=2584357617","category":"birth","placeQid":"Q6602"},
+{"year":1792,"lat":49.08028,"lon":4.76722,"place":"Battle of Valmy","label":"Recorded as taking part in Battle of Valmy.","evidence":"Fact","source":"Wikidata · François Christophe de Kellermann (P607)","url":"https://www.wikidata.org/w/index.php?title=Q356933&oldid=2584357617","category":"battle","placeQid":"Q4411"},
+{"year":1793,"lat":45.45472,"lon":6.29528,"place":"Battle of Epierre","label":"Recorded as taking part in Battle of Epierre.","evidence":"Fact","source":"Wikidata · François Christophe de Kellermann (P607)","url":"https://www.wikidata.org/w/index.php?title=Q356933&oldid=2584357617","category":"battle","placeQid":"Q20977973"},
+{"year":1820,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · François Christophe de Kellermann (P20)","url":"https://www.wikidata.org/w/index.php?title=Q356933&oldid=2584357617","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

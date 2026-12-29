@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { chooseTrail } from './trailPicker';
 
 test('generated Life Trails load only when opened and remain accessible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -13,7 +14,7 @@ test('generated Life Trails load only when opened and remain accessible', async 
   await expect(picker).toBeVisible();
   expect(requests).toEqual([]);
 
-  await picker.selectOption('q868');
+  await chooseTrail(trail, 'q868');
   await expect(trail).toContainText('Stageira');
   expect(requests).toHaveLength(1);
   expect(requests[0]).toContain('/q868.json');
@@ -24,9 +25,9 @@ test('generated Life Trails load only when opened and remain accessible', async 
   await expect(trail.getByRole('status').first()).toContainText('Assos');
   expect((await new AxeBuilder({ page }).include('.life-trail').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
 
-  await picker.selectOption('q7186');
+  await chooseTrail(trail, 'q7186');
   await expect(trail).toContainText('Warsaw');
-  await picker.selectOption('q868');
+  await chooseTrail(trail, 'q868');
   await expect(trail).toContainText('Stageira');
   expect(requests).toHaveLength(1);
 });
@@ -35,7 +36,7 @@ test('a failed generated trail can be retried', async ({ page }) => {
   await page.goto('/?text=1');
   const trail = page.getByRole('region', { name: 'Life Trails' });
   await page.route('**/data/life-trails/q1001.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
-  await trail.getByRole('combobox').selectOption('q1001');
+  await chooseTrail(trail, 'q1001');
   await expect(trail).toContainText('Could not load the Life Trail for Mahatma Gandhi');
   await page.unroute('**/data/life-trails/q1001.json');
   await trail.getByRole('button', { name: 'Try again' }).click();
@@ -55,7 +56,7 @@ test('a generated trail beside the timeline passes axe in the globe view', async
   await page.getByRole('button', { name: 'Journeys' }).press('Enter');
   await page.getByRole('button', { name: 'Life Trails', exact: true }).press('Enter');
   const trail = page.locator('.info-panel .life-trail');
-  await trail.getByRole('combobox').selectOption('q868');
+  await chooseTrail(trail, 'q868');
   await expect(trail).toContainText('Stageira');
   // A long timeline title must keep its full words inside the button's name.
   await expect(page.getByRole('button', { name: 'Hippocratic medicine' })).toHaveText(/Hippocratic medicine$/);

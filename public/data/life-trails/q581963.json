@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1928,"lat":52.6835,"lon":-1.82653,"place":"Lichfield","label":"Born in Lichfield.","evidence":"Fact","source":"Wikidata · Jeremy Moore (P19)","url":"https://www.wikidata.org/w/index.php?title=Q581963&oldid=2584203731","category":"birth","placeQid":"Q207371"},
+{"year":1976,"lat":51.49917,"lon":-0.15139,"place":"Royal College of Defence Studies","label":"Studied at Royal College of Defence Studies.","evidence":"Fact","source":"Wikidata · Jeremy Moore (P69)","url":"https://www.wikidata.org/w/index.php?title=Q581963&oldid=2584203731","category":"education","placeQid":"Q2170999"},
+{"year":2007,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Died in London.","evidence":"Fact","source":"Wikidata · Jeremy Moore (P20)","url":"https://www.wikidata.org/w/index.php?title=Q581963&oldid=2584203731","category":"death","placeQid":"Q84"}
+],"additionalPlaces":[
+{"place":"Cheltenham College","lat":51.89167,"lon":-2.075,"label":"Studied at Cheltenham College (date unknown).","evidence":"Fact","source":"Wikidata · Jeremy Moore (P69)","url":"https://www.wikidata.org/w/index.php?title=Q581963&oldid=2584203731","category":"education","placeQid":"Q467269"},
+{"place":"Brambletye School","lat":51.10971,"lon":0.01768,"label":"Studied at Brambletye School (date unknown).","evidence":"Fact","source":"Wikidata · Jeremy Moore (P69)","url":"https://www.wikidata.org/w/index.php?title=Q581963&oldid=2584203731","category":"education","placeQid":"Q4956131"}
+]}

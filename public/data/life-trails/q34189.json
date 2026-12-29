@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1904,"lat":-36.15,"lon":-71.83333,"place":"Parral","label":"Born in Parral.","evidence":"Fact","source":"Wikidata · Pablo Neruda (P19)","url":"https://www.wikidata.org/w/index.php?title=Q34189&oldid=2588706044","category":"birth","placeQid":"Q51083"},
+{"year":1921,"lat":-33.4375,"lon":-70.65,"place":"Santiago","label":"Travelled to Santiago.","evidence":"Fact","source":"Wikipedia · Pablo Neruda","url":"https://en.wikipedia.org/w/index.php?title=Pablo_Neruda&oldid=1391176662","category":"travel","placeQid":"Q2887"},
+{"year":1943,"lat":-13.16333,"lon":-72.54556,"place":"Machu Picchu","label":"Visited Machu Picchu (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Pablo Neruda","url":"https://en.wikipedia.org/w/index.php?title=Pablo_Neruda&oldid=1391176662","category":"travel","placeQid":"Q676203"},
+{"year":1973,"lat":-33.4375,"lon":-70.65,"place":"Santiago","label":"Died in Santiago.","evidence":"Fact","source":"Wikidata · Pablo Neruda (P20)","url":"https://www.wikidata.org/w/index.php?title=Q34189&oldid=2588706044","category":"death","placeQid":"Q2887"}
+],"additionalPlaces":[
+{"place":"Colombo","lat":6.92667,"lon":79.86056,"label":"Place of work: Colombo (date unknown).","evidence":"Fact","source":"Wikipedia · Pablo Neruda","url":"https://en.wikipedia.org/w/index.php?title=Pablo_Neruda&oldid=1391176662","category":"work","placeQid":"Q35381"},
+{"place":"Valdivia","lat":-39.8142,"lon":-73.2459,"label":"Travelled to Valdivia (date unknown).","evidence":"Fact","source":"Wikipedia · Pablo Neruda","url":"https://en.wikipedia.org/w/index.php?title=Pablo_Neruda&oldid=1391176662","category":"travel","placeQid":"Q160687"}
+]}

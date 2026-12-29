@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1124,"lat":46.58111,"lon":0.33528,"place":"Poitiers","label":"Born in Poitiers.","evidence":"Fact","source":"Wikidata · Eleanor of Aquitaine (P19)","url":"https://www.wikidata.org/w/index.php?title=Q178525&oldid=2580927744","category":"birth","placeQid":"Q6616"},
+{"year":1163,"lat":53,"lon":-1,"place":"England","label":"Returned to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Eleanor of Aquitaine","url":"https://en.wikipedia.org/w/index.php?title=Eleanor_of_Aquitaine&oldid=1391237713","category":"travel","placeQid":"Q21"},
+{"year":1204,"lat":46.58111,"lon":0.33528,"place":"Poitiers","label":"Died in Poitiers.","evidence":"Fact","source":"Wikidata · Eleanor of Aquitaine (P20)","url":"https://www.wikidata.org/w/index.php?title=Q178525&oldid=2580927744","category":"death","placeQid":"Q6616"}
+],"additionalPlaces":[
+{"place":"Palermo","lat":38.11566,"lon":13.36126,"label":"Travelled to Palermo (date unknown).","evidence":"Fact","source":"Wikipedia · Eleanor of Aquitaine","url":"https://en.wikipedia.org/w/index.php?title=Eleanor_of_Aquitaine&oldid=1391237713","category":"travel","placeQid":"Q2656"},
+{"place":"Rouen","lat":49.44306,"lon":1.1025,"label":"Travelled to Rouen (date unknown).","evidence":"Fact","source":"Wikipedia · Eleanor of Aquitaine","url":"https://en.wikipedia.org/w/index.php?title=Eleanor_of_Aquitaine&oldid=1391237713","category":"travel","placeQid":"Q30974"}
+]}

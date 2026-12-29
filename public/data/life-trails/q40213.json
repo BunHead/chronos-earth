@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1865,"lat":53.3252,"lon":-6.2069,"place":"Sandymount","label":"Born in Sandymount.","evidence":"Fact","source":"Wikidata · William Butler Yeats (P19)","url":"https://www.wikidata.org/w/index.php?title=Q40213&oldid=2588563880","category":"birth","placeQid":"Q966849"},
+{"year":1867,"lat":53,"lon":-1,"place":"England","label":"Travelled to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · W. B. Yeats","url":"https://en.wikipedia.org/w/index.php?title=W._B._Yeats&oldid=1391992315","category":"travel","placeQid":"Q21"},
+{"year":1935,"lat":38,"lon":17,"place":"Mediterranean Sea","label":"Travelled to Mediterranean Sea (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · W. B. Yeats","url":"https://en.wikipedia.org/w/index.php?title=W._B._Yeats&oldid=1391992315","category":"travel","placeQid":"Q4918"},
+{"year":1939,"lat":43.77472,"lon":7.49972,"place":"Menton","label":"Died in Menton.","evidence":"Fact","source":"Wikidata · William Butler Yeats (P20)","url":"https://www.wikidata.org/w/index.php?title=Q40213&oldid=2588563880","category":"death","placeQid":"Q180083"}
+],"additionalPlaces":[
+{"place":"National College of Art and Design","lat":53.34278,"lon":-6.27889,"label":"Studied at National College of Art and Design (date unknown).","evidence":"Fact","source":"Wikidata · William Butler Yeats (P69)","url":"https://www.wikidata.org/w/index.php?title=Q40213&oldid=2588563880","category":"education","placeQid":"Q6971598"},
+{"place":"The High School, Dublin","lat":53.3059,"lon":-6.27294,"label":"Studied at The High School, Dublin (date unknown).","evidence":"Fact","source":"Wikidata · William Butler Yeats (P69)","url":"https://www.wikidata.org/w/index.php?title=Q40213&oldid=2588563880","category":"education","placeQid":"Q16892300"}
+]}

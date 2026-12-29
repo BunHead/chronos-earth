@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1758,"lat":50.28917,"lon":2.78,"place":"Arras","label":"Born in Arras.","evidence":"Fact","source":"Wikidata · Maximilien Robespierre (P19)","url":"https://www.wikidata.org/w/index.php?title=Q44197&oldid=2583127307","category":"birth","placeQid":"Q131329"},
+{"year":1769,"lat":48.84802,"lon":2.34418,"place":"Lycée Louis-le-Grand","label":"Studied at Lycée Louis-le-Grand.","evidence":"Fact","source":"Wikidata · Maximilien Robespierre (P69)","url":"https://www.wikidata.org/w/index.php?title=Q44197&oldid=2583127307","category":"education","placeQid":"Q1059546"},
+{"year":1794,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Maximilien Robespierre (P20)","url":"https://www.wikidata.org/w/index.php?title=Q44197&oldid=2583127307","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

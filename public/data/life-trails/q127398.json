@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1135,"lat":37.89,"lon":-4.78,"place":"Córdoba","label":"Born in Córdoba (sources differ on the date).","evidence":"Fact","source":"Wikidata · Moshe ben Maimon (P19)","url":"https://www.wikidata.org/w/index.php?title=Q127398&oldid=2581662394","approximate":true,"category":"birth","placeQid":"Q5818"},
+{"year":1165,"lat":32.92611,"lon":35.08389,"place":"Acre","label":"Lived in Acre.","evidence":"Fact","source":"Wikipedia · Maimonides","url":"https://en.wikipedia.org/w/index.php?title=Maimonides&oldid=1393141602","category":"home","placeQid":"Q126084"},
+{"year":1168,"lat":30.005,"lon":31.2375,"place":"El-Fustat","label":"Settled in El-Fustat (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Maimonides","url":"https://en.wikipedia.org/w/index.php?title=Maimonides&oldid=1393141602","category":"home","placeQid":"Q839456"},
+{"year":1171,"lat":31.1975,"lon":29.8925,"place":"Alexandria","label":"Settled in Alexandria.","evidence":"Fact","source":"Wikipedia · Maimonides","url":"https://en.wikipedia.org/w/index.php?title=Maimonides&oldid=1393141602","category":"home","placeQid":"Q87"},
+{"year":1204,"lat":30.04444,"lon":31.23583,"place":"Cairo","label":"Died in Cairo.","evidence":"Fact","source":"Wikidata · Moshe ben Maimon (P20)","url":"https://www.wikidata.org/w/index.php?title=Q127398&oldid=2581662394","category":"death","placeQid":"Q85"}
+],"additionalPlaces":[
+{"place":"Fez","lat":34.04333,"lon":-5.00333,"label":"Lived in Fez (date unknown).","evidence":"Fact","source":"Wikipedia · Maimonides","url":"https://en.wikipedia.org/w/index.php?title=Maimonides&oldid=1393141602","category":"home","placeQid":"Q80985"},
+{"place":"Jerusalem","lat":31.77668,"lon":35.23416,"label":"Visited Jerusalem (date unknown).","evidence":"Fact","source":"Wikipedia · Maimonides","url":"https://en.wikipedia.org/w/index.php?title=Maimonides&oldid=1393141602","category":"travel","placeQid":"Q1218"},
+{"place":"Cavern of the Patriarchs","lat":31.52467,"lon":35.11076,"label":"Visited Cavern of the Patriarchs (date unknown).","evidence":"Fact","source":"Wikipedia · Maimonides","url":"https://en.wikipedia.org/w/index.php?title=Maimonides&oldid=1393141602","category":"travel","placeQid":"Q204200"}
+]}

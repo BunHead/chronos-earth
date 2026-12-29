@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1814,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Charles de Lorencez (P19)","url":"https://www.wikidata.org/w/index.php?title=Q369781&oldid=2573893052","category":"birth","placeQid":"Q90"},
+{"year":1862,"lat":19.05,"lon":-98.20778,"place":"Battle of Puebla","label":"Recorded as taking part in Battle of Puebla.","evidence":"Fact","source":"Wikidata · Charles de Lorencez (P607)","url":"https://www.wikidata.org/w/index.php?title=Q369781&oldid=2573893052","category":"battle","placeQid":"Q1061228"},
+{"year":1892,"lat":43.37857,"lon":-0.85017,"place":"Laàs Castle","label":"Died in Laàs Castle.","evidence":"Fact","source":"Wikidata · Charles de Lorencez (P20)","url":"https://www.wikidata.org/w/index.php?title=Q369781&oldid=2573893052","category":"death","placeQid":"Q93839450"}
+],"additionalPlaces":[
+{"place":"École Spéciale Militaire de Saint-Cyr","lat":47.9453,"lon":-2.1522,"label":"Studied at École Spéciale Militaire de Saint-Cyr (date unknown).","evidence":"Fact","source":"Wikidata · Charles de Lorencez (P69)","url":"https://www.wikidata.org/w/index.php?title=Q369781&oldid=2573893052","category":"education","placeQid":"Q1132066"}
+]}

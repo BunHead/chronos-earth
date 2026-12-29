@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1678,"lat":45.43972,"lon":12.33194,"place":"Venice","label":"Born in Venice.","evidence":"Fact","source":"Wikidata · Antonio Vivaldi (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1340&oldid=2590073252","category":"birth","placeQid":"Q641"},
+{"year":1721,"lat":45.46694,"lon":9.19,"place":"Milan","label":"Travelled to Milan.","evidence":"Fact","source":"Wikipedia · Antonio Vivaldi","url":"https://en.wikipedia.org/w/index.php?title=Antonio_Vivaldi&oldid=1393613665","category":"travel","placeQid":"Q490"},
+{"year":1722,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Travelled to Rome.","evidence":"Fact","source":"Wikipedia · Antonio Vivaldi","url":"https://en.wikipedia.org/w/index.php?title=Antonio_Vivaldi&oldid=1393613665","category":"travel","placeQid":"Q220"},
+{"year":1725,"lat":45.43972,"lon":12.33194,"place":"Venice","label":"Returned to Venice.","evidence":"Fact","source":"Wikipedia · Antonio Vivaldi","url":"https://en.wikipedia.org/w/index.php?title=Antonio_Vivaldi&oldid=1393613665","category":"travel","placeQid":"Q641"},
+{"year":1741,"lat":48.20833,"lon":16.3725,"place":"Vienna","label":"Died in Vienna.","evidence":"Fact","source":"Wikidata · Antonio Vivaldi (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1340&oldid=2590073252","category":"death","placeQid":"Q1741","additionalSources":[{"source":"Wikipedia · Antonio Vivaldi","url":"https://en.wikipedia.org/w/index.php?title=Antonio_Vivaldi&oldid=1393613665"}]}
+],"additionalPlaces":[]}

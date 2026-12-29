@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1713,"lat":47.8625,"lon":5.33306,"place":"Langres","label":"Born in Langres.","evidence":"Fact","source":"Wikidata · Denis Diderot (P19)","url":"https://www.wikidata.org/w/index.php?title=Q448&oldid=2589041913","category":"birth","placeQid":"Q203293"},
+{"year":1732,"lat":48.84861,"lon":2.34361,"place":"University of Paris","label":"Studied at University of Paris (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Denis Diderot (P69)","url":"https://www.wikidata.org/w/index.php?title=Q448&oldid=2589041913","category":"education","placeQid":"Q209842"},
+{"year":1773,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Travelled to Saint Petersburg.","evidence":"Fact","source":"Wikipedia · Denis Diderot","url":"https://en.wikipedia.org/w/index.php?title=Denis_Diderot&oldid=1391129441","category":"travel","placeQid":"Q656"},
+{"year":1784,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Denis Diderot (P20)","url":"https://www.wikidata.org/w/index.php?title=Q448&oldid=2589041913","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1804,"lat":48.53972,"lon":12.15083,"place":"Landshut","label":"Born in Landshut.","evidence":"Fact","source":"Wikidata · Ludwig Feuerbach (P19)","url":"https://www.wikidata.org/w/index.php?title=Q76422&oldid=2588564877","category":"birth","placeQid":"Q3974"},
+{"year":1823,"lat":49.41028,"lon":8.70639,"place":"Heidelberg University","label":"Studied at Heidelberg University.","evidence":"Fact","source":"Wikidata · Ludwig Feuerbach (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76422&oldid=2588564877","category":"education","placeQid":"Q151510"},
+{"year":1824,"lat":52.51806,"lon":13.39333,"place":"Humboldt-Universität zu Berlin","label":"Studied at Humboldt-Universität zu Berlin.","evidence":"Fact","source":"Wikidata · Ludwig Feuerbach (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76422&oldid=2588564877","category":"education","placeQid":"Q152087"},
+{"year":1836,"lat":49.35,"lon":10.7,"place":"Bruckberg","label":"Lived in Bruckberg.","evidence":"Fact","source":"Wikidata · Ludwig Feuerbach (P551)","url":"https://www.wikidata.org/w/index.php?title=Q76422&oldid=2588564877","category":"home","placeQid":"Q503596"},
+{"year":1872,"lat":49.4636,"lon":11.1108,"place":"Rechenberg","label":"Died in Rechenberg.","evidence":"Fact","source":"Wikidata · Ludwig Feuerbach (P20)","url":"https://www.wikidata.org/w/index.php?title=Q76422&oldid=2588564877","category":"death","placeQid":"Q2135230"}
+],"additionalPlaces":[
+{"place":"University of Erlangen–Nuremberg","lat":49.60072,"lon":11.00472,"label":"Studied at University of Erlangen–Nuremberg (date unknown).","evidence":"Fact","source":"Wikidata · Ludwig Feuerbach (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76422&oldid=2588564877","category":"education","placeQid":"Q40025"}
+]}

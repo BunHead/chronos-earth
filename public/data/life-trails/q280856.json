@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1895,"lat":52.82639,"lon":0.51639,"place":"York Cottage","label":"Born in York Cottage.","evidence":"Fact","source":"Wikidata · George VI (P19)","url":"https://www.wikidata.org/w/index.php?title=Q280856&oldid=2588271579","category":"birth","placeQid":"Q1320376"},
+{"year":1916,"lat":56.7,"lon":5.9,"place":"Battle of Jutland","label":"Recorded as taking part in Battle of Jutland.","evidence":"Fact","source":"Wikidata · George VI (P607)","url":"https://www.wikidata.org/w/index.php?title=Q280856&oldid=2588271579","category":"battle","placeQid":"Q156554"},
+{"year":1920,"lat":52.20694,"lon":0.11694,"place":"Trinity College","label":"Studied at Trinity College (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · George VI (P69)","url":"https://www.wikidata.org/w/index.php?title=Q280856&oldid=2588271579","category":"education","placeQid":"Q332342"},
+{"year":1937,"lat":51.4994,"lon":-0.12737,"place":"Westminster Abbey","label":"Recorded event: coronation of George VI and Elizabeth.","evidence":"Fact","source":"Wikidata · George VI (P793)","url":"https://www.wikidata.org/w/index.php?title=Q280856&oldid=2588271579","category":"event","placeQid":"Q5933"},
+{"year":1952,"lat":51.4775,"lon":-0.46139,"place":"London Heathrow Airport","label":"Travelled to London Heathrow Airport.","evidence":"Fact","source":"Wikipedia · George VI","url":"https://en.wikipedia.org/w/index.php?title=George_VI&oldid=1392857590","category":"travel","placeQid":"Q8691"},
+{"year":1952,"lat":52.82972,"lon":0.51389,"place":"Sandringham House","label":"Died in Sandringham House.","evidence":"Fact","source":"Wikidata · George VI (P20)","url":"https://www.wikidata.org/w/index.php?title=Q280856&oldid=2588271579","category":"death","placeQid":"Q935116"}
+],"additionalPlaces":[
+{"place":"King George VI Memorial Chapel","lat":51.48361,"lon":-0.60694,"label":"Travelled to King George VI Memorial Chapel (date unknown).","evidence":"Fact","source":"Wikipedia · George VI","url":"https://en.wikipedia.org/w/index.php?title=George_VI&oldid=1392857590","category":"travel","placeQid":"Q114048716"}
+]}

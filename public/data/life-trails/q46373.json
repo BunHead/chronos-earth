@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1834,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Edgar Degas (P19)","url":"https://www.wikidata.org/w/index.php?title=Q46373&oldid=2588720154","category":"birth","placeQid":"Q90"},
+{"year":1856,"lat":42.5,"lon":12.5,"place":"Italy","label":"Travelled to Italy (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Edgar Degas","url":"https://en.wikipedia.org/w/index.php?title=Edgar_Degas&oldid=1392574113","category":"travel","placeQid":"Q38"},
+{"year":1872,"lat":29.97611,"lon":-90.07833,"place":"New Orleans","label":"Lived in New Orleans.","evidence":"Fact","source":"Wikidata · Edgar Degas (P551)","url":"https://www.wikidata.org/w/index.php?title=Q46373&oldid=2588720154","category":"home","placeQid":"Q34404"},
+{"year":1917,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Edgar Degas (P20)","url":"https://www.wikidata.org/w/index.php?title=Q46373&oldid=2588720154","category":"death","placeQid":"Q90","additionalSources":[{"source":"Wikipedia · Edgar Degas","url":"https://en.wikipedia.org/w/index.php?title=Edgar_Degas&oldid=1392574113"}]}
+],"additionalPlaces":[
+{"place":"Belgium","lat":50.64111,"lon":4.66806,"label":"Place of work: Belgium (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Edgar Degas (P937)","url":"https://www.wikidata.org/w/index.php?title=Q46373&oldid=2588720154","category":"work","placeQid":"Q31"},
+{"place":"Florence","lat":43.77139,"lon":11.25417,"label":"Place of work: Florence (date unknown).","evidence":"Fact","source":"Wikidata · Edgar Degas (P937)","url":"https://www.wikidata.org/w/index.php?title=Q46373&oldid=2588720154","category":"work","placeQid":"Q2044"},
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Place of work: London (date unknown).","evidence":"Fact","source":"Wikidata · Edgar Degas (P937)","url":"https://www.wikidata.org/w/index.php?title=Q46373&oldid=2588720154","category":"work","placeQid":"Q84"}
+]}

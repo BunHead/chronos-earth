@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1935,"lat":-27.64556,"lon":27.23167,"place":"Kroonstad","label":"Born in Kroonstad (sources differ on the date).","evidence":"Fact","source":"Wikidata · Johannes Geldenhuys (P19)","url":"https://www.wikidata.org/w/index.php?title=Q6216696&oldid=2553297729","approximate":true,"category":"birth","placeQid":"Q264014"},
+{"year":2018,"lat":-33.9667,"lon":22.45,"place":"George","label":"Died in George.","evidence":"Fact","source":"Wikidata · Johannes Geldenhuys (P20)","url":"https://www.wikidata.org/w/index.php?title=Q6216696&oldid=2553297729","category":"death","placeQid":"Q370456"}
+],"additionalPlaces":[
+{"place":"University of Pretoria","lat":-25.7536,"lon":28.2297,"label":"Studied at University of Pretoria (date unknown).","evidence":"Fact","source":"Wikidata · Johannes Geldenhuys (P69)","url":"https://www.wikidata.org/w/index.php?title=Q6216696&oldid=2553297729","category":"education","placeQid":"Q604444"}
+]}

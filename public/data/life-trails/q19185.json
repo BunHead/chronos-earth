@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1856,"lat":53.34972,"lon":-6.26028,"place":"Dublin","label":"Born in Dublin.","evidence":"Fact","source":"Wikidata · George Bernard Shaw (P19)","url":"https://www.wikidata.org/w/index.php?title=Q19185&oldid=2589180158","category":"birth","placeQid":"Q1761"},
+{"year":1876,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · George Bernard Shaw","url":"https://en.wikipedia.org/w/index.php?title=George_Bernard_Shaw&oldid=1392742093","category":"travel","placeQid":"Q84"},
+{"year":1950,"lat":51.83434,"lon":-0.26709,"place":"Ayot St Lawrence","label":"Died in Ayot St Lawrence.","evidence":"Fact","source":"Wikidata · George Bernard Shaw (P20)","url":"https://www.wikidata.org/w/index.php?title=Q19185&oldid=2589180158","category":"death","placeQid":"Q793195"}
+],"additionalPlaces":[
+{"place":"Hollywood","lat":34.09833,"lon":-118.32667,"label":"Visited Hollywood (date unknown).","evidence":"Fact","source":"Wikipedia · George Bernard Shaw","url":"https://en.wikipedia.org/w/index.php?title=George_Bernard_Shaw&oldid=1392742093","category":"travel","placeQid":"Q34006"}
+]}

@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1798,"lat":43.61092,"lon":3.87723,"place":"Montpellier","label":"Born in Montpellier.","evidence":"Fact","source":"Wikidata · Auguste Comte (P19)","url":"https://www.wikidata.org/w/index.php?title=Q12718&oldid=2588689342","category":"birth","placeQid":"Q6441"},
+{"year":1807,"lat":43.6115,"lon":3.88402,"place":"Lycée Joffre","label":"Studied at Lycée Joffre.","evidence":"Fact","source":"Wikidata · Auguste Comte (P69)","url":"https://www.wikidata.org/w/index.php?title=Q12718&oldid=2588689342","category":"education","placeQid":"Q3268766"},
+{"year":1814,"lat":48.7125,"lon":2.21,"place":"École polytechnique","label":"Studied at École polytechnique.","evidence":"Fact","source":"Wikidata · Auguste Comte (P69)","url":"https://www.wikidata.org/w/index.php?title=Q12718&oldid=2588689342","category":"education","placeQid":"Q273626"},
+{"year":1857,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Auguste Comte (P20)","url":"https://www.wikidata.org/w/index.php?title=Q12718&oldid=2588689342","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

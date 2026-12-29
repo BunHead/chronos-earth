@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1952,"lat":52.20806,"lon":0.1225,"place":"Cambridge","label":"Born in Cambridge.","evidence":"Fact","source":"Wikidata · Douglas Adams (P19)","url":"https://www.wikidata.org/w/index.php?title=Q42&oldid=2585892820","category":"birth","placeQid":"Q350"},
+{"year":1952,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Lived in London.","evidence":"Fact","source":"Wikidata · Douglas Adams (P551)","url":"https://www.wikidata.org/w/index.php?title=Q42&oldid=2585892820","category":"home","placeQid":"Q84"},
+{"year":1957,"lat":51.62028,"lon":0.305,"place":"Brentwood","label":"Lived in Brentwood.","evidence":"Fact","source":"Wikidata · Douglas Adams (P551)","url":"https://www.wikidata.org/w/index.php?title=Q42&oldid=2585892820","category":"home","placeQid":"Q909993"},
+{"year":1959,"lat":51.62028,"lon":0.30694,"place":"Brentwood School","label":"Studied at Brentwood School.","evidence":"Fact","source":"Wikidata · Douglas Adams (P69)","url":"https://www.wikidata.org/w/index.php?title=Q42&oldid=2585892820","category":"education","placeQid":"Q4961791"},
+{"year":1971,"lat":52.20806,"lon":0.11667,"place":"St John's College","label":"Studied at St John's College.","evidence":"Fact","source":"Wikidata · Douglas Adams (P69)","url":"https://www.wikidata.org/w/index.php?title=Q42&oldid=2585892820","category":"education","placeQid":"Q691283"},
+{"year":2001,"lat":34.42583,"lon":-119.71417,"place":"Santa Barbara","label":"Died in Santa Barbara.","evidence":"Fact","source":"Wikidata · Douglas Adams (P20)","url":"https://www.wikidata.org/w/index.php?title=Q42&oldid=2585892820","category":"death","placeQid":"Q159288"}
+],"additionalPlaces":[
+{"place":"ARK Kings Academy","lat":52.39833,"lon":-1.93139,"label":"Studied at ARK Kings Academy (date unknown).","evidence":"Fact","source":"Wikipedia · Douglas Adams","url":"https://en.wikipedia.org/w/index.php?title=Douglas_Adams&oldid=1393583212","category":"education","placeQid":"Q15177624"}
+]}

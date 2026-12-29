@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1790,"lat":10.5,"lon":-66.93333,"place":"Captaincy General of Venezuela","label":"Born in Captaincy General of Venezuela.","evidence":"Fact","source":"Wikidata · José Antonio Páez (P19)","url":"https://www.wikidata.org/w/index.php?title=Q304900&oldid=2583452789","category":"birth","placeQid":"Q10463"},
+{"year":1813,"lat":7.70694,"lon":-67.97972,"place":"Battle of Las Queseras del Medio","label":"Recorded as taking part in Battle of Las Queseras del Medio.","evidence":"Fact","source":"Wikidata · José Antonio Páez (P607)","url":"https://www.wikidata.org/w/index.php?title=Q304900&oldid=2583452789","category":"battle","placeQid":"Q3534866"},
+{"year":1821,"lat":10.0045,"lon":-68.1657,"place":"Battle of Carabobo","label":"Recorded as taking part in Battle of Carabobo.","evidence":"Fact","source":"Wikidata · José Antonio Páez (P607)","url":"https://www.wikidata.org/w/index.php?title=Q304900&oldid=2583452789","category":"battle","placeQid":"Q388210"},
+{"year":1873,"lat":-34.59972,"lon":-58.38194,"place":"Buenos Aires","label":"Lived in Buenos Aires.","evidence":"Fact","source":"Wikipedia · José Antonio Páez","url":"https://en.wikipedia.org/w/index.php?title=Jos%C3%A9_Antonio_P%C3%A1ez&oldid=1386951617","category":"home","placeQid":"Q1486"},
+{"year":1873,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Died in New York City.","evidence":"Fact","source":"Wikidata · José Antonio Páez (P20)","url":"https://www.wikidata.org/w/index.php?title=Q304900&oldid=2583452789","category":"death","placeQid":"Q60"}
+],"additionalPlaces":[]}

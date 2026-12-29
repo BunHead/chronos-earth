@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1312,"lat":51.48389,"lon":-0.60444,"place":"Windsor Castle","label":"Born in Windsor Castle.","evidence":"Fact","source":"Wikidata · Edward III of England (P19)","url":"https://www.wikidata.org/w/index.php?title=Q129247&oldid=2587611534","category":"birth","placeQid":"Q42646"},
+{"year":1328,"lat":51.4994,"lon":-0.12737,"place":"Westminster Abbey","label":"Recorded event: coronation.","evidence":"Fact","source":"Wikidata · Edward III of England (P793)","url":"https://www.wikidata.org/w/index.php?title=Q129247&oldid=2587611534","category":"event","placeQid":"Q5933"},
+{"year":1340,"lat":53,"lon":-1,"place":"England","label":"Returned to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Edward III","url":"https://en.wikipedia.org/w/index.php?title=Edward_III&oldid=1392664166","category":"travel","placeQid":"Q21"},
+{"year":1346,"lat":50.25639,"lon":1.88778,"place":"Battle of Crécy","label":"Recorded as taking part in Battle of Crécy.","evidence":"Fact","source":"Wikidata · Edward III of England (P607)","url":"https://www.wikidata.org/w/index.php?title=Q129247&oldid=2587611534","category":"battle","placeQid":"Q27759"},
+{"year":1377,"lat":51.46039,"lon":-0.31022,"place":"Richmond Palace","label":"Died in Richmond Palace.","evidence":"Fact","source":"Wikidata · Edward III of England (P20)","url":"https://www.wikidata.org/w/index.php?title=Q129247&oldid=2587611534","category":"death","placeQid":"Q1059945"}
+],"additionalPlaces":[]}

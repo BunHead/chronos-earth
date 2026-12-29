@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1360,"lat":47.88556,"lon":9.10944,"place":"Hohenfels","label":"Born in Hohenfels.","evidence":"Fact","source":"Wikidata · Ulrich von Jungingen (P19)","url":"https://www.wikidata.org/w/index.php?title=Q330895&oldid=2586726715","category":"birth","placeQid":"Q61995"},
+{"year":1410,"lat":53.48611,"lon":20.12472,"place":"Battle of Grunwald","label":"Recorded as taking part in Battle of Grunwald.","evidence":"Fact","source":"Wikidata · Ulrich von Jungingen (P607)","url":"https://www.wikidata.org/w/index.php?title=Q330895&oldid=2586726715","category":"battle","placeQid":"Q33570"},
+{"year":1410,"lat":53.49611,"lon":20.13583,"place":"Stębark","label":"Died in Stębark.","evidence":"Fact","source":"Wikidata · Ulrich von Jungingen (P20)","url":"https://www.wikidata.org/w/index.php?title=Q330895&oldid=2586726715","category":"death","placeQid":"Q545312"}
+],"additionalPlaces":[
+{"place":"Człuchów","lat":53.66722,"lon":17.35861,"label":"Lived in Człuchów (date unknown).","evidence":"Fact","source":"Wikipedia · Ulrich von Jungingen","url":"https://en.wikipedia.org/w/index.php?title=Ulrich_von_Jungingen&oldid=1370392933","category":"home","placeQid":"Q640469"}
+]}

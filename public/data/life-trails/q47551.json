@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1490,"lat":46.42871,"lon":12.3753,"place":"Pieve di Cadore","label":"Born in Pieve di Cadore (sources differ on the date).","evidence":"Fact","source":"Wikidata · Titian (P19)","url":"https://www.wikidata.org/w/index.php?title=Q47551&oldid=2589567413","approximate":true,"category":"birth","placeQid":"Q41065"},
+{"year":1500,"lat":45.43972,"lon":12.33194,"place":"Venice","label":"Place of work: Venice.","evidence":"Fact","source":"Wikidata · Titian (P937)","url":"https://www.wikidata.org/w/index.php?title=Q47551&oldid=2589567413","category":"work","placeQid":"Q641"},
+{"year":1511,"lat":45.40778,"lon":11.87333,"place":"Padua","label":"Place of work: Padua.","evidence":"Fact","source":"Wikidata · Titian (P937)","url":"https://www.wikidata.org/w/index.php?title=Q47551&oldid=2589567413","category":"work","placeQid":"Q617"},
+{"year":1540,"lat":45.46694,"lon":9.19,"place":"Milan","label":"Place of work: Milan.","evidence":"Fact","source":"Wikidata · Titian (P937)","url":"https://www.wikidata.org/w/index.php?title=Q47551&oldid=2589567413","category":"work","placeQid":"Q490"},
+{"year":1545,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Place of work: Rome.","evidence":"Fact","source":"Wikidata · Titian (P937)","url":"https://www.wikidata.org/w/index.php?title=Q47551&oldid=2589567413","category":"work","placeQid":"Q220"},
+{"year":1546,"lat":43.77139,"lon":11.25417,"place":"Florence","label":"Place of work: Florence.","evidence":"Fact","source":"Wikidata · Titian (P937)","url":"https://www.wikidata.org/w/index.php?title=Q47551&oldid=2589567413","category":"work","placeQid":"Q2044"},
+{"year":1548,"lat":48.36889,"lon":10.89778,"place":"Augsburg","label":"Place of work: Augsburg.","evidence":"Fact","source":"Wikidata · Titian (P937)","url":"https://www.wikidata.org/w/index.php?title=Q47551&oldid=2589567413","category":"work","placeQid":"Q2749"},
+{"year":1576,"lat":45.43972,"lon":12.33194,"place":"Venice","label":"Died in Venice.","evidence":"Fact","source":"Wikidata · Titian (P20)","url":"https://www.wikidata.org/w/index.php?title=Q47551&oldid=2589567413","category":"death","placeQid":"Q641"}
+],"additionalPlaces":[]}

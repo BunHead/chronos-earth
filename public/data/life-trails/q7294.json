@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1833,"lat":53.55,"lon":10,"place":"Hamburg","label":"Born in Hamburg.","evidence":"Fact","source":"Wikidata · Johannes Brahms (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7294&oldid=2588714889","category":"birth","placeQid":"Q1055"},
+{"year":1853,"lat":51.22556,"lon":6.77667,"place":"Düsseldorf","label":"Visited Düsseldorf.","evidence":"Fact","source":"Wikipedia · Johannes Brahms","url":"https://en.wikipedia.org/w/index.php?title=Johannes_Brahms&oldid=1393661034","category":"travel","placeQid":"Q1718"},
+{"year":1897,"lat":48.20833,"lon":16.3725,"place":"Vienna","label":"Died in Vienna.","evidence":"Fact","source":"Wikidata · Johannes Brahms (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7294&oldid=2588714889","category":"death","placeQid":"Q1741"}
+],"additionalPlaces":[
+{"place":"Letovice","lat":49.54712,"lon":16.57361,"label":"Place of work: Letovice (date unknown).","evidence":"Fact","source":"Wikidata · Johannes Brahms (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7294&oldid=2588714889","category":"work","placeQid":"Q652710"},
+{"place":"Winsen (Luhe)","lat":53.36667,"lon":10.21667,"label":"Place of work: Winsen (Luhe) (date unknown).","evidence":"Fact","source":"Wikidata · Johannes Brahms (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7294&oldid=2588714889","category":"work","placeQid":"Q16000"},
+{"place":"Hanover","lat":52.37444,"lon":9.73861,"label":"Place of work: Hanover (date unknown).","evidence":"Fact","source":"Wikidata · Johannes Brahms (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7294&oldid=2588714889","category":"work","placeQid":"Q1715"},
+{"place":"Göttingen","lat":51.53389,"lon":9.93556,"label":"Place of work: Göttingen (date unknown).","evidence":"Fact","source":"Wikidata · Johannes Brahms (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7294&oldid=2588714889","category":"work","placeQid":"Q3033"},
+{"place":"Leipzig","lat":51.34063,"lon":12.37473,"label":"Travelled to Leipzig (date unknown).","evidence":"Fact","source":"Wikipedia · Johannes Brahms","url":"https://en.wikipedia.org/w/index.php?title=Johannes_Brahms&oldid=1393661034","category":"travel","placeQid":"Q2079"}
+]}

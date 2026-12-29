@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1788,"lat":51.543,"lon":-2.285,"place":"Badminton","label":"Born in Badminton.","evidence":"Fact","source":"Wikidata · FitzRoy Somerset, 1st Baron Raglan (P19)","url":"https://www.wikidata.org/w/index.php?title=Q335138&oldid=2557919990","category":"birth","placeQid":"Q799600"},
+{"year":1854,"lat":44.57176,"lon":33.57309,"place":"Battle of Balaclava","label":"Recorded as taking part in Battle of Balaclava.","evidence":"Fact","source":"Wikipedia · FitzRoy Somerset, 1st Baron Raglan","url":"https://en.wikipedia.org/w/index.php?title=FitzRoy_Somerset%2C_1st_Baron_Raglan&oldid=1392232562","category":"battle","placeQid":"Q464512"},
+{"year":1855,"lat":44.605,"lon":33.5225,"place":"Sevastopol","label":"Died in Sevastopol.","evidence":"Fact","source":"Wikidata · FitzRoy Somerset, 1st Baron Raglan (P20)","url":"https://www.wikidata.org/w/index.php?title=Q335138&oldid=2557919990","category":"death","placeQid":"Q7525"}
+],"additionalPlaces":[
+{"place":"Westminster School","lat":51.4984,"lon":-0.1284,"label":"Studied at Westminster School (date unknown).","evidence":"Fact","source":"Wikidata · FitzRoy Somerset, 1st Baron Raglan (P69)","url":"https://www.wikidata.org/w/index.php?title=Q335138&oldid=2557919990","category":"education","placeQid":"Q1341516"}
+]}

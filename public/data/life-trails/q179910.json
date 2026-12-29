@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1911,"lat":17.2375,"lon":106.75361,"place":"Lộc Thủy","label":"Born in Lộc Thủy.","evidence":"Fact","source":"Wikidata · Võ Nguyên Giáp (P19)","url":"https://www.wikidata.org/w/index.php?title=Q179910&oldid=2588361466","category":"birth","placeQid":"Q3348089"},
+{"year":1930,"lat":16.61667,"lon":106.6,"place":"Lao Bao Prison","label":"Detained in Lao Bao Prison (marker uses the location of Lao Bảo).","evidence":"Fact","source":"Wikidata · Võ Nguyên Giáp (P2632)","url":"https://www.wikidata.org/w/index.php?title=Q179910&oldid=2588361466","category":"detention","placeQid":"Q3043099"},
+{"year":1933,"lat":20.99177,"lon":105.7968,"place":"Vietnam National University","label":"Studied at Vietnam National University.","evidence":"Fact","source":"Wikipedia · Võ Nguyên Giáp","url":"https://en.wikipedia.org/w/index.php?title=V%C3%B5_Nguy%C3%AAn_Gi%C3%A1p&oldid=1393018452","category":"education","placeQid":"Q1076729"},
+{"year":1954,"lat":21.38694,"lon":103.01556,"place":"Battle of Dien Bien Phu","label":"Recorded as taking part in Battle of Dien Bien Phu.","evidence":"Fact","source":"Wikidata · Võ Nguyên Giáp (P607)","url":"https://www.wikidata.org/w/index.php?title=Q179910&oldid=2588361466","category":"battle","placeQid":"Q604897"},
+{"year":2013,"lat":21.0245,"lon":105.84117,"place":"Hanoi","label":"Died in Hanoi.","evidence":"Fact","source":"Wikidata · Võ Nguyên Giáp (P20)","url":"https://www.wikidata.org/w/index.php?title=Q179910&oldid=2588361466","category":"death","placeQid":"Q1858"}
+],"additionalPlaces":[]}

@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1926,"lat":51.5103,"lon":-0.1456,"place":"17 Bruton Street","label":"Born in 17 Bruton Street.","evidence":"Fact","source":"Wikidata · Elizabeth II (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9682&oldid=2588337238","category":"birth","placeQid":"Q136799048"},
+{"year":1953,"lat":51.4994,"lon":-0.12737,"place":"Westminster Abbey","label":"Recorded event: coronation of Elizabeth II.","evidence":"Fact","source":"Wikidata · Elizabeth II (P793)","url":"https://www.wikidata.org/w/index.php?title=Q9682&oldid=2588337238","category":"event","placeQid":"Q5933"},
+{"year":2020,"lat":51.48389,"lon":-0.60444,"place":"Windsor Castle","label":"Travelled to Windsor Castle.","evidence":"Fact","source":"Wikipedia · Elizabeth II","url":"https://en.wikipedia.org/w/index.php?title=Elizabeth_II&oldid=1393282288","category":"travel","placeQid":"Q42646"},
+{"year":2022,"lat":57.0407,"lon":-3.23016,"place":"Balmoral Castle","label":"Died in Balmoral Castle.","evidence":"Fact","source":"Wikidata · Elizabeth II (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9682&oldid=2588337238","category":"death","placeQid":"Q42049"}
+],"additionalPlaces":[
+{"place":"Sandringham House","lat":52.82972,"lon":0.51389,"label":"Lived in Sandringham House (date unknown).","evidence":"Fact","source":"Wikidata · Elizabeth II (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9682&oldid=2588337238","category":"home","placeQid":"Q935116"},
+{"place":"Holyrood Palace","lat":55.9527,"lon":-3.17229,"label":"Lived in Holyrood Palace (date unknown).","evidence":"Fact","source":"Wikidata · Elizabeth II (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9682&oldid=2588337238","category":"home","placeQid":"Q505950"}
+]}

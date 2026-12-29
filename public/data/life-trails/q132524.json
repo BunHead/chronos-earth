@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1905,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Born in Saint Petersburg.","evidence":"Fact","source":"Wikidata · Ayn Rand (P19)","url":"https://www.wikidata.org/w/index.php?title=Q132524&oldid=2588753601","category":"birth","placeQid":"Q656"},
+{"year":1926,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Travelled to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Ayn Rand","url":"https://en.wikipedia.org/w/index.php?title=Ayn_Rand&oldid=1392959706","category":"travel","placeQid":"Q30"},
+{"year":1926,"lat":40.71278,"lon":-74.00611,"place":"New York City","label":"Travelled to New York City.","evidence":"Fact","source":"Wikipedia · Ayn Rand","url":"https://en.wikipedia.org/w/index.php?title=Ayn_Rand&oldid=1392959706","category":"travel","placeQid":"Q60"},
+{"year":1982,"lat":40.72833,"lon":-73.99417,"place":"Manhattan","label":"Died in Manhattan.","evidence":"Fact","source":"Wikidata · Ayn Rand (P20)","url":"https://www.wikidata.org/w/index.php?title=Q132524&oldid=2588753601","category":"death","placeQid":"Q11299"}
+],"additionalPlaces":[]}

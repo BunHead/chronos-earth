@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1845,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Born in Saint Petersburg.","evidence":"Fact","source":"Wikidata · Georg Cantor (P19)","url":"https://www.wikidata.org/w/index.php?title=Q76420&oldid=2584556371","category":"birth","placeQid":"Q656"},
+{"year":1860,"lat":49.875,"lon":8.65639,"place":"Technical University of Darmstadt","label":"Studied at Technical University of Darmstadt.","evidence":"Fact","source":"Wikidata · Georg Cantor (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76420&oldid=2584556371","category":"education","placeQid":"Q310695"},
+{"year":1862,"lat":47.37645,"lon":8.54785,"place":"ETH Zurich","label":"Studied at ETH Zurich.","evidence":"Fact","source":"Wikidata · Georg Cantor (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76420&oldid=2584556371","category":"education","placeQid":"Q11942"},
+{"year":1863,"lat":52.51806,"lon":13.39333,"place":"Frederick William University Berlin","label":"Studied at Frederick William University Berlin.","evidence":"Fact","source":"Wikidata · Georg Cantor (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76420&oldid=2584556371","category":"education","placeQid":"Q20266330"},
+{"year":1918,"lat":51.48278,"lon":11.96972,"place":"Halle (Saale)","label":"Died in Halle (Saale).","evidence":"Fact","source":"Wikidata · Georg Cantor (P20)","url":"https://www.wikidata.org/w/index.php?title=Q76420&oldid=2584556371","category":"death","placeQid":"Q2814"}
+],"additionalPlaces":[
+{"place":"Leipzig","lat":51.34063,"lon":12.37473,"label":"Place of work: Leipzig (date unknown).","evidence":"Fact","source":"Wikidata · Georg Cantor (P937)","url":"https://www.wikidata.org/w/index.php?title=Q76420&oldid=2584556371","category":"work","placeQid":"Q2079"}
+]}

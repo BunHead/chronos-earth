@@ -1,0 +1,6 @@
+{"stops":[
+{"year":1871,"lat":48.85,"lon":2.26667,"place":"Auteuil","label":"Born in Auteuil.","evidence":"Fact","source":"Wikidata · Marcel Proust (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7199&oldid=2587331393","category":"birth","placeQid":"Q784536"},
+{"year":1886,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Place of work: Paris.","evidence":"Fact","source":"Wikidata · Marcel Proust (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7199&oldid=2587331393","category":"work","placeQid":"Q90"},
+{"year":1901,"lat":51.79583,"lon":4.67833,"place":"Dordrecht","label":"Place of work: Dordrecht.","evidence":"Fact","source":"Wikidata · Marcel Proust (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7199&oldid=2587331393","category":"work","placeQid":"Q26421"},
+{"year":1922,"lat":48.86361,"lon":2.27649,"place":"16th arrondissement of Paris","label":"Died in 16th arrondissement of Paris.","evidence":"Fact","source":"Wikidata · Marcel Proust (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7199&oldid=2587331393","category":"death","placeQid":"Q194420"}
+],"additionalPlaces":[]}

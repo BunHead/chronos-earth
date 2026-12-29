@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1808,"lat":-29.88694,"lon":-50.27,"place":"Osório","label":"Born in Osório.","evidence":"Fact","source":"Wikidata · Manuel Luís Osório, Marquis of Erval (P19)","url":"https://www.wikidata.org/w/index.php?title=Q2463446&oldid=2588657430","category":"birth","placeQid":"Q983519"},
+{"year":1866,"lat":-27.20444,"lon":-58.54806,"place":"Battle of Tuyutí","label":"Recorded as taking part in Battle of Tuyutí.","evidence":"Fact","source":"Wikipedia · Manuel Luís Osório, Marquis of Erval","url":"https://en.wikipedia.org/w/index.php?title=Manuel_Lu%C3%ADs_Os%C3%B3rio%2C_Marquis_of_Erval&oldid=1380933995","category":"battle","placeQid":"Q3307845"},
+{"year":1869,"lat":-14,"lon":-53,"place":"Brazil","label":"Returned to Brazil (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Manuel Luís Osório, Marquis of Erval","url":"https://en.wikipedia.org/w/index.php?title=Manuel_Lu%C3%ADs_Os%C3%B3rio%2C_Marquis_of_Erval&oldid=1380933995","category":"travel","placeQid":"Q155"},
+{"year":1879,"lat":-22.91111,"lon":-43.20556,"place":"Rio de Janeiro","label":"Died in Rio de Janeiro.","evidence":"Fact","source":"Wikidata · Manuel Luís Osório, Marquis of Erval (P20)","url":"https://www.wikidata.org/w/index.php?title=Q2463446&oldid=2588657430","category":"death","placeQid":"Q8678"}
+],"additionalPlaces":[
+{"place":"Brasília","lat":-15.79389,"lon":-47.88278,"label":"Place of work: Brasília (date unknown).","evidence":"Fact","source":"Wikidata · Manuel Luís Osório, Marquis of Erval (P937)","url":"https://www.wikidata.org/w/index.php?title=Q2463446&oldid=2588657430","category":"work","placeQid":"Q2844"}
+]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":-17,"lat":53.56111,"lon":8.52222,"place":"Weser","label":"Born in Weser (date is approximate).","evidence":"Fact","source":"Wikidata · Arminius (P19)","url":"https://www.wikidata.org/w/index.php?title=Q68880&oldid=2574873322","approximate":true,"category":"birth","placeQid":"Q1650"},
+{"year":9,"lat":52.4075,"lon":8.12583,"place":"Battle of the Teutoburg Forest","label":"Recorded as taking part in Battle of the Teutoburg Forest.","evidence":"Fact","source":"Wikidata · Arminius (P607)","url":"https://www.wikidata.org/w/index.php?title=Q68880&oldid=2574873322","category":"battle","placeQid":"Q87779"},
+{"year":16,"lat":52.19,"lon":9.02066,"place":"Battle of Idistaviso","label":"Recorded as taking part in Battle of Idistaviso.","evidence":"Fact","source":"Wikidata · Arminius (P607)","url":"https://www.wikidata.org/w/index.php?title=Q68880&oldid=2574873322","category":"battle","placeQid":"Q630644"},
+{"year":21,"lat":50.9,"lon":11.1,"place":"Germania","label":"Died in Germania (sources differ on the date; the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Arminius (P20)","url":"https://www.wikidata.org/w/index.php?title=Q68880&oldid=2574873322","approximate":true,"category":"death","placeQid":"Q62646"}
+],"additionalPlaces":[
+{"place":"Ostwestfalen","lat":52.0167,"lon":8.51667,"label":"Place of work: Ostwestfalen (date unknown).","evidence":"Fact","source":"Wikidata · Arminius (P937)","url":"https://www.wikidata.org/w/index.php?title=Q68880&oldid=2574873322","category":"work","placeQid":"Q2036208"}
+]}

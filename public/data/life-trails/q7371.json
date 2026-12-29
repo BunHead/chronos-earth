@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1920,"lat":44.05944,"lon":12.56833,"place":"Rimini","label":"Born in Rimini.","evidence":"Fact","source":"Wikidata · Federico Fellini (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7371&oldid=2588682816","category":"birth","placeQid":"Q13369"},
+{"year":1933,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Visited Rome.","evidence":"Fact","source":"Wikipedia · Federico Fellini","url":"https://en.wikipedia.org/w/index.php?title=Federico_Fellini&oldid=1393558672","category":"travel","placeQid":"Q220"},
+{"year":1938,"lat":43.77139,"lon":11.25417,"place":"Florence","label":"Travelled to Florence.","evidence":"Fact","source":"Wikipedia · Federico Fellini","url":"https://en.wikipedia.org/w/index.php?title=Federico_Fellini&oldid=1393558672","category":"travel","placeQid":"Q2044"},
+{"year":1939,"lat":41.85,"lon":12.56667,"place":"Cinecittà","label":"Visited Cinecittà (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Federico Fellini","url":"https://en.wikipedia.org/w/index.php?title=Federico_Fellini&oldid=1393558672","category":"travel","placeQid":"Q728399"},
+{"year":1942,"lat":27,"lon":17,"place":"Libya","label":"Travelled to Libya (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Federico Fellini","url":"https://en.wikipedia.org/w/index.php?title=Federico_Fellini&oldid=1393558672","category":"travel","placeQid":"Q1016"},
+{"year":1993,"lat":41.89306,"lon":12.48278,"place":"Rome","label":"Died in Rome.","evidence":"Fact","source":"Wikidata · Federico Fellini (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7371&oldid=2588682816","category":"death","placeQid":"Q220"}
+],"additionalPlaces":[
+{"place":"Sapienza University of Rome","lat":41.90333,"lon":12.51583,"label":"Studied at Sapienza University of Rome (date unknown).","evidence":"Fact","source":"Wikidata · Federico Fellini (P69)","url":"https://www.wikidata.org/w/index.php?title=Q7371&oldid=2588682816","category":"education","placeQid":"Q209344"}
+]}

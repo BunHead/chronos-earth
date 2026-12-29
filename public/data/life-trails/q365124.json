@@ -1,0 +1,4 @@
+{"stops":[
+{"year":1727,"lat":51.73167,"lon":0.67583,"place":"Maldon","label":"Born in Maldon.","evidence":"Fact","source":"Wikidata · Horatio Gates (P19)","url":"https://www.wikidata.org/w/index.php?title=Q365124&oldid=2585495931","category":"birth","placeQid":"Q1011062"},
+{"year":1806,"lat":40.72833,"lon":-73.99417,"place":"Manhattan","label":"Died in Manhattan.","evidence":"Fact","source":"Wikidata · Horatio Gates (P20)","url":"https://www.wikidata.org/w/index.php?title=Q365124&oldid=2585495931","category":"death","placeQid":"Q11299"}
+],"additionalPlaces":[]}

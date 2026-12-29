@@ -1,0 +1,8 @@
+{"stops":[
+{"year":-232,"lat":33.93306,"lon":118.28306,"place":"Suqian","label":"Born in Suqian.","evidence":"Fact","source":"Wikidata · Xiang Yu (P19)","url":"https://www.wikidata.org/w/index.php?title=Q182266&oldid=2588361836","category":"birth","placeQid":"Q57787"},
+{"year":-202,"lat":33.32778,"lon":117.55111,"place":"Battle of Gaixia","label":"Recorded as taking part in Battle of Gaixia.","evidence":"Fact","source":"Wikipedia · Xiang Yu","url":"https://en.wikipedia.org/w/index.php?title=Xiang_Yu&oldid=1388389572","category":"battle","placeQid":"Q1349891"},
+{"year":-202,"lat":31.73333,"lon":118.3,"place":"He County","label":"Died in He County.","evidence":"Fact","source":"Wikidata · Xiang Yu (P20)","url":"https://www.wikidata.org/w/index.php?title=Q182266&oldid=2588361836","category":"death","placeQid":"Q1204146"}
+],"additionalPlaces":[
+{"place":"Xianyang","lat":34.32972,"lon":108.70917,"label":"Place of work: Xianyang (date unknown).","evidence":"Fact","source":"Wikidata · Xiang Yu (P937)","url":"https://www.wikidata.org/w/index.php?title=Q182266&oldid=2588361836","category":"work","placeQid":"Q497341"},
+{"place":"Hangu Pass","lat":34.63,"lon":110.92,"label":"Travelled to Hangu Pass (date unknown).","evidence":"Fact","source":"Wikipedia · Xiang Yu","url":"https://en.wikipedia.org/w/index.php?title=Xiang_Yu&oldid=1388389572","category":"travel","placeQid":"Q848793"}
+]}

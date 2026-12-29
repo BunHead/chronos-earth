@@ -1,0 +1,11 @@
+{"stops":[
+{"year":1875,"lat":50.0875,"lon":14.42139,"place":"Prague","label":"Born in Prague.","evidence":"Fact","source":"Wikidata · Rainer Maria Rilke (P19)","url":"https://www.wikidata.org/w/index.php?title=Q76483&oldid=2589177634","category":"birth","placeQid":"Q1085"},
+{"year":1895,"lat":50.0884,"lon":14.4037,"place":"German University in Prague","label":"Studied at German University in Prague.","evidence":"Fact","source":"Wikidata · Rainer Maria Rilke (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76483&oldid=2589177634","category":"education","placeQid":"Q1729754"},
+{"year":1896,"lat":48.15083,"lon":11.58028,"place":"LMU Munich","label":"Studied at LMU Munich.","evidence":"Fact","source":"Wikidata · Rainer Maria Rilke (P69)","url":"https://www.wikidata.org/w/index.php?title=Q76483&oldid=2589177634","category":"education","placeQid":"Q55044"},
+{"year":1902,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Travelled to Paris.","evidence":"Fact","source":"Wikipedia · Rainer Maria Rilke","url":"https://en.wikipedia.org/w/index.php?title=Rainer_Maria_Rilke&oldid=1392330379","category":"travel","placeQid":"Q90"},
+{"year":1912,"lat":39.86667,"lon":-4.03333,"place":"Toledo","label":"Visited Toledo.","evidence":"Fact","source":"Wikipedia · Rainer Maria Rilke","url":"https://en.wikipedia.org/w/index.php?title=Rainer_Maria_Rilke&oldid=1392330379","category":"travel","placeQid":"Q5836"},
+{"year":1926,"lat":46.435,"lon":6.9125,"place":"Montreux","label":"Died in Montreux.","evidence":"Fact","source":"Wikidata · Rainer Maria Rilke (P20)","url":"https://www.wikidata.org/w/index.php?title=Q76483&oldid=2589177634","category":"death","placeQid":"Q69354"}
+],"additionalPlaces":[
+{"place":"Worpswede","lat":53.22222,"lon":8.92778,"label":"Place of work: Worpswede (date unknown).","evidence":"Fact","source":"Wikidata · Rainer Maria Rilke (P937)","url":"https://www.wikidata.org/w/index.php?title=Q76483&oldid=2589177634","category":"work","placeQid":"Q269174"},
+{"place":"Linz","lat":48.30583,"lon":14.28639,"label":"Travelled to Linz (date unknown).","evidence":"Fact","source":"Wikipedia · Rainer Maria Rilke","url":"https://en.wikipedia.org/w/index.php?title=Rainer_Maria_Rilke&oldid=1392330379","category":"travel","placeQid":"Q41329"}
+]}

@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1712,"lat":43.83833,"lon":4.35972,"place":"Nîmes","label":"Born in Nîmes.","evidence":"Fact","source":"Wikidata · Louis-Joseph de Montcalm (P19)","url":"https://www.wikidata.org/w/index.php?title=Q453589&oldid=2585969126","category":"birth","placeQid":"Q42807"},
+{"year":1759,"lat":46.80167,"lon":-71.22,"place":"Battle of the Plains of Abraham","label":"Recorded as taking part in Battle of the Plains of Abraham.","evidence":"Fact","source":"Wikipedia · Louis-Joseph de Montcalm","url":"https://en.wikipedia.org/w/index.php?title=Louis-Joseph_de_Montcalm&oldid=1390447936","category":"battle","placeQid":"Q311726"},
+{"year":1759,"lat":46.81611,"lon":-71.22417,"place":"Quebec City","label":"Died in Quebec City.","evidence":"Fact","source":"Wikidata · Louis-Joseph de Montcalm (P20)","url":"https://www.wikidata.org/w/index.php?title=Q453589&oldid=2585969126","category":"death","placeQid":"Q2145"}
+],"additionalPlaces":[]}

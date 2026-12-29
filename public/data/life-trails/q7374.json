@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1899,"lat":51.569,"lon":0.01,"place":"Leytonstone","label":"Born in Leytonstone.","evidence":"Fact","source":"Wikidata · Alfred Hitchcock (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7374&oldid=2588682831","category":"birth","placeQid":"Q1368969"},
+{"year":1908,"lat":51.47505,"lon":-0.17243,"place":"Salesian College","label":"Studied at Salesian College.","evidence":"Fact","source":"Wikidata · Alfred Hitchcock (P69)","url":"https://www.wikidata.org/w/index.php?title=Q7374&oldid=2588682831","category":"education","placeQid":"Q15274574"},
+{"year":1910,"lat":51.6729,"lon":-0.05575,"place":"St Ignatius College","label":"Travelled to St Ignatius College (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Alfred Hitchcock","url":"https://en.wikipedia.org/w/index.php?title=Alfred_Hitchcock&oldid=1392966594","category":"travel","placeQid":"Q7593393"},
+{"year":1913,"lat":51.5086,"lon":-0.0166,"place":"Tower Hamlets College","label":"Studied at Tower Hamlets College.","evidence":"Fact","source":"Wikidata · Alfred Hitchcock (P69)","url":"https://www.wikidata.org/w/index.php?title=Q7374&oldid=2588682831","category":"education","placeQid":"Q7829663"},
+{"year":1925,"lat":53,"lon":-1,"place":"England","label":"Returned to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Alfred Hitchcock","url":"https://en.wikipedia.org/w/index.php?title=Alfred_Hitchcock&oldid=1392966594","category":"travel","placeQid":"Q21"},
+{"year":1980,"lat":34.08333,"lon":-118.44778,"place":"Bel Air","label":"Died in Bel Air.","evidence":"Fact","source":"Wikidata · Alfred Hitchcock (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7374&oldid=2588682831","category":"death","placeQid":"Q86768"}
+],"additionalPlaces":[
+{"place":"London","lat":51.50722,"lon":-0.1275,"label":"Lived in London (date unknown).","evidence":"Fact","source":"Wikidata · Alfred Hitchcock (P551)","url":"https://www.wikidata.org/w/index.php?title=Q7374&oldid=2588682831","category":"home","placeQid":"Q84"}
+]}

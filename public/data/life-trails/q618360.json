@@ -1,0 +1,5 @@
+{"stops":[
+{"year":620,"lat":24.47,"lon":39.61,"place":"Medina","label":"Born in Medina.","evidence":"Fact","source":"Wikidata · Umar ibn Sa'd (P19)","url":"https://www.wikidata.org/w/index.php?title=Q618360&oldid=2569978245","category":"birth","placeQid":"Q35484"},
+{"year":680,"lat":32.61528,"lon":44.03139,"place":"Battle of Karbala","label":"Recorded as taking part in Battle of Karbala.","evidence":"Fact","source":"Wikidata · Umar ibn Sa'd (P607)","url":"https://www.wikidata.org/w/index.php?title=Q618360&oldid=2569978245","category":"battle","placeQid":"Q626058"},
+{"year":686,"lat":32.03,"lon":44.4,"place":"Kufa","label":"Died in Kufa.","evidence":"Fact","source":"Wikidata · Umar ibn Sa'd (P20)","url":"https://www.wikidata.org/w/index.php?title=Q618360&oldid=2569978245","category":"death","placeQid":"Q186234"}
+],"additionalPlaces":[]}

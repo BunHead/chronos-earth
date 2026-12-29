@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1810,"lat":50.71889,"lon":12.49611,"place":"Zwickau","label":"Born in Zwickau.","evidence":"Fact","source":"Wikidata · Robert Schumann (P19)","url":"https://www.wikidata.org/w/index.php?title=Q7351&oldid=2590095980","category":"birth","placeQid":"Q3778"},
+{"year":1828,"lat":51.34063,"lon":12.37473,"place":"Leipzig","label":"Lived in Leipzig.","evidence":"Fact","source":"Wikidata · Robert Schumann (P551)","url":"https://www.wikidata.org/w/index.php?title=Q7351&oldid=2590095980","category":"home","placeQid":"Q2079"},
+{"year":1843,"lat":51.3333,"lon":12.3681,"place":"University of Music and Theatre Leipzig","label":"Studied at University of Music and Theatre Leipzig.","evidence":"Fact","source":"Wikidata · Robert Schumann (P69)","url":"https://www.wikidata.org/w/index.php?title=Q7351&oldid=2590095980","category":"education","placeQid":"Q312578"},
+{"year":1850,"lat":51.22556,"lon":6.77667,"place":"Düsseldorf","label":"Travelled to Düsseldorf (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Robert Schumann","url":"https://en.wikipedia.org/w/index.php?title=Robert_Schumann&oldid=1393661971","category":"travel","placeQid":"Q1718"},
+{"year":1856,"lat":50.725,"lon":7.07278,"place":"Endenich","label":"Died in Endenich.","evidence":"Fact","source":"Wikidata · Robert Schumann (P20)","url":"https://www.wikidata.org/w/index.php?title=Q7351&oldid=2590095980","category":"death","placeQid":"Q153759"}
+],"additionalPlaces":[
+{"place":"Heidelberg University","lat":49.41028,"lon":8.70639,"label":"Studied at Heidelberg University (date unknown).","evidence":"Fact","source":"Wikidata · Robert Schumann (P69)","url":"https://www.wikidata.org/w/index.php?title=Q7351&oldid=2590095980","category":"education","placeQid":"Q151510"},
+{"place":"Norderney","lat":53.70722,"lon":7.14694,"label":"Place of work: Norderney (date unknown).","evidence":"Fact","source":"Wikidata · Robert Schumann (P937)","url":"https://www.wikidata.org/w/index.php?title=Q7351&oldid=2590095980","category":"work","placeQid":"Q23968"}
+]}

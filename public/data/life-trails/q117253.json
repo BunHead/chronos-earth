@@ -1,0 +1,8 @@
+{"stops":[
+{"year":-384,"lat":37.97463,"lon":23.84401,"place":"Upper Paiania","label":"Born in Upper Paiania.","evidence":"Fact","source":"Wikidata · Demosthenes (P19)","url":"https://www.wikidata.org/w/index.php?title=Q117253&oldid=2581973189","category":"birth","placeQid":"Q3411612"},
+{"year":-344,"lat":37.4,"lon":22.3,"place":"Peloponnese","label":"Travelled to Peloponnese (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Demosthenes","url":"https://en.wikipedia.org/w/index.php?title=Demosthenes&oldid=1393034548","category":"travel","placeQid":"Q78967"},
+{"year":-341,"lat":41.01342,"lon":28.98364,"place":"Byzantium","label":"Travelled to Byzantium.","evidence":"Fact","source":"Wikipedia · Demosthenes","url":"https://en.wikipedia.org/w/index.php?title=Demosthenes&oldid=1393034548","category":"travel","placeQid":"Q23725"},
+{"year":-322,"lat":37.51667,"lon":23.46667,"place":"Poros","label":"Died in Poros.","evidence":"Fact","source":"Wikidata · Demosthenes (P20)","url":"https://www.wikidata.org/w/index.php?title=Q117253&oldid=2581973189","category":"death","placeQid":"Q724394"}
+],"additionalPlaces":[
+{"place":"Athens","lat":37.98417,"lon":23.72806,"label":"Place of work: Athens (date unknown).","evidence":"Fact","source":"Wikidata · Demosthenes (P937)","url":"https://www.wikidata.org/w/index.php?title=Q117253&oldid=2581973189","category":"work","placeQid":"Q1524"}
+]}

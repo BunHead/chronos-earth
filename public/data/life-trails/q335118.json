@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1541,"lat":31.62947,"lon":-7.98108,"place":"Marrakech","label":"Born in Marrakech.","evidence":"Fact","source":"Wikidata · Abu Marwan Abd al-Malik I Saadi (P19)","url":"https://www.wikidata.org/w/index.php?title=Q335118&oldid=2583324855","category":"birth","placeQid":"Q101625"},
+{"year":1578,"lat":35.0167,"lon":-5.9,"place":"Battle of Alcácer Quibir","label":"Recorded as taking part in Battle of Alcácer Quibir.","evidence":"Fact","source":"Wikipedia · Abu Marwan Abd al-Malik I Saadi","url":"https://en.wikipedia.org/w/index.php?title=Abu_Marwan_Abd_al-Malik_I_Saadi&oldid=1391401903","category":"battle","placeQid":"Q1121532"},
+{"year":1578,"lat":34.99908,"lon":-5.89984,"place":"Ksar el-Kebir","label":"Died in Ksar el-Kebir.","evidence":"Fact","source":"Wikidata · Abu Marwan Abd al-Malik I Saadi (P20)","url":"https://www.wikidata.org/w/index.php?title=Q335118&oldid=2583324855","category":"death","placeQid":"Q52603"}
+],"additionalPlaces":[]}

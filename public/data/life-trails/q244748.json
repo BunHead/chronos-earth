@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1844,"lat":9.56667,"lon":39.9,"place":"Ankober","label":"Born in Ankober.","evidence":"Fact","source":"Wikidata · Menelik II of Ethiopia (P19)","url":"https://www.wikidata.org/w/index.php?title=Q244748&oldid=2589876717","category":"birth","placeQid":"Q557397"},
+{"year":1896,"lat":14.01889,"lon":38.97333,"place":"Battle of Adwa","label":"Recorded as taking part in Battle of Adwa.","evidence":"Fact","source":"Wikipedia · Menelik II","url":"https://en.wikipedia.org/w/index.php?title=Menelik_II&oldid=1393188033","category":"battle","placeQid":"Q302519"},
+{"year":1913,"lat":9.03583,"lon":38.7525,"place":"Addis Ababa","label":"Died in Addis Ababa.","evidence":"Fact","source":"Wikidata · Menelik II of Ethiopia (P20)","url":"https://www.wikidata.org/w/index.php?title=Q244748&oldid=2589876717","category":"death","placeQid":"Q3624"}
+],"additionalPlaces":[
+{"place":"Ethiopia","lat":9,"lon":40,"label":"Place of work: Ethiopia (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Menelik II of Ethiopia (P937)","url":"https://www.wikidata.org/w/index.php?title=Q244748&oldid=2589876717","category":"work","placeQid":"Q115"}
+]}

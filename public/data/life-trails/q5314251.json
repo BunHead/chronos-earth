@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1808,"lat":51.0575,"lon":-1.3075,"place":"Hampshire","label":"Born in Hampshire.","evidence":"Fact","source":"Wikidata · Duncan Alexander Cameron (P19)","url":"https://www.wikidata.org/w/index.php?title=Q5314251&oldid=2578676251","category":"birth","placeQid":"Q23204"},
+{"year":1854,"lat":44.83103,"lon":33.66889,"place":"Battle of Alma","label":"Recorded as taking part in Battle of Alma.","evidence":"Fact","source":"Wikidata · Duncan Alexander Cameron (P607)","url":"https://www.wikidata.org/w/index.php?title=Q5314251&oldid=2578676251","category":"battle","placeQid":"Q913604"},
+{"year":1861,"lat":-41.2,"lon":174,"place":"New Zealand","label":"Travelled to New Zealand (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Duncan Cameron (British Army officer)","url":"https://en.wikipedia.org/w/index.php?title=Duncan_Cameron_(British_Army_officer)&oldid=1390717144","category":"travel","placeQid":"Q664"},
+{"year":1888,"lat":51.19,"lon":0.73,"place":"Kent","label":"Died in Kent.","evidence":"Fact","source":"Wikidata · Duncan Alexander Cameron (P20)","url":"https://www.wikidata.org/w/index.php?title=Q5314251&oldid=2578676251","category":"death","placeQid":"Q23298"}
+],"additionalPlaces":[
+{"place":"Auckland","lat":-36.84917,"lon":174.76528,"label":"Travelled to Auckland (date unknown).","evidence":"Fact","source":"Wikipedia · Duncan Cameron (British Army officer)","url":"https://en.wikipedia.org/w/index.php?title=Duncan_Cameron_(British_Army_officer)&oldid=1390717144","category":"travel","placeQid":"Q37100"},
+{"place":"Maungatautari","lat":-38.019,"lon":175.576,"label":"Returned to Maungatautari (date unknown).","evidence":"Fact","source":"Wikipedia · Duncan Cameron (British Army officer)","url":"https://en.wikipedia.org/w/index.php?title=Duncan_Cameron_(British_Army_officer)&oldid=1390717144","category":"travel","placeQid":"Q6792569"}
+]}

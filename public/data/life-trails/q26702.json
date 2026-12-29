@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1585,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Born in Paris.","evidence":"Fact","source":"Wikidata · Armand-Jean du Plessis, duc de Richelieu (P19)","url":"https://www.wikidata.org/w/index.php?title=Q26702&oldid=2587430420","category":"birth","placeQid":"Q90"},
+{"year":1627,"lat":46.1667,"lon":-1.15,"place":"Siege of La Rochelle","label":"Recorded as taking part in Siege of La Rochelle.","evidence":"Fact","source":"Wikidata · Armand-Jean du Plessis, duc de Richelieu (P607)","url":"https://www.wikidata.org/w/index.php?title=Q26702&oldid=2587430420","category":"battle","placeQid":"Q815170"},
+{"year":1642,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Died in Paris.","evidence":"Fact","source":"Wikidata · Armand-Jean du Plessis, duc de Richelieu (P20)","url":"https://www.wikidata.org/w/index.php?title=Q26702&oldid=2587430420","category":"death","placeQid":"Q90"}
+],"additionalPlaces":[]}

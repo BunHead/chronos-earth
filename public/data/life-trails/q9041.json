@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1736,"lat":55.95,"lon":-4.76667,"place":"Greenock","label":"Born in Greenock.","evidence":"Fact","source":"Wikidata · James Watt (P19)","url":"https://www.wikidata.org/w/index.php?title=Q9041&oldid=2589762381","category":"birth","placeQid":"Q217831"},
+{"year":1755,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Travelled to London.","evidence":"Fact","source":"Wikipedia · James Watt","url":"https://en.wikipedia.org/w/index.php?title=James_Watt&oldid=1390121168","category":"travel","placeQid":"Q84"},
+{"year":1756,"lat":55.87222,"lon":-4.28806,"place":"University of Glasgow","label":"Place of work: University of Glasgow (employer location; personal presence there is not separately confirmed).","evidence":"Theory","source":"Wikidata · James Watt (P108)","url":"https://www.wikidata.org/w/index.php?title=Q9041&oldid=2589762381","category":"work","placeQid":"Q192775"},
+{"year":1819,"lat":52.5058,"lon":-1.9155,"place":"Heathfield Hall","label":"Died in Heathfield Hall.","evidence":"Fact","source":"Wikidata · James Watt (P20)","url":"https://www.wikidata.org/w/index.php?title=Q9041&oldid=2589762381","category":"death","placeQid":"Q20280665"}
+],"additionalPlaces":[
+{"place":"Glasgow","lat":55.86111,"lon":-4.25,"label":"Lived in Glasgow (date unknown).","evidence":"Fact","source":"Wikidata · James Watt (P551)","url":"https://www.wikidata.org/w/index.php?title=Q9041&oldid=2589762381","category":"home","placeQid":"Q4093"},
+{"place":"Birmingham","lat":52.48,"lon":-1.9025,"label":"Place of work: Birmingham (date unknown).","evidence":"Fact","source":"Wikidata · James Watt (P937)","url":"https://www.wikidata.org/w/index.php?title=Q9041&oldid=2589762381","category":"work","placeQid":"Q2256"}
+]}

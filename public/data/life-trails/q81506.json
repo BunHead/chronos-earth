@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1600,"lat":56.0695,"lon":-3.46461,"place":"Dunfermline Palace","label":"Born in Dunfermline Palace.","evidence":"Fact","source":"Wikidata · Charles I of England (P19)","url":"https://www.wikidata.org/w/index.php?title=Q81506&oldid=2587372202","category":"birth","placeQid":"Q2014458"},
+{"year":1603,"lat":53,"lon":-1,"place":"England","label":"Travelled to England (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Charles I of England","url":"https://en.wikipedia.org/w/index.php?title=Charles_I_of_England&oldid=1392008175","category":"travel","placeQid":"Q21"},
+{"year":1625,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Place of work: London.","evidence":"Fact","source":"Wikidata · Charles I of England (P937)","url":"https://www.wikidata.org/w/index.php?title=Q81506&oldid=2587372202","category":"work","placeQid":"Q84"},
+{"year":1626,"lat":51.4994,"lon":-0.12737,"place":"Westminster Abbey","label":"Recorded event: coronation.","evidence":"Fact","source":"Wikidata · Charles I of England (P793)","url":"https://www.wikidata.org/w/index.php?title=Q81506&oldid=2587372202","category":"event","placeQid":"Q5933"},
+{"year":1649,"lat":51.50444,"lon":-0.12556,"place":"Palace of Whitehall","label":"Died in Palace of Whitehall.","evidence":"Fact","source":"Wikidata · Charles I of England (P20)","url":"https://www.wikidata.org/w/index.php?title=Q81506&oldid=2587372202","category":"death","placeQid":"Q391620"}
+],"additionalPlaces":[]}

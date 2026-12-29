@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1857,"lat":49.80861,"lon":28.575,"place":"Terekhove","label":"Born in Terekhove.","evidence":"Fact","source":"Wikidata · Joseph Conrad (P19)","url":"https://www.wikidata.org/w/index.php?title=Q82925&oldid=2588738866","category":"birth","placeQid":"Q4455727"},
+{"year":1862,"lat":59.21667,"lon":39.9,"place":"Vologda","label":"Exiled to Vologda (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Joseph Conrad","url":"https://en.wikipedia.org/w/index.php?title=Joseph_Conrad&oldid=1389956122","category":"travel","placeQid":"Q1957"},
+{"year":1863,"lat":51.49389,"lon":31.29472,"place":"Chernihiv","label":"Travelled to Chernihiv (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Joseph Conrad","url":"https://en.wikipedia.org/w/index.php?title=Joseph_Conrad&oldid=1389956122","category":"travel","placeQid":"Q157053"},
+{"year":1921,"lat":42.15,"lon":9.08333,"place":"Corsica","label":"Visited Corsica.","evidence":"Fact","source":"Wikipedia · Joseph Conrad","url":"https://en.wikipedia.org/w/index.php?title=Joseph_Conrad&oldid=1389956122","category":"travel","placeQid":"Q14112"},
+{"year":1924,"lat":51.23067,"lon":1.13331,"place":"Bishopsbourne","label":"Died in Bishopsbourne.","evidence":"Fact","source":"Wikidata · Joseph Conrad (P20)","url":"https://www.wikidata.org/w/index.php?title=Q82925&oldid=2588738866","category":"death","placeQid":"Q866348"}
+],"additionalPlaces":[
+{"place":"Bartłomiej Nowodworski High School","lat":50.05705,"lon":19.93342,"label":"Studied at Bartłomiej Nowodworski High School (date unknown).","evidence":"Fact","source":"Wikidata · Joseph Conrad (P69)","url":"https://www.wikidata.org/w/index.php?title=Q82925&oldid=2588738866","category":"education","placeQid":"Q4865820"}
+]}

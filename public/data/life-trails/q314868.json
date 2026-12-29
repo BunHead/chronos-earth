@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1885,"lat":42.04167,"lon":-92.91444,"place":"Marshalltown","label":"Born in Marshalltown.","evidence":"Fact","source":"Wikidata · Frank Jack Fletcher (P19)","url":"https://www.wikidata.org/w/index.php?title=Q314868&oldid=2533538687","category":"birth","placeQid":"Q913495"},
+{"year":1942,"lat":-16.26667,"lon":162.33333,"place":"Battle of the Coral Sea","label":"Recorded as taking part in Battle of the Coral Sea.","evidence":"Fact","source":"Wikipedia · Frank Jack Fletcher","url":"https://en.wikipedia.org/w/index.php?title=Frank_Jack_Fletcher&oldid=1391235766","category":"battle","placeQid":"Q207165"},
+{"year":1973,"lat":38.98483,"lon":-77.09465,"place":"Bethesda","label":"Died in Bethesda.","evidence":"Fact","source":"Wikidata · Frank Jack Fletcher (P20)","url":"https://www.wikidata.org/w/index.php?title=Q314868&oldid=2533538687","category":"death","placeQid":"Q584451"}
+],"additionalPlaces":[
+{"place":"Naval War College","lat":41.50667,"lon":-71.32889,"label":"Studied at Naval War College (date unknown).","evidence":"Fact","source":"Wikidata · Frank Jack Fletcher (P69)","url":"https://www.wikidata.org/w/index.php?title=Q314868&oldid=2533538687","category":"education","placeQid":"Q575662"},
+{"place":"United States Naval Academy","lat":38.9825,"lon":-76.485,"label":"Studied at United States Naval Academy (date unknown).","evidence":"Fact","source":"Wikidata · Frank Jack Fletcher (P69)","url":"https://www.wikidata.org/w/index.php?title=Q314868&oldid=2533538687","category":"education","placeQid":"Q559549"},
+{"place":"United States Army War College","lat":40.211,"lon":-77.173,"label":"Studied at United States Army War College (date unknown).","evidence":"Fact","source":"Wikidata · Frank Jack Fletcher (P69)","url":"https://www.wikidata.org/w/index.php?title=Q314868&oldid=2533538687","category":"education","placeQid":"Q635078"}
+]}

@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1478,"lat":39.46528,"lon":-5.87889,"place":"Trujillo","label":"Born in Trujillo (date is approximate).","evidence":"Fact","source":"Wikidata · Francisco Pizarro (P19)","url":"https://www.wikidata.org/w/index.php?title=Q44741&oldid=2589885038","approximate":true,"category":"birth","placeQid":"Q324489"},
+{"year":1513,"lat":10.42361,"lon":-75.52528,"place":"Cartagena","label":"Travelled to Cartagena.","evidence":"Fact","source":"Wikipedia · Francisco Pizarro","url":"https://en.wikipedia.org/w/index.php?title=Francisco_Pizarro&oldid=1391178539","category":"travel","placeQid":"Q657461"},
+{"year":1532,"lat":-7.15694,"lon":-78.5175,"place":"Battle of Cajamarca","label":"Recorded as taking part in Battle of Cajamarca.","evidence":"Fact","source":"Wikipedia · Francisco Pizarro","url":"https://en.wikipedia.org/w/index.php?title=Francisco_Pizarro&oldid=1391178539","category":"battle","placeQid":"Q1425362"},
+{"year":1541,"lat":-12.06,"lon":-77.0375,"place":"Lima","label":"Died in Lima.","evidence":"Fact","source":"Wikidata · Francisco Pizarro (P20)","url":"https://www.wikidata.org/w/index.php?title=Q44741&oldid=2589885038","category":"death","placeQid":"Q2868"}
+],"additionalPlaces":[
+{"place":"Seville","lat":37.38861,"lon":-5.995,"label":"Travelled to Seville (date unknown).","evidence":"Fact","source":"Wikipedia · Francisco Pizarro","url":"https://en.wikipedia.org/w/index.php?title=Francisco_Pizarro&oldid=1391178539","category":"travel","placeQid":"Q8717"}
+]}

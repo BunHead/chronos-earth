@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1815,"lat":36.535,"lon":-6.2975,"place":"Cádiz","label":"Born in Cádiz.","evidence":"Fact","source":"Wikidata · George Meade (P19)","url":"https://www.wikidata.org/w/index.php?title=Q297121&oldid=2547238619","category":"birth","placeQid":"Q15682"},
+{"year":1817,"lat":39.82818,"lon":-98.5795,"place":"United States","label":"Returned to United States (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · George Meade","url":"https://en.wikipedia.org/w/index.php?title=George_Meade&oldid=1389640797","category":"travel","placeQid":"Q30"},
+{"year":1831,"lat":41.3925,"lon":-73.9575,"place":"United States Military Academy","label":"Travelled to United States Military Academy.","evidence":"Fact","source":"Wikipedia · George Meade","url":"https://en.wikipedia.org/w/index.php?title=George_Meade&oldid=1389640797","category":"travel","placeQid":"Q9219"},
+{"year":1863,"lat":39.81139,"lon":-77.22583,"place":"Battle of Gettysburg","label":"Recorded as taking part in Battle of Gettysburg.","evidence":"Fact","source":"Wikidata · George Meade (P607)","url":"https://www.wikidata.org/w/index.php?title=Q297121&oldid=2547238619","category":"battle","placeQid":"Q33132"},
+{"year":1872,"lat":39.95278,"lon":-75.16361,"place":"Philadelphia","label":"Died in Philadelphia.","evidence":"Fact","source":"Wikidata · George Meade (P20)","url":"https://www.wikidata.org/w/index.php?title=Q297121&oldid=2547238619","category":"death","placeQid":"Q1345"}
+],"additionalPlaces":[]}

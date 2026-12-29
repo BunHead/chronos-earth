@@ -1,0 +1,8 @@
+{"stops":[
+{"year":1629,"lat":49.96667,"lon":24.88333,"place":"Olesko","label":"Born in Olesko.","evidence":"Fact","source":"Wikidata · John III Sobieski (P19)","url":"https://www.wikidata.org/w/index.php?title=Q53454&oldid=2587378595","category":"birth","placeQid":"Q2019437"},
+{"year":1683,"lat":48.235,"lon":16.335,"place":"Battle of Vienna","label":"Recorded as taking part in Battle of Vienna.","evidence":"Fact","source":"Wikipedia · John III Sobieski","url":"https://en.wikipedia.org/w/index.php?title=John_III_Sobieski&oldid=1381097400","category":"battle","placeQid":"Q200855"},
+{"year":1696,"lat":52.16528,"lon":21.09028,"place":"Wilanów Palace","label":"Died in Wilanów Palace.","evidence":"Fact","source":"Wikidata · John III Sobieski (P20)","url":"https://www.wikidata.org/w/index.php?title=Q53454&oldid=2587378595","category":"death","placeQid":"Q47473"}
+],"additionalPlaces":[
+{"place":"Jagiellonian University","lat":50.06167,"lon":19.93389,"label":"Studied at Jagiellonian University (date unknown).","evidence":"Fact","source":"Wikidata · John III Sobieski (P69)","url":"https://www.wikidata.org/w/index.php?title=Q53454&oldid=2587378595","category":"education","placeQid":"Q189441"},
+{"place":"Olomouc","lat":49.59389,"lon":17.25083,"label":"Place of work: Olomouc (date unknown).","evidence":"Fact","source":"Wikidata · John III Sobieski (P937)","url":"https://www.wikidata.org/w/index.php?title=Q53454&oldid=2587378595","category":"work","placeQid":"Q81137"}
+]}

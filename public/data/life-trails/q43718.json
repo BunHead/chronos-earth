@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1809,"lat":50.0253,"lon":33.94765,"place":"Velyki Sorochyntsi","label":"Born in Velyki Sorochyntsi.","evidence":"Fact","source":"Wikidata · Nikolai Gogol (P19)","url":"https://www.wikidata.org/w/index.php?title=Q43718&oldid=2588716810","category":"birth","placeQid":"Q1666449"},
+{"year":1828,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Travelled to Saint Petersburg.","evidence":"Fact","source":"Wikipedia · Nikolai Gogol","url":"https://en.wikipedia.org/w/index.php?title=Nikolai_Gogol&oldid=1386399803","category":"travel","placeQid":"Q656"},
+{"year":1836,"lat":42.5,"lon":12.5,"place":"Italy","label":"Travelled to Italy (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Nikolai Gogol","url":"https://en.wikipedia.org/w/index.php?title=Nikolai_Gogol&oldid=1386399803","category":"travel","placeQid":"Q38"},
+{"year":1848,"lat":66.41667,"lon":94.25,"place":"Russia","label":"Returned to Russia (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Nikolai Gogol","url":"https://en.wikipedia.org/w/index.php?title=Nikolai_Gogol&oldid=1386399803","category":"travel","placeQid":"Q159"},
+{"year":1852,"lat":55.75056,"lon":37.6175,"place":"Moscow","label":"Died in Moscow.","evidence":"Fact","source":"Wikidata · Nikolai Gogol (P20)","url":"https://www.wikidata.org/w/index.php?title=Q43718&oldid=2588716810","category":"death","placeQid":"Q649"}
+],"additionalPlaces":[
+{"place":"Rome","lat":41.89306,"lon":12.48278,"label":"Settled in Rome (date unknown).","evidence":"Fact","source":"Wikipedia · Nikolai Gogol","url":"https://en.wikipedia.org/w/index.php?title=Nikolai_Gogol&oldid=1386399803","category":"home","placeQid":"Q220"}
+]}

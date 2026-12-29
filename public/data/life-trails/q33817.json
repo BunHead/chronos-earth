@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1919,"lat":-36.84917,"lon":174.76528,"place":"Auckland","label":"Born in Auckland.","evidence":"Fact","source":"Wikidata · Edmund Hillary (P19)","url":"https://www.wikidata.org/w/index.php?title=Q33817&oldid=2589784665","category":"birth","placeQid":"Q37100"},
+{"year":1920,"lat":-37.2667,"lon":174.95,"place":"Tuakau","label":"Travelled to Tuakau (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Edmund Hillary","url":"https://en.wikipedia.org/w/index.php?title=Edmund_Hillary&oldid=1387770464","category":"travel","placeQid":"Q6979900"},
+{"year":1935,"lat":-36.877,"lon":174.798,"place":"Remuera","label":"Travelled to Remuera (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Edmund Hillary","url":"https://en.wikipedia.org/w/index.php?title=Edmund_Hillary&oldid=1387770464","category":"travel","placeQid":"Q7312235"},
+{"year":1945,"lat":-18,"lon":178,"place":"Fiji","label":"Travelled to Fiji (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Edmund Hillary","url":"https://en.wikipedia.org/w/index.php?title=Edmund_Hillary&oldid=1387770464","category":"travel","placeQid":"Q712"},
+{"year":1958,"lat":-90,"lon":0,"place":"South Pole","label":"Travelled to South Pole.","evidence":"Fact","source":"Wikipedia · Edmund Hillary","url":"https://en.wikipedia.org/w/index.php?title=Edmund_Hillary&oldid=1387770464","category":"travel","placeQid":"Q933"},
+{"year":2008,"lat":-36.84917,"lon":174.76528,"place":"Auckland","label":"Died in Auckland.","evidence":"Fact","source":"Wikidata · Edmund Hillary (P20)","url":"https://www.wikidata.org/w/index.php?title=Q33817&oldid=2589784665","category":"death","placeQid":"Q37100"}
+],"additionalPlaces":[
+{"place":"Auckland Grammar School","lat":-36.86941,"lon":174.76885,"label":"Studied at Auckland Grammar School (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Edmund Hillary (P69)","url":"https://www.wikidata.org/w/index.php?title=Q33817&oldid=2589784665","category":"education","placeQid":"Q37819"}
+]}

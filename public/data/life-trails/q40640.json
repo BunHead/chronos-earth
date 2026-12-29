@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1920,"lat":42.36363,"lon":-87.84479,"place":"Waukegan","label":"Born in Waukegan.","evidence":"Fact","source":"Wikidata · Ray Bradbury (P19)","url":"https://www.wikidata.org/w/index.php?title=Q40640&oldid=2588712676","category":"birth","placeQid":"Q578289"},
+{"year":1938,"lat":34.056,"lon":-118.333,"place":"Los Angeles High School","label":"Studied at Los Angeles High School (date is the recorded end of this period).","evidence":"Fact","source":"Wikidata · Ray Bradbury (P69)","url":"https://www.wikidata.org/w/index.php?title=Q40640&oldid=2588712676","category":"education","placeQid":"Q14683182"},
+{"year":2012,"lat":34.05223,"lon":-118.24368,"place":"Los Angeles","label":"Died in Los Angeles.","evidence":"Fact","source":"Wikidata · Ray Bradbury (P20)","url":"https://www.wikidata.org/w/index.php?title=Q40640&oldid=2588712676","category":"death","placeQid":"Q65"}
+],"additionalPlaces":[]}

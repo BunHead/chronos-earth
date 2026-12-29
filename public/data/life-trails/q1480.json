@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1933,"lat":15.66806,"lon":120.57889,"place":"Paniqui","label":"Born in Paniqui.","evidence":"Fact","source":"Wikidata · Corazon Aquino (P19)","url":"https://www.wikidata.org/w/index.php?title=Q1480&oldid=2588670516","category":"birth","placeQid":"Q56457"},
+{"year":1953,"lat":12,"lon":123,"place":"Philippines","label":"Returned to Philippines (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Corazon Aquino","url":"https://en.wikipedia.org/w/index.php?title=Corazon_Aquino&oldid=1393233246","category":"travel","placeQid":"Q928"},
+{"year":2009,"lat":14.55667,"lon":121.02139,"place":"Makati","label":"Died in Makati.","evidence":"Fact","source":"Wikidata · Corazon Aquino (P20)","url":"https://www.wikidata.org/w/index.php?title=Q1480&oldid=2588670516","category":"death","placeQid":"Q1508"}
+],"additionalPlaces":[
+{"place":"St. Scholastica's College","lat":14.5642,"lon":120.9965,"label":"Studied at St. Scholastica's College (date unknown).","evidence":"Fact","source":"Wikidata · Corazon Aquino (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1480&oldid=2588670516","category":"education","placeQid":"Q3551594"},
+{"place":"College of Mount Saint Vincent","lat":40.91347,"lon":-73.9085,"label":"Studied at College of Mount Saint Vincent (date unknown).","evidence":"Fact","source":"Wikidata · Corazon Aquino (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1480&oldid=2588670516","category":"education","placeQid":"Q2982993"},
+{"place":"Ateneo de Manila University","lat":14.63889,"lon":121.07778,"label":"Studied at Ateneo de Manila University (date unknown).","evidence":"Fact","source":"Wikidata · Corazon Aquino (P69)","url":"https://www.wikidata.org/w/index.php?title=Q1480&oldid=2588670516","category":"education","placeQid":"Q533235"}
+]}

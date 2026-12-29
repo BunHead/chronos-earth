@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1857,"lat":50.97453,"lon":12.84066,"place":"Wiederau","label":"Born in Wiederau.","evidence":"Fact","source":"Wikidata · Clara Zetkin (P19)","url":"https://www.wikidata.org/w/index.php?title=Q75823&oldid=2584778760","category":"birth","placeQid":"Q92974215"},
+{"year":1872,"lat":51.34063,"lon":12.37473,"place":"Leipzig","label":"Travelled to Leipzig (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Clara Zetkin","url":"https://en.wikipedia.org/w/index.php?title=Clara_Zetkin&oldid=1391553000","category":"travel","placeQid":"Q2079"},
+{"year":1882,"lat":47.37444,"lon":8.54111,"place":"Zurich","label":"Travelled to Zurich.","evidence":"Fact","source":"Wikipedia · Clara Zetkin","url":"https://en.wikipedia.org/w/index.php?title=Clara_Zetkin&oldid=1391553000","category":"travel","placeQid":"Q72"},
+{"year":1932,"lat":52.51667,"lon":13.38333,"place":"Berlin","label":"Returned to Berlin (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Clara Zetkin","url":"https://en.wikipedia.org/w/index.php?title=Clara_Zetkin&oldid=1391553000","category":"travel","placeQid":"Q64"},
+{"year":1933,"lat":55.39839,"lon":36.90853,"place":"Arkhangelskoye","label":"Died in Arkhangelskoye.","evidence":"Fact","source":"Wikidata · Clara Zetkin (P20)","url":"https://www.wikidata.org/w/index.php?title=Q75823&oldid=2584778760","category":"death","placeQid":"Q13649455"}
+],"additionalPlaces":[
+{"place":"Stuttgart","lat":48.7775,"lon":9.18,"label":"Travelled to Stuttgart (date unknown).","evidence":"Fact","source":"Wikipedia · Clara Zetkin","url":"https://en.wikipedia.org/w/index.php?title=Clara_Zetkin&oldid=1391553000","category":"travel","placeQid":"Q1022"}
+]}

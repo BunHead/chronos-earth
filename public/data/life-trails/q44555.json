@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1840,"lat":43.90306,"lon":-102.63278,"place":"Rapid Creek","label":"Born in Rapid Creek (location from Wikipedia; date is approximate).","evidence":"Fact","source":"Wikipedia · Crazy Horse","url":"https://en.wikipedia.org/w/index.php?title=Crazy_Horse&oldid=1380745082","approximate":true,"category":"birth","placeQid":"Q7294153"},
+{"year":1876,"lat":45.565,"lon":-107.42889,"place":"Battle of the Little Bighorn","label":"Recorded as taking part in Battle of the Little Bighorn.","evidence":"Fact","source":"Wikipedia · Crazy Horse","url":"https://en.wikipedia.org/w/index.php?title=Crazy_Horse&oldid=1380745082","category":"battle","placeQid":"Q205422"},
+{"year":1877,"lat":42.66889,"lon":-103.46722,"place":"Fort Robinson","label":"Died in Fort Robinson.","evidence":"Fact","source":"Wikidata · Crazy Horse (P20)","url":"https://www.wikidata.org/w/index.php?title=Q44555&oldid=2589884353","category":"death","placeQid":"Q5471939"}
+],"additionalPlaces":[
+{"place":"South Dakota","lat":44.5,"lon":-100,"label":"Lived in South Dakota (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · Crazy Horse (P551)","url":"https://www.wikidata.org/w/index.php?title=Q44555&oldid=2589884353","category":"home","placeQid":"Q1211"}
+]}

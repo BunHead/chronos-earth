@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1842,"lat":31.58542,"lon":130.55114,"place":"Kajiya-chō","label":"Born in Kajiya-chō.","evidence":"Fact","source":"Wikidata · Ōyama Iwao (P19)","url":"https://www.wikidata.org/w/index.php?title=Q359819&oldid=2588507447","category":"birth","placeQid":"Q11398671"},
+{"year":1905,"lat":41.78333,"lon":123.43333,"place":"Battle of Mukden","label":"Recorded as taking part in Battle of Mukden.","evidence":"Fact","source":"Wikipedia · Ōyama Iwao","url":"https://en.wikipedia.org/w/index.php?title=%C5%8Cyama_Iwao&oldid=1384398818","category":"battle","placeQid":"Q384091"},
+{"year":1916,"lat":35.66653,"lon":139.70603,"place":"Onden","label":"Died in Onden.","evidence":"Fact","source":"Wikidata · Ōyama Iwao (P20)","url":"https://www.wikidata.org/w/index.php?title=Q359819&oldid=2588507447","category":"death","placeQid":"Q11597173"}
+],"additionalPlaces":[
+{"place":"École Spéciale Militaire de Saint-Cyr","lat":47.9453,"lon":-2.1522,"label":"Studied at École Spéciale Militaire de Saint-Cyr (date unknown).","evidence":"Fact","source":"Wikidata · Ōyama Iwao (P69)","url":"https://www.wikidata.org/w/index.php?title=Q359819&oldid=2588507447","category":"education","placeQid":"Q1132066"}
+]}

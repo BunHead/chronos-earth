@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1848,"lat":50.75972,"lon":12.70833,"place":"Gersdorf","label":"Born in Gersdorf.","evidence":"Fact","source":"Wikidata · Helmuth von Moltke the Younger (P19)","url":"https://www.wikidata.org/w/index.php?title=Q57130&oldid=2586999448","category":"birth","placeQid":"Q17117"},
+{"year":1914,"lat":49.01667,"lon":3.38333,"place":"First Battle of the Marne","label":"Recorded as taking part in First Battle of the Marne.","evidence":"Fact","source":"Wikipedia · Helmuth von Moltke the Younger","url":"https://en.wikipedia.org/w/index.php?title=Helmuth_von_Moltke_the_Younger&oldid=1392966920","category":"battle","placeQid":"Q190712"},
+{"year":1916,"lat":52.51667,"lon":13.38333,"place":"Berlin","label":"Died in Berlin (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikidata · Helmuth von Moltke the Younger (P20)","url":"https://www.wikidata.org/w/index.php?title=Q57130&oldid=2586999448","category":"death","placeQid":"Q64"}
+],"additionalPlaces":[]}

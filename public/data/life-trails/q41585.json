@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1862,"lat":54.71667,"lon":20.5,"place":"Kaliningrad","label":"Born in Kaliningrad.","evidence":"Fact","source":"Wikidata · David Hilbert (P19)","url":"https://www.wikidata.org/w/index.php?title=Q41585&oldid=2590058613","category":"birth","placeQid":"Q1829"},
+{"year":1870,"lat":54.71347,"lon":20.52609,"place":"Collegium Fridericianum","label":"Studied at Collegium Fridericianum.","evidence":"Fact","source":"Wikidata · David Hilbert (P69)","url":"https://www.wikidata.org/w/index.php?title=Q41585&oldid=2590058613","category":"education","placeQid":"Q1109215"},
+{"year":1879,"lat":54.71802,"lon":20.51816,"place":"Wilhelmsgymnasium","label":"Studied at Wilhelmsgymnasium.","evidence":"Fact","source":"Wikidata · David Hilbert (P69)","url":"https://www.wikidata.org/w/index.php?title=Q41585&oldid=2590058613","category":"education","placeQid":"Q1796188"},
+{"year":1880,"lat":54.71389,"lon":20.51,"place":"University of Königsberg","label":"Studied at University of Königsberg.","evidence":"Fact","source":"Wikidata · David Hilbert (P69)","url":"https://www.wikidata.org/w/index.php?title=Q41585&oldid=2590058613","category":"education","placeQid":"Q672420"},
+{"year":1881,"lat":49.41028,"lon":8.70639,"place":"Heidelberg University","label":"Studied at Heidelberg University.","evidence":"Fact","source":"Wikidata · David Hilbert (P69)","url":"https://www.wikidata.org/w/index.php?title=Q41585&oldid=2590058613","category":"education","placeQid":"Q151510"},
+{"year":1943,"lat":51.53389,"lon":9.93556,"place":"Göttingen","label":"Died in Göttingen.","evidence":"Fact","source":"Wikidata · David Hilbert (P20)","url":"https://www.wikidata.org/w/index.php?title=Q41585&oldid=2590058613","category":"death","placeQid":"Q3033"}
+],"additionalPlaces":[
+{"place":"Germany","lat":51,"lon":10,"label":"Lived in Germany (the source names a broad area, so the marker is only representative; date unknown).","evidence":"Theory","source":"Wikidata · David Hilbert (P551)","url":"https://www.wikidata.org/w/index.php?title=Q41585&oldid=2590058613","category":"home","placeQid":"Q183"}
+]}

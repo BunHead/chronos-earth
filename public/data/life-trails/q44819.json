@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1921,"lat":-7.81667,"lon":110.28306,"place":"Kemusuk","label":"Born in Kemusuk.","evidence":"Fact","source":"Wikidata · Suharto (P19)","url":"https://www.wikidata.org/w/index.php?title=Q44819&oldid=2588718685","category":"birth","placeQid":"Q2610231"},
+{"year":2008,"lat":-6.23992,"lon":106.79336,"place":"Pertamina Central Hospital","label":"Travelled to Pertamina Central Hospital.","evidence":"Fact","source":"Wikipedia · Suharto","url":"https://en.wikipedia.org/w/index.php?title=Suharto&oldid=1393585743","category":"travel","placeQid":"Q109626502"},
+{"year":2008,"lat":-6.17528,"lon":106.82694,"place":"Jakarta","label":"Died in Jakarta.","evidence":"Fact","source":"Wikidata · Suharto (P20)","url":"https://www.wikidata.org/w/index.php?title=Q44819&oldid=2588718685","category":"death","placeQid":"Q3630"}
+],"additionalPlaces":[
+{"place":"Yogyakarta","lat":-7.80046,"lon":110.39128,"label":"Returned to Yogyakarta (date unknown).","evidence":"Fact","source":"Wikipedia · Suharto","url":"https://en.wikipedia.org/w/index.php?title=Suharto&oldid=1393585743","category":"travel","placeQid":"Q7568"}
+]}

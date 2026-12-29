@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1854,"lat":49.77248,"lon":4.72002,"place":"Charleville","label":"Born in Charleville.","evidence":"Fact","source":"Wikidata · Arthur Rimbaud (P19)","url":"https://www.wikidata.org/w/index.php?title=Q493&oldid=2588666474","category":"birth","placeQid":"Q2960786"},
+{"year":1854,"lat":49.76,"lon":4.71944,"place":"Charleville-Mézières","label":"Lived in Charleville-Mézières.","evidence":"Fact","source":"Wikidata · Arthur Rimbaud (P551)","url":"https://www.wikidata.org/w/index.php?title=Q493&oldid=2588666474","category":"home","placeQid":"Q47383"},
+{"year":1869,"lat":49.77579,"lon":4.7212,"place":"Maison des Ailleurs","label":"Lived in Maison des Ailleurs.","evidence":"Fact","source":"Wikidata · Arthur Rimbaud (P551)","url":"https://www.wikidata.org/w/index.php?title=Q493&oldid=2588666474","category":"home","placeQid":"Q110928964"},
+{"year":1874,"lat":51.50722,"lon":-0.1275,"place":"London","label":"Returned to London.","evidence":"Fact","source":"Wikipedia · Arthur Rimbaud","url":"https://en.wikipedia.org/w/index.php?title=Arthur_Rimbaud&oldid=1393411769","category":"travel","placeQid":"Q84"},
+{"year":1878,"lat":34.91667,"lon":33.63333,"place":"Larnaca","label":"Travelled to Larnaca.","evidence":"Fact","source":"Wikipedia · Arthur Rimbaud","url":"https://en.wikipedia.org/w/index.php?title=Arthur_Rimbaud&oldid=1393411769","category":"travel","placeQid":"Q171882"},
+{"year":1880,"lat":12.8,"lon":45.03333,"place":"Aden","label":"Settled in Aden.","evidence":"Fact","source":"Wikipedia · Arthur Rimbaud","url":"https://en.wikipedia.org/w/index.php?title=Arthur_Rimbaud&oldid=1393411769","category":"home","placeQid":"Q131694"},
+{"year":1891,"lat":43.29667,"lon":5.37639,"place":"Marseille","label":"Died in Marseille.","evidence":"Fact","source":"Wikidata · Arthur Rimbaud (P20)","url":"https://www.wikidata.org/w/index.php?title=Q493&oldid=2588666474","category":"death","placeQid":"Q23482"}
+],"additionalPlaces":[]}

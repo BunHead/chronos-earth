@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1904,"lat":52.4,"lon":20.55,"place":"Leoncin","label":"Born in Leoncin (Wikidata records more than one possible place; sources differ on the date).","evidence":"Theory","source":"Wikidata · Isaac Bashevis Singer (P19)","url":"https://www.wikidata.org/w/index.php?title=Q75612&oldid=2584529278","approximate":true,"category":"birth","placeQid":"Q2093413"},
+{"year":1908,"lat":52.23,"lon":21.01111,"place":"Warsaw","label":"Travelled to Warsaw (this visit or location is uncertain).","evidence":"Theory","source":"Wikipedia · Isaac Bashevis Singer","url":"https://en.wikipedia.org/w/index.php?title=Isaac_Bashevis_Singer&oldid=1392243258","category":"travel","placeQid":"Q270"},
+{"year":1991,"lat":25.87841,"lon":-80.12599,"place":"Surfside","label":"Died in Surfside.","evidence":"Fact","source":"Wikidata · Isaac Bashevis Singer (P20)","url":"https://www.wikidata.org/w/index.php?title=Q75612&oldid=2584529278","category":"death","placeQid":"Q922840"}
+],"additionalPlaces":[
+{"place":"Bard College","lat":42.02028,"lon":-73.91,"label":"Place of work: Bard College (employer location; personal presence there is not separately confirmed; date unknown).","evidence":"Theory","source":"Wikidata · Isaac Bashevis Singer (P108)","url":"https://www.wikidata.org/w/index.php?title=Q75612&oldid=2584529278","category":"work","placeQid":"Q49109"},
+{"place":"Biłgoraj","lat":50.55,"lon":22.73333,"label":"Returned to Biłgoraj (date unknown).","evidence":"Fact","source":"Wikipedia · Isaac Bashevis Singer","url":"https://en.wikipedia.org/w/index.php?title=Isaac_Bashevis_Singer&oldid=1392243258","category":"travel","placeQid":"Q319445"},
+{"place":"New York City","lat":40.71278,"lon":-74.00611,"label":"Settled in New York City (date unknown).","evidence":"Fact","source":"Wikipedia · Isaac Bashevis Singer","url":"https://en.wikipedia.org/w/index.php?title=Isaac_Bashevis_Singer&oldid=1392243258","category":"home","placeQid":"Q60"}
+]}

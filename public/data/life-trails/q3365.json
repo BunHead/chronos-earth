@@ -1,0 +1,6 @@
+{"stops":[
+{"year":-241,"lat":32.18944,"lon":48.25611,"place":"Susa","label":"Born in Susa (sources differ on the date).","evidence":"Fact","source":"Wikidata · Antiochus III the Great (P19)","url":"https://www.wikidata.org/w/index.php?title=Q3365&oldid=2584300575","approximate":true,"category":"birth","placeQid":"Q180773"},
+{"year":-220,"lat":35.21667,"lon":38.58333,"place":"Syria","label":"Returned to Syria (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Antiochus III the Great","url":"https://en.wikipedia.org/w/index.php?title=Antiochus_III_the_Great&oldid=1391059949","category":"travel","placeQid":"Q858"},
+{"year":-217,"lat":31.28861,"lon":34.25194,"place":"Battle of Raphia","label":"Recorded as taking part in Battle of Raphia.","evidence":"Fact","source":"Wikipedia · Antiochus III the Great","url":"https://en.wikipedia.org/w/index.php?title=Antiochus_III_the_Great&oldid=1391059949","category":"battle","placeQid":"Q630781"},
+{"year":-187,"lat":32.18944,"lon":48.25611,"place":"Susa","label":"Died in Susa.","evidence":"Fact","source":"Wikidata · Antiochus III the Great (P20)","url":"https://www.wikidata.org/w/index.php?title=Q3365&oldid=2584300575","category":"death","placeQid":"Q180773"}
+],"additionalPlaces":[]}

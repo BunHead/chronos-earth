@@ -1,0 +1,10 @@
+{"stops":[
+{"year":1923,"lat":54.14056,"lon":26.21722,"place":"Višnieva","label":"Born in Višnieva.","evidence":"Fact","source":"Wikidata · Shimon Peres (P19)","url":"https://www.wikidata.org/w/index.php?title=Q57410&oldid=2588729523","category":"birth","placeQid":"Q1022491"},
+{"year":1954,"lat":48.85667,"lon":2.35222,"place":"Paris","label":"Visited Paris.","evidence":"Fact","source":"Wikipedia · Shimon Peres","url":"https://en.wikipedia.org/w/index.php?title=Shimon_Peres&oldid=1392738286","category":"travel","placeQid":"Q90"},
+{"year":2016,"lat":32.04715,"lon":34.84511,"place":"Sheba Medical Center","label":"Died in Sheba Medical Center.","evidence":"Fact","source":"Wikidata · Shimon Peres (P20)","url":"https://www.wikidata.org/w/index.php?title=Q57410&oldid=2588729523","category":"death","placeQid":"Q2915012"}
+],"additionalPlaces":[
+{"place":"New York University","lat":40.73,"lon":-73.995,"label":"Studied at New York University (date unknown).","evidence":"Fact","source":"Wikidata · Shimon Peres (P69)","url":"https://www.wikidata.org/w/index.php?title=Q57410&oldid=2588729523","category":"education","placeQid":"Q49210"},
+{"place":"Harvard University","lat":42.37444,"lon":-71.11694,"label":"Studied at Harvard University (date unknown).","evidence":"Fact","source":"Wikidata · Shimon Peres (P69)","url":"https://www.wikidata.org/w/index.php?title=Q57410&oldid=2588729523","category":"education","placeQid":"Q13371"},
+{"place":"Ironi Alef High School","lat":32.07143,"lon":34.78401,"label":"Studied at Ironi Alef High School (date unknown).","evidence":"Fact","source":"Wikidata · Shimon Peres (P69)","url":"https://www.wikidata.org/w/index.php?title=Q57410&oldid=2588729523","category":"education","placeQid":"Q9268168"},
+{"place":"Jerusalem","lat":31.77668,"lon":35.23416,"label":"Place of work: Jerusalem (date unknown).","evidence":"Fact","source":"Wikidata · Shimon Peres (P937)","url":"https://www.wikidata.org/w/index.php?title=Q57410&oldid=2588729523","category":"work","placeQid":"Q1218"}
+]}

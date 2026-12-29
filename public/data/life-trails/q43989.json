@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1869,"lat":57.24506,"lon":66.79375,"place":"Pokrovskoye","label":"Born in Pokrovskoye.","evidence":"Fact","source":"Wikidata · Grigori Rasputin (P19)","url":"https://www.wikidata.org/w/index.php?title=Q43989&oldid=2588717065","category":"birth","placeQid":"Q7208717"},
+{"year":1886,"lat":58.12972,"lon":68.5975,"place":"Abalak","label":"Travelled to Abalak.","evidence":"Fact","source":"Wikipedia · Grigori Rasputin","url":"https://en.wikipedia.org/w/index.php?title=Grigori_Rasputin&oldid=1392534241","category":"travel","placeQid":"Q2502064"},
+{"year":1916,"lat":59.95,"lon":30.31667,"place":"Saint Petersburg","label":"Died in Saint Petersburg.","evidence":"Fact","source":"Wikidata · Grigori Rasputin (P20)","url":"https://www.wikidata.org/w/index.php?title=Q43989&oldid=2588717065","category":"death","placeQid":"Q656","additionalSources":[{"source":"Wikipedia · Grigori Rasputin","url":"https://en.wikipedia.org/w/index.php?title=Grigori_Rasputin&oldid=1392534241"}]}
+],"additionalPlaces":[
+{"place":"Kazan","lat":55.79083,"lon":49.11444,"label":"Travelled to Kazan (date unknown).","evidence":"Fact","source":"Wikipedia · Grigori Rasputin","url":"https://en.wikipedia.org/w/index.php?title=Grigori_Rasputin&oldid=1392534241","category":"travel","placeQid":"Q900"}
+]}

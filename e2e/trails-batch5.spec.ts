@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { chooseTrail } from './trailPicker';
 
 for (const [name, first, last] of [
   ['William Shakespeare', '1564 CE · Stratford-upon-Avon', '1616 CE · New Place'],
@@ -12,7 +13,7 @@ for (const [name, first, last] of [
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/?text=1');
     const trail = page.getByRole('region', { name: 'Life Trails' });
-    await trail.getByRole('combobox').selectOption({ label: name });
+    await chooseTrail(trail, name);
     const status = trail.getByRole('status');
     await expect(status).toContainText(first);
     const total = Number((await status.textContent())!.match(/Stop 1 of (\d+)/)![1]);

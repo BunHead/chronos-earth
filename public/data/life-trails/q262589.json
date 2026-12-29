@@ -1,0 +1,5 @@
+{"stops":[
+{"year":1818,"lat":12.5,"lon":35.75,"place":"Qwara","label":"Born in Qwara (date is approximate).","evidence":"Fact","source":"Wikidata · Tewodros II (P19)","url":"https://www.wikidata.org/w/index.php?title=Q262589&oldid=2589876669","approximate":true,"category":"birth","placeQid":"Q2391483"},
+{"year":1868,"lat":11.34639,"lon":39.18139,"place":"Battle of Magdala","label":"Recorded as taking part in Battle of Magdala.","evidence":"Fact","source":"Wikidata · Tewodros II (P607)","url":"https://www.wikidata.org/w/index.php?title=Q262589&oldid=2589876669","category":"battle","placeQid":"Q947667"},
+{"year":1868,"lat":11.2,"lon":39.28333,"place":"Amba Mariam","label":"Died in Amba Mariam.","evidence":"Fact","source":"Wikidata · Tewodros II (P20)","url":"https://www.wikidata.org/w/index.php?title=Q262589&oldid=2589876669","category":"death","placeQid":"Q2279371"}
+],"additionalPlaces":[]}

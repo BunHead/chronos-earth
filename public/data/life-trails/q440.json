@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1908,"lat":-33.4375,"lon":-70.65,"place":"Santiago","label":"Born in Santiago.","evidence":"Fact","source":"Wikidata · Salvador Allende (P19)","url":"https://www.wikidata.org/w/index.php?title=Q440&oldid=2588666422","category":"birth","placeQid":"Q2887"},
+{"year":1928,"lat":-33.44366,"lon":-70.64529,"place":"Grand Lodge of Chile","label":"Travelled to Grand Lodge of Chile.","evidence":"Fact","source":"Wikipedia · Salvador Allende","url":"https://en.wikipedia.org/w/index.php?title=Salvador_Allende&oldid=1393344510","category":"travel","placeQid":"Q1155329"},
+{"year":1972,"lat":65,"lon":90,"place":"Soviet Union","label":"Visited Soviet Union (the source names a broad area, so the marker is only representative).","evidence":"Theory","source":"Wikipedia · Salvador Allende","url":"https://en.wikipedia.org/w/index.php?title=Salvador_Allende&oldid=1393344510","category":"travel","placeQid":"Q15180"},
+{"year":1973,"lat":-33.4375,"lon":-70.65,"place":"Santiago","label":"Died in Santiago.","evidence":"Fact","source":"Wikidata · Salvador Allende (P20)","url":"https://www.wikidata.org/w/index.php?title=Q440&oldid=2588666422","category":"death","placeQid":"Q2887"}
+],"additionalPlaces":[
+{"place":"Tacna","lat":-18.0175,"lon":-70.2508,"label":"Studied at Tacna (date unknown).","evidence":"Fact","source":"Wikidata · Salvador Allende (P69)","url":"https://www.wikidata.org/w/index.php?title=Q440&oldid=2588666422","category":"education","placeQid":"Q3312467"},
+{"place":"Valparaíso","lat":-33.12984,"lon":-71.57347,"label":"Studied at Valparaíso (date unknown).","evidence":"Fact","source":"Wikidata · Salvador Allende (P69)","url":"https://www.wikidata.org/w/index.php?title=Q440&oldid=2588666422","category":"education","placeQid":"Q23660191"}
+]}

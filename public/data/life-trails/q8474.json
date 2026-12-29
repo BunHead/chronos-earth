@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1494,"lat":41.005,"lon":39.7225,"place":"Trabzon","label":"Born in Trabzon.","evidence":"Fact","source":"Wikidata · Suleiman the Magnificent (P19)","url":"https://www.wikidata.org/w/index.php?title=Q8474&oldid=2588562595","category":"birth","placeQid":"Q45301"},
+{"year":1542,"lat":41.67304,"lon":26.57361,"place":"Edirne","label":"Travelled to Edirne.","evidence":"Fact","source":"Wikipedia · Suleiman the Magnificent","url":"https://en.wikipedia.org/w/index.php?title=Suleiman_the_Magnificent&oldid=1391098424","category":"travel","placeQid":"Q43387"},
+{"year":1566,"lat":46.0475,"lon":17.79944,"place":"Szigetvár","label":"Died in Szigetvár.","evidence":"Fact","source":"Wikidata · Suleiman the Magnificent (P20)","url":"https://www.wikidata.org/w/index.php?title=Q8474&oldid=2588562595","category":"death","placeQid":"Q373542"}
+],"additionalPlaces":[
+{"place":"Constantinople","lat":41.01224,"lon":28.97602,"label":"Travelled to Constantinople (date unknown).","evidence":"Fact","source":"Wikipedia · Suleiman the Magnificent","url":"https://en.wikipedia.org/w/index.php?title=Suleiman_the_Magnificent&oldid=1391098424","category":"travel","placeQid":"Q16869"}
+]}

@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1852,"lat":41.15487,"lon":1.10871,"place":"Reus","label":"Born in Reus.","evidence":"Fact","source":"Wikidata · Antoni Gaudí (P19)","url":"https://www.wikidata.org/w/index.php?title=Q25328&oldid=2588698967","category":"birth","placeQid":"Q487096"},
+{"year":1868,"lat":41.3825,"lon":2.17694,"place":"Barcelona","label":"Travelled to Barcelona.","evidence":"Fact","source":"Wikipedia · Antoni Gaudí","url":"https://en.wikipedia.org/w/index.php?title=Antoni_Gaud%C3%AD&oldid=1392220279","category":"travel","placeQid":"Q1492"},
+{"year":1872,"lat":41.3842,"lon":2.1139,"place":"Escola Tècnica Superior d'Arquitectura de Barcelona","label":"Studied at Escola Tècnica Superior d'Arquitectura de Barcelona.","evidence":"Fact","source":"Wikidata · Antoni Gaudí (P69)","url":"https://www.wikidata.org/w/index.php?title=Q25328&oldid=2588698967","category":"education","placeQid":"Q2735032"},
+{"year":1891,"lat":36.71667,"lon":-4.41667,"place":"Málaga","label":"Travelled to Málaga.","evidence":"Fact","source":"Wikipedia · Antoni Gaudí","url":"https://en.wikipedia.org/w/index.php?title=Antoni_Gaud%C3%AD&oldid=1392220279","category":"travel","placeQid":"Q8851"},
+{"year":1926,"lat":41.3825,"lon":2.17694,"place":"Barcelona","label":"Died in Barcelona.","evidence":"Fact","source":"Wikidata · Antoni Gaudí (P20)","url":"https://www.wikidata.org/w/index.php?title=Q25328&oldid=2588698967","category":"death","placeQid":"Q1492"}
+],"additionalPlaces":[]}

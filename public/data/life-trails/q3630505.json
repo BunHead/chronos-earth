@@ -1,0 +1,7 @@
+{"stops":[
+{"year":1550,"lat":26.98333,"lon":75.86667,"place":"Amber","label":"Born in Amber.","evidence":"Fact","source":"Wikidata · Man Singh I (P19)","url":"https://www.wikidata.org/w/index.php?title=Q3630505&oldid=2521276917","category":"birth","placeQid":"Q8197166"},
+{"year":1576,"lat":24.89217,"lon":73.69781,"place":"Battle of Haldighati","label":"Recorded as taking part in Battle of Haldighati.","evidence":"Fact","source":"Wikipedia · Man Singh I","url":"https://en.wikipedia.org/w/index.php?title=Man_Singh_I&oldid=1391451267","category":"battle","placeQid":"Q3635360"},
+{"year":1614,"lat":21.25722,"lon":77.50861,"place":"Achalpur","label":"Died in Achalpur.","evidence":"Fact","source":"Wikidata · Man Singh I (P20)","url":"https://www.wikidata.org/w/index.php?title=Q3630505&oldid=2521276917","category":"death","placeQid":"Q490886"}
+],"additionalPlaces":[
+{"place":"Kabul","lat":34.53278,"lon":69.16583,"label":"Travelled to Kabul (date unknown).","evidence":"Fact","source":"Wikipedia · Man Singh I","url":"https://en.wikipedia.org/w/index.php?title=Man_Singh_I&oldid=1391451267","category":"travel","placeQid":"Q5838"}
+]}

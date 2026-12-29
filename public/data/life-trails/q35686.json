@@ -1,0 +1,9 @@
+{"stops":[
+{"year":1822,"lat":40.29889,"lon":-83.07194,"place":"Delaware","label":"Born in Delaware.","evidence":"Fact","source":"Wikidata · Rutherford B. Hayes (P19)","url":"https://www.wikidata.org/w/index.php?title=Q35686&oldid=2588766127","category":"birth","placeQid":"Q986183"},
+{"year":1838,"lat":40.37472,"lon":-82.39722,"place":"Kenyon College","label":"Studied at Kenyon College.","evidence":"Fact","source":"Wikipedia · Rutherford B. Hayes","url":"https://en.wikipedia.org/w/index.php?title=Rutherford_B._Hayes&oldid=1393383178","category":"education","placeQid":"Q1797768"},
+{"year":1850,"lat":39.1,"lon":-84.5125,"place":"Cincinnati","label":"Travelled to Cincinnati.","evidence":"Fact","source":"Wikipedia · Rutherford B. Hayes","url":"https://en.wikipedia.org/w/index.php?title=Rutherford_B._Hayes&oldid=1393383178","category":"travel","placeQid":"Q43196"},
+{"year":1893,"lat":41.3489,"lon":-83.1172,"place":"Fremont","label":"Died in Fremont.","evidence":"Fact","source":"Wikidata · Rutherford B. Hayes (P20)","url":"https://www.wikidata.org/w/index.php?title=Q35686&oldid=2588766127","category":"death","placeQid":"Q934308"}
+],"additionalPlaces":[
+{"place":"Harvard Law School","lat":42.37797,"lon":-71.1185,"label":"Studied at Harvard Law School (date unknown).","evidence":"Fact","source":"Wikidata · Rutherford B. Hayes (P69)","url":"https://www.wikidata.org/w/index.php?title=Q35686&oldid=2588766127","category":"education","placeQid":"Q49122"},
+{"place":"Washington, D.C.","lat":38.895,"lon":-77.03667,"label":"Place of work: Washington, D.C. (date unknown).","evidence":"Fact","source":"Wikidata · Rutherford B. Hayes (P937)","url":"https://www.wikidata.org/w/index.php?title=Q35686&oldid=2588766127","category":"work","placeQid":"Q61"}
+]}
