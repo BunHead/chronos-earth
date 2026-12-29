@@ -1,12 +1,15 @@
-# Dispatch from the crew — more passengers from deep time
+# Dispatch from the crew — Life Trails and the fall of Atlantis
 
-A quiet week at the shipyard, crew, but the logbook kept filling up.
+A busy festive watch on the ship. Here's what came off the slipway:
 
-- **More creatures from the ancient world.** Three more prehistoric animals, including a fresh dinosaur, have joined the globe and wander the drifting continents of their own age.
-- **Wrong pins put right, new ones dropped.** A handful of events that sat in the wrong place have been moved to where they truly happened, and a few new places and discoveries now wait to be found.
-- **Richer stories.** Over a dozen sites and events have gained new notes, so a dive into the past turns up a little more each time.
-- **The night shift.** The overnight crew went on gathering more people, places and events while we slept.
+- **Life Trails, by the hundred.** Follow a life across the globe, stop by stop. The crew hand-charted trails for Caesar, Galileo, Tesla, Shakespeare, Einstein, Confucius, Newton, Victor Hugo, Neil Armstrong, Captain Cook, Zheng He and many more. Then we added 505 more famous lives, with a searchable picker to find anyone fast. The great battle commanders have trails now too.
+- **Atlantis falls, in six stages.** Search "Atlantis" and you go straight to Plato's imagined city on the Richat, rebuilt as a raised, ringed city. Play the timeline from 9600 BCE to watch the deluge unfold: the quake, the lake bursting from the north, the wall of water over the cliffs, the rings drowned, the outwash, and the mud left behind. Rain and lightning roll in with it, and Plato's own words sit beside it, with links to the sources.
+- **Sky & Weather in every fullscreen scene,** battles included, each with the right Sun and a dial that turns the battle clock.
+- **Landmarks rebuilt to true scale:** the Sydney Opera House, Parthenon, Angkor Wat, Taj Mahal and Petra's Treasury.
+- **More battles open up** from the nightly harvest's newly matched pins.
 
-Sail over to bunhead.github.io/chronos-earth, pick a distant age and see who is roaming the map.
+Come aboard at bunhead.github.io/chronos-earth and follow someone's footsteps.
 
-Thank you, patrons. You keep this ship sailing. 🧭 **Maker's Circle:** trace a site with the builder and hit 📤 submit. The crew will take it from there.
+Thank you, patrons. You keep this ship sailing. 🧭
+
+**Maker's Circle:** trace a site with the builder and hit 📤 submit. The crew will build it.
