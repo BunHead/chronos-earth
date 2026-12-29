@@ -4598,121 +4598,346 @@ export function buildModel(
       group.add(block(0.19, 0.17, 3.64, s * 4.14, 9.89, 0, limeHi));
     }
   } else if (model === 'louvre') {
-    // The Louvre — three long classical stone ranges (regular window bays
-    // under slate mansard roofs, punctuated by taller square pavilions)
-    // forming a U around the Cour Napoléon, with I. M. Pei's translucent
-    // glass pyramid — edge ribs and all — centred in the court, attended by
-    // its three pyramidlets. 1 unit ≈ 10 m; the U opens toward +Z (the fit
-    // turns that side west, to the Tuileries).
+    // The Louvre round the Cour Napoléon — three long classical ranges forming
+    // a U (the Richelieu and Denon wings as the arms, the Sully's west front
+    // closing it at −Z), with I. M. Pei's glass pyramid in the court.
+    // 1 unit ≈ 10 m; the U opens toward +Z (the fit turns that side west, to
+    // the Tuileries), so local +X is south (Denon) and −X north (Richelieu).
+    // Detail pass (modeller sweep, Dec 2026, the Captain's "detail" flag):
+    // dressed ashlar in plain colour (not the rubble canvas), pilastered bays
+    // with pedimented piano-nobile windows, dormers and chimneys on the
+    // mansards, the Second-Empire arcades along the court faces of both arms
+    // with their terrace balustrade of statues, pavilions under curved
+    // square "à l'impériale" domes with œil-de-bœuf dormers and pediments,
+    // the taller Pavillon de l'Horloge with its clock, and the pyramid's
+    // lozenge glazing grid among triangular basins. Everything is merged to
+    // one geometry per material at the end (nine pieces in the .glb).
     ground = '#8f8874';
-    const stone = '#c9bfa4';
-    const stoneLo = '#b9ae92';
-    const trim = '#d7cfb8';
-    const slate = '#7a8087';
-    const win = '#46463d';
-    const slateMat = stoneLike({ color: slate, flatShading: true });
-    /** A long palace range running along local Z: stone body, two rows of
-     * window bays down both faces, and a slate mansard roof. */
+    // Self-ruin: the Louvre still stands (the Tuileries that closed the U
+    // burned in 1871, but it is not part of this model), so its "ruin" is the
+    // palace as it is today. The generic ruin set its gilt crests and lead
+    // flats floating once the model was merged.
+    if (ruined) group.userData.selfRuined = true;
+    const lv = new THREE.Group();
+    const STONE = new THREE.MeshStandardMaterial({ color: '#d6cab0', roughness: 0.9 });
+    const TRIM = new THREE.MeshStandardMaterial({ color: '#e6dfcc', roughness: 0.85 });
+    const WIN = new THREE.MeshStandardMaterial({ color: '#3c3e3c', roughness: 0.5 });
+    const SLATE = new THREE.MeshStandardMaterial({ color: '#6f767e', roughness: 0.75, flatShading: true, side: THREE.DoubleSide });
+    const LGOLD = new THREE.MeshStandardMaterial({ color: '#c9a646', metalness: 0.6, roughness: 0.35 });
+    const PLAZA = new THREE.MeshStandardMaterial({ color: '#c7bfab', roughness: 0.95 });
+    const WATER = new THREE.MeshStandardMaterial({ color: '#4a6470', roughness: 0.2, metalness: 0.1 });
+    const GLASS = new THREE.MeshStandardMaterial({
+      color: '#b8d4e6', metalness: 0.25, roughness: 0.15, transparent: true, opacity: 0.5,
+    });
+    const RIB = new THREE.MeshStandardMaterial({ color: '#e8eef2', metalness: 0.7, roughness: 0.3 });
+    const bx = (w: number, h: number, d: number, x: number, y: number, z: number, m: THREE.Material, into: THREE.Object3D = lv) => {
+      const me = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+      me.position.set(x, y, z);
+      into.add(me);
+      return me;
+    };
+    const W = 3.2; // range depth (32 m)
+    const RH = 2.3; // range height to the cornice (23 m)
+    /** A statue on a pedestal — a robed figure (cylinder + head) in pale stone. */
+    const statue = (x: number, y: number, z: number, into: THREE.Object3D) => {
+      bx(0.16, 0.1, 0.16, x, y + 0.05, z, TRIM, into);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.075, 0.3, 6), TRIM);
+      body.position.set(x, y + 0.25, z);
+      into.add(body);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 4), TRIM);
+      head.position.set(x, y + 0.44, z);
+      into.add(head);
+    };
+    /** A long palace range running along local Z: ashlar body, pilastered
+     * bays down both faces (tall ground windows, pedimented piano-nobile
+     * windows), cornice and string course, and a slate mansard with a
+     * dormer per bay and chimney stacks along the flat. */
     const rangeGroup = (len: number): THREE.Group => {
       const g = new THREE.Group();
-      const W = 3.2;
-      const RH = 2.0;
-      g.add(block(W, RH, len, 0, RH / 2, 0, stone));
+      bx(W, RH, len, 0, RH / 2, 0, STONE, g);
+      bx(W + 0.06, 0.08, len, 0, 1.0, 0, TRIM, g); // string course
+      bx(W + 0.16, 0.14, len, 0, RH - 0.05, 0, TRIM, g); // eaves cornice
+      bx(W + 0.1, 0.22, len, 0, 0.11, 0, TRIM, g); // plinth
       const tz = new THREE.Shape(); // mansard: steep trapezoid cross-section
-      tz.moveTo(-W / 2 - 0.09, 0);
-      tz.lineTo(W / 2 + 0.09, 0);
-      tz.lineTo(W / 2 - 0.85, 0.85);
-      tz.lineTo(-W / 2 + 0.85, 0.85);
+      tz.moveTo(-W / 2 - 0.04, 0);
+      tz.lineTo(W / 2 + 0.04, 0);
+      tz.lineTo(W / 2 - 0.8, 0.95);
+      tz.lineTo(-W / 2 + 0.8, 0.95);
       tz.closePath();
-      const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(tz, { depth: len, bevelEnabled: false }), slateMat);
-      roof.position.set(0, RH, -len / 2);
+      const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(tz, { depth: len, bevelEnabled: false }), SLATE);
+      roof.position.set(0, RH + 0.02, -len / 2);
       g.add(roof);
-      const nBays = Math.floor(len / 1.1);
+      bx(W - 1.5, 0.05, len - 0.1, 0, RH + 0.99, 0, RIB, g); // lead flat + cresting line
+      const nBays = Math.floor(len / 1.2);
+      const bay = len / nBays;
       for (let i = 0; i < nBays; i++) {
-        const z = -len / 2 + (i + 0.5) * (len / nBays);
+        const z = -len / 2 + (i + 0.5) * bay;
         for (const s of [-1, 1] as const) {
-          g.add(block(0.08, 0.78, 0.34, s * (W / 2 + 0.01), 0.72, z, win)); // tall ground-floor bay
-          g.add(block(0.08, 0.48, 0.3, s * (W / 2 + 0.01), 1.56, z, win)); // upper row
+          const f = s * (W / 2);
+          bx(0.08, 0.62, 0.36, f + s * 0.03, 0.6, z, WIN, g); // ground-floor window
+          bx(0.08, 0.72, 0.34, f + s * 0.03, 1.5, z, WIN, g); // piano-nobile window
+          bx(0.12, 0.07, 0.5, f + s * 0.05, 1.92, z, TRIM, g); // its pediment cap
+          bx(0.1, 0.05, 0.42, f + s * 0.04, 1.12, z, TRIM, g); // its sill
+          // Pilaster on the bay line (and one closing each end).
+          const pz = -len / 2 + i * bay;
+          if (i > 0) bx(0.1, RH - 0.3, 0.14, f + s * 0.04, 0.22 + (RH - 0.3) / 2, pz, TRIM, g);
+          // Dormer on the mansard slope: stone box, dark light, little cap.
+          const df = s * (W / 2 - 0.22);
+          bx(0.36, 0.4, 0.34, df - s * 0.18, RH + 0.32, z, TRIM, g);
+          bx(0.04, 0.26, 0.2, df + s * 0.005, RH + 0.3, z, WIN, g);
+          bx(0.42, 0.06, 0.4, df - s * 0.18, RH + 0.55, z, SLATE, g);
         }
+        if (i % 4 === 1) bx(0.24, 0.42, 0.5, 0, RH + 1.2, z, TRIM, g); // chimney stack
       }
-      // Pale string course between the floors, and the eaves cornice line.
-      g.add(block(W + 0.05, 0.09, len, 0, 1.22, 0, trim));
-      g.add(block(W + 0.08, 0.1, len, 0, RH - 0.02, 0, trim));
       return g;
     };
-    /** A taller square pavilion with a steep truncated mansard — the Louvre's
-     * signature punctuation marks along the wings. */
-    const pavilion = (hBoost = 0): THREE.Group => {
+    /** The ground-floor arcade (Second-Empire, 1850s) along a court face: a
+     * pierced arch wall standing out from the range, the gallery's flat roof
+     * a terrace with a balustrade and a statue over every pier. `xFace` is
+     * the range face, `s` the side the court lies on. */
+    const arcade = (xFace: number, s: -1 | 1, z0: number, z1: number) => {
+      const len = z1 - z0;
+      const D = 0.8; // gallery depth
+      const H = 1.0; // arcade height
+      const n = Math.max(1, Math.round(len / 1.2));
+      const pitch = len / n;
+      const sh = new THREE.Shape();
+      sh.moveTo(0, 0);
+      sh.lineTo(len, 0);
+      sh.lineTo(len, H);
+      sh.lineTo(0, H);
+      sh.closePath();
+      for (let i = 0; i < n; i++) {
+        const cx = (i + 0.5) * pitch;
+        const hw = Math.min(0.32, pitch * 0.3);
+        const hole = new THREE.Path();
+        hole.moveTo(cx - hw, 0.02);
+        hole.lineTo(cx + hw, 0.02);
+        hole.lineTo(cx + hw, 0.62);
+        hole.absarc(cx, 0.62, hw, 0, Math.PI, false);
+        hole.lineTo(cx - hw, 0.02);
+        sh.holes.push(hole);
+      }
+      const t = 0.14;
+      const panel = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false }), STONE);
+      // Turned so the extrusion (local z) runs out toward the court; the
+      // shape's x then runs along −Z (s = 1) or +Z (s = −1).
+      panel.rotation.y = (Math.PI / 2) * s;
+      const xo = xFace + s * (D - t);
+      panel.position.set(xo, 0, s === 1 ? z1 : z0);
+      lv.add(panel);
+      const xm = xFace + s * (D / 2);
+      bx(D + 0.04, 0.09, len, xm, H + 0.045, z0 + len / 2, TRIM); // terrace slab
+      bx(0.07, 0.2, len, xFace + s * (D - 0.04), H + 0.19, z0 + len / 2, TRIM); // balustrade
+      for (let i = 0; i <= n; i++) {
+        const z = z0 + i * pitch;
+        if (i > 0 && i < n) bx(0.1, H - 0.1, 0.12, xFace + s * (D + 0.01), (H - 0.1) / 2, z, TRIM); // pier pilaster
+        statue(xFace + s * (D - 0.04), H + 0.29, z, lv);
+      }
+    };
+    /** A square pavilion, front at local +Z: paired columns, three tiers of
+     * windows, a pediment on the front, under a curved square "dôme à
+     * l'impériale" with œil-de-bœuf dormers and a gilt crest. */
+    const pavilion = (hBoost = 0, opts: { pediment?: boolean; clock?: boolean; domeH?: number } = {}): THREE.Group => {
       const g = new THREE.Group();
       const S = 4.0;
-      const PH = 2.5 + hBoost;
-      g.add(block(S, PH, S, 0, PH / 2, 0, stoneLo));
-      for (const s of [-1, 1] as const)
-        for (const yy of [0.9, PH - 0.6]) {
-          g.add(block(0.08, 1.0, 1.6, s * (S / 2 + 0.01), yy, 0, win));
-          g.add(block(1.6, 1.0, 0.08, 0, yy, s * (S / 2 + 0.01), win));
+      const PH = 2.6 + hBoost;
+      bx(S, PH, S, 0, PH / 2, 0, STONE, g);
+      bx(S + 0.12, 0.24, S + 0.12, 0, 0.12, 0, TRIM, g); // plinth
+      bx(S + 0.1, 0.08, S + 0.1, 0, 1.0, 0, TRIM, g); // string course
+      bx(S + 0.22, 0.16, S + 0.22, 0, PH - 0.06, 0, TRIM, g); // cornice
+      const colG = new THREE.CylinderGeometry(0.075, 0.085, PH - 1.25, 8);
+      for (let k = 0; k < 4; k++) {
+        const fr = new THREE.Group();
+        fr.rotation.y = (k * Math.PI) / 2;
+        g.add(fr);
+        const F = S / 2;
+        // Paired columns on the piano nobile, either side of the centre bay.
+        for (const u of [-1.45, -1.2, 1.2, 1.45]) {
+          const c = new THREE.Mesh(colG, TRIM);
+          c.position.set(u, 1.05 + (PH - 1.25) / 2, F + 0.09);
+          fr.add(c);
         }
-      const r = new THREE.Mesh(new THREE.CylinderGeometry(S * 0.3, S * 0.74, 1.4, 4), slateMat);
-      r.rotation.y = Math.PI / 4;
-      r.position.y = PH + 0.7;
-      g.add(r);
-      g.add(block(S * 0.36, 0.12, S * 0.36, 0, PH + 1.46, 0, trim)); // proud crest platform
+        bx(S, 0.12, 0.22, 0, PH - 0.26, F + 0.08, TRIM, fr); // entablature over them
+        for (const u of [-0.75, 0, 0.75]) {
+          // Ground floor: three arched-looking openings (tall dark bays).
+          bx(0.48, 0.72, 0.08, u, 0.6, F + 0.03, WIN, fr);
+          bx(0.4, 0.78, 0.08, u, 1.55, F + 0.03, WIN, fr);
+          bx(0.54, 0.07, 0.12, u, 1.99, F + 0.05, TRIM, fr);
+          if (PH > 2.75) bx(0.34, 0.3, 0.08, u, PH - 0.58, F + 0.03, WIN, fr); // attic lights
+        }
+        if (k === 0 && opts.pediment) {
+          const tri = new THREE.Shape();
+          tri.moveTo(-1.35, 0);
+          tri.lineTo(1.35, 0);
+          tri.lineTo(0, 0.6);
+          tri.closePath();
+          const p = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.24, bevelEnabled: false }), TRIM);
+          p.position.set(0, PH + 0.02, F - 0.1);
+          fr.add(p);
+          statue(0, PH + 0.6, F + 0.02, fr);
+        }
+        if (k === 0 && opts.clock) {
+          const face = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.06, 20), LGOLD);
+          face.rotation.x = Math.PI / 2;
+          face.position.set(0, PH - 0.62, F + 0.12);
+          fr.add(face);
+          const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 20), TRIM);
+          dial.rotation.x = Math.PI / 2;
+          dial.position.set(0, PH - 0.62, F + 0.13);
+          fr.add(dial);
+        }
+      }
+      // The dôme à l'impériale: a 4-sided lathe — a bell-cast skirt flaring
+      // out at the eaves, then a convex shoulder up to a flat crest.
+      const Hd = opts.domeH ?? 1.9;
+      const r0 = (S / 2 + 0.1) * Math.SQRT2;
+      const prof: Array<[number, number]> = [
+        [1.0, 0], [0.93, 0.07], [0.87, 0.17], [0.83, 0.3], [0.8, 0.45],
+        [0.75, 0.6], [0.66, 0.74], [0.52, 0.86], [0.34, 0.95], [0.2, 0.99], [0, 0.99],
+      ];
+      const dome = new THREE.Mesh(
+        new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r * r0, y * Hd)), 4),
+        SLATE,
+      );
+      dome.rotation.y = Math.PI / 4;
+      dome.position.y = PH + 0.02;
+      g.add(dome);
+      // Œil-de-bœuf dormers: a stone drum on each face, dark round light.
+      const yD = PH + 0.33 * Hd;
+      const fD = (0.85 * r0) / Math.SQRT2;
+      for (let k = 0; k < 4; k++) {
+        const fr = new THREE.Group();
+        fr.rotation.y = (k * Math.PI) / 2;
+        g.add(fr);
+        const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.34, 12), TRIM);
+        drum.rotation.x = Math.PI / 2;
+        drum.position.set(0, yD, fD - 0.08);
+        fr.add(drum);
+        const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.04, 12), WIN);
+        eye.rotation.x = Math.PI / 2;
+        eye.position.set(0, yD, fD + 0.1);
+        fr.add(eye);
+      }
+      const crest = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 0.55, 6), LGOLD);
+      crest.position.y = PH + 0.99 * Hd + 0.27;
+      g.add(crest);
       return g;
     };
     const place = (g: THREE.Group, x: number, z: number, ry = 0) => {
       g.position.set(x, 0, z);
       g.rotation.y = ry;
-      group.add(g);
+      lv.add(g);
     };
     // The U: two court arms running along Z, closed by the east range at −Z.
     const armX = 13.4;
     place(rangeGroup(26.8), -armX, 1.6);
     place(rangeGroup(26.8), armX, 1.6);
     place(rangeGroup(30), 0, -13.4, Math.PI / 2); // east (closed) range
-    // Pavilions: the far arm ends, the two junction corners, mid-arm pairs,
-    // and the taller Pavillon de l'Horloge at the centre of the east range.
+    // Pavilions (front turned to the court): the arm ends, the junction
+    // corners, the projecting mid-arm Pavillons Richelieu and Denon, two on
+    // the east range, and the tall Pavillon de l'Horloge at its centre.
     for (const sx of [-1, 1] as const) {
-      place(pavilion(), sx * armX, 13.6);
-      place(pavilion(), sx * armX, -13.4);
-      place(pavilion(), sx * armX, 0.5);
-      place(pavilion(0.3), sx * 6.8, -13.4);
+      const toCourt = -sx * Math.PI / 2; // local +Z → the court (−sx in X)
+      place(pavilion(), sx * armX, 13.6, toCourt);
+      place(pavilion(), sx * armX, -13.4, toCourt);
+      place(pavilion(0.35, { pediment: true }), sx * (armX - 0.55), 0.5, toCourt);
+      place(pavilion(0.2), sx * 6.8, -13.4);
+      // The arcade runs between the pavilions along each arm's court face.
+      const xFace = sx * (armX - W / 2);
+      arcade(xFace, (-sx) as -1 | 1, -11.4, -1.5);
+      arcade(xFace, (-sx) as -1 | 1, 2.5, 11.6);
     }
-    place(pavilion(0.7), 0, -13.4);
-    // Court paving — a smooth pale plaza slab the pyramid stands on (plain
-    // material: the stone canvas at this size reads as rubble, not paving).
-    const plazaMat = new THREE.MeshStandardMaterial({ color: '#c7bfab', roughness: 0.95 });
-    group.add(matBlock(22.8, 0.06, 25.2, 0, 0.03, 1.2, plazaMat));
-    // I. M. Pei's glass pyramid (35 m square, 21.6 m high) + edge ribs.
-    const glassMat = new THREE.MeshStandardMaterial({
-      color: '#b8d4e6', metalness: 0.25, roughness: 0.15, transparent: true, opacity: 0.5,
-    });
-    const ribMat = new THREE.MeshStandardMaterial({ color: '#e8eef2', metalness: 0.7, roughness: 0.3 });
-    const glassPyramid = (side: number, h: number, x: number, z: number, ribs: boolean) => {
-      const p = new THREE.Mesh(new THREE.ConeGeometry(side / Math.SQRT2, h, 4), glassMat);
+    place(pavilion(1.0, { pediment: false, clock: true, domeH: 2.5 }), 0, -13.4 + 0.3);
+    // Court paving — a smooth pale plaza slab, a darker band of setts round
+    // the pyramid's square, and the triangular basins.
+    bx(22.8, 0.06, 25.2, 0, 0.03, 1.2, PLAZA);
+    bx(11.6, 0.03, 11.6, 0, 0.075, 0.5, TRIM); // the pale granite square
+    const basin = (pts: Array<[number, number]>) => {
+      const tri = new THREE.Shape();
+      tri.moveTo(pts[0][0], -pts[0][1]);
+      for (const [x, z] of pts.slice(1)) tri.lineTo(x, -z);
+      tri.closePath();
+      const rim = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.12, bevelEnabled: false }), STONE);
+      rim.rotation.x = -Math.PI / 2;
+      rim.position.y = 0.06;
+      lv.add(rim);
+      // The water: the same triangle pulled in toward its centroid.
+      const cx = (pts[0][0] + pts[1][0] + pts[2][0]) / 3;
+      const cz = (pts[0][1] + pts[1][1] + pts[2][1]) / 3;
+      const inner = new THREE.Shape();
+      const sh = (p: [number, number]): [number, number] => [cx + (p[0] - cx) * 0.86, cz + (p[1] - cz) * 0.86];
+      const q = pts.map(sh);
+      inner.moveTo(q[0][0], -q[0][1]);
+      for (const [x, z] of q.slice(1)) inner.lineTo(x, -z);
+      inner.closePath();
+      const w = new THREE.Mesh(new THREE.ExtrudeGeometry(inner, { depth: 0.13, bevelEnabled: false }), WATER);
+      w.rotation.x = -Math.PI / 2;
+      w.position.y = 0.06;
+      lv.add(w);
+    };
+    // Basins in pairs flanking each small pyramid (N, S, E of the big one),
+    // with one long basin across its west side.
+    const pz = 0.5;
+    const R = 5.4; // half-side of the basin square
+    const g0 = 2.4; // inner edge, clear of the pyramid
+    for (const sx of [-1, 1] as const) {
+      basin([[sx * g0, pz - R], [sx * R, pz - R], [sx * R, pz - 0.9]]);
+      basin([[sx * g0, pz + R], [sx * R, pz + R], [sx * R, pz + 0.9]]);
+      basin([[sx * 0.9, pz - R], [sx * g0 * 0.85, pz - R], [sx * g0 * 0.85, pz - g0 - 0.3]]);
+    }
+    basin([[-g0, pz + R], [g0, pz + R], [0, pz + g0 + 0.5]]);
+    // I. M. Pei's glass pyramid (35 m square, 21.6 m high): glazing on a
+    // lozenge grid (bars parallel to both raking edges), corner ribs, base
+    // frame; and its three pyramidlets.
+    const glassPyramid = (side: number, h: number, x: number, z: number, grid: number) => {
+      const p = new THREE.Mesh(new THREE.ConeGeometry(side / Math.SQRT2, h, 4), GLASS);
       p.rotation.y = Math.PI / 4;
-      p.position.set(x, h / 2 + 0.06, z);
-      group.add(p);
-      if (!ribs) return;
-      const apex = new THREE.Vector3(x, h + 0.06, z);
+      p.position.set(x, h / 2 + 0.09, z);
+      lv.add(p);
+      const apex = new THREE.Vector3(x, h + 0.09, z);
       const C: Array<[number, number]> = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
       for (let i = 0; i < 4; i++) {
         const [sx, sz] = C[i];
         const [nx, nz] = C[(i + 1) % 4];
-        const c0 = new THREE.Vector3(x + sx * side / 2, 0.06, z + sz * side / 2);
-        const c1 = new THREE.Vector3(x + nx * side / 2, 0.06, z + nz * side / 2);
-        group.add(strut(c0, apex, 0.06, ribMat)); // corner rib to the apex
-        group.add(strut(c0, c1, 0.05, ribMat)); // base frame
-        for (const f of [0.36, 0.68]) { // horizontal glazing bars
-          const q0 = c0.clone().lerp(apex, f);
-          const q1 = c1.clone().lerp(apex, f);
-          group.add(strut(q0, q1, 0.04, ribMat));
+        const c0 = new THREE.Vector3(x + sx * side / 2, 0.09, z + sz * side / 2);
+        const c1 = new THREE.Vector3(x + nx * side / 2, 0.09, z + nz * side / 2);
+        lv.add(strut(c0, apex, grid ? 0.07 : 0.04, RIB));
+        lv.add(strut(c0, c1, grid ? 0.06 : 0.04, RIB));
+        if (!grid) continue;
+        const e = new THREE.Vector3().subVectors(c1, c0);
+        const a = new THREE.Vector3().subVectors(apex, c0);
+        const at = (u: number, v: number) => c0.clone().addScaledVector(e, u).addScaledVector(a, v);
+        for (let k = 1; k < grid; k++) {
+          const u = k / grid;
+          lv.add(strut(at(u, 0), at(u, 1 - u), 0.025, RIB)); // parallel to c0→apex
+          lv.add(strut(at(u, 0), at(0, u), 0.025, RIB)); // parallel to c1→apex
         }
       }
     };
-    glassPyramid(3.54, 2.16, 0, 0.5, true);
-    glassPyramid(0.7, 0.45, -3.2, 0.5, false); // the three pyramidlets
-    glassPyramid(0.7, 0.45, 3.2, 0.5, false);
-    glassPyramid(0.7, 0.45, 0, -2.6, false);
+    glassPyramid(3.54, 2.16, 0, pz, 9);
+    glassPyramid(0.7, 0.45, -3.2, pz, 0); // the three pyramidlets
+    glassPyramid(0.7, 0.45, 3.2, pz, 0);
+    glassPyramid(0.7, 0.45, 0, pz - 2.6, 0);
+    // Merge to one geometry per material (a whole palace in nine pieces).
+    lv.updateMatrixWorld(true);
+    const byMat = new Map<THREE.Material, THREE.BufferGeometry[]>();
+    lv.traverse((o) => {
+      const me = o as THREE.Mesh;
+      if (!me.isMesh) return;
+      const src = me.geometry.index ? me.geometry.toNonIndexed() : me.geometry.clone();
+      const gg = new THREE.BufferGeometry();
+      gg.setAttribute('position', src.getAttribute('position'));
+      gg.setAttribute('normal', src.getAttribute('normal'));
+      gg.applyMatrix4(me.matrixWorld);
+      const mat = me.material as THREE.Material;
+      if (!byMat.has(mat)) byMat.set(mat, []);
+      byMat.get(mat)!.push(gg);
+    });
+    for (const [mat, list] of byMat) {
+      const merged = mergeGeometries(list, false);
+      if (merged) group.add(new THREE.Mesh(merged, mat));
+    }
   } else if (model === 'tower-bridge') {
     // Tower Bridge — the two neo-Gothic towers standing in the river, the central
     // roadway between them (the twin bascule leaves), the two high-level walkways

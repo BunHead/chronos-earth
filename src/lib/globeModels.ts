@@ -319,7 +319,10 @@ const PLACEMENTS: Placement[] = [
   { model: 'arc-triomphe', title: 'Arc de Triomphe', lat: 48.8738, lon: 2.295, builtYear: 1836 },
   // The model includes Pei's glass pyramid, so it stands from the pyramid's
   // year — an 1800s Louvre without it would be the honest earlier form.
-  { model: 'louvre', title: 'Louvre', lat: 48.8606, lon: 2.3376, builtYear: 1989 },
+  // Pinned on the pyramid (48°51′40″N 2°20′08″E), the middle of the model's
+  // Cour Napoléon; the old pin (48.8606, 2.3376) stood the U ~130 m east, over
+  // the Cour Carrée (geo plan render, modeller sweep 29 Dec 2026).
+  { model: 'louvre', title: 'Louvre', lat: 48.8611, lon: 2.3357, builtYear: 1989 },
   // The whole palace through time (westminsterSite.ts): Westminster Hall from
   // 1097, the medieval palace, the 1834 fire, Barry & Pugin's rebuild. The photo
   // is today's palace, so it is covered until the Victoria Tower is done.
