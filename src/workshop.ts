@@ -174,7 +174,7 @@ const LIVE_SITES: Record<string, LiveSite> = {
   colosseum: { title: 'Colosseum', lat: 41.89022, lon: 12.4923 },
   eiffel: { title: 'Eiffel Tower', lat: 48.8584, lon: 2.2945 },
   'arc-triomphe': { title: 'Arc de Triomphe', lat: 48.8738, lon: 2.295 },
-  louvre: { title: 'Louvre', lat: 48.8606, lon: 2.3376 },
+  louvre: { title: 'Louvre', lat: 48.8611, lon: 2.3357 }, // on the pyramid
   westminster: { title: 'Palace of Westminster', lat: 51.4995, lon: -0.1248 },
   buckingham: { title: 'Buckingham Palace', lat: 51.5014, lon: -0.1419 },
   'london-eye': { title: 'London Eye', lat: 51.5033, lon: -0.1196 },

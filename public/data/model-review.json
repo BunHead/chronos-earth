@@ -157,7 +157,7 @@
   "louvre": {
     "status": "allowed",
     "ts": 1784101381032,
-    "rework": true,
+    "rework": false,
     "focus": "detail"
   },
   "place:opera-house@-33.857,151.215": {
