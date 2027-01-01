@@ -42,6 +42,7 @@ import { buildAngkorWat } from './angkorWat';
 import { buildTajMahal } from './tajMahal';
 import { buildKhazneh } from './khazneh';
 import { buildHangingGardens } from './hangingGardens';
+import { Kit, at as kitAt, rnd as kitRnd } from './wonderKit';
 import { buildNinevehGarden } from './ninevehGarden';
 import { buildZeus } from './zeus';
 import { buildCrookedSpire } from './crookedSpire';
@@ -229,12 +230,544 @@ function weather(mesh: THREE.Object3D, amount = 0.07) {
   mesh.rotation.z += (Math.random() - 0.5) * 0.03;
 }
 
-/** A single T-shaped pillar (Göbekli Tepe style). */
-function tPillar(): THREE.Group {
-  const g = new THREE.Group();
-  g.add(block(0.5, 3, 0.7, 0, 1.5, 0, STONE));
-  g.add(block(0.5, 0.5, 1.7, 0, 3, 0, STONE));
+/* ------------------------------------------------------------------ *
+ * Four generic archetypes remade (Monument Model Audit follow-up, Dec
+ * 2026): the Neolithic settlement, the stone circle, the T-pillar
+ * enclosure and the pagoda. Each is set out in METRES at the width its
+ * row in lib/monumentFit.ts gives it, painted in vertex colours (one
+ * piece per finish on the globe), and brought by flushArchetype() to the
+ * SAME plan span as the model it replaces, so public/models/manifest.json
+ * and the fit table still hold. They are typical forms, not surveys: sizes
+ * are judged unless a comment says otherwise. All jitter is kitRnd(), so
+ * every build is the same.
+ * ------------------------------------------------------------------ */
+type P3 = [number, number, number];
+
+/** Flat faces from a list of quads (four corners each, anticlockwise from outside). */
+function quadsGeo(quads: P3[][]): THREE.BufferGeometry {
+  const pos: number[] = [];
+  for (const [a, b, c, d] of quads) pos.push(...a, ...b, ...c, ...a, ...c, ...d);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   return g;
+}
+
+/** A square timber (or stone rib) from a to b. */
+function kitStrut(kit: Kit, a: P3, b: P3, t: number, color: string): void {
+  const va = new THREE.Vector3(...a);
+  const d = new THREE.Vector3(...b).sub(va);
+  const m = new THREE.Matrix4().compose(
+    va.clone().addScaledVector(d, 0.5),
+    new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()),
+    new THREE.Vector3(1, 1, 1),
+  );
+  kit.add(new THREE.BoxGeometry(t, d.length(), t), color, 'matte', m);
+}
+
+/** Write the kit into `group`, centred, at `span` model units across. */
+function flushArchetype(kit: Kit, group: THREE.Group, span: number): void {
+  const meshes = kit.flush(group, { matte: { side: THREE.DoubleSide } });
+  const box = new THREE.Box3();
+  for (const m of meshes) box.union(new THREE.Box3().setFromBufferAttribute(m.geometry.getAttribute('position') as THREE.BufferAttribute));
+  const size = box.getSize(new THREE.Vector3());
+  const mid = box.getCenter(new THREE.Vector3());
+  const k = span / Math.max(size.x, size.z);
+  for (const m of meshes) {
+    m.geometry.translate(-mid.x, -box.min.y, -mid.z);
+    m.geometry.scale(k, k, k);
+  }
+  // One merged piece: the generic ruinify() works on loose parts and would
+  // drop or tilt the whole model, so these are always shown as authored.
+  group.userData.selfRuined = true;
+}
+
+/**
+ * A Neolithic settlement of the Çatalhöyük kind: mudbrick rooms built wall to
+ * wall, with no streets and no doors at ground level. People walked over the
+ * flat roofs and went in by a hatch and a ladder. The mass steps up toward
+ * the middle, as houses rebuilt on older ones do, round a few open yards.
+ */
+function buildSettlement(group: THREE.Group): void {
+  const kit = new Kit();
+  type Room = { x0: number; x1: number; z0: number; z1: number; h: number; yard: boolean; id: number };
+  const rooms: Room[] = [];
+  // A gentle bend shared by every corner: rooms stay joined, lines are not ruled.
+  const warp = (x: number, z: number): [number, number] =>
+    [x + 1.5 * Math.sin(z / 13 + 0.6), z + 1.4 * Math.sin(x / 11 + 1.9)];
+  const edge = (a: number) => 41 + 3.2 * Math.sin(2 * a + 0.7) + 2.4 * Math.sin(5 * a + 2.1);
+  const yards = [[-13, 9], [15, -12], [9, 22], [-20, -21]];
+  let id = 0;
+  const split = (x0: number, x1: number, z0: number, z1: number): void => {
+    const n = ++id;
+    const w = x1 - x0, d = z1 - z0;
+    const max = 8.5 + kitRnd(n, 1) * 2.5;
+    if (w > max || d > max) {
+      const f = 0.38 + kitRnd(n, 2) * 0.24;
+      if (w > d) { split(x0, x0 + w * f, z0, z1); split(x0 + w * f, x1, z0, z1); }
+      else { split(x0, x1, z0, z0 + d * f); split(x0, x1, z0 + d * f, z1); }
+      return;
+    }
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const r = Math.hypot(cx, cz) / edge(Math.atan2(cz, cx));
+    if (r > 1) return;
+    const yard = yards.some(([yx, yz]) => yx > x0 && yx <= x1 && yz > z0 && yz <= z1);
+    const h = 2.9 + Math.round((1 - r * r) * 4) * 0.7 + (kitRnd(n, 3) - 0.5) * 0.7;
+    rooms.push({ x0, x1, z0, z1, h, yard, id: n });
+  };
+  split(-46, 46, -46, 46);
+  const roomAt = (x: number, z: number) => rooms.find((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1);
+  const WOOD = '#6b4a2c';
+  const ladder = (a: P3, b: P3, side: [number, number]): void => {
+    const s = 0.3;
+    for (const k of [-s, s]) {
+      kitStrut(kit, [a[0] + side[0] * k, a[1], a[2] + side[1] * k], [b[0] + side[0] * k, b[1], b[2] + side[1] * k], 0.13, WOOD);
+    }
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    const n = Math.max(3, Math.round(len / 0.5));
+    for (let i = 1; i < n; i++) {
+      const t = i / n;
+      const p: P3 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+      kitStrut(kit, [p[0] - side[0] * s, p[1], p[2] - side[1] * s], [p[0] + side[0] * s, p[1], p[2] + side[1] * s], 0.09, '#8a6440');
+    }
+  };
+  const WALL = ['#b08a5e', '#a67f55', '#ba9669', '#9f7a52'];
+  const ROOF = ['#c9ab7c', '#c2a273', '#d0b488', '#bb9a6b'];
+  let streetLadders = 0;
+  for (const r of rooms) {
+    const at3 = (x: number, y: number, z: number): P3 => { const [wx, wz] = warp(x, z); return [wx, y, wz]; };
+    /** The four sides of a rectangle between two heights, facing out (or in). */
+    const sides = (x0: number, x1: number, z0: number, z1: number, y0: number, y1: number, inward = false): P3[][] => {
+      const c: Array<[number, number]> = [[x0, z1], [x1, z1], [x1, z0], [x0, z0]];
+      return c.map(([ax, az], i) => {
+        const [bx, bz] = c[(i + 1) % 4];
+        const q = [at3(ax, y0, az), at3(bx, y0, bz), at3(bx, y1, bz), at3(ax, y1, az)];
+        return inward ? q.reverse() : q;
+      });
+    };
+    /** A flat ring between an outer and an inner rectangle. */
+    const ring = (o: number[], i: number[], y: number): P3[][] => {
+      const oc = [[o[0], o[3]], [o[1], o[3]], [o[1], o[2]], [o[0], o[2]]];
+      const ic = [[i[0], i[3]], [i[1], i[3]], [i[1], i[2]], [i[0], i[2]]];
+      return oc.map((p, k) => {
+        const n = (k + 1) % 4;
+        return [at3(p[0], y, p[1]), at3(oc[n][0], y, oc[n][1]), at3(ic[n][0], y, ic[n][1]), at3(ic[k][0], y, ic[k][1])];
+      });
+    };
+    const { x0, x1, z0, z1, h } = r;
+    if (r.yard) {
+      // An open yard: trodden earth and ash, a little above the ground.
+      kit.add(quadsGeo([...ring([x0, x1, z0, z1], [x0 + 1.5, x1 - 1.5, z0 + 1.5, z1 - 1.5], 0.25),
+        [at3(x0 + 1.5, 0.25, z1 - 1.5), at3(x1 - 1.5, 0.25, z1 - 1.5), at3(x1 - 1.5, 0.25, z0 + 1.5), at3(x0 + 1.5, 0.25, z0 + 1.5)]]), '#8d7a5c');
+      continue;
+    }
+    const wall = WALL[Math.floor(kitRnd(r.id, 4) * 4)];
+    const roof = ROOF[Math.floor(kitRnd(r.id, 5) * 4)];
+    // Mudbrick walls in worn bands, then a low parapet round the roof.
+    const bands = 4, top = h + 0.3, t = 0.38;
+    for (let b = 0; b < bands; b++) {
+      const s = 0.9 + b * 0.04 + kitRnd(r.id * 5 + b, 6) * 0.07;
+      kit.add(quadsGeo(sides(x0, x1, z0, z1, (top * b) / bands, (top * (b + 1)) / bands)), new THREE.Color(wall).multiplyScalar(s));
+    }
+    const inner = [x0 + t, x1 - t, z0 + t, z1 - t];
+    kit.add(quadsGeo([...ring([x0, x1, z0, z1], inner, top), ...sides(inner[0], inner[1], inner[2], inner[3], h, top, true)]), '#d3b88d');
+    // The roof opening: a real hole through the roof into a dark room.
+    const w = x1 - x0, d = z1 - z0;
+    const south = kitRnd(r.id, 7) < 0.7; // most Çatalhöyük hatches lie on the south side
+    const hx = x0 + w * (0.3 + kitRnd(r.id, 8) * 0.4);
+    const hz = south ? z1 - 1.75 : z0 + 1.75;
+    const hatch = [hx - 0.75, hx + 0.75, hz - 0.8, hz + 0.8];
+    kit.add(quadsGeo(ring(inner, hatch, h)), roof);
+    kit.add(quadsGeo(sides(hatch[0], hatch[1], hatch[2], hatch[3], h - 0.4, h, true)), '#7d6040');
+    kit.add(quadsGeo([...sides(hatch[0], hatch[1], hatch[2], hatch[3], h - 1.7, h - 0.4, true),
+      [at3(hatch[0], h - 1.7, hatch[3]), at3(hatch[1], h - 1.7, hatch[3]), at3(hatch[1], h - 1.7, hatch[2]), at3(hatch[0], h - 1.7, hatch[2])]]), '#2a2018');
+    const kerb = [hatch[0] - 0.2, hatch[1] + 0.2, hatch[2] - 0.2, hatch[3] + 0.2];
+    kit.add(quadsGeo([...sides(kerb[0], kerb[1], kerb[2], kerb[3], h, h + 0.16), ...ring(kerb, hatch, h + 0.16),
+      ...sides(hatch[0], hatch[1], hatch[2], hatch[3], h, h + 0.16, true)]), '#a98558');
+    // The ladder rises out of the hatch and stands well clear of the roof.
+    const dir = kitRnd(r.id, 9) < 0.5 ? 1 : -1;
+    ladder(at3(hx - dir * 0.5, h - 1.6, hz), at3(hx + dir * 0.95, h + 1.5, hz), [0, 1]);
+    // A domed oven or a storage bin on some of the roofs.
+    if (kitRnd(r.id, 10) < 0.22) {
+      const [ox, , oz] = at3(x0 + w * 0.5, 0, south ? z0 + d * 0.28 : z1 - d * 0.28);
+      kit.add(new THREE.SphereGeometry(0.75, 9, 4, 0, Math.PI * 2, 0, Math.PI / 2), '#b3875a', 'matte', kitAt(ox, h, oz));
+    }
+    // Ladders from the open ground, and between roofs at different levels.
+    const outs: Array<[number, number, number, number]> = [
+      [x0 + w * 0.5, z1, 0, 1], [x0 + w * 0.5, z0, 0, -1], [x1, z0 + d * 0.5, 1, 0], [x0, z0 + d * 0.5, -1, 0]];
+    for (const [ex, ez, nx, nz] of outs) {
+      const nb = roomAt(ex + nx * 1.2, ez + nz * 1.2);
+      const base = nb ? (nb.yard ? 0.25 : nb.h) : 0;
+      const climb = h - base;
+      const wants = nb && !nb.yard ? climb > 1.1 && kitRnd(r.id, 11 + nx + 2 * nz) < 0.45
+        : streetLadders < 14 && kitRnd(r.id, 21 + nx + 2 * nz) < 0.34;
+      if (!wants) continue;
+      if (!nb) streetLadders++;
+      const run = 0.25 + climb * 0.28;
+      ladder(at3(ex + nx * run, base, ez + nz * run), at3(ex - nx * 0.05, top + 0.8, ez - nz * 0.05), [Math.abs(nz), Math.abs(nx)]);
+    }
+  }
+  flushArchetype(kit, group, 10.505);
+}
+
+/**
+ * A stone circle: eleven uprights, no two alike. Each is a rough lofted stone
+ * with its own outline, and stands at its own lean, spacing and depth. The
+ * part below ground is worked out and then cut off at the surface (the export
+ * stands a model on its lowest point), so a deeply set stone shows a different
+ * part of its outline from a shallow one; packing stones ring each socket.
+ */
+function buildStoneCircle(group: THREE.Group): void {
+  const kit = new Kit();
+  // [bearing°, ring radius, full length, buried, width, thickness, lean out°, lean sideways°, outline]
+  // Lengths, widths and burial are judged from the range of British circles.
+  const STONES: Array<[number, number, number, number, number, number, number, number, number]> = [
+    [6, 18.6, 5.9, 1.3, 2.1, 0.75, 3, -4, 0],
+    [37, 19.2, 4.4, 0.8, 1.5, 1.0, -7, 5, 1],
+    [63, 18.3, 5.2, 1.5, 2.6, 0.7, 2, 3, 2],
+    [101, 19.0, 3.7, 0.7, 1.8, 1.2, 9, -2, 3],
+    [128, 18.1, 6.3, 1.6, 1.7, 0.8, -3, -6, 4],
+    [153, 19.1, 4.8, 0.9, 2.3, 0.9, 5, 2, 1],
+    [207, 19.0, 5.6, 1.2, 2.4, 0.8, -2, 4, 0],
+    [232, 18.4, 3.9, 1.0, 1.3, 1.1, -12, 7, 4],
+    [270, 19.3, 5.0, 1.1, 2.0, 0.7, 4, -9, 2],
+    [296, 18.2, 4.2, 0.6, 2.5, 1.0, 6, 1, 3],
+    [334, 18.9, 5.4, 1.4, 1.6, 0.9, -5, -3, 1],
+  ];
+  // Half-width at the foot, a third, two thirds, near the top; then how far
+  // the summit slopes (share of the width) and how far it narrows.
+  const OUTLINE = [
+    [0.8, 1.0, 0.95, 0.72, 0.5, 0.5], // broad slab, slanting top
+    [0.75, 1.0, 0.78, 0.45, 0.2, 0.18], // tapering to a point
+    [0.9, 0.96, 1.0, 0.9, 0.22, 0.75], // flat-topped, near square
+    [0.7, 1.0, 1.05, 0.8, 0.4, 0.45], // squat and top-heavy
+    [0.85, 0.82, 1.0, 0.6, 0.65, 0.3], // blade with a hollow side
+  ];
+  const TONE = ['#8f8a80', '#7f7b73', '#9a9184', '#878278', '#95897a'];
+  STONES.forEach(([brg, rad, len, buried, width, thick, out, side, shape], i) => {
+    const [f0, f1, f2, f3, slope, crown] = OUTLINE[shape];
+    const prof = (t: number) => { // half-width share up the whole stone
+      const k = [[0, f0], [0.33, f1], [0.66, f2], [0.88, f3], [1, crown]];
+      const j = Math.max(1, k.findIndex(([kt]) => kt >= t));
+      const u = (t - k[j - 1][0]) / (k[j][0] - k[j - 1][0]);
+      return k[j - 1][1] + (k[j][1] - k[j - 1][1]) * u;
+    };
+    const a = (brg * Math.PI) / 180;
+    const tilt = new THREE.Matrix4().makeRotationFromEuler(
+      new THREE.Euler((out * Math.PI) / 180, 0, (side * Math.PI) / 180));
+    const SIDES = 12, ROWS = 9;
+    const rows: THREE.Vector3[][] = [];
+    for (let r = 0; r <= ROWS; r++) {
+      const t = buried / len + (1 - buried / len) * (r / ROWS);
+      const row: THREE.Vector3[] = [];
+      for (let s = 0; s < SIDES; s++) {
+        const th = (s / SIDES) * Math.PI * 2;
+        const c = Math.cos(th), n = Math.sin(th);
+        // A rounded-box section, roughened by facet and by level.
+        const box = 1 / Math.max(Math.abs(c), Math.abs(n)) * 0.55 + 0.45;
+        const rough = 1 + (kitRnd(i * 40 + s, 1) - 0.5) * 0.16 + (kitRnd(i * 400 + r * 13 + s, 2) - 0.5) * 0.12;
+        const x = c * box * rough * prof(t) * width * 0.5;
+        const z = n * box * rough * (0.62 + 0.38 * prof(t)) * thick * 0.5;
+        const y = t * len - buried - Math.max(0, t - 0.6) * slope * width * (0.5 + x / width) * (i % 2 ? 1 : 0.8);
+        const p = new THREE.Vector3(x, y, z).applyMatrix4(tilt);
+        if (r === 0) p.y = 0; // cut at the ground
+        row.push(p);
+      }
+      rows.push(row);
+    }
+    const quads: P3[][] = [];
+    const v = (p: THREE.Vector3): P3 => [p.x, Math.max(0, p.y), p.z];
+    for (let r = 0; r < ROWS; r++) for (let s = 0; s < SIDES; s++) {
+      const n = (s + 1) % SIDES;
+      quads.push([v(rows[r][n]), v(rows[r][s]), v(rows[r + 1][s]), v(rows[r + 1][n])]);
+    }
+    const crownMid = rows[ROWS].reduce((m, p) => m.add(p), new THREE.Vector3()).multiplyScalar(1 / SIDES);
+    crownMid.y += 0.1;
+    for (let s = 0; s < SIDES; s++) quads.push([v(rows[ROWS][(s + 1) % SIDES]), v(rows[ROWS][s]), v(crownMid), v(crownMid)]);
+    // Broad faces look to the middle; each stone is turned a little off true.
+    const place = kitAt(Math.sin(a) * rad, 0, -Math.cos(a) * rad, Math.PI - a + (kitRnd(i, 3) - 0.5) * 0.5);
+    const h = len - buried;
+    kit.add(quadsGeo(quads), TONE[i % 5], 'matte', place, (t, c) =>
+      (0.84 + 0.2 * Math.min(1, c.y / h)) * (0.93 + kitRnd(Math.floor(t / 2) + i * 97, 4) * 0.14));
+    // The socket: a low collar of packed earth and the packing stones in it.
+    const R = width * 0.5 + 0.55;
+    kit.add(new THREE.CylinderGeometry(R * 0.72, R, 0.16, 14, 1), '#7d6f4e', 'matte',
+      place.clone().multiply(new THREE.Matrix4().makeScale(1, 1, (thick * 0.5 + 0.6) / R)).multiply(kitAt(0, 0.08, 0)));
+    const packing = 4 + Math.round(buried * 2);
+    for (let k = 0; k < packing; k++) {
+      const th = ((k + kitRnd(i * 9 + k, 5) * 0.7) / packing) * Math.PI * 2;
+      const s = 0.22 + kitRnd(i * 9 + k, 6) * 0.22;
+      kit.add(new THREE.IcosahedronGeometry(s, 0), '#857e71', 'matte',
+        place.clone().multiply(kitAt(Math.cos(th) * (width * 0.5 + 0.28), 0.14 + s * 0.3, Math.sin(th) * (thick * 0.5 + 0.34), th)));
+    }
+  });
+  flushArchetype(kit, group, 7.123);
+}
+
+/** One T-shaped pillar cut from a single slab, standing on y0. `depth` is the
+ * long side of the shaft and `thick` the narrow one; it faces local +Z. */
+function tPillar(kit: Kit, m: THREE.Matrix4, h: number, depth: number, thick: number, color: string, seed: number): void {
+  const j = (k: number, a: number) => (kitRnd(seed, k) - 0.5) * a;
+  const headH = h * 0.2, over = depth * 0.34;
+  const s = new THREE.Shape();
+  // Drawn in (depth, height); the head overhangs front and back, its underside sloping.
+  s.moveTo(-depth * 0.46, 0);
+  s.lineTo(depth * 0.46, 0);
+  s.lineTo(depth * 0.5 + j(1, 0.06), h - headH - 0.12);
+  s.lineTo(depth * 0.5 + over, h - headH + 0.1 + j(2, 0.08));
+  s.lineTo(depth * 0.5 + over + j(3, 0.08), h - 0.1 + j(4, 0.1));
+  s.lineTo(depth * 0.2, h + j(5, 0.06));
+  s.lineTo(-depth * 0.5 - over + j(6, 0.08), h - 0.06 + j(7, 0.12));
+  s.lineTo(-depth * 0.5 - over, h - headH + 0.06 + j(8, 0.08));
+  s.lineTo(-depth * 0.5, h - headH - 0.14);
+  s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: thick - 0.1, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 1 });
+  g.translate(0, 0, -(thick - 0.1) / 2);
+  g.rotateY(-Math.PI / 2); // depth now runs along +Z
+  kit.add(g, color, 'matte', m, (t) => 0.95 + kitRnd(seed * 50 + t, 9) * 0.08);
+}
+
+/**
+ * A T-pillar enclosure of the Göbekli Tepe kind (after Enclosure D, c. 9500
+ * BCE), shown as an excavation: a sunken oval floor inside two dry-stone walls,
+ * a stone bench running from pillar to pillar round the inner one, eleven
+ * T-pillars set into it at uneven spacing and pointing inward, and a taller
+ * pair in the middle (about 5.5 m, as in Enclosure D). The squared trench cut
+ * and the mound round it stand up from y = 0, because a model cannot be dug
+ * into the globe's ground. The oval, wall heights and spacing are judged.
+ */
+function buildTPillarEnclosure(group: THREE.Group): void {
+  const kit = new Kit();
+  const SEG = 132;
+  const wob = (a: number) => 1 + 0.035 * Math.sin(2 * a + 1.1) + 0.022 * Math.sin(3 * a + 0.4) + 0.012 * Math.sin(7 * a);
+  /** The oval `d` metres outside the bench's front edge. */
+  const oval = (d: number) => (a: number) => (7.4 * 6.2) / Math.hypot(6.2 * Math.cos(a), 7.4 * Math.sin(a)) * wob(a) + d;
+  /** The trench: a rounded, slightly uneven square. */
+  const trench = (half: number, e = 7) => (a: number) =>
+    half / Math.pow(Math.pow(Math.abs(Math.cos(a)), e) + Math.pow(Math.abs(Math.sin(a)), e), 1 / e) * (1 + 0.012 * Math.sin(5 * a + 1));
+  type F = (a: number) => number;
+  const at = (r: F, y: F, a: number): P3 => [Math.cos(a) * r(a), y(a), Math.sin(a) * r(a)];
+  /** A band swept round the plan between two edges, in `rows` courses. */
+  const sweep = (r0: F, y0: F, r1: F, y1: F, rows: number, color: string, seed: number, jitter: number, run = 1): void => {
+    const quads: P3[][] = [];
+    for (let k = 0; k < rows; k++) for (let i = 0; i < SEG; i++) {
+      const a0 = (i / SEG) * Math.PI * 2, a1 = ((i + 1) / SEG) * Math.PI * 2;
+      const mix = (a: number, t: number): P3 => {
+        const p = at(r0, y0, a), q = at(r1, y1, a);
+        return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+      };
+      quads.push([mix(a1, k / rows), mix(a0, k / rows), mix(a0, (k + 1) / rows), mix(a1, (k + 1) / rows)]);
+    }
+    // Two triangles a quad; stones are `run` segments long, broken course by course.
+    kit.add(quadsGeo(quads), color, 'matte', undefined, (t) => {
+      const q = Math.floor(t / 2), row = Math.floor(q / SEG), i = q % SEG;
+      return 1 + (kitRnd(row * 200 + Math.floor((i + (row % 2) * (run / 2)) / run), seed) - 0.5) * 2 * jitter;
+    });
+  };
+  const flat = (y: number): F => () => y;
+  const uneven = (y: number, amp: number, k: number): F => (a) => {
+    const i = Math.round((a / (Math.PI * 2)) * SEG) % SEG;
+    return y + (kitRnd(Math.floor(i / 3), k) - 0.5) * amp + 0.18 * Math.sin(3 * a + k);
+  };
+  const STONE_W = '#b3a181', EARTH = '#a88d62', BENCH = '#c9bb9c';
+  // Floor, bench and inner wall.
+  sweep(() => 0.01, flat(0.05), oval(0), flat(0.05), 5, '#cdbf9f', 11, 0.025, 6);
+  sweep(oval(0), flat(0.05), oval(0), flat(0.5), 2, '#a89877', 12, 0.12, 2);
+  sweep(oval(-0.1), flat(0.5), oval(-0.1), flat(0.62), 1, BENCH, 13, 0.06, 5); // slab edge, proud of its base
+  sweep(oval(-0.1), flat(0.62), oval(1.05), flat(0.62), 1, BENCH, 13, 0.06, 5);
+  const innerTop = uneven(2.35, 0.3, 14), outerTop = uneven(2.9, 0.4, 15);
+  sweep(oval(1.05), flat(0.62), oval(1.12), innerTop, 9, STONE_W, 16, 0.16, 2);
+  sweep(oval(1.12), innerTop, oval(1.95), innerTop, 1, '#c0b090', 17, 0.12, 2);
+  // The passage between the walls, then the outer wall.
+  sweep(oval(1.95), innerTop, oval(2.0), flat(1.5), 3, STONE_W, 18, 0.16, 2);
+  sweep(oval(2.0), flat(1.5), oval(2.75), flat(1.5), 1, EARTH, 19, 0.05, 4);
+  sweep(oval(2.75), flat(1.5), oval(2.8), outerTop, 5, STONE_W, 20, 0.16, 2);
+  sweep(oval(2.8), outerTop, oval(3.45), outerTop, 1, '#c0b090', 21, 0.12, 2);
+  sweep(oval(3.45), outerTop, oval(3.5), flat(1.7), 4, STONE_W, 22, 0.16, 2);
+  // The trench floor behind it, the clean-cut section, and the mound outside.
+  const crest: F = (a) => 2.55 + 0.35 * Math.sin(a + 0.8) + 0.12 * Math.sin(4 * a + 2);
+  const toe: F = (a) => trench(15, 3.2)(a) * (1 + 0.02 * Math.sin(3 * a + 0.5) + 0.012 * Math.sin(8 * a));
+  const between = (t: number): F => (a) => trench(12.05, 5)(a) * (1 - t) + toe(a) * t;
+  sweep(oval(3.5), flat(1.7), trench(11.6, 5), flat(1.55), 2, EARTH, 23, 0.05, 4);
+  sweep(trench(11.6, 5), flat(1.55), trench(11.65, 5), crest, 4, '#7f6540', 24, 0.1, 132); // layers in the section
+  sweep(trench(11.65, 5), crest, between(0), crest, 1, '#a3895a', 26, 0.05, 4);
+  sweep(between(0), crest, between(0.45), (a) => crest(a) * 0.5, 2, '#9c8557', 27, 0.04, 5);
+  sweep(between(0.45), (a) => crest(a) * 0.5, between(1), flat(0), 3, '#9a8659', 28, 0.04, 5);
+
+  // The ring of pillars: uneven spacing and height, long side pointing inward.
+  const RING: Array<[number, number, number]> = [ // [angle°, height, depth of the shaft]
+    [14, 3.9, 1.25], [43, 3.5, 1.1], [76, 4.1, 1.3], [104, 3.4, 1.05], [141, 3.8, 1.2], [170, 3.6, 1.15],
+    [203, 4.0, 1.3], [229, 3.3, 1.05], [262, 3.9, 1.2], [297, 3.7, 1.25], [331, 3.5, 1.1]];
+  const LIME = ['#d6cab0', '#cdbfa3', '#dcd1b9', '#c6b99e'];
+  const facing = (a: number, d: number, lean: number): THREE.Matrix4 => {
+    const r = oval(d)(a);
+    return kitAt(Math.cos(a) * r, 0.05, Math.sin(a) * r, -Math.PI / 2 - a)
+      .multiply(new THREE.Matrix4().makeRotationZ(lean));
+  };
+  RING.forEach(([deg, h, depth], i) => {
+    const a = (deg * Math.PI) / 180;
+    const m = facing(a, 0.55, (kitRnd(i, 31) - 0.5) * 0.07);
+    tPillar(kit, m, h, depth, 0.42 + kitRnd(i, 32) * 0.12, LIME[i % 4], i + 1);
+    // Low relief on the inward face of some: a snake winding down the shaft.
+    if (i % 3 === 0) {
+      for (let k = 0; k < 6; k++) {
+        const x = (k % 2 ? 1 : -1) * 0.06;
+        kit.add(new THREE.BoxGeometry(0.07, 0.3, 0.06), '#a8997b', 'matte',
+          m.clone().multiply(kitAt(x, 1.0 + k * 0.27, depth * 0.5 + 0.03)).multiply(new THREE.Matrix4().makeRotationZ(k % 2 ? 0.45 : -0.45)));
+      }
+    }
+  });
+  // The central pair: taller, free-standing in low pedestals, broad faces to
+  // each other, with the arms, hands and belt carved on them in Enclosure D.
+  const H = 5.5, D = 1.75, T = 0.6;
+  const RELIEF = '#b3a486';
+  for (const s of [-1, 1]) {
+    const m = kitAt(s * 1.75, 0.3, s * 0.18, s * 0.05);
+    kit.box(1.9, 0.3, 3.1, s * 1.75, 0.2, s * 0.18, '#b9ab8c', 'matte', s * 0.05);
+    tPillar(kit, m, H - 0.3, D, T, s < 0 ? '#ddd2ba' : '#d5c9ae', 40 + s);
+    const strip = (x: number, y0: number, z0: number, y1: number, z1: number, w: number): void => {
+      const len = Math.hypot(y1 - y0, z1 - z0);
+      kit.add(new THREE.BoxGeometry(0.07, len, w), RELIEF, 'matte', m.clone()
+        .multiply(kitAt(x, (y0 + y1) / 2, (z0 + z1) / 2))
+        .multiply(new THREE.Matrix4().makeRotationX(Math.atan2(z1 - z0, y1 - y0))));
+    };
+    for (const f of [-1, 1]) {
+      const x = f * (T / 2 + 0.02);
+      strip(x, 3.75, 0.0, 2.35, -0.42, 0.2); // upper arm
+      strip(x, 2.35, -0.42, 1.8, 0.72, 0.2); // forearm to the front
+      strip(x, 1.36, -0.8, 1.36, 0.8, 0.17); // belt
+      for (let k = 0; k < 4; k++) // the fingers meet on the narrow front face
+        kit.add(new THREE.BoxGeometry(0.2, 0.05, 0.07), RELIEF, 'matte', m.clone().multiply(kitAt(f * 0.16, 1.62 + k * 0.09, D * 0.48 + 0.04)));
+    }
+    kit.add(new THREE.BoxGeometry(T, 0.17, 0.07), RELIEF, 'matte', m.clone().multiply(kitAt(0, 1.36, D * 0.47 + 0.04)));
+  }
+  flushArchetype(kit, group, 17.613);
+}
+
+/**
+ * A five-storey timber pagoda of the Japanese kind, in the proportions of
+ * Tō-ji's (about 55 m to the tip of the spire; Wikipedia), on a paved court.
+ * Each roof is pitched, sags between its hips and lifts at the corners; under
+ * each eave stepped bracket clusters stand over the posts and carry it out.
+ * The court, storey heights and bracket sizes are judged.
+ */
+function buildPagoda(group: THREE.Group): void {
+  const kit = new Kit();
+  const RED = '#a4452f', PLASTER = '#e6dcc6', TILE = '#535a5c', TIMBER = '#7a3a28', TIP = '#e3c27a';
+  // The court and the stone podium with a stair on each side.
+  kit.box(30, 0.3, 30, 0, 0.15, 0, '#b9b1a0');
+  kit.box(28.6, 0.12, 28.6, 0, 0.32, 0, '#cbc4b3');
+  kit.box(15.4, 1.1, 15.4, 0, 0.9, 0, '#a59d8d');
+  kit.box(15.9, 0.22, 15.9, 0, 1.52, 0, '#c0b8a7');
+  for (let q = 0; q < 4; q++) {
+    const turn = kitAt(0, 0, 0, (q * Math.PI) / 2);
+    for (let s = 0; s < 4; s++) {
+      kit.add(new THREE.BoxGeometry(3.2, 0.3 * (4 - s), 0.42), '#b3ab9a', 'matte', turn.clone().multiply(kitAt(0, 0.36 + 0.15 * (4 - s), 8.15 + s * 0.42)));
+    }
+  }
+  const STOREYS = 5;
+  const half = (i: number) => 4.75 - i * 0.42; // the body narrows a little each storey
+  let y = 1.63;
+  for (let i = 0; i < STOREYS; i++) {
+    const w = half(i);
+    const wallH = i === 0 ? 4.0 : 2.7;
+    const eave = w + 3.7; // half the roof's width
+    const wallTop = y + wallH;
+    // Plaster core, corner and bay posts, tie beams, a door and two lattices a side.
+    kit.box(w * 2 - 0.3, wallH + 2.6, w * 2 - 0.3, 0, y + (wallH + 2.6) / 2, 0, PLASTER);
+    const bays = [-w, -w * 0.36, w * 0.36, w];
+    const eaveY = wallTop + 1.75;
+    for (let q = 0; q < 4; q++) {
+      const turn = kitAt(0, 0, 0, (q * Math.PI) / 2);
+      const put = (sx: number, sy: number, sz: number, x: number, py: number, z: number, color: string): void =>
+        kit.add(new THREE.BoxGeometry(sx, sy, sz), color, 'matte', turn.clone().multiply(kitAt(x, py, z)));
+      for (const b of bays.slice(0, 3)) put(0.5, wallH, 0.5, b, y + wallH / 2, w, RED);
+      put(w * 2, 0.3, 0.34, 0, y + 0.2, w, RED);
+      put(w * 2 + 0.7, 0.36, 0.62, 0, wallTop + 0.02, w, RED);
+      put(w * 0.72 - 0.5, wallH - 0.9, 0.2, 0, y + 0.35 + (wallH - 0.9) / 2, w - 0.05, TIMBER);
+      put(0.08, wallH - 0.9, 0.24, 0, y + 0.35 + (wallH - 0.9) / 2, w - 0.05, '#3c241a');
+      for (const s of [-1, 1]) put(w * 0.64 - 1.1, wallH * 0.42, 0.2, s * w * 0.68, y + wallH * 0.52, w - 0.05, '#4d6a55');
+      if (i > 0) { // the balcony rail of an upper storey
+        const r = w + 0.95;
+        put(r * 2, 0.16, r - w + 0.2, 0, y + 0.02, w + (r - w) / 2, TIMBER);
+        for (const h of [0.45, 0.85]) put(r * 2 + 0.3, 0.1, 0.1, 0, y + h, r, RED);
+        for (let k = 0; k <= 6; k++) put(0.13, 0.85, 0.13, -r + (k * r) / 3, y + 0.45, r, RED);
+      }
+      // Bracket clusters: three steps out from the wall, each a bearing block,
+      // an arm toward the eave and a cross arm with its own small blocks.
+      const cluster = (m: THREE.Matrix4, reach: number, cross: number): void => {
+        const part = (sx: number, sy: number, sz: number, x: number, py: number, z: number, color: string): void =>
+          kit.add(new THREE.BoxGeometry(sx, sy, sz), color, 'matte', m.clone().multiply(kitAt(x, py, z)));
+        part(0.62, 0.34, 0.62, 0, wallTop + 0.36, 0, RED);
+        for (let k = 0; k < 3; k++) {
+          const out = reach * (k + 1), by = wallTop + 0.62 + k * 0.42;
+          part(0.24, 0.22, out + 0.5, 0, by, out / 2 + 0.05, RED);
+          part(0.26, 0.24, 0.08, 0, by, out + 0.34, TIP); // the painted arm end
+          part(cross, 0.2, 0.24, 0, by + 0.2, out, RED);
+          for (const s of [-1, 0, 1]) part(0.27, 0.18, 0.32, s * (cross / 2 - 0.14), by + 0.36, out, TIP);
+        }
+      };
+      for (const b of bays.slice(1, 3)) cluster(turn.clone().multiply(kitAt(b, 0, w)), 0.62, 1.5);
+      cluster(turn.clone().multiply(kitAt(w - 0.02, 0, w)), 0.62, 1.3);
+      cluster(turn.clone().multiply(kitAt(-w + 0.02, 0, w)), 0.62, 1.3);
+      cluster(turn.clone().multiply(kitAt(w, 0, w, Math.PI / 4)), 0.88, 0.7); // the diagonal arm under the hip
+      // The purlin the outermost brackets carry.
+      put((w + 1.9) * 2, 0.24, 0.26, 0, wallTop + 2.04, w + 1.86, RED);
+    }
+    // The boarded soffit between the wall and that purlin closes the roof space.
+    kit.box((w + 1.8) * 2, 0.08, (w + 1.8) * 2, 0, wallTop + 2.2, 0, '#cdbf9f');
+    // The roof: one curved sheet a side, its eave lifting to the corners.
+    const last = i === STOREYS - 1;
+    const topHalf = last ? 0.55 : half(i + 1) + 0.5;
+    const rise = last ? 4.6 : 2.55;
+    const NU = 24, NV = 6;
+    const lift = (u: number, v: number) => 1.15 * Math.pow(Math.abs(u), 4) * v * v;
+    const roofAt = (u: number, v: number, drop: number): P3 => {
+      const hw = topHalf + (eave - topHalf) * v;
+      const flare = 1 + 0.035 * Math.pow(Math.abs(u), 4) * v; // corners reach out as well as up
+      return [u * hw * flare, eaveY + rise * Math.pow(Math.max(0, 1 - v), 1.35) + lift(u, v) - drop, hw * flare];
+    };
+    const sheet = (drop: number): P3[][] => {
+      const q: P3[][] = [];
+      for (let a = 0; a < NU; a++) for (let b = 0; b < NV; b++) {
+        const u0 = (a / NU) * 2 - 1, u1 = ((a + 1) / NU) * 2 - 1;
+        const va = b / NV, vb = (b + 1) / NV;
+        q.push([roofAt(u0, vb, drop), roofAt(u1, vb, drop), roofAt(u1, va, drop), roofAt(u0, va, drop)]);
+      }
+      return q;
+    };
+    const stripe = (lo: number) => (t: number) => (Math.floor(t / 2 / NV) % 2 ? lo : 1);
+    for (let q = 0; q < 4; q++) {
+      const turn = kitAt(0, 0, 0, (q * Math.PI) / 2);
+      kit.add(quadsGeo(sheet(0)), TILE, 'matte', turn, stripe(0.8)); // tile rows
+      const under = sheet(0.34).map((f) => f.reverse());
+      kit.add(quadsGeo(under), '#c4835c', 'matte', turn, stripe(0.55)); // rafters
+      const fascia: P3[][] = [];
+      for (let a = 0; a < NU; a++) {
+        const u0 = (a / NU) * 2 - 1, u1 = ((a + 1) / NU) * 2 - 1;
+        fascia.push([roofAt(u0, 1, 0.34), roofAt(u1, 1, 0.34), roofAt(u1, 1, 0), roofAt(u0, 1, 0)]);
+      }
+      kit.add(quadsGeo(fascia), TIMBER, 'matte', turn);
+      // The hip ridge along one corner, following the curve, with its end tile.
+      for (let b = 0; b < NV; b++) {
+        const p = roofAt(1, b / NV, -0.08), n = roofAt(1, (b + 1) / NV, -0.08);
+        const tp = new THREE.Vector3(...p).applyMatrix4(turn), tn = new THREE.Vector3(...n).applyMatrix4(turn);
+        kitStrut(kit, [tp.x, tp.y, tp.z], [tn.x, tn.y, tn.z], 0.34, '#3f4547');
+      }
+    }
+    y = last ? eaveY + rise : eaveY + rise - 0.1;
+  }
+  // The spire: a square dew basin, nine rings on the mast, the flame and jewel.
+  kit.box(1.7, 0.8, 1.7, 0, y + 0.3, 0, '#8d6b2f', 'metal');
+  kit.add(new THREE.SphereGeometry(0.75, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2), '#a37c36', 'metal', kitAt(0, y + 0.7, 0));
+  const tip = 55;
+  kit.shaft(0.2, 0.1, y + 0.7, tip - 0.5, 8, 0, 0, '#a37c36', 0, 'metal');
+  const ringTop = tip - 3.2, ringFoot = y + 2.1;
+  for (let k = 0; k < 9; k++) {
+    kit.put(new THREE.TorusGeometry(0.85 - k * 0.045, 0.12, 6, 20), '#b98d3e', 'metal', 0, ringFoot + ((ringTop - ringFoot) * k) / 8, 0, Math.PI / 2);
+  }
+  for (const r of [0, Math.PI / 2]) kit.put(new THREE.OctahedronGeometry(0.8, 0), '#b98d3e', 'metal', 0, tip - 2, 0, 0, r, 0, 0.9, 1.2, 0.08);
+  kit.put(new THREE.SphereGeometry(0.32, 10, 8), '#d6ad55', 'metal', 0, tip - 0.32, 0);
+  flushArchetype(kit, group, 7.6);
 }
 
 /**
@@ -1570,18 +2103,8 @@ export function buildModel(
   let ground = '#4f5d38';
 
   if (model === 'tpillars') {
-    for (const [r, n] of [[5, 8], [8.5, 12]] as const) {
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        const p = tPillar();
-        p.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
-        p.rotation.y = -a;
-        weather(p, 0.1);
-        group.add(p);
-      }
-    }
-    const c1 = tPillar(); c1.position.set(-1.2, 0, 0); group.add(c1);
-    const c2 = tPillar(); c2.position.set(1.2, 0, 0); group.add(c2);
+    ground = '#a8946a';
+    buildTPillarEnclosure(group);
   } else if (model === 'stonehenge-site') {
     // The whole site over time, in true metres (stonehengeSite.ts).
     ground = buildStonehengeSite(group, stonehengeStage(buildFrac), ruined);
@@ -1639,22 +2162,11 @@ export function buildModel(
     ground = '#d8c48a';
     group.add(sphinxGroup());
   } else if (model === 'circle') {
-    ground = '#b7a06f';
-    const n = 11;
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      const s = block(0.7, 1.8, 0.5, Math.cos(a) * 3.2, 0.9, Math.sin(a) * 3.2, STONE, -a);
-      weather(s, 0.12);
-      group.add(s);
-    }
+    ground = '#7d8450';
+    buildStoneCircle(group);
   } else if (model === 'settlement') {
-    ground = '#7a6b4a';
-    for (let x = -5; x <= 5; x += 2.1) {
-      for (let z = -5; z <= 5; z += 2.1) {
-        const h = 1.6 + Math.random() * 1.4;
-        group.add(block(1.9, h, 1.9, x + (Math.random() - 0.5) * 0.3, h / 2, z, '#b58c5a'));
-      }
-    }
+    ground = '#94845f';
+    buildSettlement(group);
   } else if (isCastleModel(model)) {
     // The stone castle, the Iron Age hill fort and the Roman fort, in true
     // metres (castles.ts; the audit's second redo). The castle builds its own
@@ -2506,20 +3018,8 @@ export function buildModel(
     water.userData.noShadow = true;
     group.add(water);
   } else if (model === 'pagoda') {
-    // Five diminishing storeys, each under a wide dark roof slab.
     ground = '#5c6b42';
-    for (let i = 0; i < 5; i++) {
-      const w = 6 - i * 1.0;
-      const y = i * 2.1;
-      group.add(block(w, 1.7, w, 0, y + 0.85, 0, '#8a5a3c'));
-      group.add(block(w + 1.6, 0.35, w + 1.6, 0, y + 1.9, 0, '#4a3a30'));
-    }
-    const finial = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.12, 0.12, 2.2, 6),
-      stoneLike({ color: '#c9a227' }),
-    );
-    finial.position.y = 11.6;
-    group.add(finial);
+    buildPagoda(group);
   } else if (model === 'lighthouse') {
     // A tapering tower on the rocks, gallery and lamp at the top. As a RUIN it
     // builds its OWN form — the Pharos ended as a broad weathered STUMP later
