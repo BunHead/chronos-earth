@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hastings · Chronos Earth mock-up v7</title>
+<link rel="stylesheet" href="hastings-v7/preview.css">
+<main>
+  <section id="intro" aria-labelledby="intro-heading">
+    <header><p class="kicker">Chronos Earth · Battle reconstruction</p><h1 id="intro-heading" tabindex="-1">Hastings</h1></header>
+    <article class="title-card" aria-labelledby="card-title">
+      <img id="card-image" src="img/hastings-v7/stage-1.jpg" alt="" width="960" height="540">
+      <div class="card-copy">
+        <p class="kicker" id="card-index">Stage 1 of 6</p>
+        <h2 id="card-title">1. The armies form up</h2>
+        <p id="card-date">Morning, 14 October 1066 (Julian)</p>
+        <p id="card-caption">The English line forms on the ridge as Norman troops deploy below.</p>
+        <p class="light">Illustration · clock time and weather reconstructed.</p>
+      </div>
+    </article>
+    <div class="row"><button id="prev-card" type="button" disabled>Previous card</button><button id="next-card" class="primary" type="button">Continue</button><button id="skip-cards" type="button">Skip opening cards</button></div>
+    <p id="card-status" role="status" class="sr-only"></p>
+  </section>
+  <section id="battle" hidden aria-labelledby="battle-title">
+    <header class="battle-header">
+      <div><p class="kicker">Chronos Earth · Battle viewer concept</p><h1 id="battle-title" tabindex="-1">Hastings</h1><p>14 October 1066 (Julian)</p></div>
+      <button id="replay-cards" type="button">Replay opening cards</button>
+    </header>
+    <div class="theatre">
+      <div class="viewport">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <svg id="map" hidden viewBox="0 0 840 465" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Hastings schematic battle map</title>
+<desc id="map-desc">The English shield wall holds the northern ridge. Norman missile troops, armoured infantry and cavalry start on lower ground to the south. The current stage and movements are described in the field report.</desc>
+<rect width="840" height="465" fill="#252d24"/>
+<path d="M0 155Q190 35 470 86T840 94M0 190Q190 70 470 121T840 129M0 225Q190 105 470 156T840 164M0 260Q190 140 470 191T840 199" fill="none" stroke="#9da483" stroke-width="2"/>
+<g fill="#ffefcf" font-family="system-ui" font-size="23">
+<text x="30" y="50">↑ N · Senlac ridge (schematic)</text>
+<g id="map-english"><rect x="120" y="130" width="600" height="8" fill="#e3ba67"/><text x="124" y="172">E · English shield wall and fyrd</text></g>
+<g id="map-missile"><path d="M60 270h105m485 0h135" stroke="#a7d5de" stroke-width="8" stroke-dasharray="14 9"/><text x="48" y="307">N · Missile troops</text></g>
+<g id="map-foot"><path d="M235 320h175" stroke="#a7d5de" stroke-width="10"/><text x="225" y="358">N · Armoured foot</text></g>
+<g id="map-horse"><path d="M470 367h148" stroke="#a7d5de" stroke-width="15"/><text x="470" y="405">N · Cavalry</text></g>
+</g></svg>
+
+        <p class="field-label" id="field-label" aria-hidden="true">Battle Abbey ridge</p>
+      </div>
+      <div class="dock">
+        <div class="report">
+          <p class="kicker" id="scene-number">Stage 1 of 6</p>
+          <h2 id="scene-title">The armies form up</h2>
+          <p id="scene-report">The English line forms on the ridge as Norman troops deploy below.</p>
+          <p class="light" id="scene-light">Illustration · morning light and valley mist</p>
+          <p id="caption">Captions · Formations assembling.</p>
+          <p id="battle-status" class="sr-only" role="status"></p>
+        </div>
+        <div class="control-panel" role="group" aria-label="Battle controls">
+          <details open><summary>Stages</summary>
+            <label for="stages">Stage</label><select id="stages"></select>
+          </details>
+          <details><summary>Camera</summary>
+            <label for="camera">View</label>
+            <select id="camera">
+              <option value="general">General’s view</option>
+              <option value="shield">English shield-wall close-up</option>
+              <option value="knight">Norman knight close-up</option>
+              <option value="archers">Norman archers close-up</option>
+              <option value="follow">Follow the cavalry</option>
+              <option value="orbit">Free orbit</option>
+            </select>
+            <div id="orbit" class="row" hidden>
+              <button type="button" data-orbit="left">Rotate left</button><button type="button" data-orbit="right">Rotate right</button>
+              <button type="button" data-orbit="up">Raise</button><button type="button" data-orbit="down">Lower</button>
+              <button type="button" data-orbit="in">Zoom in</button><button type="button" data-orbit="out">Zoom out</button>
+            </div>
+          </details>
+          <details><summary>Playback</summary>
+            <button id="play" type="button" class="primary" aria-pressed="false">Stage preview</button>
+            <p id="play-help">A short loop of the selected stage. Toggle off to pause.</p>
+          </details>
+          <details><summary>Layers and rendering</summary>
+            <label for="quality">Rendering</label><select id="quality"><option value="full">WebGL Full</option><option value="lite">WebGL Lite</option><option value="map">2D map</option></select>
+            <div class="layers">
+              <label><input id="labels" type="checkbox" checked> Labels</label>
+              <label><input id="arrows" type="checkbox" checked> Arrows</label>
+              <label><input id="dust" type="checkbox" checked> Dust</label>
+              <label><input id="sound" type="checkbox"> Sound</label>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <details class="evidence"><summary>Full text account and evidence</summary>
+      <ol id="account"></ol>
+      <p>Modern OS Terrain 50. Positions, English frontage, troop counts, formations, weather, and exact stage lighting are schematic illustrations. Crossbowmen are attested in Norman sources; appearance and numbers are unknown. The site of the battle is debated. The late-stage route and cause of Harold’s death are uncertain.</p>
+      <p><a href="hastings-preview/README.md">Terrain, original models and renderer credits</a></p>
+      <p><a href="https://github.com/BunHead/chronos-earth/pull/220">Hastings research dossier review</a></p>
+    </details>
+  </section>
+</main>
+<script src="hastings-preview/three-0.169.0.js"></script>
+<script src="hastings-preview/terrain.js"></script>
+<script src="hastings-preview/formations.js"></script>
+<script src="hastings-v7/effects.js"></script>
+<script src="hastings-v7/scene.js"></script>
+<script src="hastings-v7/player.js"></script>
+</html>
