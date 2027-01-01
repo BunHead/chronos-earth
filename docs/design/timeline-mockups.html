@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enlarged timeline design options · Chronos Earth</title>
+<style>
+@font-face{font-family:Garamond;src:url("../../src/fonts/ebgaramond-var.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:dark;--bg:#0a0e14;--panel-solid:#121822;--text:#e6edf3;--accent:#4aa3ff;--line:#6a829a;--muted:#bacbdc;--surface:#182434;--highlight:#82c6ff;--battle:#ffc492;--mark:#ffcf87;--focus:#ffe4a6;--shade:#192b42;--inverse:#0b1725;--base:16px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:var(--base)/1.45 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 65% 0,#17273b 0,transparent 50%),var(--bg);color:var(--text)}
+main{width:min(1240px,100%);margin:auto;padding:clamp(16px,3vw,48px)}
+header h1{margin:.15em 0;font:700 clamp(2.1rem,4vw,3.8rem)/.98 Garamond,Georgia,serif;letter-spacing:-.025em}
+header p{max-width:65ch}
+header .brand{color:var(--highlight);font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+small,.caption{font-size:.875rem;color:var(--muted)}
+a{color:var(--highlight)}
+.toolbar,.settings,.deck,.era,.transport,.button-group{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.toolbar{padding:1.25rem 0 .85rem;justify-content:space-between;border-top:1px solid var(--line);margin-top:1.5rem}
+button,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--highlight)}
+button[aria-pressed="true"],#play{background:var(--highlight);color:var(--inverse);border-color:var(--highlight);font-weight:750}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+input{accent-color:var(--highlight)}
+input[type=checkbox]{width:22px;height:22px;margin:0}
+input[type=range]{width:100%;height:32px;margin:0;cursor:ew-resize}
+.design{--paper:var(--panel-solid);--ink:var(--text);--wash:#263a52;border:1px solid var(--line);border-radius:12px;overflow:clip;background:var(--paper);color:var(--ink);box-shadow:0 22px 52px #0008}
+.design[data-skin="light"]{color-scheme:light;--paper:#f2eee2;--ink:#272722;--muted:#4d504a;--line:#74786b;--surface:#faf7ee;--highlight:#255780;--inverse:#fff;--focus:#14598c;--shade:#e4e0d2;--mark:#8a4315;--battle:#7c3921;--wash:#e5dfd0}
+.design[data-skin="dark"]{color-scheme:dark;--paper:#172436;--ink:#eef3f9}
+.design[data-option="a"]{background:radial-gradient(ellipse at 50% 75%,var(--paper),var(--wash));--heading:Garamond,Georgia,serif}
+.design[data-option="b"]{border-radius:2px;--heading:system-ui,sans-serif;--row-height:100px}
+.design[data-option="b"][data-skin="light"]{--paper:#f8fafc;--ink:#192a38;--wash:#e4ecf5;--shade:#e6edf5;--surface:#fff}
+.design[data-option="c"]{--heading:Garamond,Georgia,serif;background:linear-gradient(160deg,var(--shade),var(--paper) 45%);--row-height:145px}
+.design[data-option="c"][data-skin="dark"]{--paper:#151218;--ink:#f4ece8;--line:#a38576;--surface:#241d24;--highlight:#ffc397;--inverse:#271713;--muted:#ddc6c1;--shade:#372531;--wash:#2a202d;--focus:#ffd8a7}
+.design[data-option="c"][data-skin="light"]{--paper:#f3eae3;--ink:#302322;--line:#8b6c60;--surface:#fff8f4;--highlight:#783e27;--inverse:#fff;--muted:#5a4740;--shade:#e7d4ca;--wash:#ecdbd2;--focus:#71301b}
+.deck{padding:1rem 1.25rem;border-bottom:1px solid var(--line);justify-content:space-between}
+.deck h2{font:700 clamp(1.5rem,3vw,2.05rem)/1 var(--heading);margin:0 0 .15em}
+.deck output{font-variant-numeric:tabular-nums;font-size:1.15rem;font-weight:800}
+.deck p{margin:0;color:var(--muted)}
+.grip{width:100%;border:0;border-radius:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:.6rem}
+.grip::before{content:"";width:2.45rem;height:4px;border-radius:10px;background:var(--line)}
+.grip:focus-visible{outline-offset:-4px}
+.minimap,.ribbon,.lanes,.reading{margin:0 clamp(.8rem,2.6vw,2rem)}
+.minimap{padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.minimap-title,.ruler-title{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-weight:750}
+.map-track{height:16px;position:relative;display:flex;margin:.55rem 0;border:1px solid var(--line);background:var(--shade)}
+.map-window{position:absolute;inset:0 auto 0 var(--map-start);width:var(--map-width);background:var(--highlight);border-inline:3px solid var(--ink)}
+.bounds{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.15rem 0}
+.bounds label{display:grid;grid-template-columns:minmax(max-content,auto) 1fr;gap:.55rem}
+.era{margin:.8rem 0 .45rem}
+.chip{padding:.16rem .58rem;border:1px solid var(--line);background:var(--surface);border-radius:100px;color:var(--ink);font-weight:650}
+.ruler{position:relative;margin-top:.4rem}
+.ticks{display:flex;justify-content:space-between;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;color:var(--muted)}
+.tick:before{display:block;height:5px;width:1px;background:var(--line);content:"";margin:0 auto 2px}
+.ruler input{height:44px}
+.lanes{position:relative;isolation:isolate;border-top:1px solid var(--line)}
+.lanes:before{content:"";position:absolute;top:0;bottom:0;left:calc(10rem + (100% - 10rem) * var(--cursor));width:2px;background:var(--mark);pointer-events:none;z-index:-1}
+.lane{display:grid;grid-template-columns:10rem minmax(0,1fr);border-bottom:1px solid var(--line);min-height:var(--row-height,128px)}
+.lane h3{margin:0;padding:.85rem .65rem .4rem 0;font-size:.93rem;color:var(--muted)}
+.lane-content{position:relative;min-height:100%;display:flex;align-items:center;gap:.45rem;padding:2rem .2rem .55rem}
+.lane-content:before{position:absolute;top:25px;left:0;right:0;height:1px;background:var(--line);content:""}
+.span{position:absolute;top:0;left:var(--left);width:var(--width);height:1.53rem;border-bottom:3px solid var(--mark);font-size:.875rem;white-space:nowrap;overflow:visible;color:var(--ink);min-width:1px}
+.event{text-align:left;position:relative;display:flex;align-items:center;gap:.42rem;min-width:0;flex:1;line-height:1.25;font-size:1rem;border-color:var(--line);padding:.4rem .48rem;min-height:58px}
+.event .disc{display:grid;place-items:center;overflow:hidden;flex:none;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--line);background:var(--shade);color:var(--ink);font-weight:800}
+.event img{width:100%;height:100%;object-fit:cover}
+.event strong,.event small{display:block}
+.event.battle .disc{border-color:var(--battle);color:var(--battle);font-size:1.15rem}
+.event[aria-pressed="true"] small{color:inherit}
+.design[data-option="a"] .event,.design[data-option="c"] .event{background:transparent}
+.design[data-option="a"] .event[aria-pressed="true"],.design[data-option="c"] .event[aria-pressed="true"]{background:var(--highlight)}
+.design[data-option="a"] .event .disc{width:3.6rem;height:3.6rem}
+.design[data-option="c"] .event .disc{width:4.2rem;height:4.2rem}
+.design[data-option="b"] .lane:nth-child(2n){background:var(--shade)}
+.design[data-option="b"] .lane h3{padding-left:.55rem}
+.design[data-option="b"] .event .disc{width:2.5rem;height:2.5rem}
+.design[data-option="c"] .lane-content{justify-content:space-evenly}
+.design[data-option="c"] .event{flex:0 1 14rem;border:1px solid var(--line);border-radius:9px;padding:.48rem;background:var(--surface)}
+.design[data-option="c"] .event[aria-pressed="true"]{background:var(--highlight)}
+.design[data-tall="false"] .reading{display:none}
+.design[data-tall="false"] .lane{min-height:96px}
+.reading{padding:.8rem 0 1.1rem}
+.layout-note{padding:.9rem 0}
+.caption{margin:.35rem 0 0}
+@media(max-width:850px){
+ .lane{grid-template-columns:1fr;min-height:auto}
+ .lane h3,.design[data-option="b"] .lane h3{padding:.5rem .35rem 0}
+ .lane-content{min-height:auto;flex-wrap:wrap}
+ .lanes:before{display:none}
+}
+@media(max-width:550px){
+ .settings{gap:.2rem .75rem}
+ .bounds{grid-template-columns:1fr;gap:.1rem}
+ .deck{padding:.8rem}
+ .event,.design[data-option="c"] .event{flex:1 0 min(100%,12rem)}
+ .event .disc,.design[data-option="c"] .event .disc{width:2.7rem;height:2.7rem}
+ .span{left:0;width:100%;text-align:left;padding-left:.3rem}
+ .tick:nth-child(2n){display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand">Chronos Earth</span>
+  <h1>Enlarged timeline options</h1>
+  <p>Compare the same historical window across three layouts. The controls work offline and the app is unaffected by your choices here.</p>
+</header>
+<div class="toolbar" aria-label="Mock-up settings">
+  <div class="button-group" role="group" aria-label="Layout option">
+    <button type="button" data-option="a" aria-pressed="true">A · Refined mural</button>
+    <button type="button" data-option="b" aria-pressed="false">B · Ribbon with lanes</button>
+    <button type="button" data-option="c" aria-pressed="false">C · Cinematic</button>
+  </div>
+  <div class="settings">
+    <label for="skin">Skin
+      <select id="skin"><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+    <label><input type="checkbox" id="lite"> Lite · no photos</label>
+    <label><input type="checkbox" id="larger"> Larger text</label>
+  </div>
+</div>
+<section class="design" data-option="a" data-skin="light" data-tall="true" aria-labelledby="design-title">
+  <button type="button" class="grip" aria-expanded="true" aria-controls="reading">Make timeline shorter</button>
+  <div class="deck">
+    <div><h2 id="design-title">Refined wall mural</h2><p>Europe and the Atlantic · 1750–1900</p></div>
+    <div class="transport" role="group" aria-label="Timeline controls">
+      <output id="now" aria-live="off">1805 CE</output>
+      <button id="play" type="button">Play</button>
+      <label for="speed">Speed<select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <div class="minimap">
+    <div class="minimap-title"><span>Overview</span><span>1750–1900</span></div>
+    <div class="map-track" aria-hidden="true"><div class="map-window"></div></div>
+    <div class="bounds">
+      <label for="start"><span>From <output id="from">1775</output></span><input id="start" type="range" min="1750" max="1825" value="1775"></label>
+      <label for="end"><span>To <output id="to">1835</output></span><input id="end" type="range" min="1790" max="1900" value="1835"></label>
+    </div>
+  </div>
+  <div class="ribbon">
+    <div class="era" aria-label="Era markers"><span class="chip">Enlightenment</span><span class="chip">Revolution and empire</span><span class="chip">Industrial era</span></div>
+    <label for="year">Current year</label>
+    <div class="ruler">
+      <div class="ticks" aria-hidden="true"></div>
+      <input id="year" type="range" min="1775" max="1835" value="1805" step="1">
+    </div>
+  </div>
+  <div class="lanes" aria-label="Historical events by region">
+    <section class="lane" aria-labelledby="atlantic">
+      <h3 id="atlantic">Britain &amp;<br> the Atlantic</h3>
+      <div class="lane-content"><span class="span" data-from="1793" data-to="1815" title="1793–1815">Wars with France · 1793–1815</span></div>
+    </section>
+    <section class="lane" aria-labelledby="europe">
+      <h3 id="europe">Continental<br> Europe</h3>
+      <div class="lane-content"><span class="span" data-from="1803" data-to="1815" title="1803–1815">Napoleonic Wars · 1803–1815</span></div>
+    </section>
+  </div>
+  <p id="reading" class="reading" role="status">Battle of Trafalgar · 1805 CE. A British fleet commanded by Horatio Nelson defeated the combined French and Spanish fleets.</p>
+</section>
+<p class="caption layout-note" id="layout-note">A keeps the illustrated wall and gives named events more space.</p>
+<p class="caption"><a href="timeline-redesign-note.md">Design notes, image credits and current-view captures</a></p>
+</main>
+<script>
+'use strict';
+const layouts = {
+  a: ['Refined wall mural','A keeps the illustrated wall and gives named events more space.'],
+  b: ['Ribbon with lanes','B prioritises the current date, range controls, and regional comparisons.'],
+  c: ['Cinematic chronology','C gives a small set of events more room, with pronounced contrast and a photographic emphasis.'],
+};
+const events = [
+  ['atlantic',1798,'Nelson at the Nile','horatio-nelson.webp','A British fleet defeated a French fleet anchored at Aboukir Bay.','HN'],
+  ['atlantic',1805,'Battle of Trafalgar',null,'A British fleet commanded by Horatio Nelson defeated the combined French and Spanish fleets.','⚔'],
+  ['atlantic',1815,'Wellington at Waterloo','arthur-wellesley-1st-duke-of-wellington.webp','Wellington led the Allied army, supported by the Prussians under Blücher.','AW'],
+  ['europe',1804,'Napoleon crowned','napoleon.webp','Napoleon was crowned emperor in Paris.','NB'],
+  ['europe',1805,'Battle of Austerlitz',null,'Napoleon defeated the Russian and Austrian armies at Austerlitz.','⚔'],
+  ['europe',1815,'Battle of Waterloo',null,'Napoleon was defeated by the Allied and Prussian armies.','⚔'],
+];
+const design = document.querySelector('.design');
+const year = document.querySelector('#year');
+const start = document.querySelector('#start');
+const end = document.querySelector('#end');
+const lite = document.querySelector('#lite');
+const play = document.querySelector('#play');
+const speed = document.querySelector('#speed');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const firstYear = 1750;
+const lastYear = 1900;
+const minimumSpan = 20;
+let active = 1;
+let timer;
+
+const eventButtons = events.map(([lane,date,title,file,body,initials],index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = file ? 'event' : 'event battle';
+  button.setAttribute('aria-pressed','false');
+  const disc = document.createElement('span');
+  disc.className = 'disc';
+  disc.setAttribute('aria-hidden','true');
+  disc.textContent = initials;
+  const copy = document.createElement('span');
+  const label = document.createElement('strong');
+  label.textContent = title;
+  const sub = document.createElement('small');
+  sub.textContent = file ? String(date) : 'Battle · ' + date;
+  copy.append(label,sub);
+  button.append(disc,copy);
+  document.querySelector('#' + lane).nextElementSibling.append(button);
+  button.addEventListener('click',() => {
+    stop();
+    active = index;
+    year.value = date;
+    update();
+    document.querySelector('#reading').textContent = title + ' · ' + date + ' CE. ' + body;
+  });
+  return {button,disc,file,initials,date};
+});
+
+function updatePhotos() {
+  for (const {disc,file,initials} of eventButtons) {
+    if (lite.checked || !file) {
+      disc.textContent = initials;
+    } else {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = '../../public/data/portraits/' + file;
+      disc.replaceChildren(img);
+    }
+  }
+}
+
+function update() {
+  const left = Number(start.value);
+  const right = Number(end.value);
+  year.min = left;
+  year.max = right;
+  const current = Number(year.value);
+  document.querySelector('#now').value = current + ' CE';
+  document.querySelector('#from').value = left;
+  document.querySelector('#to').value = right;
+  year.setAttribute('aria-valuetext', current + ' CE');
+  start.max = right - minimumSpan;
+  end.min = left + minimumSpan;
+  design.style.setProperty('--cursor', (current - left) / (right - left));
+  for (const span of design.querySelectorAll('.span')) {
+    const from = Math.max(left, Number(span.dataset.from));
+    const to = Math.min(right, Number(span.dataset.to));
+    span.hidden = from >= to;
+    span.style.setProperty('--left', (from - left) * 100 / (right - left) + '%');
+    span.style.setProperty('--width', (to - from) * 100 / (right - left) + '%');
+  }
+  design.style.setProperty('--map-start', (left - firstYear) * 100 / (lastYear - firstYear) + '%');
+  design.style.setProperty('--map-width', (right - left) * 100 / (lastYear - firstYear) + '%');
+  const ticks = [];
+  for (let i = 0; i <= 6; i++) {
+    const tick = document.createElement('span');
+    tick.className = 'tick';
+    tick.textContent = Math.round(left + i * (right - left) / 6);
+    ticks.push(tick);
+  }
+  document.querySelector('.ticks').replaceChildren(...ticks);
+  for (const [i,{button,date}] of eventButtons.entries()) {
+    button.hidden = date < left || date > right;
+    button.setAttribute('aria-pressed',String(i === active && date === current));
+  }
+}
+function stop() {
+  clearInterval(timer);
+  timer = undefined;
+  play.textContent = motion.matches ? 'Next year' : 'Play';
+}
+play.addEventListener('click',() => {
+  if (motion.matches) {
+    year.value = Math.min(Number(end.value),Number(year.value) + 1);
+    update();
+    return;
+  }
+  if (timer !== undefined) { stop(); return; }
+  if (year.value === end.value) year.value = start.value;
+  play.textContent = 'Pause';
+  timer = setInterval(() => {
+    year.value = Math.min(Number(end.value), Number(year.value) + Number(speed.value));
+    update();
+    if (year.value === end.value) stop();
+  }, 850);
+});
+motion.addEventListener('change',stop);
+for (const input of [year,start,end]) input.addEventListener('input',() => { stop(); update(); });
+for (const [id,factor] of [['zoom-in',0.75],['zoom-out',1.35]]) {
+  document.querySelector('#' + id).addEventListener('click',() => {
+    stop();
+    const current = Number(year.value);
+    const span = Math.max(minimumSpan,Math.min(lastYear - firstYear,Math.round((Number(end.value) - Number(start.value)) * factor)));
+    const left = Math.max(firstYear,Math.min(lastYear - span,current - Math.floor(span / 2)));
+    start.max = lastYear - minimumSpan;
+    end.min = firstYear + minimumSpan;
+    start.value = left;
+    end.value = left + span;
+    update();
+  });
+}
+document.querySelector('#skin').addEventListener('change',event => { design.dataset.skin = event.target.value; });
+lite.addEventListener('change',updatePhotos);
+document.querySelector('#larger').addEventListener('change',event => {
+  document.documentElement.style.setProperty('--base',event.target.checked ? '20px' : '16px');
+});
+const grip = document.querySelector('.grip');
+grip.addEventListener('click',() => {
+  const tall = design.dataset.tall !== 'true';
+  design.dataset.tall = tall;
+  grip.setAttribute('aria-expanded',String(tall));
+  grip.textContent = tall ? 'Make timeline shorter' : 'Make timeline taller';
+});
+document.querySelectorAll('button[data-option]').forEach(button => button.addEventListener('click',() => {
+  const option = button.dataset.option;
+  design.dataset.option = option;
+  document.querySelector('#design-title').textContent = layouts[option][0];
+  document.querySelector('#layout-note').textContent = layouts[option][1];
+  document.querySelectorAll('button[data-option]').forEach(btn => btn.setAttribute('aria-pressed',String(btn === button)));
+}));
+updatePhotos();
+update();
+stop();
+</script>
+</body>
+</html>
