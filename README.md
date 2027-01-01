@@ -6,6 +6,7 @@ An interactive 3D globe for exploring **250 million years of Earth and human his
 - **Empires and borders rise, shift and fall** across recorded history.
 - **Famous battles** appear at the right time and place — click to read about them, or open an animated **2D battle map**, or a full **3D battlefield** (for Hastings and Waterloo).
 - **Ancient monuments** like Göbekli Tepe, with mainstream facts and clearly-labelled alternative theories.
+- **Discover each era** from the panel on the right: a short, free quiz for schools and kids, and optional imagined era sounds (off until you switch them on).
 
 Built with CesiumJS (globe), Three.js (3D battles), React, TypeScript and Vite. **No account, API key, or payment is required** — it runs entirely for free.
 
