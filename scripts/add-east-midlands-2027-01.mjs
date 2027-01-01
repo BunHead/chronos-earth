@@ -455,6 +455,63 @@ export const PLACES = [
       'Slater was apprenticed at Belper, not at Cromford. Sources: US National Park Service; Library of Congress.',
     sourceUrl: 'https://www.nps.gov/blrv/learn/historyculture/samuel-slater.htm',
   },
+  {
+    id: 'cur-five-boroughs',
+    name: 'Five Boroughs of the Danelaw retaken',
+    category: 'event',
+    // King Edmund I took the Five Boroughs in 942 (Old English poem and Stenton).
+    startYear: 942,
+    lat: 52.88,
+    lon: -0.96,
+    wikiTitle: 'Five Boroughs of the Danelaw',
+    notability: 70, // Hand-set weight: the core of Viking-ruled Mercia.
+    placeNote: 'Pinned at the centre of the five towns, not one site: Derby, Leicester, Lincoln, Nottingham and Stamford.',
+    dateNote:
+      'Derby, Leicester, Lincoln, Nottingham and Stamford were the five main towns of the Danish-ruled East Midlands. Danish armies ' +
+      'had settled there and made them fortified towns. In 942 King Edmund I took them back from the Norse kings, as an Old ' +
+      'English poem records. Lincoln may have submitted earlier, about 918. Derby, Leicester, Lincoln and Nottingham ' +
+      'later became county towns. Stamford is a small town today, so the five are not all the main centres now. ' +
+      'Sources: Wikipedia (Five Boroughs of the Danelaw); East Midlands Vikings project.',
+    sourceUrl: W('Five Boroughs of the Danelaw'),
+  },
+  {
+    id: 'cur-mountsorrel-quarry',
+    name: 'Mountsorrel granite quarry and railway',
+    category: 'monument',
+    // The Mountsorrel Railway to the quarry was begun in 1859 and open by 1860.
+    startYear: 1860,
+    lat: 52.72,
+    lon: -1.15,
+    wikiTitle: 'Mountsorrel Railway',
+    notability: 70, // Hand-set weight: a huge working quarry.
+    placeNote: 'Approximate: the quarry area at Mountsorrel.',
+    dateNote:
+      'Stone has been quarried at Mountsorrel since the late 1700s. A railway to the quarry opened about 1860. It carried ' +
+      'setts (paving blocks), kerbs and ballast for railways. The rock is pink granodiorite from the Ordovician, about ' +
+      '450 million years old, not true granite. Tarmac runs the quarry and calls it the largest granite quarry in the UK. It says ' +
+      'the stone meets about 70% of Network Rail ballast demand. Older sources say about 50%. ' +
+      'Sources: Tarmac; Scottish Geology Trust; Wikipedia (Mountsorrel Railway).',
+    sourceUrl: W('Mountsorrel Railway'),
+  },
+  {
+    id: 'cur-nottingham-caves',
+    name: 'Nottingham\'s hand-cut caves surveyed',
+    category: 'event',
+    // The Nottingham Caves Survey / Caves of Nottingham Regeneration Project ran 2010-2020.
+    startYear: 2010,
+    endYear: 2020,
+    lat: 52.953,
+    lon: -1.149,
+    notability: 70, // Hand-set weight: a famous underground city.
+    placeNote: 'Pinned at the centre of Nottingham. The caves lie under the whole city.',
+    dateNote:
+      'More than 700 man-made caves are known under Nottingham, cut by hand in soft sandstone. They were used as cellars, ' +
+      'tanneries, malt kilns, homes, pubs and air-raid shelters. By February 1941 86 caves were public shelters. A register ' +
+      'began in the 1980s. From 2010 to 2020 the Caves of Nottingham Regeneration Project and the Nottingham Caves Survey laser-' +
+      'scanned many of them, including 56 cave systems in its archive report. Counts in sources vary from about 450 to over 800. ' +
+      'Sources: Archaeology Data Service; British Geological Survey; Nottingham City Council.',
+    sourceUrl: 'https://archaeologydataservice.ac.uk/archives/view/notcaves_he_2020',
+  },
 ];
 
 /** Add or refresh the places in `events` (in place). */
