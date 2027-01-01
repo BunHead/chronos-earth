@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos Earth · Opening sequence and deep-time timeline</title>
+<style>
+:root{color-scheme:dark;font:1rem/1.5 system-ui,sans-serif;background:#090c15;color:#fff3e0;--gold:#f4cc8d;--muted:#c3cee2;--line:#777f96;--panel:#151d2d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+button{min-height:44px;padding:.45rem .9rem;font:inherit;color:inherit;background:#202c42;border:1px solid var(--line);border-radius:.5rem;cursor:pointer}
+button:hover{background:#2c3e5c}
+button.primary{background:var(--gold);color:#211809;font-weight:700;border-color:var(--gold)}
+:focus-visible{outline:3px solid #a1e2ff;outline-offset:4px}
+a{color:#addef9}.muted{color:var(--muted)}
+.eyebrow{font-size:.875rem;color:var(--gold);letter-spacing:.10em;font-weight:700;text-transform:uppercase}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;overflow:clip}
+.stage{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#191e33,#080b15 67%,#04060d)}
+.cosmos{width:100%;height:100%;position:absolute;inset:0}
+.star{position:absolute;width:2px;height:2px;background:#eee3ce;border-radius:50%}
+.map-figure{position:absolute;inset:0;display:grid;place-items:center;padding-top:2rem;margin:0}
+.map-figure img{width:min(54rem,85vw);aspect-ratio:2;object-fit:cover;border-radius:50%;box-shadow:0 0 5rem #497da36b;border:1px solid #7295ba}
+.chrome{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;flex-wrap:wrap;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,3rem);min-height:5rem}
+.chrome-head h1{font:clamp(2rem,5vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.025em}
+.chrome-actions,.pill-row,.timeline-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.intro-controls{display:flex;justify-content:flex-end;padding:1rem clamp(1rem,4vw,3rem)}
+.intro-controls button{border-radius:2rem;background:#111827;color:#fff3e0;padding-inline:1rem}
+#narration{align-self:center;text-align:center;max-width:min(40rem,92vw);margin:1rem auto clamp(1.25rem,5vw,3.5rem);padding:.65rem .9rem;background:#121927;border:1px solid #626e86;border-radius:.6rem}
+#narration strong{display:block;color:var(--gold)}.intro-space{flex:1;min-height:17rem}
+.cards{display:grid;justify-items:center;padding:1rem;align-items:center;flex:1}
+.welcome,.storyboard{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:clamp(1rem,4vw,2rem);max-width:46rem;width:100%;box-shadow:0 1rem 4rem #0008}
+.welcome{max-width:35rem}.welcome h2,.storyboard h1{font:clamp(1.75rem,5vw,2.75rem)/1.08 Georgia,serif;margin:.25rem 0 .75rem}
+.welcome button,.storyboard button{margin-top:1rem}.storyboard li{margin:.55rem 0}.storyboard ol{padding-left:1.5rem}
+.story-glyph{float:left;width:2rem;height:2rem;margin:.15rem .65rem .15rem 0;border-radius:.25rem;background:#242941}
+.story-glyph[data-scene="0"]{background:radial-gradient(circle at 23% 25%,#fff 3%,transparent 5%),radial-gradient(circle at 66% 56%,#fff 3%,#242941 5%)}
+.story-glyph[data-scene="1"]{background:repeating-radial-gradient(ellipse at center,#ebb577 0 4%,#482341 12% 25%,#161a2c 30% 40%)}
+.story-glyph[data-scene="2"]{background:radial-gradient(circle at 36% 44%,#fbba75 4%,transparent 8%),radial-gradient(circle at 57% 60%,#d27954 4%,#221c32 55%)}
+.story-glyph[data-scene="3"],.story-glyph[data-scene="4"]{border-radius:50%;background:radial-gradient(circle at 32% 28%,#fce48c,#cf573a 57%,#261733 81%)}
+.story-glyph[data-scene="4"]{background:radial-gradient(circle at 34% 26%,#8c94a7,#635372 40%,#243655 68%,#101523 90%)}
+.chrome-actions label{display:inline-flex;align-items:center;min-height:44px;gap:.4rem}
+.bottom{padding:1rem clamp(.75rem,4vw,3rem);margin-top:auto}
+.timeline{padding:clamp(.65rem,2vw,1.2rem);width:min(100%,78rem);margin:auto;background:#101827;border:1px solid #70819d;border-radius:.75rem}
+.timeline-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;flex-wrap:wrap;margin-bottom:.75rem}
+.timeline-head h2{font:clamp(1.45rem,4vw,2.15rem)/1.1 Georgia,serif}
+.timeline-actions button{min-height:44px}.timeline-actions button[aria-expanded="true"]{border-color:var(--gold)}
+.seek{position:relative}
+.axis{display:grid;grid-template-columns:70fr 30fr;gap:.12rem;position:relative;align-items:stretch}
+.eons{display:grid;grid-template-columns:509fr 1531fr 1961fr;min-width:0}
+.eon,.mapped-axis{background:#283650;min-width:0;padding:.35rem .25rem;text-align:center;font-weight:650;border-inline-end:1px solid #8293b1;overflow-wrap:anywhere}
+.eon:first-child{background:#3b2c51}.eon:last-child{background:#243c58}
+.mapped-axis{background:#314231;position:relative;padding-inline:.5rem}
+.axis-break{position:absolute;left:70%;top:50%;transform:translate(-50%,-50%);padding:0 .2rem;border:1px solid #aab4ca;border-radius:.2rem;background:#141d2c;color:#fff;font-weight:800;z-index:1}
+.ticks{display:grid;grid-template-columns:minmax(0,70fr) minmax(0,30fr);margin-top:.35rem;gap:0}
+.ticks span{min-width:0}.ticks .boundary{grid-column:2;border-left:2px solid var(--gold);padding-left:.4rem}.ticks .present{grid-column:2;text-align:right}
+input[type=range]{width:100%;margin:.1rem 0;accent-color:var(--gold);min-height:44px;display:block;cursor:pointer}
+.seek-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0}
+.caption{margin-top:.6rem}.credit{margin-top:.4rem}
+.compact-head,.compact-rule{display:none}
+.quiet .timeline{background:#151d2de8;padding:.55rem .75rem;border-color:#566582}
+.quiet .compact-head{display:block;color:#fff3e0}
+.quiet .timeline-details,.quiet .seek-buttons{display:none}
+.quiet .timeline-head{margin-bottom:0;align-items:center}
+.quiet .compact-rule{display:grid;grid-template-columns:70fr 30fr;height:5px;margin-top:.4rem}
+.quiet .compact-rule span:first-child{background:#697a9a}
+.quiet .compact-rule span:last-child{background:#90a685;border-left:3px solid var(--gold)}
+.quiet .chrome{display:none}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.static-earth{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(30rem,66vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fce48c,#f08b45 25%,#b33c26 57%,#261733 81%);box-shadow:0 0 4rem #d1674568}
+.static-earth[data-epoch="cooled"]{background:radial-gradient(circle at 34% 26%,#8c94a7,#635372 40%,#243655 68%,#101523 90%);box-shadow:0 0 4rem #8597d646}
+@media(max-width:46rem){
+  .chrome{padding-bottom:.4rem}
+  .eons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .eon,.mapped-axis{font-size:.875rem}
+  .ticks{font-size:.875rem}
+  .map-figure{padding-bottom:6rem}
+}
+@media(max-width:28rem){
+  .map-figure img{width:95vw}
+}
+</style>
+</head>
+<body>
+<main id="app">
+  <div id="stage" class="stage" aria-hidden="true">
+    <canvas id="cosmos" class="cosmos" hidden></canvas>
+    <div id="static-earth" class="static-earth" hidden></div>
+    <figure id="map" class="map-figure" hidden><img src="../../public/data/paleo-relief/relief-540.webp" alt=""></figure>
+  </div>
+  <h1 id="intro-title" class="visually-hidden">Chronos Earth opening sequence</h1>
+  <div id="intro-controls" class="intro-controls" hidden>
+    <div class="pill-row"><button id="skip" type="button">Skip intro</button><button id="pause" type="button">Pause intro</button></div>
+  </div>
+  <div id="intro-space" class="intro-space" hidden></div>
+  <p id="narration" aria-live="polite" aria-atomic="true" hidden><span class="eyebrow">Illustration</span><strong id="scene-title"></strong><span id="scene-caption"></span></p>
+  <header id="chrome" class="chrome" hidden>
+    <div class="chrome-head"><p class="eyebrow">Chronos Earth</p><h1>Earth through time</h1></div>
+    <div class="chrome-actions">
+      <label><input id="lite" type="checkbox"> Lite graphics</label>
+      <button id="replay" type="button">Replay intro</button>
+      <button id="read-intro" type="button">Read intro</button>
+    </div>
+  </header>
+  <section id="cards" class="cards" hidden>
+    <div id="welcome" class="welcome" hidden>
+      <p class="eyebrow">538.8 Ma · oldest map</p><h2>Welcome to Chronos Earth</h2>
+      <p>Start at the Cambrian. Use the older section of the timeline to travel back to Earth’s formation.</p>
+      <button id="explore" type="button" class="primary">Explore the timeline</button>
+    </div>
+    <div id="storyboard" class="storyboard" hidden>
+      <h1>Earth takes shape</h1><p>Opening sequence in five stills. The timing and views are illustrative.</p>
+      <ol id="story-steps"></ol>
+      <div class="pill-row"><button id="continue" type="button" class="primary">Continue to Welcome</button><button id="skip-stills" type="button">Skip intro</button></div>
+    </div>
+  </section>
+  <section id="bottom" class="bottom" hidden aria-labelledby="time-heading">
+    <div class="timeline">
+      <div class="timeline-head">
+        <div><p id="era" class="eyebrow timeline-details"></p><h2 id="time-heading"><span id="age"></span></h2><p class="compact-head">Illustration, no reliable map</p></div>
+        <div class="timeline-actions">
+          <button id="show-toggle" type="button" aria-controls="chrome timeline-details" aria-expanded="true" hidden>Hide controls</button>
+        </div>
+      </div>
+      <div class="seek">
+        <div id="timeline-details" class="timeline-details">
+          <div class="axis" aria-label="Scale break between deep time and the mapped timeline">
+            <div class="eons"><span class="eon">Hadean</span><span class="eon">Archean</span><span class="eon">Proterozoic</span></div>
+            <span class="mapped-axis">Mapped timeline</span><span class="axis-break" aria-hidden="true">//</span>
+          </div>
+          <div class="ticks"><span>4.54 Ga</span><span class="boundary">Oldest map: 538.8 Ma</span><span class="present">Present</span></div>
+        </div>
+        <div class="compact-rule" aria-hidden="true"><span></span><span></span></div>
+        <label for="time" class="visually-hidden">Timeline from Earth’s formation to the present</label>
+        <input id="time" type="range" min="0" max="1000" step="1" value="700" aria-describedby="scale-note">
+        <div class="seek-buttons">
+          <button type="button" data-time="0">Earth forms</button>
+          <button type="button" data-time="95">Archean</button>
+          <button type="button" data-time="357">Proterozoic</button>
+          <button type="button" data-time="700">Oldest map</button>
+        </div>
+        <p id="scale-note" class="muted timeline-details">Older time gets a wider, separate segment. The two sections use different scales.</p>
+      </div>
+      <p id="time-note" class="caption timeline-details"></p>
+      <p id="credit" class="credit muted timeline-details">Map preview shows the same 540 Ma relief at every mapped date. PALEOMAP PaleoDEMs, Scotese and Wright (2018), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div>
+  </section>
+</main>
+<script src="hastings-preview/three-0.169.0.js"></script>
+<script src="hastings-preview/solar-scene.js"></script>
+<script src="opening-intro-mockup-v2.js"></script>
+</body>
+</html>
