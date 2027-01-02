@@ -64,11 +64,14 @@ describe('Pleiades modern-only years are not start years', () => {
     expect(bad.map((e) => `${e.id} ${e.name}`)).toEqual([]);
   });
 
-  it('the removed rows are listed, and the ones kept were re-dated from a source', () => {
+  it('the removed rows are listed and return only with a real date, and the ones kept were re-dated from a source', () => {
     const doc = read('docs/pleiades-modern-only-removed-2026-12-06.json');
     expect(doc.count).toBe(doc.removed.length);
     for (const r of doc.removed) {
-      expect(byId.has(r.id), r.id).toBe(false);
+      // Back only with a date read from its own description, flagged approximate
+      // (scripts/data/pleiades-dates-from-text.json), never with the modern year.
+      const back = byId.get(r.id);
+      if (back) expect(back.dateApprox, r.id).toBe('description');
       expect([1700, 1900, 2000]).toContain(r.wasStartYear);
     }
     expect(byId.get('pl493567306')?.startYear).toBe(-65000); // Shanidar Cave

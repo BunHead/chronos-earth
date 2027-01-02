@@ -50,6 +50,15 @@
  *   - The old stock note ("From the Pleiades gazetteer … recorded as precise")
  *     is dropped: it was a credit, shown under "Why it is shown here".
  *
+ * EVERY DATE HERE IS APPROXIMATE, AND THE ROW SAYS SO (Dec 2026, Spencer's rule:
+ * a rounded or century-only year is fine when the real one is unknown, as long
+ * as the card says it is approximate). `dateApprox` carries it:
+ *   'period'       the start of the earliest period Pleiades lists;
+ *   'description'  Pleiades gives no usable period, so the year was read by hand
+ *                  from its description; `dateBasis` is the words it came from
+ *                  (scripts/data/pleiades-dates-from-text.json).
+ * A row a curator re-dated by hand (its own dateNote, its own year) has neither.
+ *
  * ATTRIBUTION IS A LICENCE CONDITION, not a courtesy. Every row carries a
  * `source` naming Pleiades and its CC-BY terms, and the credit rides into the
  * panel the same way a battle map's does.
@@ -58,12 +67,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { coreName, knownIds } from './dedupe-places.mjs';
+import { PERIOD_NOTE, coreName, knownIds } from './dedupe-places.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FILE = join(__dirname, '..', 'public', 'data', 'imported', 'events.json');
 const DUMP = 'https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz';
 const UA = 'ChronosEarth-educational-app/1.0 (personal history-teaching project)';
+const TEXT_DATES = join(__dirname, 'data', 'pleiades-dates-from-text.json');
 const CHECK_ONLY = process.argv.includes('--check');
 const REFRESH_ONLY = process.argv.includes('--refresh-only');
 const NO_WIKI = process.argv.includes('--no-wiki');
@@ -99,11 +109,21 @@ const CREDIT =
  * "label" is a cartographic artefact. Dropping them takes 42,466 rows down to
  * about 21,000 that mean something on a globe.
  */
-const SETTLEMENT = new Set(['settlement', 'settlement-modern']);
+const SETTLEMENT = new Set(['settlement', 'settlement-modern', 'fortified-settlement', 'vicus']);
 const MONUMENT = new Set([
   'fort', 'fortification', 'temple', 'temple-2', 'sanctuary', 'villa', 'theatre',
   'amphitheatre', 'bath', 'aqueduct', 'church', 'tower', 'monument', 'tumulus',
   'cemetery', 'archaeological-site', 'mine-2', 'station', 'harbor', 'port', 'bridge',
+  // Added Dec 2026. Pleiades renamed and split its types (fort -> fort-2,
+  // church -> church-2, mine-2 -> mine), so about 2,100 located, dated sites were
+  // being dropped as "not a place". Parts of one town (townhouse, city-block,
+  // city-gate, street, stoa) stay out: they would pile up on Pompeii and Athens.
+  'fort-2', 'fortlet', 'fort-group', 'hillfort', 'castle', 'citadel', 'acropolis',
+  'tower-defensive', 'tower-single', 'military-installation-or-camp-temporary', 'barracks',
+  'tomb', 'tower-tomb', 'pyramid', 'nuraghe', 'cairn', 'church-2', 'basilica', 'abbey',
+  'abbey-church', 'monastery', 'synagogue', 'mosque', 'shrine', 'stupa', 'ziggurat', 'arch',
+  'forum', 'agora', 'circus', 'stadion', 'odeon', 'gymnasium', 'palace', 'palace-complex',
+  'lighthouse', 'dam', 'mine', 'quarry', 'tell',
 ]);
 
 /** Minimal RFC4180 reader — Pleiades quotes descriptions containing commas. */
@@ -211,12 +231,77 @@ export async function wikiArticlesFor(ids, fetchImpl = fetch) {
   return out;
 }
 
+/** The article of a Pleiades twin folded into this row (Tatev), or null. */
+export const foldedArticle = (row) =>
+  row.merged?.find((m) => /^pl\d+$/.test(m.id) && m.wikiTitle)?.wikiTitle ?? null;
+
+/** A new monument this close to a sourced one is the same monument. */
+const SAME_SITE_KM = 0.15;
+
+/**
+ * Places whose period start cannot be their date and whose text gives none: the
+ * Great Mosque of Aleppo carries the finds beneath it, from 900 BCE.
+ */
+const NO_USABLE_DATE = new Set(['pl964860496']);
+
 /** Which of our categories a Pleiades feature type belongs to, or null. */
 export function categoryFor(featureTypes) {
   const types = String(featureTypes || '').split(',').map((s) => s.trim()).filter(Boolean);
   if (types.some((t) => SETTLEMENT.has(t))) return 'city';
   if (types.some((t) => MONUMENT.has(t))) return 'monument';
   return null;
+}
+
+/**
+ * The category for a place dated from its description. That date is the ancient
+ * site's, so a villa or temple filed with 'settlement-modern' (the village it is
+ * under today) is a monument, not a town.
+ */
+export function categoryForTextDate(featureTypes) {
+  const types = String(featureTypes || '').split(',').map((s) => s.trim()).filter((t) => t && t !== 'settlement-modern');
+  if (types.length === 0) return 'city';
+  return categoryFor(types.join(',')) ?? 'monument';
+}
+
+/**
+ * Flag a Pleiades row's date as approximate, and say on what basis (see the
+ * header). `minD` is the dump's period start, `text` the row's entry in
+ * pleiades-dates-from-text.json. Returns true if the row changed.
+ */
+export function flagApproxDate(row, minD, text) {
+  const before = `${row.dateApprox}|${row.dateBasis}`;
+  delete row.dateApprox;
+  delete row.dateBasis;
+  if (text && row.startYear === text.startYear) {
+    row.dateApprox = text.quote ? 'description' : 'period';
+    if (text.quote) row.dateBasis = text.quote;
+  } else if (!row.dateNote || row.startYear === minD || row.dateNote === PERIOD_NOTE) {
+    row.dateApprox = 'period';
+  }
+  return `${row.dateApprox}|${row.dateBasis}` !== before;
+}
+
+/**
+ * A year from the dump, or null when the cell is blank. Number('') is 0, not NaN,
+ * so a bare Number() turned "no end date" into year 0 ("c. 0 CE" on the card).
+ */
+export function dumpYear(cell) {
+  const s = String(cell ?? '').trim();
+  const n = s === '' ? NaN : Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * A new row's end year, or undefined when none is known. maxDate 2100 is
+ * Pleiades' way of saying "still there", which is not an end date. Nor is 1799,
+ * 1899 or 1999: a last period of "nineteenth century" means it was recorded
+ * then, as with isModernOnly (a hand-read end date may be).
+ */
+export function endYearFor(maxDateCell, startYear, text) {
+  const end = text?.endYear ?? dumpYear(maxDateCell);
+  if (end === null || end <= startYear) return undefined;
+  if (text?.endYear === undefined && end >= MODERN_ONLY_FROM) return undefined;
+  return Math.round(end);
 }
 
 /** Rough great-circle km — plenty at the scale that matters here. */
@@ -238,6 +323,12 @@ async function main() {
   const data = rows.slice(1).filter((r) => r.length > 5);
   console.log(`  ${data.length} places in the dump`);
 
+  const textDates = JSON.parse(await readFile(TEXT_DATES, 'utf8')).places;
+  const minDate = new Map(data.map((r) => {
+    const y = dumpYear(r[ix.minDate]);
+    return [`pl${r[ix.id]}`, y === null ? null : Math.round(y)];
+  }));
+
   // Refresh the text of every Pleiades row already on the globe.
   const desc = new Map(data.map((r) => [`pl${r[ix.id]}`, r[ix.description] ?? '']));
   const plRows = events.filter((e) => /^pl\d+$/.test(e.id));
@@ -248,7 +339,11 @@ async function main() {
     if (!wiki) console.log('  Wikidata unreachable: Wikipedia links left as they were');
   }
   let refreshed = 0;
-  for (const e of plRows) if (refreshPleiadesRow(e, desc.get(e.id) ?? '', wiki ? wiki.get(e.id) ?? null : undefined)) refreshed++;
+  for (const e of plRows) {
+    const text = refreshPleiadesRow(e, desc.get(e.id) ?? '', wiki ? wiki.get(e.id) ?? foldedArticle(e) : undefined);
+    const flag = flagApproxDate(e, minDate.get(e.id), textDates[e.id]);
+    if (text || flag) refreshed++;
+  }
   const withText = plRows.filter((e) => e.description).length;
   const withWiki = plRows.filter((e) => e.wikiArticle).length;
   console.log(`  ${plRows.length} Pleiades rows: ${withText} with a description, ${withWiki} with a Wikipedia article; ${refreshed} changed`);
@@ -265,8 +360,8 @@ async function main() {
     .filter((e) => e.category === 'city' || e.category === 'monument')
     .map((e) => ({ lat: e.lat, lon: e.lon, y: e.startYear, c: e.category, n: coreName(e.name), pl: /^pl/.test(e.id) && !e.wikidataId }));
 
-  let added = 0, dupSpace = 0, dupName = 0, skipped = 0, skippedModern = 0;
-  const fresh = [];
+  let dupSpace = 0, dupName = 0, dupSite = 0, dupArticle = 0, skipped = 0, skippedModern = 0;
+  let fresh = [];
 
   for (const r of REFRESH_ONLY ? [] : data) {
     try {
@@ -281,21 +376,31 @@ async function main() {
       // this layer. Somewhere real with no recorded name is still a place we
       // cannot name, so it does not get a pin.
       // "Withdrawn: …" is Pleiades' editors retracting an entry (6 Oct 2026).
-      if (/^untitled$/i.test(title) || /^withdrawn\b/i.test(title)) { skipped++; continue; }
-      const minD = r[ix.minDate] === '' ? null : Number(r[ix.minDate]);
-      if (!Number.isFinite(lat) || !Number.isFinite(lon) || !title || minD === null || !Number.isFinite(minD)) { skipped++; continue; }
-      const category = categoryFor(r[ix.featureTypes]);
+      // "Unnamed villa" is the same admission in other words (Dec 2026).
+      if (/^untitled$/i.test(title) || /^(withdrawn|unnamed)\b/i.test(title)) { skipped++; continue; }
+      const id = `pl${r[ix.id]}`;
+      const text = textDates[id];
+      const minD = text ? text.startYear : dumpYear(r[ix.minDate]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || !title || minD === null) { skipped++; continue; }
+      const category = text ? categoryForTextDate(r[ix.featureTypes]) : categoryFor(r[ix.featureTypes]);
       if (!category) { skipped++; continue; }
       // Pleiades carries a handful of geological outliers (-2,600,000). This is
       // a human-history layer; anything older belongs to the palaeo data.
       if (minD < MIN_YEAR) { skipped++; continue; }
       // Modern-only attestation is undated, not "began in 1700" (see isModernOnly).
       if (isModernOnly(minD)) { skipped++; skippedModern++; continue; }
-      const id = `pl${r[ix.id]}`;
+      if (NO_USABLE_DATE.has(id) || /\bunlocated\b/.test(r[ix.featureTypes])) { skipped++; continue; }
       if (haveIds.has(id)) { skipped++; continue; }
 
       if (existing.some((e) => e.c === category && Math.abs(e.y - minD) <= 200 && km(e.lat, e.lon, lat, lon) < 2)) {
         dupSpace++;
+        continue;
+      }
+      // A monument standing on a SOURCED monument is that monument, whatever the
+      // dates say: Pleiades' Old Kingdom bucket puts a pyramid 300 years before
+      // its Wikidata twin. Hand-read rows were checked for this one by one.
+      if (!text && category === 'monument' && existing.some((e) => !e.pl && e.c === category && km(e.lat, e.lon, lat, lon) < SAME_SITE_KM)) {
+        dupSite++;
         continue;
       }
       // THE SAME RULE AS THE CLEANER, applied at the door. dedupe-places.mjs
@@ -313,16 +418,13 @@ async function main() {
         continue;
       }
 
-      // maxDate 2100 is Pleiades' way of saying "still there", which is not an
-      // end date. Anything else is a real terminal date and worth keeping.
-      const maxD = Number(r[ix.maxDate]);
-      const endYear = Number.isFinite(maxD) && maxD < 2000 && maxD > minD ? maxD : undefined;
+      const endYear = endYearFor(r[ix.maxDate], minD, text);
 
       const row = {
         id,
         name: title,
         startYear: Math.round(minD),
-        ...(endYear !== undefined ? { endYear: Math.round(endYear) } : {}),
+        ...(endYear !== undefined ? { endYear } : {}),
         lat: +lat.toFixed(4),
         lon: +lon.toFixed(4),
         category,
@@ -333,15 +435,38 @@ async function main() {
         notability: 2,
         source: CREDIT,
       };
-      refreshPleiadesRow(row, r[ix.description], wiki ? wiki.get(id) ?? null : undefined);
+      refreshPleiadesRow(row, r[ix.description], undefined);
+      flagApproxDate(row, Math.round(minD), text);
       fresh.push(row);
       haveIds.add(id);
-      existing.push({ lat, lon, y: minD, c: category });
-      added++;
+      existing.push({ lat, lon, y: minD, c: category, pl: true });
     } catch {
       skipped++;
     }
   }
+
+  // The new rows' Wikipedia articles, asked for now rather than on the next run,
+  // because an article already pinned nearby means the place is already here
+  // under its Wikidata name ("Mausoleum Hadriani" is Castel Sant'Angelo).
+  if (!NO_WIKI && fresh.length > 0) {
+    const articles = await wikiArticlesFor(fresh.map((e) => e.id));
+    if (articles) {
+      const pinned = new Map();
+      for (const e of events) {
+        const t = e.wikiTitle?.toLowerCase();
+        if (t && (e.category === 'city' || e.category === 'monument')) (pinned.get(t) ?? pinned.set(t, []).get(t)).push(e);
+      }
+      fresh = fresh.filter((row) => {
+        const title = articles.get(row.id);
+        if (!title) return true;
+        if (pinned.get(title.toLowerCase())?.some((e) => km(e.lat, e.lon, row.lat, row.lon) < 25)) { dupArticle++; return false; }
+        row.wikiArticle = title;
+        return true;
+      });
+    }
+  }
+  const added = fresh.length;
+  const fromText = fresh.filter((r) => r.dateApprox === 'description').length;
 
   const byCat = {};
   for (const r of fresh) byCat[r.category] = (byCat[r.category] ?? 0) + 1;
@@ -349,6 +474,9 @@ async function main() {
   console.log(`  ${added} new  (${JSON.stringify(byCat)})`);
   console.log(`  ${dupSpace} skipped: a pin of the same kind is already within 2 km and 200 years`);
   console.log(`  ${dupName} skipped: the same place is already on the globe under the same name, within 8 km`);
+  console.log(`  ${dupSite} skipped: a sourced monument already stands on the spot`);
+  console.log(`  ${dupArticle} skipped: its Wikipedia article is already pinned nearby`);
+  console.log(`  ${fromText} of the new rows are dated from their description, the rest by period start: all flagged approximate`);
   console.log(`  ${skipped} skipped: imprecise, undated, or not a place you could stand in`);
   console.log(`  ${skippedModern} of those had only a modern-period date (1700 or later), which is not a start year`);
   console.log(`  ${bce} of the new rows begin BCE`);

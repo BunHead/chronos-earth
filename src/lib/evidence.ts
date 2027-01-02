@@ -196,7 +196,12 @@ export function evidenceForEvent(e: TimelineEvent): Evidence | null {
   } else if (pleiades) {
     level = 'supported';
     why = 'An ancient place from the Pleiades gazetteer, a scholarly record: its dates are periods.';
-    date = 'A period, not an exact year.';
+    date =
+      e.dateApprox === 'description'
+        ? 'Approximate: from its description, see “About the date”.'
+        : e.dateApprox
+          ? 'Approximate: a period, not an exact year. See “About the date”.'
+          : 'A period, not an exact year.';
   } else if (hedged) {
     level = 'supported';
     why = 'Its own note dates it, and says the date is approximate.';

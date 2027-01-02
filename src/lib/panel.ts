@@ -4,6 +4,7 @@
  */
 import { faunaMidMa, trackPos } from './faunaTrack';
 import type { AncientSite, Battle, EventCategory, Fauna, PanelContent, PanelSection, TimelineEvent } from './types';
+import { approxBasis, dateNoteFor } from './approxDate';
 import { evidenceForBattle, evidenceForEvent, evidenceForSite } from './evidence';
 import { isBattleRejected, isModelRejected } from './review';
 
@@ -414,6 +415,11 @@ export function yearLabel(year: number): string {
   return year < 0 ? `${-year} BCE` : `${year} CE`;
 }
 
+/** An event's start year for a label: "c. 750 BCE" when it is approximate. */
+export function startYearLabel(e: TimelineEvent): string {
+  return `${approxBasis(e) ? 'c. ' : ''}${yearLabel(e.startYear)}`;
+}
+
 /** The camera altitude (m) used when flying to a battle on the globe. */
 export const BATTLE_FLY_ALTITUDE = 350_000;
 
@@ -482,7 +488,9 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
     ? `https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle.replace(/ /g, '_'))}`
     : pleiades ?? (e.wikidataId ? `https://www.wikidata.org/wiki/${e.wikidataId}` : undefined);
   const date =
-    e.endYear !== undefined ? `${yearLabel(e.startYear)} – ${yearLabel(e.endYear)}` : yearLabel(e.startYear);
+    e.endYear !== undefined
+      ? `${startYearLabel(e)} – ${approxBasis(e) ? 'c. ' : ''}${yearLabel(e.endYear)}`
+      : startYearLabel(e);
   // Battles enriched from Wikidata get the full who-fought treatment.
   const sections: PanelSection[] = [];
   if (e.sides && e.sides.length > 0)
@@ -541,10 +549,11 @@ export function eventToPanel(e: TimelineEvent): PanelContent {
           ? 'Known from story rather than from records made at the time.'
           : 'Known from scripture and later tradition rather than from records made at the time.'),
     });
-  } else if (e.dateNote) {
+  } else if (dateNoteFor(e)) {
     // A date can be uncertain without the subject being legendary — Chicxulub
     // is dated by an iridium layer, not a chronicle. Say so on its own.
-    sections.push({ heading: 'About the date', body: e.dateNote });
+    // So can a place dated only by period or century (lib/approxDate.ts).
+    sections.push({ heading: 'About the date', body: dateNoteFor(e)! });
   }
   return {
     feature: `event:${e.id}`,
@@ -695,7 +704,7 @@ export function placeDossierPanel(
           : ruler,
     related: nearby.map((e) => ({
       label: e.name,
-      sublabel: `${EVENT_KICKER[e.category]}${e.id.startsWith('live-') ? ' · fetched live' : ''} · ${yearLabel(e.startYear)}`,
+      sublabel: `${EVENT_KICKER[e.category]}${e.id.startsWith('live-') ? ' · fetched live' : ''} · ${startYearLabel(e)}`,
       onClick: () => onOpenEvent(e),
     })),
     fly: { lon, lat, altitude: 1_500_000 },
