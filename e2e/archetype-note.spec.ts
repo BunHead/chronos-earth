@@ -28,7 +28,16 @@ test('the Sacré-Cœur panel describes its own model, and the note passes axe', 
   const note = page.locator('.archetype-note');
   await expect(note).toContainText('Sacré-Cœur');
   await expect(note).toContainText('83 m');
-  const audit = await new AxeBuilder({ page }).include('.archetype-note')
+  const panel = page.getByRole('complementary', { name: /Sacré-Cœur/ });
+  const grip = panel.getByRole('button', { name: 'Move or resize panel' });
+  await grip.press('Enter');
+  await expect(grip).toHaveAttribute('aria-expanded', 'true');
+  const before = await panel.boundingBox();
+  await panel.getByRole('button', { name: 'Left', exact: true }).press('Space');
+  await expect.poll(async () => (await panel.boundingBox())!.x).toBe(before!.x - 24);
+  await panel.getByRole('button', { name: 'Narrower' }).click();
+  await expect.poll(async () => (await panel.boundingBox())!.width).toBe(before!.width - 24);
+  const audit = await new AxeBuilder({ page }).include('.info-panel').include('.timeline')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(audit.violations).toEqual([]);
 });

@@ -303,7 +303,6 @@ function MuralCircle({
       ok = false;
     };
   }, [item.wikiTitle]);
-  const label = item.title.length > 18 ? item.title.slice(0, 17) + '…' : item.title;
   // The famous get bigger circles; hand-curated marquee events wear a gold ring.
   const fame = Math.min(1, item.notability / 350);
   const marquee = item.id.startsWith('e-cur-');
@@ -336,7 +335,9 @@ function MuralCircle({
       <span className="mc-disc" style={{ borderColor: item.color }}>
         {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span className="mc-ph">{item.emoji}</span>}
       </span>
-      <span className="mc-label">{label}</span>
+      {/* The whole title: CSS shortens it, so the visible words still match the
+          button's name (WCAG 2.5.3). */}
+      <span className="mc-label">{item.title}</span>
     </button>
   );
 }
@@ -920,7 +921,7 @@ export default function Timeline({
           <button className="btn primary" onClick={onTogglePlay} aria-label={isPlaying ? 'Pause' : 'Play'}>
             {isPlaying ? '⏸ Pause' : '▶ Play'}
           </button>
-          <button className="btn" title="Step forward in time" aria-label="Step forward in time" onClick={() => stepTime(-1)}>
+          <button className="btn" title="Step forward in time" aria-label="Fwd — Step forward in time" onClick={() => stepTime(-1)}>
             Fwd ⏭
           </button>
           {forming ? <button className="btn" onClick={() => {
@@ -1047,7 +1048,7 @@ export default function Timeline({
           </div>
           <div className="playline" style={{ left: `${pos * 100}%` }} />
           <div
-            className={isPlaying ? 'playhead playing' : 'playhead'}
+            className="playhead-target"
             style={{ left: `${pos * 100}%` }}
             role="slider"
             tabIndex={0}
@@ -1057,10 +1058,13 @@ export default function Timeline({
             aria-valuenow={Math.round(pos * 100)}
             aria-valuetext={valueText}
             onKeyDown={onPlayheadKey}
-          />
+          >
+            <span className={isPlaying ? 'playhead playing' : 'playhead'} />
+          </div>
           {compareLeftBP !== undefined && (
             <div
               className="compare-anchor"
+              role="img"
               style={{ left: `${(boundary + (1 - boundary) * yearsBPToPos(compareLeftBP)) * 100}%` }}
               title={`Frozen comparison date: ${formatTime(compareLeftBP)}`}
               aria-label={`Frozen comparison date: ${formatTime(compareLeftBP)}`}

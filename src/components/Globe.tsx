@@ -2117,9 +2117,10 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
     // Assign the pool with STABLE slots: an event keeps its marker while it
     // stays visible (so markers pop in/out in place, never teleport).
     const assign = eventAssignRef.current;
-    const want = new Map(visList.map((ev) => [ev.id, ev] as const));
+    const want = new Map<string, TimelineEvent>();
+    for (const ev of visList) want.set(ev.id, ev);
     // Release slots whose event has left the screen.
-    for (const [id, ent] of [...assign]) {
+    for (const [id, ent] of assign) {
       if (!want.has(id)) {
         ent.show = false;
         popAnimsRef.current.delete(ent);
@@ -2128,6 +2129,8 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
         assign.delete(id);
       }
     }
+    // After releases, assign is a subset of want. No new slots needed on stable ticks.
+    if (assign.size === want.size) return;
     const assigned = new Set(assign.values());
     const free = pool.filter((e) => !assigned.has(e));
     let appeared = 0;
@@ -2151,7 +2154,7 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       const lbl = ent.label!;
       (lbl.text as Cesium.ConstantProperty).setValue(ev.name);
       (lbl.pixelOffset as Cesium.ConstantProperty).setValue(new Cesium.Cartesian2(0, (isBattle ? -32 : -28) * PIN));
-      (lbl.distanceDisplayCondition as Cesium.ConstantProperty).setValue(new Cesium.DistanceDisplayCondition(0, isBattle ? 6_000_000 : 1_500_000));
+      (lbl.distanceDisplayCondition as Cesium.ConstantProperty).setValue(new Cesium.DistanceDisplayCondition(0, isBattle || role ? 6_000_000 : 1_500_000));
       const tagged = ent as Cesium.Entity & {
         chronosEvent?: TimelineEvent; chronosScale?: number; chronosPulse?: boolean;
       };
@@ -2160,10 +2163,6 @@ const Globe = forwardRef<GlobeHandle, GlobeProps>(function Globe(
       tagged.chronosPulse = pulsing;
       if (tagged.chronosPulse && !LITE && !liteLiveRef.current) pulsingRef.current.add(ent);
       else pulsingRef.current.delete(ent);
-      // A capital label has to survive further out than an ordinary city's,
-      // or the gold badge appears with nothing to say who it is.
-      if (role) (lbl.distanceDisplayCondition as Cesium.ConstantProperty)
-        .setValue(new Cesium.DistanceDisplayCondition(0, 6_000_000));
       if (setShownPop(ent, true, Math.min(appeared * 60, 900))) appeared++;
     }
   }, [currentYearsBP, spatialPool, events, muralEventIds, focusEventId, focusEvent, zoomTier, camPoint, eventById]);
